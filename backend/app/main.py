@@ -7,6 +7,8 @@ from fastapi.middleware.cors import CORSMiddleware
 
 # Import the chat router containing our chat API endpoint.
 from app.routes.chat import router as chat_router
+from app.routes.auth import router as auth_router
+from app.routes.health import router as health_router
 
 
 # Create the main FastAPI application instance.
@@ -59,3 +61,5 @@ def health_check():
 # Register all endpoints defined inside the chat router.
 # This makes POST /api/chat available in our main application.
 app.include_router(chat_router)
+app.include_router(health_router)
+app.include_router(auth_router)
