@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
@@ -26,7 +26,7 @@ import {
 import './App.css'
 
 type Message = {
-  id: number
+  id: string
   role: 'user' | 'assistant'
   content: string
   createdAt: string
@@ -34,11 +34,25 @@ type Message = {
 }
 
 type Conversation = {
-  id: number
+  id: string
   title: string
   updatedAt: string
   messages: Message[]
 }
+
+type AuthenticatedUser = {
+  name: string
+  role: { name: string }
+}
+
+type ChatResult = {
+  response: string
+  conversation_id: string
+}
+
+const ACCESS_TOKEN_KEY = 'companyos_access_token'
+
+class UnauthorizedError extends Error {}
 
 const suggestions = [
   'Help me understand the company leave policy.',
@@ -47,17 +61,102 @@ const suggestions = [
   'Summarize the work-from-home policy.',
 ]
 
-function getResponseText(payload: unknown): string | null {
+function isRecord(payload: unknown): payload is Record<string, unknown> {
+  return typeof payload === 'object' && payload !== null
+}
+
+function getChatResult(payload: unknown): ChatResult | null {
   if (
-    typeof payload === 'object' &&
-    payload !== null &&
-    'response' in payload &&
-    typeof payload.response === 'string'
+    isRecord(payload) &&
+    typeof payload.response === 'string' &&
+    typeof payload.conversation_id === 'string'
   ) {
-    return payload.response
+    return {
+      response: payload.response,
+      conversation_id: payload.conversation_id,
+    }
   }
 
   return null
+}
+
+function getAuthenticatedUser(payload: unknown): AuthenticatedUser | null {
+  if (
+    !isRecord(payload) ||
+    !isRecord(payload.user) ||
+    typeof payload.user.name !== 'string' ||
+    !isRecord(payload.user.role) ||
+    typeof payload.user.role.name !== 'string'
+  ) {
+    return null
+  }
+
+  return {
+    name: payload.user.name,
+    role: { name: payload.user.role.name },
+  }
+}
+
+function getConversationList(payload: unknown): Conversation[] | null {
+  if (!Array.isArray(payload)) {
+    return null
+  }
+
+  const conversations: Conversation[] = []
+  for (const item of payload) {
+    if (
+      !isRecord(item) ||
+      typeof item.id !== 'string' ||
+      typeof item.title !== 'string' ||
+      typeof item.updated_at !== 'string'
+    ) {
+      return null
+    }
+    conversations.push({
+      id: item.id,
+      title: item.title,
+      updatedAt: item.updated_at,
+      messages: [],
+    })
+  }
+  return conversations
+}
+
+function getConversationHistory(payload: unknown): Conversation | null {
+  if (
+    !isRecord(payload) ||
+    typeof payload.id !== 'string' ||
+    typeof payload.title !== 'string' ||
+    typeof payload.updated_at !== 'string' ||
+    !Array.isArray(payload.messages)
+  ) {
+    return null
+  }
+
+  const messages: Message[] = []
+  for (const item of payload.messages) {
+    if (
+      !isRecord(item) ||
+      typeof item.id !== 'string' ||
+      (item.role !== 'user' && item.role !== 'assistant') ||
+      typeof item.content !== 'string' ||
+      typeof item.created_at !== 'string'
+    ) {
+      return null
+    }
+    messages.push({
+      id: item.id,
+      role: item.role,
+      content: item.content,
+      createdAt: item.created_at,
+    })
+  }
+  return {
+    id: payload.id,
+    title: payload.title,
+    updatedAt: payload.updated_at,
+    messages,
+  }
 }
 
 function getErrorDetail(payload: unknown): string | null {
@@ -75,11 +174,15 @@ function getErrorDetail(payload: unknown): string | null {
 
 function createConversation(title = 'New chat'): Conversation {
   return {
-    id: Date.now() + Math.random(),
+    id: `local-${Date.now()}-${Math.random()}`,
     title,
     updatedAt: new Date().toISOString(),
     messages: [],
   }
+}
+
+function isServerConversationId(id: string): boolean {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
 }
 
 function formatTime(timestamp: string): string {
@@ -98,17 +201,169 @@ function App() {
   const [conversations, setConversations] = useState<Conversation[]>([
     createConversation('New chat'),
   ])
-  const [activeConversationId, setActiveConversationId] = useState<number>(
-    conversations[0]?.id ?? 0,
+  const [activeConversationId, setActiveConversationId] = useState<string>(
+    conversations[0]?.id ?? '',
   )
+  const [accessToken, setAccessToken] = useState<string | null>(() =>
+    window.sessionStorage.getItem(ACCESS_TOKEN_KEY),
+  )
+  const [authenticatedUser, setAuthenticatedUser] = useState<AuthenticatedUser | null>(null)
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [isLoggingIn, setIsLoggingIn] = useState(false)
+  const [isLoadingHistory, setIsLoadingHistory] = useState(() =>
+    Boolean(window.sessionStorage.getItem(ACCESS_TOKEN_KEY)),
+  )
+  const [authError, setAuthError] = useState<string | null>(null)
   const [draft, setDraft] = useState('')
   const [isSending, setIsSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [profileMenuOpen, setProfileMenuOpen] = useState(false)
-  const [copiedMessageId, setCopiedMessageId] = useState<number | null>(null)
+  const [copiedMessageId, setCopiedMessageId] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [now, setNow] = useState(() => Date.now())
+
+  const endSession = useCallback((message: string) => {
+    window.sessionStorage.removeItem(ACCESS_TOKEN_KEY)
+    setAccessToken(null)
+    setAuthenticatedUser(null)
+    setIsLoadingHistory(false)
+    setAuthError(message)
+  }, [])
+
+  const fetchProtected = useCallback(
+    async (path: string, init: RequestInit = {}): Promise<Response> => {
+      const headers = new Headers(init.headers)
+      headers.set('Authorization', `Bearer ${accessToken}`)
+      const response = await fetch(path, { ...init, headers })
+      if (response.status === 401) {
+        endSession('Your session has expired. Sign in again to continue.')
+        throw new UnauthorizedError('Authentication is required.')
+      }
+      return response
+    },
+    [accessToken, endSession],
+  )
+
+  async function handleLogin(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setAuthError(null)
+    setIsLoggingIn(true)
+
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      })
+      const payload: unknown = await response.json()
+
+      if (!response.ok) {
+        throw new Error(
+          getErrorDetail(payload) ?? 'Sign in could not be completed.',
+        )
+      }
+      if (
+        !isRecord(payload) ||
+        typeof payload.access_token !== 'string' ||
+        !payload.access_token
+      ) {
+        throw new Error('The server returned an unexpected sign-in response.')
+      }
+
+      const user = getAuthenticatedUser(payload)
+      if (!user) {
+        throw new Error('The server returned an unexpected user profile.')
+      }
+
+      window.sessionStorage.setItem(ACCESS_TOKEN_KEY, payload.access_token)
+      setAuthenticatedUser(user)
+      setIsLoadingHistory(true)
+      setAccessToken(payload.access_token)
+      setPassword('')
+    } catch (loginError) {
+      setAuthError(
+        loginError instanceof TypeError
+          ? 'Could not reach the backend. Make sure the API server is running.'
+          : loginError instanceof Error
+            ? loginError.message
+            : 'Sign in could not be completed.',
+      )
+    } finally {
+      setIsLoggingIn(false)
+    }
+  }
+
+  function handleLogout() {
+    window.sessionStorage.removeItem(ACCESS_TOKEN_KEY)
+    setAccessToken(null)
+    setAuthenticatedUser(null)
+    setIsLoadingHistory(false)
+    setAuthError(null)
+    setPassword('')
+    setError(null)
+  }
+
+  useEffect(() => {
+    if (!accessToken) {
+      return
+    }
+
+    let cancelled = false
+    async function loadAuthenticatedWorkspace() {
+      try {
+        const [profileResponse, conversationsResponse] = await Promise.all([
+          fetchProtected('/api/auth/me'),
+          fetchProtected('/api/chat/conversations'),
+        ])
+        const profilePayload: unknown = await profileResponse.json()
+        const conversationsPayload: unknown = await conversationsResponse.json()
+
+        if (!profileResponse.ok || !conversationsResponse.ok) {
+          const detail = getErrorDetail(
+            !profileResponse.ok ? profilePayload : conversationsPayload,
+          )
+          throw new Error(detail ?? 'Could not load your chat history.')
+        }
+
+        const user = getAuthenticatedUser({ user: profilePayload })
+        const history = getConversationList(conversationsPayload)
+        if (!user || !history) {
+          throw new Error('The server returned unexpected account or history data.')
+        }
+
+        if (!cancelled) {
+          setAuthError(null)
+          setAuthenticatedUser(user)
+          const nextConversations = history.length
+            ? history
+            : [createConversation('New chat')]
+          setConversations(nextConversations)
+          setActiveConversationId(nextConversations[0].id)
+        }
+      } catch (loadError) {
+        if (!cancelled && !(loadError instanceof UnauthorizedError)) {
+          setAuthError(
+            loadError instanceof TypeError
+              ? 'Could not reach the backend. Make sure the API server is running.'
+              : loadError instanceof Error
+                ? loadError.message
+                : 'Could not load your chat history.',
+          )
+        }
+      } finally {
+        if (!cancelled) {
+          setIsLoadingHistory(false)
+        }
+      }
+    }
+
+    void loadAuthenticatedWorkspace()
+    return () => {
+      cancelled = true
+    }
+  }, [accessToken, fetchProtected])
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -169,7 +424,7 @@ function App() {
     }
 
     const userMessage: Message = {
-      id: Date.now(),
+      id: `local-${Date.now()}-user`,
       role: 'user',
       content: message,
       createdAt: new Date().toISOString(),
@@ -204,10 +459,16 @@ function App() {
     )
 
     try {
-      const response = await fetch('/api/chat', {
+      const requestConversationId = activeConversationId
+      const chatBody: { message: string; conversation_id?: string } = { message }
+      if (isServerConversationId(requestConversationId)) {
+        chatBody.conversation_id = requestConversationId
+      }
+
+      const response = await fetchProtected('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message }),
+        body: JSON.stringify(chatBody),
       })
       const payload: unknown = await response.json()
 
@@ -217,33 +478,40 @@ function App() {
         )
       }
 
-      const responseText = getResponseText(payload)
-      if (responseText === null) {
+      const result = getChatResult(payload)
+      if (result === null) {
         throw new Error('The server returned an unexpected response.')
       }
 
       const assistantMessage: Message = {
-        id: Date.now() + 1,
+        id: `local-${Date.now()}-assistant`,
         role: 'assistant',
-        content: responseText,
+        content: result.response,
         createdAt: new Date().toISOString(),
         feedback: null,
       }
 
       setConversations((current) =>
         current.map((conversation) => {
-          if (conversation.id !== activeConversationId) {
+          if (conversation.id !== requestConversationId) {
             return conversation
           }
 
           return {
             ...conversation,
+            id: result.conversation_id,
             updatedAt: new Date().toISOString(),
             messages: [...conversation.messages, assistantMessage],
           }
         }),
       )
+      setActiveConversationId((current) =>
+        current === requestConversationId ? result.conversation_id : current,
+      )
     } catch (requestError) {
+      if (requestError instanceof UnauthorizedError) {
+        return
+      }
       setError(
         requestError instanceof TypeError
           ? 'Could not reach the backend. Make sure the API server is running.'
@@ -275,7 +543,48 @@ function App() {
     setSidebarOpen(false)
   }
 
-  function handleRegenerate(messageId: number) {
+  async function handleSelectConversation(conversationId: string) {
+    setActiveConversationId(conversationId)
+    setSidebarOpen(false)
+    const selected = conversations.find((item) => item.id === conversationId)
+    if (
+      !selected ||
+      selected.messages.length ||
+      !isServerConversationId(conversationId)
+    ) {
+      return
+    }
+
+    try {
+      const response = await fetchProtected(
+        `/api/chat/conversations/${conversationId}`,
+      )
+      const payload: unknown = await response.json()
+      if (!response.ok) {
+        throw new Error(
+          getErrorDetail(payload) ?? 'Could not load this conversation.',
+        )
+      }
+      const history = getConversationHistory(payload)
+      if (!history) {
+        throw new Error('The server returned unexpected conversation data.')
+      }
+      setConversations((current) =>
+        current.map((item) => (item.id === conversationId ? history : item)),
+      )
+    } catch (historyError) {
+      if (historyError instanceof UnauthorizedError) {
+        return
+      }
+      setError(
+        historyError instanceof Error
+          ? historyError.message
+          : 'Could not load this conversation.',
+      )
+    }
+  }
+
+  function handleRegenerate(messageId: string) {
     const currentMessages = activeConversation?.messages ?? []
     const messageToResend = currentMessages
       .slice()
@@ -307,7 +616,7 @@ function App() {
     void submitMessage(messageToResend.content, true)
   }
 
-  async function handleCopy(content: string, messageId: number) {
+  async function handleCopy(content: string, messageId: string) {
     try {
       await navigator.clipboard.writeText(content)
       setCopiedMessageId(messageId)
@@ -317,7 +626,7 @@ function App() {
     }
   }
 
-  function updateMessageFeedback(messageId: number, feedback: 'helpful' | 'not-helpful') {
+  function updateMessageFeedback(messageId: string, feedback: 'helpful' | 'not-helpful') {
     setConversations((current) =>
       current.map((conversation) => {
         if (conversation.id !== activeConversationId) {
@@ -335,6 +644,69 @@ function App() {
       }),
     )
   }
+
+  if (!accessToken) {
+    return (
+      <main className="login-shell">
+        <section className="login-card" aria-labelledby="login-title">
+          <div className="login-brand">
+            <span className="brand-mark" aria-hidden="true">
+              <Building2 size={18} strokeWidth={2.2} />
+            </span>
+            <div>
+              <div className="brand-name">CompanyOS</div>
+              <div className="brand-subtitle">Enterprise AI Workspace</div>
+            </div>
+          </div>
+          <p className="eyebrow">WELCOME BACK</p>
+          <h1 id="login-title">Sign in to your workspace</h1>
+          <p className="login-description">
+            Use your CompanyOS account to continue to your secure AI workspace.
+          </p>
+          {authError && (
+            <div className="error-message" role="alert">
+              {authError}
+            </div>
+          )}
+          <form className="login-form" onSubmit={(event) => void handleLogin(event)}>
+            <label htmlFor="login-email">Work email</label>
+            <input
+              autoComplete="username"
+              id="login-email"
+              onChange={(event) => setEmail(event.target.value)}
+              required
+              type="email"
+              value={email}
+            />
+            <label htmlFor="login-password">Password</label>
+            <input
+              autoComplete="current-password"
+              id="login-password"
+              onChange={(event) => setPassword(event.target.value)}
+              required
+              type="password"
+              value={password}
+            />
+            <button className="login-button" disabled={isLoggingIn} type="submit">
+              {isLoggingIn ? 'Signing in…' : 'Sign in'}
+            </button>
+          </form>
+          <p className="login-security-note">
+            Your session ends when this browser tab is closed.
+          </p>
+        </section>
+      </main>
+    )
+  }
+
+  const profileName = authenticatedUser?.name ?? 'CompanyOS user'
+  const profileInitials = profileName
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('')
+  const profileRole = authenticatedUser?.role.name ?? 'employee'
 
   return (
     <div className="app-shell">
@@ -401,10 +773,7 @@ function App() {
                         className={`conversation-item ${
                           activeConversationId === conversation.id ? 'active' : ''
                         }`}
-                        onClick={() => {
-                          setActiveConversationId(conversation.id)
-                          setSidebarOpen(false)
-                        }}
+                        onClick={() => void handleSelectConversation(conversation.id)}
                         type="button"
                       >
                         <span className="conversation-title">
@@ -424,10 +793,10 @@ function App() {
 
         <div className="sidebar-footer">
           <div className="profile-card">
-            <div className="avatar">AD</div>
+            <div className="avatar">{profileInitials}</div>
             <div className="profile-meta">
-              <span className="profile-name">Alicia Davis</span>
-              <span className="profile-role">Operations Manager</span>
+              <span className="profile-name">{profileName}</span>
+              <span className="profile-role">{profileRole}</span>
             </div>
             <div className="profile-menu-wrap">
               <button
@@ -453,7 +822,15 @@ function App() {
                     <Sparkles size={14} />
                     Theme preferences
                   </button>
-                  <button type="button" role="menuitem" className="menu-logout">
+                  <button
+                    className="menu-logout"
+                    onClick={() => {
+                      setProfileMenuOpen(false)
+                      handleLogout()
+                    }}
+                    role="menuitem"
+                    type="button"
+                  >
                     <LogOut size={14} />
                     Log out
                   </button>
@@ -478,7 +855,14 @@ function App() {
             <div>
               <div className="header-title">{activeConversation?.title || 'New chat'}</div>
               <div className="header-subtitle">
-                CompanyOS AI <span className="status-dot" aria-hidden="true" /> Active
+                CompanyOS AI{' '}
+                {isLoadingHistory ? (
+                  'Loading your history…'
+                ) : (
+                  <>
+                    <span className="status-dot" aria-hidden="true" /> Active
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -637,6 +1021,11 @@ function App() {
           )}
 
           <div className="composer-wrap">
+            {authError && (
+              <div className="error-message" role="alert">
+                {authError}
+              </div>
+            )}
             {error && (
               <div className="error-message" role="alert">
                 {error}

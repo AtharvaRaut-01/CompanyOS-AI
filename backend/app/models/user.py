@@ -43,3 +43,7 @@ class User(Base):
         onupdate=func.now(),
     )
     role: Mapped[Role] = relationship(back_populates="users")
+    conversations: Mapped[list[Conversation]] = relationship(
+        back_populates="user",
+        cascade="all, delete-orphan",
+    )

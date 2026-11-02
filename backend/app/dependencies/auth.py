@@ -1,6 +1,6 @@
 import logging
 import uuid
-from typing import Annotated
+from typing import Annotated, Callable
 
 import jwt
 from fastapi import Depends, HTTPException, status
@@ -10,12 +10,13 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db
-from app.models import User
+from app.models import Role, User
 from app.services.auth import decode_access_token
 
 
 logger = logging.getLogger(__name__)
 bearer_scheme = HTTPBearer(auto_error=False)
+SUPPORTED_ROLES = frozenset({"employee", "hr", "admin"})
 
 
 def get_current_user(
@@ -56,3 +57,34 @@ def get_current_user(
     if user is None:
         raise unauthorized
     return user
+
+
+def require_roles(*allowed_roles: str) -> Callable[..., User]:
+    if not allowed_roles or not set(allowed_roles) <= SUPPORTED_ROLES:
+        raise ValueError("Authorization dependencies require supported role names.")
+
+    def role_checker(
+        user: User = Depends(get_current_user),
+        session: Session = Depends(get_db),
+    ) -> User:
+        try:
+            current_role = session.scalar(
+                select(Role.name)
+                .join(User, User.role_id == Role.id)
+                .where(User.id == user.id)
+            )
+        except SQLAlchemyError as error:
+            logger.exception("Database operation failed while checking user role")
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Authorization service is currently unavailable.",
+            ) from error
+
+        if current_role not in allowed_roles:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="You do not have permission to access this resource.",
+            )
+        return user
+
+    return role_checker

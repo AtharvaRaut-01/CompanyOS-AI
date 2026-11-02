@@ -46,8 +46,8 @@ uvicorn app.main:app --reload
 ```
 
 The API and interactive docs are available at `http://127.0.0.1:8000` and
-`http://127.0.0.1:8000/docs`. The health check is `GET /health`; chat requests
-use `POST /api/chat` with a JSON body such as `{"message":"Hello"}`.
+`http://127.0.0.1:8000/docs`. The health check is `GET /health`; protected chat
+requests use `POST /api/chat` with a JSON body such as `{"message":"Hello"}`.
 Check the PostgreSQL connection with `GET /health/database`.
 
 ## Authentication API
@@ -63,6 +63,60 @@ Check the PostgreSQL connection with `GET /health/database`.
 
 Passwords are stored as Argon2 hashes. User responses never include the
 password hash. JWT access tokens are signed using `JWT_SECRET_KEY`.
+
+The frontend provides a sign-in screen for existing accounts. It stores the
+access token in `sessionStorage` and sends it as a bearer token. This keeps the
+token scoped to the browser tab session, but JavaScript can still read it; an
+XSS vulnerability could expose it. The current bearer-token API does not issue
+HttpOnly cookies, and no refresh token is used. Sign out from the profile menu
+to remove the stored token.
+
+## Protected chat and history
+
+`POST /api/chat`, `GET /api/chat/conversations`, and
+`GET /api/chat/conversations/{conversation_id}` require a valid access token in
+the `Authorization: Bearer <access_token>` header. A chat request may include
+the `conversation_id` returned by its previous response to continue that
+conversation; when omitted, a new conversation is created. The authenticated
+user is taken from the JWT, never from a request-body user ID.
+
+Conversation lists and histories are scoped to their owner. Accessing a
+conversation that belongs to another user returns `404`, the same response
+used for a conversation that does not exist. Missing, invalid, or expired
+tokens return `401`. Conversations and their user/assistant messages are
+stored in PostgreSQL.
+
+## Role-based access control
+
+The supported roles are `employee`, `hr`, and `admin`. Public registration
+always assigns `employee`; callers cannot provide a role. Authorization reads
+the user's current role from PostgreSQL, so role changes apply to existing
+access tokens immediately.
+
+Example protected routes:
+
+| Route | Allowed roles |
+| --- | --- |
+| `GET /api/rbac/employee` | employee, hr, admin |
+| `GET /api/rbac/hr` | hr, admin |
+| `GET /api/rbac/admin` | admin |
+
+Unauthenticated requests receive `401`; authenticated users without the
+required role receive `403`.
+
+To securely provision the initial administrator, run this from `backend` using
+an operator-controlled terminal:
+
+```powershell
+python -m app.provision_admin --name "Company Administrator" --email "admin@company.example"
+```
+
+The command prompts for and confirms the password without echoing it, creates
+the supported roles if missing, and assigns the account the `admin` role. It
+can be rerun safely for an existing admin account, but refuses to elevate an
+existing non-admin account. It is not exposed as an API endpoint. Provision HR
+accounts through a trusted operator process; public registration cannot
+assign HR or admin roles.
 
 Alembic migrations are configured in `backend/alembic.ini` and the
 `backend/alembic/` directory. Run migration commands from `backend`, for
@@ -109,8 +163,6 @@ npm run lint
 - Never put an API key in frontend code or commit a real `.env` file.
 - If an API key is exposed, revoke it in Google AI Studio and replace it in
   your local `backend/.env`.
-- This project is intended for local development. Add authentication,
-  authorization for sensitive operations, rate limiting, email verification,
-  HTTPS, and deployment-specific CORS/origin settings before exposing the API
-  to other users or the public internet. The chat endpoint is not yet protected
-  by the new JWT authentication routes.
+- This project is intended for local development. Add rate limiting, email
+  verification, HTTPS, and deployment-specific CORS/origin settings before
+  exposing the API to other users or the public internet.
