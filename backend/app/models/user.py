@@ -47,3 +47,25 @@ class User(Base):
         back_populates="user",
         cascade="all, delete-orphan",
     )
+    owned_documents: Mapped[list[Document]] = relationship(
+        back_populates="owner",
+        foreign_keys="Document.owner_id",
+    )
+    document_read_grants: Mapped[list[DocumentReadGrant]] = relationship(
+        back_populates="user",
+        foreign_keys="DocumentReadGrant.user_id",
+    )
+    document_read_grants_issued: Mapped[list[DocumentReadGrant]] = relationship(
+        back_populates="granted_by",
+        foreign_keys="DocumentReadGrant.granted_by_user_id",
+    )
+    document_management_grants: Mapped[list[DocumentManagementGrant]] = relationship(
+        back_populates="user",
+        foreign_keys="DocumentManagementGrant.user_id",
+    )
+    document_management_grants_issued: Mapped[
+        list[DocumentManagementGrant]
+    ] = relationship(
+        back_populates="granted_by",
+        foreign_keys="DocumentManagementGrant.granted_by_user_id",
+    )

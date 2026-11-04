@@ -34,6 +34,38 @@ and keep it private. For example, generate one locally with
 `backend/.env`. `JWT_ACCESS_TOKEN_EXPIRE_MINUTES` defaults to 30 and can be set
 from 1 through 1440.
 
+Private document uploads are stored outside the frontend in
+`backend/private_document_storage` by default. Configure `DOCUMENT_STORAGE_DIR`
+to use another private location. `DOCUMENT_MAX_UPLOAD_SIZE_BYTES` defaults to
+10 MiB, `DOCUMENT_WORKER_POLL_INTERVAL_SECONDS` defaults to 5, and
+`DOCUMENT_MAX_INGESTION_ATTEMPTS` defaults to 3.
+
+The upload endpoint enforces the configured file limit while streaming the file
+to private storage and rejects request bodies larger than the file limit plus
+64 KiB of multipart overhead before FastAPI parses the form. In production,
+configure the reverse proxy or API gateway with a request-body limit matching
+`DOCUMENT_MAX_UPLOAD_SIZE_BYTES` plus 64 KiB (10 MiB plus 64 KiB by default)
+and suitable request timeouts; the application limit does not replace edge
+resource controls.
+
+On Windows, the application does not set NTFS ACLs. Provision a dedicated
+storage directory and restrict it to the API service identity, `SYSTEM`, and
+administrators. For example, from an elevated PowerShell prompt, replace the
+path and service identity below with the deployment's actual values, then
+inspect the resulting ACL with `icacls`:
+
+```powershell
+$StoragePath = 'C:\CompanyOS\private_document_storage'
+$ApiIdentity = 'MACHINE\companyos-service'
+New-Item -ItemType Directory -Force $StoragePath
+icacls $StoragePath /inheritance:r
+icacls $StoragePath /grant:r "$($ApiIdentity):(OI)(CI)F" "SYSTEM:(OI)(CI)F" "BUILTIN\Administrators:(OI)(CI)F"
+icacls $StoragePath
+```
+
+Do not store uploads in a directory served by the frontend or grant access to
+untrusted users.
+
 The default model is `gemini-3.5-flash-lite`. To select another model that is
 available to your Gemini API account, set `GEMINI_MODEL` in `backend/.env`.
 The configured model can be checked against the account's available models
@@ -85,6 +117,73 @@ conversation that belongs to another user returns `404`, the same response
 used for a conversation that does not exist. Missing, invalid, or expired
 tokens return `401`. Conversations and their user/assistant messages are
 stored in PostgreSQL.
+
+## Document upload and extraction
+
+Document endpoints require a bearer access token. Upload a PDF, DOCX, or UTF-8
+TXT file with `POST /api/documents` as multipart form data. The optional
+`title` and `visibility` fields default to the filename stem and `COMPANY`.
+Uploads return `202 Accepted` with document, version, and ingestion job IDs;
+extraction is performed by a separate worker:
+
+```powershell
+python -m app.workers.ingest_documents
+```
+
+`GET /api/documents` lists only documents readable by the current user, and
+`GET /api/documents/{id}` applies the same access rules. `COMPANY` documents
+are readable by authenticated users; `HR_ONLY` documents by HR and explicitly
+read-granted administrators; `PRIVATE` documents by their owner and users with
+read grants. Document management grants do not grant reading. The owner or a
+management-granted user can soft-delete a document and inspect its ingestion
+job. Only HR users can upload `HR_ONLY` documents, so the uploader has access
+under the existing read policy. Administrators do not receive implicit access;
+they need an explicit read grant for `HR_ONLY` documents and do not gain access
+to `PRIVATE` documents from their role.
+
+The worker extracts PDF text page-by-page, DOCX paragraphs and table rows in
+document order, and UTF-8 TXT paragraphs. Extracted text and source locations
+are stored on their `DocumentVersion`. PDFs with no extractable text are
+marked `needs_ocr`; OCR is not provided.
+
+## Document chunking and embeddings
+
+The worker chunks extracted text while preferring paragraph and sentence
+boundaries. Chunk sizes are counted using Gemini's `count_tokens` API for
+`GEMINI_EMBEDDING_MODEL`; no character-to-token estimate is used. Defaults are
+700 target, 100 overlap, 100 minimum and 800 maximum tokens. Chunks preserve
+page/paragraph/heading and table-row source metadata for later citations.
+
+Each chunk is embedded with `GEMINI_EMBEDDING_MODEL=gemini-embedding-2` and
+explicitly requests 768 dimensions. The dimension is fixed because the
+existing PostgreSQL column is `vector(768)`. The prompt follows Google's
+Embedding 2 document format (`title: ... | text: ...`); the legacy `task_type`
+option is not used. Gemini Embedding 2 aggregates multiple inputs into one
+vector, so the worker sends one chunk per embedding request. The configured
+embedding batch size bounds work groups while saving vectors incrementally;
+it is not a provider-side multi-input batch size.
+
+Vectors are persisted in PostgreSQL with pgvector. Extraction, embedding and
+job statuses remain distinct; a version is activated only after every chunk
+has a valid vector and the completion transaction succeeds. A failed
+embedding retry reuses persisted extraction and completed chunk vectors.
+The worker renews its five-minute lease before token-count and embedding
+requests when the remaining lease reaches the configured renewal interval.
+No vector search or approximate index is enabled in this phase.
+
+Check a job with `GET /api/ingestion-jobs/{id}` as the document owner or an
+authorized manager. Start the separate worker from `backend`:
+
+```powershell
+python -m app.workers.ingest_documents
+```
+
+Run backend tests, including the mocked embedding and chunking tests, from
+`backend`:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -q
+```
 
 ## Role-based access control
 

@@ -1,0 +1,256 @@
+from __future__ import annotations
+
+import logging
+import re
+import uuid
+from datetime import UTC, datetime
+from pathlib import PureWindowsPath
+from typing import BinaryIO
+
+from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session, selectinload
+
+from app.config import Settings
+from app.models import Document, DocumentVersion, IngestionJob, User
+from app.schemas.documents import DocumentVisibility
+from app.services.document_access import (
+    manageable_document_predicate,
+    readable_document_predicate,
+)
+from app.services.document_extraction import (
+    DocumentExtractionError,
+    validate_document_container,
+)
+from app.services.document_storage import (
+    EmptyUploadError,
+    StorageError,
+    StoredFile,
+    UploadTooLargeError,
+    delete_storage_file,
+    resolve_storage_file,
+    store_upload,
+)
+
+
+logger = logging.getLogger(__name__)
+SUPPORTED_MIME_TYPES = {
+    ".pdf": ("pdf", "application/pdf"),
+    ".docx": (
+        "docx",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ),
+    ".txt": ("txt", "text/plain"),
+}
+_CONTROL_CHARACTERS = re.compile(r"[\x00-\x1f\x7f]")
+
+
+class DocumentRequestError(Exception):
+    def __init__(self, status_code: int, detail: str) -> None:
+        super().__init__(detail)
+        self.status_code = status_code
+        self.detail = detail
+
+
+def upload_document(
+    *,
+    session: Session,
+    user: User,
+    source: BinaryIO,
+    filename: str | None,
+    content_type: str | None,
+    title: str | None,
+    visibility: DocumentVisibility,
+    settings: Settings,
+) -> tuple[Document, DocumentVersion, IngestionJob]:
+    original_filename = _safe_original_filename(filename)
+    if visibility == DocumentVisibility.HR_ONLY and user.role.name != "hr":
+        raise DocumentRequestError(
+            403,
+            "Only HR users can upload HR_ONLY documents.",
+        )
+
+    extension = PureWindowsPath(original_filename).suffix.lower()
+    file_type_and_mime = SUPPORTED_MIME_TYPES.get(extension)
+    if file_type_and_mime is None:
+        raise DocumentRequestError(415, "Only PDF, DOCX, and TXT files are supported.")
+
+    file_type, required_mime_type = file_type_and_mime
+    supplied_mime_type = (content_type or "").split(";", maxsplit=1)[0].strip().lower()
+    if supplied_mime_type != required_mime_type:
+        raise DocumentRequestError(415, "The file extension and media type do not match.")
+
+    normalized_title = (title or PureWindowsPath(original_filename).stem).strip()
+    if not normalized_title:
+        raise DocumentRequestError(422, "Document title cannot be blank.")
+    if len(normalized_title) > 255:
+        raise DocumentRequestError(422, "Document title cannot exceed 255 characters.")
+
+    try:
+        stored_file = store_upload(
+            source=source,
+            extension=extension,
+            storage_directory=settings.DOCUMENT_STORAGE_DIR,
+            maximum_size=settings.DOCUMENT_MAX_UPLOAD_SIZE_BYTES,
+        )
+    except UploadTooLargeError as error:
+        raise DocumentRequestError(413, "The uploaded file exceeds the maximum size.") from error
+    except EmptyUploadError as error:
+        raise DocumentRequestError(400, "The uploaded file is empty.") from error
+    except StorageError as error:
+        logger.error("Private document storage failed")
+        raise DocumentRequestError(503, "Document storage is currently unavailable.") from error
+
+    try:
+        stored_path = resolve_storage_file(
+            stored_file.storage_key,
+            settings.DOCUMENT_STORAGE_DIR,
+        )
+        validate_document_container(stored_path, file_type)
+        document, version, job = _persist_upload(
+            session=session,
+            user=user,
+            stored_file=stored_file,
+            filename=original_filename,
+            title=normalized_title,
+            visibility=visibility,
+        )
+    except DocumentExtractionError as error:
+        _cleanup_upload(stored_file, settings)
+        raise DocumentRequestError(400, error.safe_message) from error
+    except SQLAlchemyError as error:
+        session.rollback()
+        _cleanup_upload(stored_file, settings)
+        logger.exception("Database operation failed while creating a document upload")
+        raise DocumentRequestError(503, "The document upload could not be saved.") from error
+    except StorageError as error:
+        _cleanup_upload(stored_file, settings)
+        logger.error("Stored document validation failed")
+        raise DocumentRequestError(503, "Document storage is currently unavailable.") from error
+
+    return document, version, job
+
+
+def list_readable_documents(
+    session: Session,
+    user: User,
+    *,
+    limit: int,
+    offset: int,
+) -> list[Document]:
+    return list(
+        session.scalars(
+            select(Document)
+            .where(
+                Document.deleted_at.is_(None),
+                readable_document_predicate(user),
+            )
+            .order_by(Document.created_at.desc(), Document.id)
+            .limit(limit)
+            .offset(offset)
+        ).all()
+    )
+
+
+def get_readable_document(
+    session: Session,
+    document_id: uuid.UUID,
+    user: User,
+) -> Document | None:
+    return session.scalar(
+        select(Document)
+        .options(selectinload(Document.versions))
+        .where(
+            Document.id == document_id,
+            Document.deleted_at.is_(None),
+            readable_document_predicate(user),
+        )
+    )
+
+
+def get_manageable_document(
+    session: Session,
+    document_id: uuid.UUID,
+    user: User,
+) -> Document | None:
+    return session.scalar(
+        select(Document).where(
+            Document.id == document_id,
+            Document.deleted_at.is_(None),
+            manageable_document_predicate(user.id),
+        )
+    )
+
+
+def get_manageable_ingestion_job(
+    session: Session,
+    job_id: uuid.UUID,
+    user: User,
+) -> IngestionJob | None:
+    return session.scalar(
+        select(IngestionJob)
+        .join(DocumentVersion, IngestionJob.document_version_id == DocumentVersion.id)
+        .join(Document, DocumentVersion.document_id == Document.id)
+        .where(
+            IngestionJob.id == job_id,
+            manageable_document_predicate(user.id),
+        )
+    )
+
+
+def soft_delete_document(
+    session: Session,
+    document: Document,
+) -> None:
+    deleted_at = datetime.now(UTC)
+    document.deleted_at = deleted_at
+    document.updated_at = deleted_at
+    session.commit()
+
+
+def _persist_upload(
+    *,
+    session: Session,
+    user: User,
+    stored_file: StoredFile,
+    filename: str,
+    title: str,
+    visibility: DocumentVisibility,
+) -> tuple[Document, DocumentVersion, IngestionJob]:
+    document = Document(
+        owner_id=user.id,
+        title=title,
+        original_filename=filename,
+        visibility=visibility.value,
+    )
+    version = DocumentVersion(
+        document=document,
+        version_number=1,
+        content_hash=stored_file.content_hash,
+        storage_key=stored_file.storage_key,
+        file_size=stored_file.file_size,
+        extraction_status="pending",
+        embedding_status="pending",
+    )
+    job = IngestionJob(document_version=version, status="pending")
+    session.add(document)
+    session.flush()
+    session.commit()
+    return document, version, job
+
+
+def _safe_original_filename(filename: str | None) -> str:
+    if filename is None or "\x00" in filename:
+        raise DocumentRequestError(400, "A valid document filename is required.")
+    basename = PureWindowsPath(filename.replace("/", "\\")).name.strip()
+    basename = _CONTROL_CHARACTERS.sub("", basename)
+    if basename in {"", ".", ".."} or len(basename) > 255:
+        raise DocumentRequestError(400, "A valid document filename is required.")
+    return basename
+
+
+def _cleanup_upload(stored_file: StoredFile, settings: Settings) -> None:
+    try:
+        delete_storage_file(stored_file.storage_key, settings.DOCUMENT_STORAGE_DIR)
+    except StorageError:
+        logger.exception("Failed to clean up an uncommitted document upload")
