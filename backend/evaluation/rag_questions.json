@@ -1,0 +1,16 @@
+{
+  "questions": [
+    {"id":"annual-leave","role":"employee","query":"How many annual leave days do full-time employees receive?","relevant_chunks":["leave-annual"]},
+    {"id":"leave-contradiction","role":"employee","query":"Why do the company documents give different annual leave day totals?","relevant_chunks":["leave-annual","leave-amendment-days"]},
+    {"id":"probation-followup","role":"employee","query":"What happens to annual leave during probation?","relevant_chunks":["leave-probation"]},
+    {"id":"attendance-arrival","role":"employee","query":"How should I report that I will arrive late?","relevant_chunks":["attendance-clock"]},
+    {"id":"core-hours","role":"employee","query":"What are the core collaboration hours?","relevant_chunks":["attendance-flex"]},
+    {"id":"grievance","role":"hr","query":"How quickly must HR acknowledge a grievance?","relevant_chunks":["hr-grievance"]},
+    {"id":"leave-records","role":"hr","query":"Who maintains leave records?","relevant_chunks":["hr-leave-admin"]},
+    {"id":"hiring-approval","role":"hr","query":"What approval is required before a position is advertised?","relevant_chunks":["hiring-approval"]},
+    {"id":"interview-rubric","role":"hr","query":"What should interview panels use and record?","relevant_chunks":["hiring-interviews"]},
+    {"id":"expense-deadline","role":"employee","query":"When should I submit an expense claim and what proof is required?","relevant_chunks":["expense-procedure"]},
+    {"id":"security-incident","role":"employee","query":"What do I do after a security incident?","relevant_chunks":["incident-procedure"]},
+    {"id":"workplace-safety","role":"employee","query":"Who should receive a workplace safety concern?","relevant_chunks":["handbook-conduct"]}
+  ]
+}

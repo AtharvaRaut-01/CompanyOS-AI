@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     DOCUMENT_EMBEDDING_MAX_RETRY_BACKOFF_SECONDS: float = Field(default=30.0, gt=0)
     DOCUMENT_WORKER_LEASE_SECONDS: int = Field(default=300, ge=30)
     DOCUMENT_WORKER_LEASE_RENEWAL_SECONDS: int = Field(default=60, ge=1)
+    CHAT_HISTORY_TOKEN_BUDGET: int = Field(default=2400, ge=0, le=20_000)
+    CHAT_HISTORY_MAX_MESSAGES: int = Field(default=24, ge=0, le=200)
 
     @model_validator(mode="after")
     def validate_document_processing_settings(self) -> "Settings":

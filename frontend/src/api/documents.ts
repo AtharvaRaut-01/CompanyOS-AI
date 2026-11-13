@@ -1,6 +1,7 @@
 import { apiRequest } from './client'
 import type {
   DocumentDetail,
+  DocumentChunkInspection,
   DocumentDeleteResponse,
   IngestionJob,
   DocumentListItem,
@@ -9,6 +10,7 @@ import type {
 
 export type {
   DocumentDetail,
+  DocumentChunkInspection,
   DocumentDeleteResponse,
   IngestionJob,
   DocumentListItem,
@@ -34,6 +36,16 @@ export function getDocument(documentId: string): Promise<DocumentDetail> {
   )
 }
 
+export function getDocumentChunk(
+  documentId: string,
+  versionId: string,
+  chunkId: string,
+): Promise<DocumentChunkInspection> {
+  return apiRequest<DocumentChunkInspection>(
+    `/api/documents/${encodeURIComponent(documentId)}/versions/${encodeURIComponent(versionId)}/chunks/${encodeURIComponent(chunkId)}`,
+  )
+}
+
 export function uploadDocument(
   formData: FormData,
 ): Promise<DocumentUploadResponse> {
@@ -41,6 +53,19 @@ export function uploadDocument(
     method: 'POST',
     body: formData,
   })
+}
+
+export function updateDocumentVisibility(
+  documentId: string,
+  visibility: DocumentDetail['visibility'],
+): Promise<DocumentDetail> {
+  return apiRequest<DocumentDetail>(
+    `/api/documents/${encodeURIComponent(documentId)}/visibility`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify({ visibility }),
+    },
+  )
 }
 
 export function deleteDocument(

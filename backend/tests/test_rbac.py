@@ -50,6 +50,7 @@ class RoleBasedAccessTests(unittest.TestCase):
                     email=f"{name}@example.com",
                     password_hash=hash_password("test-password"),
                     role=self.roles[name],
+                    is_verified=True,
                 )
                 for name in ("employee", "hr", "admin")
             }
@@ -175,6 +176,9 @@ class AdminProvisioningTests(unittest.TestCase):
                 session.scalar(select(User).where(User.id == admin_id)).role.name,
                 "admin",
             )
+            self.assertTrue(
+                session.scalar(select(User).where(User.id == admin_id)).is_verified
+            )
 
     def test_provisioning_refuses_to_escalate_existing_user(self):
         from app.provision_admin import provision_admin
@@ -189,6 +193,7 @@ class AdminProvisioningTests(unittest.TestCase):
                     email="existing@example.com",
                     password_hash=hash_password("employee-password"),
                     role=employee_role,
+                    is_verified=True,
                 )
             )
             session.commit()

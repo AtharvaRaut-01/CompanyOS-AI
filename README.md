@@ -84,17 +84,27 @@ Check the PostgreSQL connection with `GET /health/database`.
 
 ## Authentication API
 
-- `POST /api/auth/register` accepts `name`, `email`, and a password between
-  12 and 128 characters. New accounts are assigned the least-privileged
-  `employee` role; the role is created if it does not exist. Clients cannot
-  submit a role or role ID.
+- Public registration is disabled. Accounts are created through a trusted
+  administrator provisioning process; clients cannot submit a role or role ID.
+- Administrators create employee and HR accounts with
+  `POST /api/admin/users`. The response contains a cryptographically generated
+  temporary password once. The new account must call
+  `POST /api/auth/change-password` before using normal protected resources.
+- Administrators can deactivate accounts with
+  `POST /api/admin/users/{user_id}/deactivate`; existing access tokens stop
+  working on their next protected request. Administrators cannot deactivate
+  themselves.
 - `POST /api/auth/login` accepts `email` and `password`, returning a bearer
   access token and safe user profile.
 - `GET /api/auth/me` returns the authenticated user profile. Send the token in
   the `Authorization: Bearer <token>` header.
 
 Passwords are stored as Argon2 hashes. User responses never include the
-password hash. JWT access tokens are signed using `JWT_SECRET_KEY`.
+password hash. JWT access tokens are signed using `JWT_SECRET_KEY`. Existing
+accounts remain verified during the verification-status migration; accounts
+created through trusted provisioning are explicitly verified before access.
+Future ORM/database-created users default to unverified unless the trusted
+provisioning workflow explicitly sets verification.
 
 The frontend provides a sign-in screen for existing accounts. It stores the
 access token in `sessionStorage` and sends it as a bearer token. This keeps the
@@ -120,11 +130,11 @@ stored in PostgreSQL.
 
 ## Document upload and extraction
 
-Document endpoints require a bearer access token. Upload a PDF, DOCX, or UTF-8
-TXT file with `POST /api/documents` as multipart form data. The optional
-`title` and `visibility` fields default to the filename stem and `COMPANY`.
-Uploads return `202 Accepted` with document, version, and ingestion job IDs;
-extraction is performed by a separate worker:
+Document endpoints require a bearer access token. Only administrators can
+upload a PDF, DOCX, or UTF-8 TXT file with `POST /api/documents` as multipart
+form data. The optional `title` and `visibility` fields default to the filename
+stem and `COMPANY`. Uploads return `202 Accepted` with document, version, and
+ingestion job IDs; extraction is performed by a separate worker:
 
 ```powershell
 python -m app.workers.ingest_documents
@@ -132,14 +142,14 @@ python -m app.workers.ingest_documents
 
 `GET /api/documents` lists only documents readable by the current user, and
 `GET /api/documents/{id}` applies the same access rules. `COMPANY` documents
-are readable by authenticated users; `HR_ONLY` documents by HR and explicitly
-read-granted administrators; `PRIVATE` documents by their owner and users with
-read grants. Document management grants do not grant reading. The owner or a
-management-granted user can soft-delete a document and inspect its ingestion
-job. Only HR users can upload `HR_ONLY` documents, so the uploader has access
-under the existing read policy. Administrators do not receive implicit access;
-they need an explicit read grant for `HR_ONLY` documents and do not gain access
-to `PRIVATE` documents from their role.
+are readable by all three supported roles; `HR_ONLY` documents are readable by
+HR and administrators; `PRIVATE` documents are readable only by administrators.
+Ownership and old read grants do not override classification. Document
+management, including deletion and classification changes through
+`PATCH /api/documents/{id}/visibility`, is administrator-only. Ingestion job
+details are also administrator-only. Grounded conversation history redacts
+answers and citations whose source documents are no longer readable to the
+current user without changing the stored conversation.
 
 The worker extracts PDF text page-by-page, DOCX paragraphs and table rows in
 document order, and UTF-8 TXT paragraphs. Extracted text and source locations
@@ -171,8 +181,8 @@ The worker renews its five-minute lease before token-count and embedding
 requests when the remaining lease reaches the configured renewal interval.
 No vector search or approximate index is enabled in this phase.
 
-Check a job with `GET /api/ingestion-jobs/{id}` as the document owner or an
-authorized manager. Start the separate worker from `backend`:
+Check a job with `GET /api/ingestion-jobs/{id}` as an administrator. Start the
+separate worker from `backend`:
 
 ```powershell
 python -m app.workers.ingest_documents
@@ -187,8 +197,9 @@ Run backend tests, including the mocked embedding and chunking tests, from
 
 ## Role-based access control
 
-The supported roles are `employee`, `hr`, and `admin`. Public registration
-always assigns `employee`; callers cannot provide a role. Authorization reads
+The supported roles are `employee`, `hr`, and `admin`. Public registration is
+disabled; only administrators can create employee and HR accounts. Callers
+cannot provide arbitrary roles. Authorization reads
 the user's current role from PostgreSQL, so role changes apply to existing
 access tokens immediately.
 
@@ -248,6 +259,17 @@ Run backend checks from `backend` with its virtual environment activated:
 python -m unittest discover -s tests -v
 python -m compileall -q app tests
 python -m pip check
+```
+
+Document retrieval uses pgvector's PostgreSQL cosine-distance operator. SQLite
+can validate the SQL authorization conditions, but it cannot execute or verify
+that vector operation. The PostgreSQL integration test creates and removes a
+uniquely named temporary schema in the configured test database. Run it only
+against a dedicated test database with pgvector installed:
+
+```powershell
+$env:DOCUMENT_RETRIEVAL_TEST_DATABASE_URL = 'postgresql+psycopg://user:password@localhost/companyos_test'
+python -m unittest tests.test_document_retrieval_postgres -v
 ```
 
 Run frontend checks from `frontend`:

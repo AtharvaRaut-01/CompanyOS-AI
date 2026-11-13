@@ -12,9 +12,10 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, selectinload
 
 from app.config import Settings
-from app.models import Document, DocumentVersion, IngestionJob, User
+from app.models import Document, DocumentChunk, DocumentVersion, IngestionJob, User
 from app.schemas.documents import DocumentVisibility
 from app.services.document_access import (
+    is_admin,
     manageable_document_predicate,
     readable_document_predicate,
 )
@@ -63,13 +64,13 @@ def upload_document(
     visibility: DocumentVisibility,
     settings: Settings,
 ) -> tuple[Document, DocumentVersion, IngestionJob]:
-    original_filename = _safe_original_filename(filename)
-    if visibility == DocumentVisibility.HR_ONLY and user.role.name != "hr":
+    if not is_admin(user):
         raise DocumentRequestError(
             403,
-            "Only HR users can upload HR_ONLY documents.",
+            "Only administrators can upload documents.",
         )
 
+    original_filename = _safe_original_filename(filename)
     extension = PureWindowsPath(original_filename).suffix.lower()
     file_type_and_mime = SUPPORTED_MIME_TYPES.get(extension)
     if file_type_and_mime is None:
@@ -168,6 +169,38 @@ def get_readable_document(
     )
 
 
+def get_readable_active_chunk(
+    session: Session,
+    *,
+    document_id: uuid.UUID,
+    version_id: uuid.UUID,
+    chunk_id: uuid.UUID,
+    user: User,
+) -> tuple[Document, DocumentVersion, DocumentChunk] | None:
+    """Return only a readable chunk from the document's current usable version.
+
+    The three identifiers are checked as one relationship. This prevents a
+    client from substituting a version or chunk identifier from another source.
+    """
+    row = session.execute(
+        select(Document, DocumentVersion, DocumentChunk)
+        .join(DocumentVersion, DocumentVersion.document_id == Document.id)
+        .join(DocumentChunk, DocumentChunk.document_version_id == DocumentVersion.id)
+        .where(
+            Document.id == document_id,
+            DocumentVersion.id == version_id,
+            DocumentChunk.id == chunk_id,
+            Document.active_version_id == DocumentVersion.id,
+            Document.deleted_at.is_(None),
+            DocumentVersion.extraction_status == "complete",
+            DocumentVersion.embedding_status == "complete",
+            DocumentChunk.embedding.is_not(None),
+            readable_document_predicate(user),
+        )
+    ).one_or_none()
+    return row if row is not None else None
+
+
 def get_manageable_document(
     session: Session,
     document_id: uuid.UUID,
@@ -177,7 +210,7 @@ def get_manageable_document(
         select(Document).where(
             Document.id == document_id,
             Document.deleted_at.is_(None),
-            manageable_document_predicate(user.id),
+            manageable_document_predicate(user),
         )
     )
 
@@ -193,15 +226,47 @@ def get_manageable_ingestion_job(
         .join(Document, DocumentVersion.document_id == Document.id)
         .where(
             IngestionJob.id == job_id,
-            manageable_document_predicate(user.id),
+            manageable_document_predicate(user),
         )
     )
+
+
+def update_document_visibility(
+    session: Session,
+    document_id: uuid.UUID,
+    user: User,
+    visibility: DocumentVisibility,
+) -> Document | None:
+    if not is_admin(user):
+        raise DocumentRequestError(
+            403,
+            "Only administrators can change document classifications.",
+        )
+
+    document = get_manageable_document(session, document_id, user)
+    if document is None:
+        return None
+
+    document.visibility = visibility.value
+    try:
+        session.commit()
+    except SQLAlchemyError:
+        session.rollback()
+        raise
+    return document
 
 
 def soft_delete_document(
     session: Session,
     document: Document,
+    user: User,
 ) -> None:
+    if not is_admin(user):
+        raise DocumentRequestError(
+            403,
+            "Only administrators can delete documents.",
+        )
+
     deleted_at = datetime.now(UTC)
     document.deleted_at = deleted_at
     document.updated_at = deleted_at

@@ -45,7 +45,11 @@ def get_current_user(
         user = session.scalar(
             select(User)
             .options(joinedload(User.role))
-            .where(User.id == user_id, User.is_active.is_(True))
+            .where(
+                User.id == user_id,
+                User.is_active.is_(True),
+                User.is_verified.is_(True),
+            )
         )
     except SQLAlchemyError as error:
         logger.exception("Database operation failed while resolving current user")
@@ -59,12 +63,23 @@ def get_current_user(
     return user
 
 
+def require_password_change_complete(
+    user: User = Depends(get_current_user),
+) -> User:
+    if user.must_change_password:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You must change your password before accessing this resource.",
+        )
+    return user
+
+
 def require_roles(*allowed_roles: str) -> Callable[..., User]:
     if not allowed_roles or not set(allowed_roles) <= SUPPORTED_ROLES:
         raise ValueError("Authorization dependencies require supported role names.")
 
     def role_checker(
-        user: User = Depends(get_current_user),
+        user: User = Depends(require_password_change_complete),
         session: Session = Depends(get_db),
     ) -> User:
         try:
@@ -80,7 +95,7 @@ def require_roles(*allowed_roles: str) -> Callable[..., User]:
                 detail="Authorization service is currently unavailable.",
             ) from error
 
-        if current_role not in allowed_roles:
+        if current_role is None or current_role.casefold() not in allowed_roles:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="You do not have permission to access this resource.",

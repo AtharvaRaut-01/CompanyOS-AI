@@ -5,9 +5,11 @@ import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { oneDark } from 'react-syntax-highlighter/dist/esm/styles/prism'
 import {
   ArrowUp,
+  BookOpen,
   Bot,
   Check,
   Copy,
+  FileText,
   LoaderCircle,
   MessageSquareText,
   Plus,
@@ -16,11 +18,20 @@ import {
   ThumbsDown,
   ThumbsUp,
   UserRound,
+  X,
 } from 'lucide-react'
 import { ApiError } from '../api/client'
 import { getConversation, listConversations, sendMessage } from '../api/chat'
+import { getDocumentChunk } from '../api/documents'
 import { useAuth } from '../auth/useAuth'
-import type { ConversationHistory, ConversationSummary } from '../types/chat'
+import type {
+  AnswerMode,
+  Citation,
+  ConversationHistory,
+  ConversationSummary,
+  ResponseAnswerMode,
+} from '../types/chat'
+import type { DocumentChunkInspection } from '../types/documents'
 import '../App.css'
 
 type Message = {
@@ -28,6 +39,8 @@ type Message = {
   role: 'user' | 'assistant'
   content: string
   createdAt: string
+  answerMode: ResponseAnswerMode
+  citations: Citation[]
   feedback?: 'helpful' | 'not-helpful' | null
 }
 
@@ -87,8 +100,19 @@ function fromHistory(item: ConversationHistory): Conversation {
       role: message.role,
       content: message.content,
       createdAt: message.created_at,
+      answerMode: message.answer_mode,
+      citations: message.citations,
     })),
   }
+}
+
+function uniqueCitations(citations: Citation[]): Citation[] {
+  const seenChunkIds = new Set<string>()
+  return citations.filter((citation) => {
+    if (seenChunkIds.has(citation.chunk_id)) return false
+    seenChunkIds.add(citation.chunk_id)
+    return true
+  })
 }
 
 export default function ChatPage() {
@@ -100,26 +124,43 @@ export default function ChatPage() {
     conversations[0]?.id ?? '',
   )
   const [draft, setDraft] = useState('')
+  const [answerMode, setAnswerMode] = useState<AnswerMode>('general')
   const [isSending, setIsSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [isLoadingHistory, setIsLoadingHistory] = useState(true)
   const [copiedMessageId, setCopiedMessageId] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [now, setNow] = useState(() => Date.now())
+  const [sourceInspection, setSourceInspection] = useState<DocumentChunkInspection | null>(null)
+  const [isLoadingSource, setIsLoadingSource] = useState(false)
+  const [sourceError, setSourceError] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    void listConversations()
-      .then((history) => {
-        if (!cancelled) {
-          const next = history.length
-            ? history.map(fromSummary)
-            : [createConversation('New chat')]
-          setConversations(next)
-          setActiveConversationId(next[0].id)
+    void (async () => {
+      try {
+        const history = await listConversations()
+        if (cancelled) return
+
+        const next = history.length
+          ? history.map(fromSummary)
+          : [createConversation('New chat')]
+        setConversations(next)
+        setActiveConversationId(next[0].id)
+
+        if (history.length) {
+          const selectedHistory = await getConversation(next[0].id)
+          if (!cancelled) {
+            setConversations((current) =>
+              current.map((conversation) =>
+                conversation.id === selectedHistory.id
+                  ? fromHistory(selectedHistory)
+                  : conversation,
+              ),
+            )
+          }
         }
-      })
-      .catch((loadError: unknown) => {
+      } catch (loadError: unknown) {
         if (!cancelled) {
           setError(
             loadError instanceof Error
@@ -127,10 +168,10 @@ export default function ChatPage() {
               : 'Could not load your chat history.',
           )
         }
-      })
-      .finally(() => {
+      } finally {
         if (!cancelled) setIsLoadingHistory(false)
-      })
+      }
+    })()
     return () => {
       cancelled = true
     }
@@ -174,7 +215,11 @@ export default function ChatPage() {
     return groups
   }, [filteredConversations, now])
 
-  async function submitMessage(message: string, replaceLastAssistant = false) {
+  async function submitMessage(
+    message: string,
+    replaceLastAssistant = false,
+    requestAnswerMode: AnswerMode = answerMode,
+  ) {
     if (!message.trim() || isSending) return
 
     const requestConversationId = activeConversationId
@@ -183,6 +228,8 @@ export default function ChatPage() {
       role: 'user',
       content: message,
       createdAt: new Date().toISOString(),
+      answerMode: 'general',
+      citations: [],
     }
     setError(null)
     setDraft('')
@@ -213,6 +260,7 @@ export default function ChatPage() {
     try {
       const response = await sendMessage(
         message,
+        requestAnswerMode,
         isServerConversationId(requestConversationId)
           ? requestConversationId
           : undefined,
@@ -222,6 +270,8 @@ export default function ChatPage() {
         role: 'assistant',
         content: response.response,
         createdAt: new Date().toISOString(),
+        answerMode: response.answer_mode,
+        citations: response.citations,
         feedback: null,
       }
       setConversations((current) =>
@@ -291,6 +341,9 @@ export default function ChatPage() {
 
   function handleRegenerate(messageId: string) {
     const currentMessages = activeConversation?.messages ?? []
+    const responseToRegenerate = currentMessages.find(
+      (item) => item.id === messageId && item.role === 'assistant',
+    )
     const messageToResend = currentMessages
       .slice()
       .reverse()
@@ -312,7 +365,14 @@ export default function ChatPage() {
         ),
       )
     }
-    void submitMessage(messageToResend.content, true)
+    void submitMessage(
+      messageToResend.content,
+      true,
+      responseToRegenerate?.answerMode === 'grounded' ||
+        responseToRegenerate?.answerMode === 'insufficient_evidence'
+        ? 'grounded'
+        : 'general',
+    )
   }
 
   async function handleCopy(content: string, messageId: string) {
@@ -329,6 +389,36 @@ export default function ChatPage() {
     } catch {
       setError('Copy failed. Please copy the response manually.')
     }
+  }
+
+  async function inspectCitation(citation: Citation) {
+    setSourceInspection(null)
+    setSourceError(null)
+    setIsLoadingSource(true)
+    try {
+      const source = await getDocumentChunk(
+        citation.document_id,
+        citation.document_version_id,
+        citation.chunk_id,
+      )
+      setSourceInspection(source)
+    } catch (requestError) {
+      setSourceError(
+        requestError instanceof ApiError && requestError.status === 404
+          ? 'This source is no longer available to you.'
+          : requestError instanceof Error
+            ? requestError.message
+            : 'Could not load this source excerpt.',
+      )
+    } finally {
+      setIsLoadingSource(false)
+    }
+  }
+
+  function closeSourceInspection() {
+    setSourceInspection(null)
+    setSourceError(null)
+    setIsLoadingSource(false)
   }
 
   function updateMessageFeedback(
@@ -462,7 +552,11 @@ export default function ChatPage() {
               {activeConversation?.messages.map((message) => (
                 <article
                   key={message.id}
-                  className={`message message-${message.role}`}
+                  className={`message message-${message.role}${
+                    message.answerMode === 'insufficient_evidence'
+                      ? ' message-insufficient-evidence'
+                      : ''
+                  }`}
                 >
                   <div className="message-avatar" aria-hidden="true">
                     {message.role === 'assistant' ? (
@@ -477,36 +571,84 @@ export default function ChatPage() {
                       <time>{formatTime(message.createdAt)}</time>
                     </div>
                     {message.role === 'assistant' ? (
-                      <div className="markdown-body">
-                        <ReactMarkdown
-                          remarkPlugins={[remarkGfm]}
-                          components={{
-                            code({ children, className }) {
-                              const match = /language-(\w+)/.exec(className || '')
-                              const language = match ? match[1] : ''
-                              if (!language) {
-                                return <code className={className}>{children}</code>
-                              }
-                              return (
-                                <SyntaxHighlighter
-                                  language={language}
-                                  PreTag="pre"
-                                  style={oneDark}
-                                  customStyle={{
-                                    margin: '1rem 0',
-                                    borderRadius: '12px',
-                                    fontSize: '0.8rem',
-                                  }}
-                                >
-                                  {String(children).replace(/\n$/, '')}
-                                </SyntaxHighlighter>
-                              )
-                            },
-                          }}
-                        >
-                          {message.content}
-                        </ReactMarkdown>
-                      </div>
+                      <>
+                        {message.answerMode === 'insufficient_evidence' && (
+                          <div className="evidence-status">
+                            Insufficient document evidence
+                          </div>
+                        )}
+                        <div className="markdown-body">
+                          <ReactMarkdown
+                            remarkPlugins={[remarkGfm]}
+                            components={{
+                              code({ children, className }) {
+                                const match = /language-(\w+)/.exec(className || '')
+                                const language = match ? match[1] : ''
+                                if (!language) {
+                                  return <code className={className}>{children}</code>
+                                }
+                                return (
+                                  <SyntaxHighlighter
+                                    language={language}
+                                    PreTag="pre"
+                                    style={oneDark}
+                                    customStyle={{
+                                      margin: '1rem 0',
+                                      borderRadius: '12px',
+                                      fontSize: '0.8rem',
+                                    }}
+                                  >
+                                    {String(children).replace(/\n$/, '')}
+                                  </SyntaxHighlighter>
+                                )
+                              },
+                            }}
+                          >
+                            {message.content}
+                          </ReactMarkdown>
+                        </div>
+                        {message.answerMode === 'grounded' &&
+                          uniqueCitations(message.citations).length > 0 && (
+                            <section
+                              className="message-sources"
+                              aria-label="Sources"
+                            >
+                              <h2><BookOpen size={14} /> Sources</h2>
+                              <ul>
+                                {uniqueCitations(message.citations).map((citation) => {
+                                  const location = [
+                                    citation.page_number !== null
+                                      ? `Page ${citation.page_number}`
+                                      : null,
+                                    citation.paragraph_number !== null
+                                      ? `Paragraph ${citation.paragraph_number}`
+                                      : null,
+                                  ].filter((part): part is string => part !== null)
+                                  return (
+                                    <li key={citation.chunk_id}>
+                                      <button
+                                        className="source-link"
+                                        onClick={() => void inspectCitation(citation)}
+                                        type="button"
+                                      >
+                                      <span className="source-title">
+                                        {citation.document_title}
+                                      </span>
+                                      {(location.length > 0 || citation.heading) && (
+                                        <span className="source-location">
+                                          {[...location, citation.heading]
+                                            .filter((part): part is string => Boolean(part))
+                                            .join(' · ')}
+                                        </span>
+                                      )}
+                                      </button>
+                                    </li>
+                                  )
+                                })}
+                              </ul>
+                            </section>
+                          )}
+                      </>
                     ) : (
                       <div className="user-message-text">{message.content}</div>
                     )}
@@ -569,6 +711,24 @@ export default function ChatPage() {
 
           <div className="composer-wrap">
             {error && <div className="error-message" role="alert">{error}</div>}
+            <div className="chat-mode-selector" role="group" aria-label="Answer mode">
+              <button
+                aria-pressed={answerMode === 'general'}
+                className={`chat-mode-button${answerMode === 'general' ? ' active' : ''}`}
+                onClick={() => setAnswerMode('general')}
+                type="button"
+              >
+                General
+              </button>
+              <button
+                aria-pressed={answerMode === 'grounded'}
+                className={`chat-mode-button${answerMode === 'grounded' ? ' active' : ''}`}
+                onClick={() => setAnswerMode('grounded')}
+                type="button"
+              >
+                Company Documents
+              </button>
+            </div>
             <form className="composer" onSubmit={handleSend}>
               <textarea
                 aria-label="Message CompanyOS AI"
@@ -598,6 +758,50 @@ export default function ChatPage() {
           </div>
         </section>
       </section>
+      {(isLoadingSource || sourceInspection || sourceError) && (
+        <div className="source-inspector-backdrop" role="presentation">
+          <aside
+            aria-label="Source excerpt"
+            aria-modal="true"
+            className="source-inspector"
+            role="dialog"
+          >
+            <header className="source-inspector-header">
+              <div>
+                <p className="eyebrow">DOCUMENT EVIDENCE</p>
+                <h2>{sourceInspection?.document_title ?? 'Source excerpt'}</h2>
+              </div>
+              <button
+                aria-label="Close source excerpt"
+                className="source-inspector-close"
+                onClick={closeSourceInspection}
+                type="button"
+              >
+                <X size={18} />
+              </button>
+            </header>
+            {isLoadingSource ? (
+              <p className="source-inspector-state" role="status">
+                <LoaderCircle className="spinner" size={17} /> Loading source excerpt…
+              </p>
+            ) : sourceError ? (
+              <p className="source-inspector-state source-inspector-error" role="alert">
+                {sourceError}
+              </p>
+            ) : sourceInspection ? (
+              <div className="source-inspector-content">
+                <div className="source-inspector-meta">
+                  <span><FileText size={14} /> Version {sourceInspection.version_number}</span>
+                  {sourceInspection.page_number !== null && <span>Page {sourceInspection.page_number}</span>}
+                  {sourceInspection.paragraph_number !== null && <span>Paragraph {sourceInspection.paragraph_number}</span>}
+                </div>
+                {sourceInspection.heading && <h3>{sourceInspection.heading}</h3>}
+                <p className="source-excerpt">{sourceInspection.text}</p>
+              </div>
+            ) : null}
+          </aside>
+        </div>
+      )}
     </main>
   )
 }

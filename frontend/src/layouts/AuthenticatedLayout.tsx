@@ -1,9 +1,10 @@
-import { Building2, FileText, LogOut, MessageSquareText, Timer } from 'lucide-react'
+import { Building2, FileText, LayoutDashboard, LogOut, MessageSquareText, Timer } from 'lucide-react'
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 
 export default function AuthenticatedLayout() {
   const { user, logout } = useAuth()
+  const isAdmin = user?.role.name.toLowerCase() === 'admin'
   const navigate = useNavigate()
 
   function handleLogout() {
@@ -41,13 +42,21 @@ export default function AuthenticatedLayout() {
             <FileText size={17} />
             Documents
           </NavLink>
-          <NavLink
-            to="/ingestion-jobs"
-            className={({ isActive }) => `app-nav-link${isActive ? ' active' : ''}`}
-          >
-            <Timer size={17} />
-            Ingestion Jobs
-          </NavLink>
+          {isAdmin && (
+            <>
+              <NavLink to="/admin" className={({ isActive }) => `app-nav-link${isActive ? ' active' : ''}`}>
+                <LayoutDashboard size={17} />
+                Administration
+              </NavLink>
+              <NavLink
+                to="/ingestion-jobs"
+                className={({ isActive }) => `app-nav-link${isActive ? ' active' : ''}`}
+              >
+                <Timer size={17} />
+                Ingestion Jobs
+              </NavLink>
+            </>
+          )}
         </nav>
         <div className="sidebar-footer">
           <div className="profile-card">

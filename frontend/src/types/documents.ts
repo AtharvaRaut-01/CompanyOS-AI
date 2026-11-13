@@ -29,6 +29,19 @@ export type DocumentDetail = DocumentListItem & {
   versions: DocumentVersion[]
 }
 
+export type DocumentChunkInspection = {
+  document_id: string
+  document_title: string
+  document_version_id: string
+  version_number: number
+  chunk_id: string
+  chunk_ordinal: number
+  text: string
+  page_number: number | null
+  paragraph_number: number | null
+  heading: string | null
+}
+
 export type DocumentDeleteResponse = {
   document_id: string
   status: string

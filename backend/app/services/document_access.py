@@ -1,39 +1,25 @@
 from __future__ import annotations
 
-import uuid
-
-from sqlalchemy import and_, or_
+from sqlalchemy import false, true
 from sqlalchemy.sql.elements import ColumnElement
 
-from app.models import Document, DocumentManagementGrant, DocumentReadGrant, User
+from app.models import Document, User
+
+
+def is_admin(user: User) -> bool:
+    return user.role.name.casefold() == "admin"
 
 
 def readable_document_predicate(user: User) -> ColumnElement[bool]:
-    read_granted = Document.read_grants.any(DocumentReadGrant.user_id == user.id)
-    if user.role.name == "hr":
-        restricted_visibility = Document.visibility == "HR_ONLY"
-    elif user.role.name == "admin":
-        restricted_visibility = and_(
-            Document.visibility == "HR_ONLY",
-            read_granted,
-        )
-    else:
-        restricted_visibility = False
-
-    return or_(
-        Document.visibility == "COMPANY",
-        restricted_visibility,
-        and_(
-            Document.visibility == "PRIVATE",
-            or_(Document.owner_id == user.id, read_granted),
-        ),
-    )
+    role_name = user.role.name.casefold()
+    if role_name == "admin":
+        return Document.visibility.in_(("COMPANY", "HR_ONLY", "PRIVATE"))
+    if role_name == "hr":
+        return Document.visibility.in_(("COMPANY", "HR_ONLY"))
+    if role_name == "employee":
+        return Document.visibility == "COMPANY"
+    return false()
 
 
-def manageable_document_predicate(user_id: uuid.UUID) -> ColumnElement[bool]:
-    return or_(
-        Document.owner_id == user_id,
-        Document.management_grants.any(
-            DocumentManagementGrant.user_id == user_id
-        ),
-    )
+def manageable_document_predicate(user: User) -> ColumnElement[bool]:
+    return true() if is_admin(user) else false()

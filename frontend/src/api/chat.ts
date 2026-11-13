@@ -1,5 +1,6 @@
 import { apiRequest } from './client'
 import type {
+  AnswerMode,
   ChatResponse,
   ConversationHistory,
   ConversationSummary,
@@ -19,12 +20,14 @@ export async function getConversation(
 
 export async function sendMessage(
   message: string,
+  answerMode: AnswerMode,
   conversationId?: string,
 ): Promise<ChatResponse> {
   return apiRequest<ChatResponse>('/api/chat', {
     method: 'POST',
     body: JSON.stringify({
       message,
+      answer_mode: answerMode,
       ...(conversationId ? { conversation_id: conversationId } : {}),
     }),
   })

@@ -1,64 +1,86 @@
-import { useState, type FormEvent } from 'react'
-import { ArrowRight, Timer } from 'lucide-react'
-import { Link, useNavigate } from 'react-router-dom'
+import { useCallback, useEffect, useState } from 'react'
+import { FileText, LoaderCircle, RefreshCw, Timer } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { listAdminIngestionJobs } from '../api/admin'
+import type { AdminIngestionJob } from '../types/admin'
 
-const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+const PAGE_SIZE = 25
+
+function formatTimestamp(value: string): string {
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? '—' : date.toLocaleString()
+}
 
 export default function IngestionJobsPage() {
-  const navigate = useNavigate()
-  const [jobId, setJobId] = useState('')
-  const [submitted, setSubmitted] = useState(false)
+  const [jobs, setJobs] = useState<AdminIngestionJob[]>([])
+  const [total, setTotal] = useState(0)
+  const [status, setStatus] = useState('')
+  const [offset, setOffset] = useState(0)
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setSubmitted(true)
-    if (!UUID_PATTERN.test(jobId.trim())) return
-    navigate(`/ingestion-jobs/${encodeURIComponent(jobId.trim())}`)
-  }
+  const loadJobs = useCallback(async () => {
+    setIsLoading(true)
+    setError(null)
+    try {
+      const result = await listAdminIngestionJobs({
+        status: status || undefined,
+        limit: PAGE_SIZE,
+        offset,
+      })
+      setJobs(result.items)
+      setTotal(result.total)
+    } catch (loadError) {
+      setJobs([])
+      setError(loadError instanceof Error ? loadError.message : 'Ingestion jobs could not be loaded.')
+    } finally {
+      setIsLoading(false)
+    }
+  }, [offset, status])
 
-  const invalid = submitted && !UUID_PATTERN.test(jobId.trim())
+  useEffect(() => {
+    const timer = window.setTimeout(() => void loadJobs(), 0)
+    return () => window.clearTimeout(timer)
+  }, [loadJobs])
 
   return (
     <main className="workspace documents-workspace">
       <header className="workspace-header documents-page-header">
-        <div>
-          <div className="header-title">Ingestion Jobs</div>
-          <div className="header-subtitle">Inspect processing state for a known job.</div>
+        <div><div className="header-title">Ingestion monitoring</div><div className="header-subtitle">Review document processing across the organization.</div></div>
+        <div className="page-actions">
+          <Link className="button-secondary" to="/documents"><FileText size={16} /> Documents</Link>
+          <button className="button-secondary" disabled={isLoading} onClick={() => void loadJobs()} type="button"><RefreshCw className={isLoading ? 'spinner' : ''} size={16} /> Refresh</button>
         </div>
-        <Link className="button-secondary" to="/documents">Browse documents <ArrowRight size={16} /></Link>
       </header>
-      <section className="ingestion-landing-content">
-        <div className="ingestion-lookup-card">
-          <span className="ingestion-hero-icon"><Timer size={22} /></span>
-          <h1>Look up an ingestion job</h1>
-          <p>
-            CompanyOS does not provide a global job list. Open the ingestion job
-            from a successful upload notification, or paste its UUID below.
-          </p>
-          <form className="job-lookup-form" onSubmit={(event) => void handleSubmit(event)} noValidate>
-            <label htmlFor="job-uuid">Ingestion job UUID</label>
-            <div className="job-lookup-input-row">
-              <input
-                autoComplete="off"
-                id="job-uuid"
-                onChange={(event) => {
-                  setJobId(event.target.value)
-                  if (submitted) setSubmitted(false)
-                }}
-                placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
-                spellCheck={false}
-                value={jobId}
-              />
-              <button className="button-primary" type="submit">Inspect job <ArrowRight size={16} /></button>
-            </div>
-            {invalid && <span className="field-error" role="alert">Enter a valid UUID in the form xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.</span>}
-          </form>
-          <div className="job-id-help">
-            <strong>Where to find the ID</strong>
-            <span>After an upload, use the “View ingestion job” link on the success notification. The job UUID is also included in the upload response.</span>
-            <Link to="/documents">Go to Documents <ArrowRight size={14} /></Link>
-          </div>
+      <section className="documents-content">
+        <div className="admin-toolbar ingestion-toolbar">
+          <div><strong>{total} jobs</strong><span>Read-only monitoring; retry and cancellation are not available.</span></div>
+          <select aria-label="Filter ingestion jobs by status" onChange={(event) => { setOffset(0); setStatus(event.target.value) }} value={status}>
+            <option value="">All statuses</option><option value="pending">Pending</option><option value="running">Running</option><option value="complete">Complete</option><option value="failed">Failed</option><option value="needs_ocr">Needs OCR</option>
+          </select>
         </div>
+        {error && <div className="error-message" role="alert">{error}</div>}
+        <div className="document-table-wrap">
+          <table className="document-table ingestion-table">
+            <thead><tr><th>Document</th><th>Status</th><th>Version</th><th>Attempts</th><th>Created</th><th>Error</th><th><span className="visually-hidden">Actions</span></th></tr></thead>
+            <tbody>
+              {isLoading ? <tr><td className="table-state" colSpan={7}><LoaderCircle className="spinner" size={16} /> Loading ingestion jobs…</td></tr> : jobs.length ? jobs.map((job) => (
+                <tr key={job.id}>
+                  <td><Link className="document-title-link" to={`/documents/${encodeURIComponent(job.document_id)}`}>{job.document_title}</Link><small className="admin-user-email">{job.id}</small></td>
+                  <td><span className={`job-status-pill status-tone-${job.status}`}>{job.status.replace('_', ' ')}</span></td>
+                  <td>Version {job.version_number}</td><td>{job.attempt_count}</td><td>{formatTimestamp(job.created_at)}</td>
+                  <td>{job.error_message ? <span className="job-error" title={job.error_code ?? undefined}>{job.error_message}</span> : <span className="muted-value">—</span>}</td>
+                  <td><Link className="table-action-link" to={`/ingestion-jobs/${encodeURIComponent(job.id)}`}>Details</Link></td>
+                </tr>
+              )) : <tr><td className="table-state" colSpan={7}><Timer size={22} /> No ingestion jobs match this filter.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        <nav aria-label="Ingestion job pages" className="pagination">
+          <button className="button-secondary" disabled={offset === 0 || isLoading} onClick={() => setOffset(Math.max(0, offset - PAGE_SIZE))} type="button">Previous</button>
+          <span>Page {Math.floor(offset / PAGE_SIZE) + 1}</span>
+          <button className="button-secondary" disabled={isLoading || offset + PAGE_SIZE >= total} onClick={() => setOffset(offset + PAGE_SIZE)} type="button">Next</button>
+        </nav>
       </section>
     </main>
   )

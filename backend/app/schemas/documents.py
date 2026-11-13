@@ -18,6 +18,10 @@ class DocumentUploadResponse(BaseModel):
     status: str
 
 
+class DocumentVisibilityUpdateRequest(BaseModel):
+    visibility: DocumentVisibility
+
+
 class DocumentListItem(BaseModel):
     id: uuid.UUID
     title: str
@@ -42,6 +46,19 @@ class DocumentVersionResponse(BaseModel):
 
 class DocumentDetailResponse(DocumentListItem):
     versions: list[DocumentVersionResponse]
+
+
+class DocumentChunkInspectionResponse(BaseModel):
+    document_id: uuid.UUID
+    document_title: str
+    document_version_id: uuid.UUID
+    version_number: int
+    chunk_id: uuid.UUID
+    chunk_ordinal: int
+    text: str
+    page_number: int | None
+    paragraph_number: int | None
+    heading: str | None
 
 
 class IngestionJobResponse(BaseModel):

@@ -13,7 +13,8 @@ from sqlalchemy.pool import StaticPool
 from app.config import get_settings
 from app.database import Base, get_db
 from app.main import app
-from app.models import User
+from app.models import Role, User
+from app.services.auth import create_access_token, hash_password
 
 
 JWT_TEST_SECRET = "unit-test-secret-that-is-long-enough-123456"
@@ -62,35 +63,24 @@ class AuthenticationRouteTests(unittest.TestCase):
             },
         )
 
-    def test_registration_hashes_password_and_assigns_default_role(self):
+    def test_public_registration_is_disabled_without_creating_an_account(self):
         response = self.register()
 
-        self.assertEqual(response.status_code, 201)
-        body = response.json()
-        self.assertEqual(body["user"]["name"], "Example Person")
-        self.assertEqual(body["user"]["email"], "person@example.com")
-        self.assertEqual(body["user"]["role"]["name"], "employee")
-        self.assertEqual(body["token_type"], "bearer")
-        self.assertNotIn("password_hash", response.text)
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.json()["detail"], "Public registration is disabled. Contact an administrator for an account.")
 
         with Session(self.engine) as session:
             user = session.scalar(
                 select(User).where(User.email == "person@example.com")
             )
-            self.assertIsNotNone(user)
-            self.assertNotEqual(user.password_hash, "a-long-test-password")
-            self.assertTrue(user.password_hash.startswith("$argon2"))
+            self.assertIsNone(user)
 
     def test_registration_rejects_duplicate_email(self):
-        self.assertEqual(self.register().status_code, 201)
+        self.assertEqual(self.register().status_code, 403)
 
         response = self.register()
 
-        self.assertEqual(response.status_code, 409)
-        self.assertEqual(
-            response.json()["detail"],
-            "An account with this email already exists.",
-        )
+        self.assertEqual(response.status_code, 403)
 
     def test_registration_rejects_invalid_email_and_short_password(self):
         invalid_email = self.client.post(
@@ -127,7 +117,11 @@ class AuthenticationRouteTests(unittest.TestCase):
         self.assertEqual(response.status_code, 422)
 
     def test_login_validates_password_and_returns_access_token(self):
-        self.assertEqual(self.register().status_code, 201)
+        with Session(self.engine) as session:
+            role = Role(name="employee")
+            user = User(name="Verified User", email="person@example.com", password_hash=hash_password("a-long-test-password"), role=role, is_verified=True)
+            session.add_all([role, user])
+            session.commit()
 
         response = self.client.post(
             "/api/auth/login",
@@ -147,7 +141,11 @@ class AuthenticationRouteTests(unittest.TestCase):
         self.assertEqual(claims["sub"], response.json()["user"]["id"])
 
     def test_login_rejects_invalid_credentials(self):
-        self.assertEqual(self.register().status_code, 201)
+        with Session(self.engine) as session:
+            role = Role(name="employee")
+            user = User(name="Verified User", email="person@example.com", password_hash=hash_password("a-long-test-password"), role=role, is_verified=True)
+            session.add_all([role, user])
+            session.commit()
 
         response = self.client.post(
             "/api/auth/login",
@@ -161,9 +159,12 @@ class AuthenticationRouteTests(unittest.TestCase):
         self.assertEqual(response.json()["detail"], "Invalid email or password.")
 
     def test_me_requires_and_accepts_a_valid_token(self):
-        registration = self.register()
-        self.assertEqual(registration.status_code, 201)
-        token = registration.json()["access_token"]
+        with Session(self.engine) as session:
+            role = Role(name="employee")
+            user = User(name="Verified User", email="person@example.com", password_hash=hash_password("a-long-test-password"), role=role, is_verified=True)
+            session.add_all([role, user])
+            session.commit()
+            token = create_access_token(user.id)
 
         unauthorized = self.client.get("/api/auth/me")
         authorized = self.client.get(
@@ -175,6 +176,22 @@ class AuthenticationRouteTests(unittest.TestCase):
         self.assertEqual(authorized.status_code, 200)
         self.assertEqual(authorized.json()["email"], "person@example.com")
         self.assertNotIn("password_hash", authorized.text)
+
+    def test_unverified_user_cannot_login_or_call_protected_apis(self):
+        with Session(self.engine) as session:
+            role = Role(name="employee")
+            user = User(name="Pending User", email="pending@example.com", password_hash=hash_password("a-long-test-password"), role=role, is_verified=False)
+            session.add_all([role, user])
+            session.commit()
+            token = create_access_token(user.id)
+
+        login = self.client.post("/api/auth/login", json={"email": "pending@example.com", "password": "a-long-test-password"})
+        self.assertEqual(login.status_code, 401)
+        headers = {"Authorization": f"Bearer {token}"}
+        for path, method in (("/api/auth/me", "get"), ("/api/rbac/employee", "get"), ("/api/documents", "get"), ("/api/chat", "post")):
+            with self.subTest(path=path):
+                response = self.client.request(method.upper(), path, headers=headers, json={"message": "hello"} if method == "post" else None)
+                self.assertEqual(response.status_code, 401)
 
     def test_me_rejects_invalid_and_expired_tokens(self):
         invalid = self.client.get(

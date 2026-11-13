@@ -15,6 +15,7 @@ from app.models import (
     DocumentVersion,
     IngestionJob,
     Message,
+    MessageEvidenceDependency,
     Role,
     User,
 )
@@ -51,6 +52,7 @@ class UserRoleModelTests(unittest.TestCase):
                 "documents",
                 "ingestion_jobs",
                 "messages",
+                "message_evidence_dependencies",
                 "roles",
                 "users",
             },
@@ -65,6 +67,9 @@ class UserRoleModelTests(unittest.TestCase):
                 "password_hash",
                 "role_id",
                 "is_active",
+                "is_verified",
+                "must_change_password",
+                "password_changed_at",
                 "created_at",
                 "updated_at",
             },
@@ -147,6 +152,8 @@ class UserRoleModelTests(unittest.TestCase):
         self.assertEqual(role.users[0].email, "example@example.test")
         self.assertIsInstance(loaded_user.id, uuid.UUID)
         self.assertTrue(loaded_user.is_active)
+        self.assertFalse(loaded_user.is_verified)
+        self.assertFalse(loaded_user.must_change_password)
         self.assertIsNotNone(loaded_user.created_at)
         self.assertIsNotNone(loaded_user.updated_at)
 
@@ -205,6 +212,34 @@ class UserRoleModelTests(unittest.TestCase):
             loaded_user.conversations[0].messages[0].citations,
             [],
         )
+
+    def test_message_evidence_dependency_relationship_round_trip(self):
+        role = Role(name="employee")
+        owner = User(
+            name="Evidence Owner",
+            email="evidence@example.test",
+            password_hash="test-hash",
+            role=role,
+        )
+        conversation = Conversation(title="Evidence", user=owner)
+        message = Message(role="assistant", content="Grounded", answer_mode="grounded")
+        conversation.messages.append(message)
+        dependency = MessageEvidenceDependency(
+            document_id=uuid.uuid4(),
+            document_version_id=uuid.uuid4(),
+            chunk_id=uuid.uuid4(),
+            was_retrieved=True,
+            was_supplied=True,
+            was_cited=False,
+        )
+        message.evidence_dependencies.append(dependency)
+        self.session.add(conversation)
+        self.session.commit()
+
+        loaded = self.session.get(Message, message.id)
+        self.assertEqual(len(loaded.evidence_dependencies), 1)
+        self.assertTrue(loaded.evidence_dependencies[0].was_supplied)
+        self.assertFalse(loaded.evidence_dependencies[0].was_cited)
 
     def test_document_version_chunk_and_grant_relationships(self):
         role = Role(name="employee")

@@ -21,6 +21,7 @@ export default function DocumentUploadDialog({ user, onClose, onUploaded }: Prop
   const [isDragging, setIsDragging] = useState(false)
   const [isUploading, setIsUploading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const isAdmin = user.role.name.toLowerCase() === 'admin'
 
   useEffect(() => {
     fileInputRef.current?.focus()
@@ -56,6 +57,7 @@ export default function DocumentUploadDialog({ user, onClose, onUploaded }: Prop
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (!isAdmin) return
     if (!file) {
       setError('Select a file to upload.')
       return
@@ -88,6 +90,8 @@ export default function DocumentUploadDialog({ user, onClose, onUploaded }: Prop
       setIsUploading(false)
     }
   }
+
+  if (!isAdmin) return null
 
   return (
     <div
@@ -161,14 +165,9 @@ export default function DocumentUploadDialog({ user, onClose, onUploaded }: Prop
               value={visibility}
             >
               <option value="COMPANY">COMPANY — available to the company</option>
-              <option value="PRIVATE">PRIVATE — available to you and authorized readers</option>
-              {user.role.name === 'hr' && (
-                <option value="HR_ONLY">HR_ONLY — restricted to HR</option>
-              )}
+              <option value="HR_ONLY">HR_ONLY — available to HR and administrators</option>
+              <option value="PRIVATE">PRIVATE — available to administrators only</option>
             </select>
-            {user.role.name !== 'hr' && (
-              <span className="field-hint">HR_ONLY uploads are available to HR users only.</span>
-            )}
           </div>
           {error && <div className="error-message" role="alert">{error}</div>}
           <footer className="document-dialog-actions">

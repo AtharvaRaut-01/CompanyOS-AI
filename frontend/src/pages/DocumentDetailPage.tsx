@@ -2,8 +2,9 @@ import { useCallback, useEffect, useState } from 'react'
 import { ArrowLeft, FileText, RefreshCw, Trash2 } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { ApiError, AuthorizationError } from '../api/client'
-import { deleteDocument, getDocument } from '../api/documents'
-import type { DocumentDetail } from '../types/documents'
+import { deleteDocument, getDocument, updateDocumentVisibility } from '../api/documents'
+import { useAuth } from '../auth/useAuth'
+import type { DocumentDetail, DocumentVisibility } from '../types/documents'
 
 function formatTimestamp(value: string): string {
   const date = new Date(value)
@@ -19,20 +20,27 @@ function errorText(error: unknown): string {
 
 export default function DocumentDetailPage() {
   const { documentId = '' } = useParams()
+  const { user } = useAuth()
+  const isAdmin = user?.role.name.toLowerCase() === 'admin'
   const [document, setDocument] = useState<DocumentDetail | null>(null)
+  const [selectedVisibility, setSelectedVisibility] = useState<DocumentVisibility | null>(null)
   const [loadedDocumentId, setLoadedDocumentId] = useState<string | null>(null)
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isDeleting, setIsDeleting] = useState(false)
+  const [isSavingVisibility, setIsSavingVisibility] = useState(false)
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [deleteError, setDeleteError] = useState<string | null>(null)
+  const [visibilityError, setVisibilityError] = useState<string | null>(null)
   const [deleted, setDeleted] = useState(false)
 
   const loadDocument = useCallback(async () => {
     setIsRefreshing(true)
     setError(null)
     try {
-      setDocument(await getDocument(documentId))
+      const loadedDocument = await getDocument(documentId)
+      setDocument(loadedDocument)
+      setSelectedVisibility(loadedDocument.visibility)
     } catch (loadError) {
       setDocument(null)
       setError(errorText(loadError))
@@ -50,6 +58,7 @@ export default function DocumentDetailPage() {
       .then((result) => {
         if (active) {
           setDocument(result)
+          setSelectedVisibility(result.visibility)
           setError(null)
           setLoadedDocumentId(documentId)
         }
@@ -88,6 +97,24 @@ export default function DocumentDetailPage() {
     }
   }
 
+  async function handleVisibilitySave() {
+    if (!isAdmin || !selectedVisibility) return
+    setIsSavingVisibility(true)
+    setVisibilityError(null)
+    try {
+      const updatedDocument = await updateDocumentVisibility(
+        documentId,
+        selectedVisibility,
+      )
+      setDocument(updatedDocument)
+      setSelectedVisibility(updatedDocument.visibility)
+    } catch (saveError) {
+      setVisibilityError(errorText(saveError))
+    } finally {
+      setIsSavingVisibility(false)
+    }
+  }
+
   return (
     <main className="workspace documents-workspace">
       <header className="workspace-header documents-page-header">
@@ -107,7 +134,7 @@ export default function DocumentDetailPage() {
             <RefreshCw className={isLoading ? 'spinner' : ''} size={16} />
             <span>Refresh</span>
           </button>
-          {document && !deleted && (
+          {isAdmin && document && !deleted && (
             <button className="button-danger" onClick={() => setIsConfirmingDelete(true)} type="button">
               <Trash2 size={16} /> Delete
             </button>
@@ -149,7 +176,32 @@ export default function DocumentDetailPage() {
               <h2 id="document-info-heading">Document information</h2>
               <dl className="detail-grid">
                 <div><dt>Filename</dt><dd>{document.original_filename}</dd></div>
-                <div><dt>Visibility</dt><dd>{document.visibility}</dd></div>
+                <div>
+                  <dt>Visibility</dt>
+                  <dd>
+                    {isAdmin ? (
+                      <div className="document-form-field">
+                        <select
+                          aria-label="Document visibility"
+                          onChange={(event) => setSelectedVisibility(event.target.value as DocumentVisibility)}
+                          value={selectedVisibility ?? document.visibility}
+                        >
+                          <option value="COMPANY">COMPANY</option>
+                          <option value="HR_ONLY">HR_ONLY</option>
+                          <option value="PRIVATE">PRIVATE</option>
+                        </select>
+                        <button
+                          className="button-secondary"
+                          disabled={isSavingVisibility || selectedVisibility === document.visibility}
+                          onClick={() => void handleVisibilitySave()}
+                          type="button"
+                        >
+                          {isSavingVisibility ? 'Saving…' : 'Save classification'}
+                        </button>
+                      </div>
+                    ) : document.visibility}
+                  </dd>
+                </div>
                 <div><dt>Created</dt><dd>{formatTimestamp(document.created_at)}</dd></div>
                 <div><dt>Last updated</dt><dd>{formatTimestamp(document.updated_at)}</dd></div>
                 <div><dt>Active version ID</dt><dd className="detail-id">{document.active_version_id ?? 'No active version'}</dd></div>
@@ -157,6 +209,7 @@ export default function DocumentDetailPage() {
               </dl>
             </section>
 
+            {visibilityError && <div className="error-message" role="alert">{visibilityError}</div>}
             <section aria-labelledby="versions-heading" className="detail-card">
               <h2 id="versions-heading">Versions</h2>
               {document.versions.length ? (
@@ -184,7 +237,7 @@ export default function DocumentDetailPage() {
         ) : null}
       </section>
 
-      {isConfirmingDelete && (
+      {isAdmin && isConfirmingDelete && (
         <div className="dialog-backdrop">
           <section aria-labelledby="delete-dialog-title" aria-modal="true" className="document-dialog confirm-dialog" role="alertdialog">
             <h2 id="delete-dialog-title">Delete this document?</h2>

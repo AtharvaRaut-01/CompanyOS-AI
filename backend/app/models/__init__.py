@@ -1,4 +1,4 @@
-from app.models.conversation import Conversation, Message
+from app.models.conversation import Conversation, Message, MessageEvidenceDependency
 from app.models.document import (
     Document,
     DocumentChunk,
@@ -19,6 +19,7 @@ __all__ = [
     "DocumentVersion",
     "IngestionJob",
     "Message",
+    "MessageEvidenceDependency",
     "Role",
     "User",
 ]

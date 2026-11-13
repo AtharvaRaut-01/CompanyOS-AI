@@ -29,6 +29,7 @@ function getErrorMessage(error: unknown): string {
 
 export default function DocumentsPage() {
   const { user } = useAuth()
+  const isAdmin = user?.role.name.toLowerCase() === 'admin'
   const location = useLocation()
   const [documents, setDocuments] = useState<DocumentListItem[]>([])
   const [offset, setOffset] = useState(0)
@@ -110,10 +111,12 @@ export default function DocumentsPage() {
             <RefreshCw size={16} className={isLoading ? 'spinner' : ''} />
             <span>Refresh</span>
           </button>
-          <button className="button-primary" onClick={() => setIsUploadOpen(true)} type="button">
-            <Plus size={17} />
-            Upload document
-          </button>
+          {isAdmin && (
+            <button className="button-primary" onClick={() => setIsUploadOpen(true)} type="button">
+              <Plus size={17} />
+              Upload document
+            </button>
+          )}
         </div>
       </header>
 
@@ -211,8 +214,8 @@ export default function DocumentsPage() {
                   <td className="table-state empty-documents" colSpan={6}>
                     <FileText size={24} />
                     <strong>{search.trim() ? 'No matches on this page' : 'No documents found'}</strong>
-                    <span>{search.trim() ? 'Try another title or filename. Search covers only the currently loaded page.' : 'Upload a document to get started.'}</span>
-                    {!search.trim() && <button className="button-primary" onClick={() => setIsUploadOpen(true)} type="button"><Plus size={16} /> Upload document</button>}
+                    <span>{search.trim() ? 'Try another title or filename. Search covers only the currently loaded page.' : isAdmin ? 'Upload a document to get started.' : 'No documents are available to you yet.'}</span>
+                    {!search.trim() && isAdmin && <button className="button-primary" onClick={() => setIsUploadOpen(true)} type="button"><Plus size={16} /> Upload document</button>}
                   </td>
                 </tr>
               )}
@@ -247,7 +250,7 @@ export default function DocumentsPage() {
         </nav>
       </section>
 
-      {isUploadOpen && user && (
+      {isUploadOpen && isAdmin && user && (
         <DocumentUploadDialog
           onClose={() => setIsUploadOpen(false)}
           onUploaded={(result) => void handleUploadComplete(result)}

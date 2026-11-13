@@ -4,12 +4,15 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import (
+    Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
+    ForeignKeyConstraint,
     Index,
     String,
     Text,
+    UniqueConstraint,
     Uuid,
     func,
     text,
@@ -99,3 +102,53 @@ class Message(Base):
     )
 
     conversation: Mapped[Conversation] = relationship(back_populates="messages")
+    evidence_dependencies: Mapped[list[MessageEvidenceDependency]] = relationship(
+        back_populates="message",
+        cascade="all, delete-orphan",
+        order_by="MessageEvidenceDependency.document_id, MessageEvidenceDependency.chunk_id",
+    )
+
+
+class MessageEvidenceDependency(Base):
+    __tablename__ = "message_evidence_dependencies"
+    __table_args__ = (
+        UniqueConstraint(
+            "message_id",
+            "chunk_id",
+            name="uq_message_evidence_dependencies_message_chunk",
+        ),
+        CheckConstraint(
+            "was_cited = false OR was_supplied = true",
+            name="ck_message_evidence_dependency_flags",
+        ),
+        ForeignKeyConstraint(
+            ["message_id"],
+            ["messages.id"],
+            name="fk_message_evidence_message_id",
+            ondelete="CASCADE",
+        ),
+        Index("ix_message_evidence_document_id", "document_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        primary_key=True,
+        default=uuid.uuid4,
+    )
+    message_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), nullable=False)
+    document_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), nullable=False)
+    document_version_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), nullable=False
+    )
+    chunk_id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), nullable=False)
+    was_retrieved: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="true"
+    )
+    was_supplied: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="false"
+    )
+    was_cited: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default="false"
+    )
+
+    message: Mapped[Message] = relationship(back_populates="evidence_dependencies")

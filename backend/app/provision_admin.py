@@ -59,6 +59,7 @@ def provision_admin(
         email=str(validated.email),
         password_hash=hash_password(validated.password),
         role=roles["admin"],
+        is_verified=True,
     )
     session.add(user)
     session.flush()
