@@ -14,6 +14,8 @@ from app.routes.documents import router as documents_router
 from app.routes.health import router as health_router
 from app.routes.rbac import router as rbac_router
 from app.middleware.request_size_limit import DocumentRequestSizeLimitMiddleware
+from app.middleware.rate_limit import ProcessLocalRateLimitMiddleware
+from app.config import get_settings
 
 
 # Create the main FastAPI application instance.
@@ -32,22 +34,24 @@ app = FastAPI(
 
 # Configure Cross-Origin Resource Sharing (CORS).
 # This allows our React frontend to communicate with the backend.
+settings = get_settings()
+app.add_middleware(ProcessLocalRateLimitMiddleware)
 app.add_middleware(
 
     # Specify the middleware responsible for handling CORS.
     CORSMiddleware,
 
-    # Only allow requests from our local React development server.
-    allow_origins=["http://localhost:5173"],
+    # Allow only explicitly configured frontend origins.
+    allow_origins=settings.CORS_ALLOWED_ORIGINS,
 
-    # Allow credentials such as cookies and authorization headers.
-    allow_credentials=True,
+    # Credentials are disabled by default because authentication uses bearer tokens.
+    allow_credentials=settings.CORS_ALLOW_CREDENTIALS,
 
-    # Allow HTTP methods such as GET, POST, PUT and DELETE.
-    allow_methods=["*"],
+    # Limit cross-origin requests to the methods used by this API.
+    allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
 
-    # Allow all request headers.
-    allow_headers=["*"]
+    # Limit non-simple request headers to the API's authentication and JSON needs.
+    allow_headers=["Authorization", "Content-Type"]
 )
 
 app.add_middleware(DocumentRequestSizeLimitMiddleware)

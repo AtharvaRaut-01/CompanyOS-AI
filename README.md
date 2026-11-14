@@ -34,6 +34,12 @@ and keep it private. For example, generate one locally with
 `backend/.env`. `JWT_ACCESS_TOKEN_EXPIRE_MINUTES` defaults to 30 and can be set
 from 1 through 1440.
 
+`CORS_ALLOWED_ORIGINS` is a JSON array of explicit frontend origins and defaults
+to `["http://localhost:5173"]`. Set it to the deployed HTTPS origin before
+production use. Wildcards and non-HTTP origins are rejected. Bearer-token
+requests do not require browser credentials, so `CORS_ALLOW_CREDENTIALS`
+defaults to `false`.
+
 Private document uploads are stored outside the frontend in
 `backend/private_document_storage` by default. Configure `DOCUMENT_STORAGE_DIR`
 to use another private location. `DOCUMENT_MAX_UPLOAD_SIZE_BYTES` defaults to
@@ -94,6 +100,8 @@ Check the PostgreSQL connection with `GET /health/database`.
   `POST /api/admin/users/{user_id}/deactivate`; existing access tokens stop
   working on their next protected request. Administrators cannot deactivate
   themselves.
+- Administrators can review paginated security-relevant mutations through
+  `GET /api/admin/audit-logs`; employee and HR accounts cannot access it.
 - `POST /api/auth/login` accepts `email` and `password`, returning a bearer
   access token and safe user profile.
 - `GET /api/auth/me` returns the authenticated user profile. Send the token in
@@ -106,7 +114,8 @@ created through trusted provisioning are explicitly verified before access.
 Future ORM/database-created users default to unverified unless the trusted
 provisioning workflow explicitly sets verification.
 
-The frontend provides a sign-in screen for existing accounts. It stores the
+The frontend provides sign-in and mandatory first-login password-change screens
+for existing accounts. It stores the
 access token in `sessionStorage` and sends it as a bearer token. This keeps the
 token scoped to the browser tab session, but JavaScript can still read it; an
 XSS vulnerability could expose it. The current bearer-token API does not issue
@@ -284,6 +293,11 @@ npm run lint
 - Never put an API key in frontend code or commit a real `.env` file.
 - If an API key is exposed, revoke it in Google AI Studio and replace it in
   your local `backend/.env`.
-- This project is intended for local development. Add rate limiting, email
-  verification, HTTPS, and deployment-specific CORS/origin settings before
-  exposing the API to other users or the public internet.
+- The API includes configurable process-local fixed-window limits for login,
+  password changes, chat, admin provisioning, and document upload. They are
+  keyed by the ASGI peer IP; `X-Forwarded-For` is intentionally ignored. If
+  deployed behind a proxy, configure a trusted proxy layer or add validated
+  proxy-header support before relying on client IP limits. Counters are not
+  shared across workers or instances and reset on restart, so use a shared
+  limiter or gateway for multi-instance production. Configure
+  `CORS_ALLOWED_ORIGINS` for only the deployed frontend origin.

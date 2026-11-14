@@ -11,6 +11,9 @@ from app.config import get_settings
 
 JWT_ALGORITHM = "HS256"
 _password_hasher = PasswordHasher()
+_DUMMY_PASSWORD_HASH = _password_hasher.hash(
+    "companyos-login-timing-placeholder-not-a-real-credential"
+)
 
 
 def _signing_secret() -> str:
@@ -42,12 +45,24 @@ def verify_password(password: str, password_hash: str) -> bool:
         return False
 
 
-def create_access_token(user_id: uuid.UUID) -> str:
+def verify_login_password(password: str, password_hash: str | None) -> bool:
+    """Verify login credentials without a cheap unknown-account code path.
+
+    An Argon2 verification is performed even when no account exists. This does
+    not replace request throttling, but it avoids making account discovery as
+    simple as comparing an expensive known-user request with a cheap miss.
+    """
+    candidate_hash = password_hash or _DUMMY_PASSWORD_HASH
+    return verify_password(password, candidate_hash) and password_hash is not None
+
+
+def create_access_token(user_id: uuid.UUID, auth_version: int = 0) -> str:
     now = datetime.now(UTC)
     expires_in = access_token_expiry_seconds()
     return jwt.encode(
         {
             "sub": str(user_id),
+            "ver": auth_version,
             "iat": now,
             "exp": now + timedelta(seconds=expires_in),
         },
@@ -56,7 +71,7 @@ def create_access_token(user_id: uuid.UUID) -> str:
     )
 
 
-def decode_access_token(token: str) -> uuid.UUID:
+def decode_access_token(token: str) -> tuple[uuid.UUID, int]:
     claims = jwt.decode(
         token,
         _signing_secret(),
@@ -64,6 +79,10 @@ def decode_access_token(token: str) -> uuid.UUID:
         options={"require": ["sub", "iat", "exp"]},
     )
     try:
-        return uuid.UUID(claims["sub"])
+        subject = uuid.UUID(claims["sub"])
+        auth_version = claims["ver"]
+        if isinstance(auth_version, bool) or not isinstance(auth_version, int) or auth_version < 0:
+            raise ValueError("Invalid token version.")
+        return subject, auth_version
     except (KeyError, TypeError, ValueError) as error:
         raise jwt.InvalidTokenError("Invalid token subject.") from error

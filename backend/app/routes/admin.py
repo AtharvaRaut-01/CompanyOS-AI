@@ -7,8 +7,10 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.dependencies.auth import require_roles
-from app.models import Document, DocumentVersion, IngestionJob, Role, User
+from app.models import AdminAuditLog, Document, DocumentVersion, IngestionJob, Role, User
 from app.schemas.admin import (
+    AdminAuditLogItem,
+    AdminAuditLogListResponse,
     AdminCountBreakdown,
     AdminIngestionJobItem,
     AdminIngestionJobListResponse,
@@ -122,6 +124,48 @@ def list_ingestion_jobs(
                 created_at=job.created_at,
             )
             for job, version, document in rows
+        ],
+        total=total,
+        limit=limit,
+        offset=offset,
+    )
+
+
+@router.get("/audit-logs", response_model=AdminAuditLogListResponse)
+def list_audit_logs(
+    action: str | None = Query(default=None, min_length=1, max_length=100),
+    limit: int = Query(default=50, ge=1, le=100),
+    offset: int = Query(default=0, ge=0),
+    _admin: User = Depends(require_roles("admin")),
+    session: Session = Depends(get_db),
+) -> AdminAuditLogListResponse:
+    conditions = [AdminAuditLog.action == action] if action else []
+    try:
+        total = session.scalar(
+            select(func.count(AdminAuditLog.id)).where(*conditions)
+        ) or 0
+        events = session.scalars(
+            select(AdminAuditLog)
+            .where(*conditions)
+            .order_by(AdminAuditLog.created_at.desc(), AdminAuditLog.id.desc())
+            .limit(limit)
+            .offset(offset)
+        ).all()
+    except SQLAlchemyError as error:
+        raise _unavailable(error) from error
+
+    return AdminAuditLogListResponse(
+        items=[
+            AdminAuditLogItem(
+                id=event.id,
+                actor_user_id=event.actor_user_id,
+                action=event.action,
+                target_type=event.target_type,
+                target_id=event.target_id,
+                details=event.event_details,
+                created_at=event.created_at,
+            )
+            for event in events
         ],
         total=total,
         limit=limit,

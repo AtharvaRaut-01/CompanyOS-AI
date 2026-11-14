@@ -27,6 +27,7 @@ from app.services.embedding_service import (
     EmbeddingServiceError,
     GeminiEmbeddingService,
 )
+from app.services.audit import record_admin_audit
 from app.services.document_storage import StorageError, resolve_storage_file
 
 
@@ -56,9 +57,32 @@ def claim_next_job(
 ) -> tuple[uuid.UUID, uuid.UUID] | None:
     current_time = now or datetime.now(UTC)
 
+    deleted_rows = session.execute(
+        select(IngestionJob, DocumentVersion)
+        .join(DocumentVersion, IngestionJob.document_version_id == DocumentVersion.id)
+        .join(Document, DocumentVersion.document_id == Document.id)
+        .where(
+            Document.deleted_at.is_not(None),
+            IngestionJob.status.in_(("pending", "running")),
+        )
+        .with_for_update(of=IngestionJob, skip_locked=True)
+    ).all()
+    for deleted_job, deleted_version in deleted_rows:
+        deleted_job.status = "failed"
+        deleted_job.error_code = "document_deleted"
+        deleted_job.error_message = "Processing stopped because the document was deleted."
+        _clear_lease(deleted_job)
+        if deleted_version.extraction_status != "complete":
+            deleted_version.extraction_status = "failed"
+        elif deleted_version.embedding_status != "complete":
+            deleted_version.embedding_status = "failed"
+
     exhausted_jobs = session.scalars(
         select(IngestionJob)
+        .join(DocumentVersion, IngestionJob.document_version_id == DocumentVersion.id)
+        .join(Document, DocumentVersion.document_id == Document.id)
         .where(
+            Document.deleted_at.is_(None),
             IngestionJob.status == "running",
             IngestionJob.lease_expires_at <= current_time,
             IngestionJob.attempt_count >= maximum_attempts,
@@ -84,7 +108,9 @@ def claim_next_job(
     candidate = session.scalar(
         select(IngestionJob)
         .join(DocumentVersion, IngestionJob.document_version_id == DocumentVersion.id)
+        .join(Document, DocumentVersion.document_id == Document.id)
         .where(
+            Document.deleted_at.is_(None),
             IngestionJob.attempt_count < maximum_attempts,
             or_(
                 IngestionJob.status == "pending",
@@ -588,7 +614,7 @@ def _finalize_version(
             )
 
         document = session.get(Document, version.document_id)
-        if document is None:
+        if document is None or document.deleted_at is not None:
             return False
         version.embedding_status = "complete"
         session.flush([version])
@@ -600,6 +626,19 @@ def _finalize_version(
         job.error_code = None
         job.error_message = None
         _clear_lease(job)
+        record_admin_audit(
+            session,
+            actor_user_id=None,
+            action="document.version_activated",
+            target_type="document",
+            target_id=document.id,
+            details={
+                "document_version_id": str(version.id),
+                "version_number": version.version_number,
+                "ingestion_job_id": str(job.id),
+                "embedding_model": embedding_model,
+            },
+        )
         session.commit()
         return True
 

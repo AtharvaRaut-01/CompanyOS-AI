@@ -1,7 +1,7 @@
 import unittest
 import uuid
 
-from sqlalchemy import create_engine, event, inspect
+from sqlalchemy import Integer, create_engine, event, inspect
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -44,6 +44,7 @@ class UserRoleModelTests(unittest.TestCase):
         self.assertEqual(
             set(inspector.get_table_names()),
             {
+                "admin_audit_logs",
                 "conversations",
                 "document_chunks",
                 "document_management_grants",
@@ -70,10 +71,16 @@ class UserRoleModelTests(unittest.TestCase):
                 "is_verified",
                 "must_change_password",
                 "password_changed_at",
+                "auth_version",
                 "created_at",
                 "updated_at",
             },
         )
+        auth_version = User.__table__.c.auth_version
+        self.assertIsInstance(auth_version.type, Integer)
+        self.assertFalse(auth_version.nullable)
+        self.assertEqual(auth_version.default.arg, 0)
+        self.assertEqual(str(auth_version.server_default.arg), "0")
         self.assertEqual(
             {column["name"] for column in inspector.get_columns("roles")},
             {"id", "name", "description"},
@@ -134,6 +141,25 @@ class UserRoleModelTests(unittest.TestCase):
             inspector.get_foreign_keys("messages")[0]["referred_table"],
             "conversations",
         )
+        self.assertEqual(
+            {
+                "id",
+                "actor_user_id",
+                "action",
+                "target_type",
+                "target_id",
+                "details",
+                "created_at",
+            },
+            {
+                column["name"]
+                for column in inspector.get_columns("admin_audit_logs")
+            },
+        )
+        self.assertEqual(
+            inspector.get_foreign_keys("admin_audit_logs")[0]["referred_table"],
+            "users",
+        )
 
     def test_user_and_role_relationship_round_trip(self):
         role = Role(name="employee", description="Company employee")
@@ -154,6 +180,7 @@ class UserRoleModelTests(unittest.TestCase):
         self.assertTrue(loaded_user.is_active)
         self.assertFalse(loaded_user.is_verified)
         self.assertFalse(loaded_user.must_change_password)
+        self.assertEqual(loaded_user.auth_version, 0)
         self.assertIsNotNone(loaded_user.created_at)
         self.assertIsNotNone(loaded_user.updated_at)
 

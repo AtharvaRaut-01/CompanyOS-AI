@@ -3,7 +3,7 @@ import unittest
 import uuid
 from unittest.mock import patch
 
-from fastapi.testclient import TestClient
+from support import isolated_test_client
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
@@ -11,7 +11,7 @@ from sqlalchemy.pool import StaticPool
 from app.config import get_settings
 from app.database import Base, get_db
 from app.main import app
-from app.models import Role, User
+from app.models import AdminAuditLog, Role, User
 from app.services.auth import create_access_token, hash_password
 
 
@@ -43,7 +43,7 @@ class AdminUserApiTests(unittest.TestCase):
                 yield session
 
         app.dependency_overrides[get_db] = override_get_db
-        self.client = TestClient(app)
+        self.client = isolated_test_client(app)
         self.tokens = {name: create_access_token(user_id) for name, user_id in self.ids.items()}
 
     def tearDown(self):
@@ -103,6 +103,15 @@ class AdminUserApiTests(unittest.TestCase):
                 user = session.scalar(select(User).where(User.email == f"new-{role}@example.com"))
                 self.assertTrue(user.is_verified)
                 self.assertTrue(user.must_change_password)
+                event = session.scalar(
+                    select(AdminAuditLog).where(
+                        AdminAuditLog.action == "user.created",
+                        AdminAuditLog.target_id == user.id,
+                    )
+                )
+                self.assertEqual(event.actor_user_id, self.ids["admin"])
+                self.assertEqual(event.event_details, {"role": role})
+                self.assertNotIn("password", str(event.event_details).lower())
 
     def test_non_admins_cannot_create_users_and_admin_role_is_rejected(self):
         for role in ("employee", "hr"):
@@ -124,8 +133,11 @@ class AdminUserApiTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/rbac/employee", headers=headers).status_code, 403)
         changed = self.client.post("/api/auth/change-password", headers=headers, json={"current_password": created["temporary_password"], "new_password": "a-new-secure-password"})
         self.assertEqual(changed.status_code, 200)
-        self.assertFalse(changed.json()["must_change_password"])
-        self.assertEqual(self.client.get("/api/rbac/employee", headers=headers).status_code, 200)
+        self.assertFalse(changed.json()["user"]["must_change_password"])
+        replacement_headers = {"Authorization": f"Bearer {changed.json()['access_token']}"}
+        self.assertEqual(self.client.get("/api/auth/me", headers=replacement_headers).status_code, 200)
+        self.assertEqual(self.client.get("/api/auth/me", headers=headers).status_code, 401)
+        self.assertEqual(self.client.get("/api/rbac/employee", headers=replacement_headers).status_code, 200)
         with Session(self.engine) as session:
             self.assertIsNotNone(session.get(User, uuid.UUID(user_id)).password_changed_at)
 
@@ -139,6 +151,32 @@ class AdminUserApiTests(unittest.TestCase):
         self.assertEqual(self.client.get("/api/auth/me", headers={"Authorization": f"Bearer {token}"}).status_code, 401)
         self.assertEqual(self.client.post("/api/auth/login", json={"email": "deactivate@example.com", "password": response.json()["temporary_password"]}).status_code, 401)
         self.assertEqual(self.post_as(f"/api/admin/users/{self.ids['admin']}/deactivate", "admin").status_code, 400)
+        with Session(self.engine) as session:
+            event = session.scalar(
+                select(AdminAuditLog).where(
+                    AdminAuditLog.action == "user.deactivated",
+                    AdminAuditLog.target_id == uuid.UUID(user_id),
+                )
+            )
+            self.assertIsNotNone(event)
+
+    def test_audit_log_is_admin_only_paginated_and_contains_no_credentials(self):
+        created = self.post_as(
+            "/api/admin/users",
+            "admin",
+            json={"name": "Audited", "email": "audited@example.com", "role": "employee"},
+        )
+        temporary_password = created.json()["temporary_password"]
+
+        for role in ("employee", "hr"):
+            self.assertEqual(self.get_as("/api/admin/audit-logs", role).status_code, 403)
+        response = self.get_as("/api/admin/audit-logs?action=user.created&limit=1", "admin")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertGreaterEqual(response.json()["total"], 1)
+        self.assertEqual(len(response.json()["items"]), 1)
+        self.assertNotIn(temporary_password, response.text)
+        self.assertNotIn("password_hash", response.text)
 
 
 if __name__ == "__main__":

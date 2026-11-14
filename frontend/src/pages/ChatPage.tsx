@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { createPortal } from 'react-dom'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
@@ -452,57 +453,62 @@ export default function ChatPage() {
     older: 'Older',
   }
 
+  const historySidebar = (
+    <aside className="chat-history-sidebar" aria-label="Conversation history">
+      <label className="search-box chat-search" aria-label="Search conversations">
+        <Search size={14} />
+        <input
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+          placeholder="Search conversations"
+          type="search"
+        />
+      </label>
+      <button className="new-chat-button" onClick={handleNewChat} type="button">
+        <Plus size={16} />
+        <span>New Chat</span>
+      </button>
+      <div className="section-heading-row">Recent conversations</div>
+      <div className="conversation-list" role="list">
+        {isLoadingHistory ? (
+          <p className="empty-history" role="status">Loading your history…</p>
+        ) : filteredConversations.length === 0 ? (
+          <p className="empty-history">No conversations match your search.</p>
+        ) : (
+          (Object.keys(groupLabels) as Array<keyof typeof groupedConversations>).map(
+            (groupName) => {
+              const items = groupedConversations[groupName]
+              if (!items.length) return null
+              return (
+                <div key={groupName} className="conversation-group">
+                  <div className="group-label">{groupLabels[groupName]}</div>
+                  {items.map((conversation) => (
+                    <button
+                      key={conversation.id}
+                      className={`conversation-item ${
+                        activeConversationId === conversation.id ? 'active' : ''
+                      }`}
+                      onClick={() => void handleSelectConversation(conversation.id)}
+                      type="button"
+                    >
+                      <span className="conversation-title">
+                        {conversation.title || 'New chat'}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              )
+            },
+          )
+        )}
+      </div>
+    </aside>
+  )
+
   return (
     <main className="workspace chat-workspace">
-      <aside className="chat-history-sidebar" aria-label="Conversation history">
-        <button className="new-chat-button" onClick={handleNewChat} type="button">
-          <Plus size={16} />
-          <span>New Chat</span>
-        </button>
-        <label className="search-box chat-search" aria-label="Search conversations">
-          <Search size={14} />
-          <input
-            value={searchQuery}
-            onChange={(event) => setSearchQuery(event.target.value)}
-            placeholder="Search conversations"
-            type="search"
-          />
-        </label>
-        <div className="section-heading-row">Recent conversations</div>
-        <div className="conversation-list" role="list">
-          {isLoadingHistory ? (
-            <p className="empty-history" role="status">Loading your history…</p>
-          ) : filteredConversations.length === 0 ? (
-            <p className="empty-history">No conversations match your search.</p>
-          ) : (
-            (Object.keys(groupLabels) as Array<keyof typeof groupedConversations>).map(
-              (groupName) => {
-                const items = groupedConversations[groupName]
-                if (!items.length) return null
-                return (
-                  <div key={groupName} className="conversation-group">
-                    <div className="group-label">{groupLabels[groupName]}</div>
-                    {items.map((conversation) => (
-                      <button
-                        key={conversation.id}
-                        className={`conversation-item ${
-                          activeConversationId === conversation.id ? 'active' : ''
-                        }`}
-                        onClick={() => void handleSelectConversation(conversation.id)}
-                        type="button"
-                      >
-                        <span className="conversation-title">
-                          {conversation.title || 'New chat'}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )
-              },
-            )
-          )}
-        </div>
-      </aside>
+      {document.getElementById('chat-history-slot') &&
+        createPortal(historySidebar, document.getElementById('chat-history-slot')!)}
 
       <section className="chat-content">
         <header className="workspace-header">
@@ -548,7 +554,8 @@ export default function ChatPage() {
               </div>
             </div>
           ) : (
-            <div className="message-list" aria-live="polite">
+            <div className="message-scroll-area">
+              <div className="message-list" aria-live="polite">
               {activeConversation?.messages.map((message) => (
                 <article
                   key={message.id}
@@ -706,6 +713,7 @@ export default function ChatPage() {
                   </div>
                 </article>
               )}
+              </div>
             </div>
           )}
 

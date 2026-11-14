@@ -1,11 +1,13 @@
 import { Building2, FileText, LayoutDashboard, LogOut, MessageSquareText, Timer } from 'lucide-react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 
 export default function AuthenticatedLayout() {
   const { user, logout } = useAuth()
   const isAdmin = user?.role.name.toLowerCase() === 'admin'
   const navigate = useNavigate()
+  const location = useLocation()
+  const isChatRoute = location.pathname === '/chat'
 
   function handleLogout() {
     logout()
@@ -20,7 +22,7 @@ export default function AuthenticatedLayout() {
     .join('')
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell${isChatRoute ? ' app-shell-chat' : ''}`}>
       <aside className="sidebar app-sidebar">
         <div className="sidebar-header">
           <div className="brand-row">
@@ -58,6 +60,7 @@ export default function AuthenticatedLayout() {
             </>
           )}
         </nav>
+        {isChatRoute && <div id="chat-history-slot" className="chat-history-slot" />}
         <div className="sidebar-footer">
           <div className="profile-card">
             <div className="avatar">{initials || 'U'}</div>

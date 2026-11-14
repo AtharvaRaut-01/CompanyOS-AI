@@ -2,7 +2,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from fastapi.testclient import TestClient
+from support import isolated_test_client
 from sqlalchemy import create_engine, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
@@ -68,7 +68,7 @@ class RoleBasedAccessTests(unittest.TestCase):
                 yield session
 
         app.dependency_overrides[get_db] = override_get_db
-        self.client = TestClient(app)
+        self.client = isolated_test_client(app)
         self.tokens = {
             name: create_access_token(user_id)
             for name, user_id in self.user_ids.items()

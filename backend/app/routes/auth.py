@@ -26,15 +26,17 @@ from app.services.auth import (
     create_access_token,
     ensure_auth_configured,
     hash_password,
+    verify_login_password,
     verify_password,
 )
+from app.services.audit import record_admin_audit
 
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/auth", tags=["authentication"])
 def _token_response(user: User) -> TokenResponse:
     return TokenResponse(
-        access_token=create_access_token(user.id),
+        access_token=create_access_token(user.id, user.auth_version),
         expires_in=access_token_expiry_seconds(),
         user=UserResponse.model_validate(user),
     )
@@ -73,10 +75,11 @@ def login(
             detail="Authentication service is currently unavailable.",
         ) from error
 
-    if user is None or not user.is_active or not user.is_verified or not verify_password(
+    password_matches = verify_login_password(
         request.password,
-        user.password_hash if user is not None else "",
-    ):
+        user.password_hash if user is not None else None,
+    )
+    if user is None or not user.is_active or not user.is_verified or not password_matches:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password.",
@@ -91,12 +94,12 @@ def get_me(user: User = Depends(get_current_user)) -> UserResponse:
     return UserResponse.model_validate(user)
 
 
-@router.post("/change-password", response_model=UserResponse)
+@router.post("/change-password", response_model=TokenResponse)
 def change_password(
     request: ChangePasswordRequest,
     user: User = Depends(get_current_user),
     session: Session = Depends(get_db),
-) -> UserResponse:
+) -> TokenResponse:
     if not verify_password(request.current_password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -108,13 +111,14 @@ def change_password(
     user.password_hash = hash_password(request.new_password)
     user.must_change_password = False
     user.password_changed_at = datetime.now(UTC)
+    user.auth_version += 1
     try:
         session.commit()
         session.refresh(user)
     except SQLAlchemyError as error:
         session.rollback()
         raise HTTPException(status_code=503, detail="Password change could not be completed.") from error
-    return UserResponse.model_validate(user)
+    return _token_response(user)
 
 
 admin_router = APIRouter(prefix="/api/admin/users", tags=["user management"])
@@ -189,11 +193,26 @@ def create_user(
     )
     session.add(user)
     try:
+        session.flush()
+        record_admin_audit(
+            session,
+            actor_user_id=admin.id,
+            action="user.created",
+            target_type="user",
+            target_id=user.id,
+            details={"role": request.role},
+        )
         session.commit()
         session.refresh(user)
     except IntegrityError as error:
         session.rollback()
         raise HTTPException(status_code=409, detail="An account with this email already exists.") from error
+    except SQLAlchemyError as error:
+        session.rollback()
+        raise HTTPException(
+            status_code=503,
+            detail="Account creation could not be completed.",
+        ) from error
     return AdminUserCreateResponse(
         user=UserResponse.model_validate(user),
         temporary_password=temporary_password,
@@ -211,8 +230,20 @@ def deactivate_user(
     user = session.get(User, user_id)
     if user is None:
         raise HTTPException(status_code=404, detail="User not found.")
+    was_active = user.is_active
     user.is_active = False
+    if was_active:
+        user.auth_version += 1
     try:
+        if was_active:
+            record_admin_audit(
+                session,
+                actor_user_id=admin.id,
+                action="user.deactivated",
+                target_type="user",
+                target_id=user.id,
+                details={"role": user.role.name},
+            )
         session.commit()
         session.refresh(user)
     except SQLAlchemyError as error:

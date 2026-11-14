@@ -7,6 +7,7 @@ import {
 } from 'react'
 import { ApiError, subscribeToSessionExpired } from '../api/client'
 import {
+  changePassword as changePasswordRequest,
   clearAccessToken,
   getCurrentUser,
   hasAccessToken,
@@ -64,6 +65,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null)
   }, [])
 
+  const changePassword = useCallback(
+    async (currentPassword: string, newPassword: string) => {
+      const updatedUser = await changePasswordRequest(currentPassword, newPassword)
+      setUser(updatedUser)
+    },
+    [],
+  )
+
   const refreshUser = useCallback(async () => {
     const currentUser = await getCurrentUser()
     setUser(currentUser)
@@ -76,10 +85,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAuthenticated: user !== null,
       isLoading,
       login,
+      changePassword,
       logout,
       refreshUser,
     }),
-    [user, isLoading, login, logout, refreshUser],
+    [user, isLoading, login, changePassword, logout, refreshUser],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

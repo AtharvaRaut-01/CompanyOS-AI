@@ -34,3 +34,20 @@ class AdminIngestionJobListResponse(BaseModel):
     total: int
     limit: int
     offset: int
+
+
+class AdminAuditLogItem(BaseModel):
+    id: uuid.UUID
+    actor_user_id: uuid.UUID | None
+    action: str
+    target_type: str
+    target_id: uuid.UUID | None
+    details: dict[str, object]
+    created_at: datetime
+
+
+class AdminAuditLogListResponse(BaseModel):
+    items: list[AdminAuditLogItem]
+    total: int
+    limit: int
+    offset: int

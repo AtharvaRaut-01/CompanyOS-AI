@@ -160,7 +160,11 @@ class PostgreSQLRAGEvaluationTests(unittest.TestCase):
         self.session.commit()
 
         outcomes: list[RetrievalCaseResult] = []
-        service = DocumentRetrievalService(_FixtureEmbeddings(), top_k=5)
+        service = DocumentRetrievalService(
+            _FixtureEmbeddings(),
+            top_k=5,
+            embedding_model="deterministic-fixture",
+        )
         for case in QUESTIONS:
             started = perf_counter()
             results = service.retrieve(self.session, query=case["query"], user=users[case["role"]])

@@ -4,7 +4,7 @@ import uuid
 from datetime import UTC, datetime
 from unittest.mock import patch
 
-from fastapi.testclient import TestClient
+from support import isolated_test_client
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
@@ -85,7 +85,7 @@ class ChatRouteTests(unittest.TestCase):
                 yield session
 
         app.dependency_overrides[get_db] = override_get_db
-        self.client = TestClient(app)
+        self.client = isolated_test_client(app)
         self.history_counter_patch = patch.object(
             chat_route.history_token_counter,
             "count_tokens",

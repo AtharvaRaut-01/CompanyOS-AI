@@ -10,7 +10,6 @@ from pathlib import Path
 from unittest.mock import patch
 
 from docx import Document as WordDocument
-from fastapi.testclient import TestClient
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 from sqlalchemy import create_engine, event, select
@@ -23,6 +22,7 @@ from app.database import Base, get_db
 from app.main import app
 from app.middleware.request_size_limit import DocumentRequestSizeLimitMiddleware
 from app.models import (
+    AdminAuditLog,
     Document,
     DocumentChunk,
     DocumentManagementGrant,
@@ -40,6 +40,7 @@ from app.services.document_extraction import (
 )
 from app.services.embedding_service import EmbeddingServiceError
 from app.workers.ingest_documents import claim_next_job, run_worker_once
+from support import isolated_test_client
 
 
 JWT_TEST_SECRET = "documents-test-secret-that-is-long-enough-123"
@@ -208,7 +209,7 @@ class DocumentApiTests(unittest.TestCase):
                 yield session
 
         app.dependency_overrides[get_db] = override_get_db
-        self.client = TestClient(app)
+        self.client = isolated_test_client(app)
         self.tokens = {
             name: create_access_token(user_id)
             for name, user_id in self.user_ids.items()
@@ -425,6 +426,15 @@ class DocumentApiTests(unittest.TestCase):
             self.assertRegex(version.storage_key, r"^[0-9a-f]{32}\.txt$")
             self.assertTrue((Path(self.storage_directory) / version.storage_key).is_file())
             self.assertEqual(job.status, "pending")
+            event = session.scalar(
+                select(AdminAuditLog).where(
+                    AdminAuditLog.action == "document.uploaded",
+                    AdminAuditLog.target_id == document.id,
+                )
+            )
+            self.assertEqual(event.actor_user_id, self.user_ids["admin"])
+            self.assertEqual(event.event_details["visibility"], "COMPANY")
+            self.assertNotIn("storage", str(event.event_details).lower())
 
     def test_upload_accepts_pdf_docx_and_txt(self):
         for filename, content, media_type in (
@@ -706,6 +716,68 @@ class DocumentApiTests(unittest.TestCase):
             "admin",
         )
         self.assertEqual(response.status_code, 200)
+        with Session(self.engine) as session:
+            job = session.scalar(
+                select(IngestionJob)
+                .join(DocumentVersion)
+                .where(DocumentVersion.document_id == document_id)
+            )
+            self.assertEqual(job.status, "failed")
+            self.assertEqual(job.error_code, "document_deleted")
+            event = session.scalar(
+                select(AdminAuditLog).where(
+                    AdminAuditLog.action == "document.deleted",
+                    AdminAuditLog.target_id == document_id,
+                )
+            )
+            self.assertEqual(event.actor_user_id, self.user_ids["admin"])
+
+    def test_deleting_document_revokes_active_ingestion_lease(self):
+        document_id, job_id = self.add_document(visibility="COMPANY")
+        lease_token = uuid.uuid4()
+        with Session(self.engine) as session:
+            job = session.get(IngestionJob, job_id)
+            job.status = "running"
+            job.attempt_count = 1
+            job.claimed_at = datetime.now(UTC)
+            job.lease_expires_at = datetime.now(UTC) + timedelta(minutes=5)
+            job.lease_token = lease_token
+            job.document_version.extraction_status = "running"
+            session.commit()
+
+        response = self.request_as(
+            "DELETE",
+            f"/api/documents/{document_id}",
+            "admin",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        with Session(self.engine) as session:
+            job = session.get(IngestionJob, job_id)
+            self.assertEqual(job.status, "failed")
+            self.assertEqual(job.error_code, "document_deleted")
+            self.assertIsNone(job.claimed_at)
+            self.assertIsNone(job.lease_expires_at)
+            self.assertIsNone(job.lease_token)
+            self.assertEqual(job.document_version.extraction_status, "failed")
+
+        with Session(self.engine) as session:
+            self.assertIsNone(claim_next_job(session, maximum_attempts=3))
+
+    def test_worker_repairs_legacy_active_job_for_deleted_document(self):
+        document_id, job_id = self.add_document(visibility="COMPANY")
+        with Session(self.engine) as session:
+            document = session.get(Document, document_id)
+            document.deleted_at = datetime.now(UTC)
+            session.commit()
+
+        with Session(self.engine) as session:
+            self.assertIsNone(claim_next_job(session, maximum_attempts=3))
+        with Session(self.engine) as session:
+            job = session.get(IngestionJob, job_id)
+            self.assertEqual(job.status, "failed")
+            self.assertEqual(job.error_code, "document_deleted")
+            self.assertEqual(job.document_version.extraction_status, "failed")
 
     def test_only_admin_can_change_document_classification(self):
         document_id, job_id = self.add_document(visibility="COMPANY")
@@ -733,6 +805,16 @@ class DocumentApiTests(unittest.TestCase):
             self.assertEqual(document.visibility, "HR_ONLY")
             self.assertEqual(len(document.versions), 1)
             self.assertEqual(self._job_document_id(job_id), document_id)
+            event = session.scalar(
+                select(AdminAuditLog).where(
+                    AdminAuditLog.action == "document.classification_changed",
+                    AdminAuditLog.target_id == document_id,
+                )
+            )
+            self.assertEqual(
+                event.event_details,
+                {"previous_visibility": "COMPANY", "new_visibility": "HR_ONLY"},
+            )
 
     def test_unauthorized_document_deletion_is_not_disclosed(self):
         document_id, _ = self.add_document()
@@ -821,6 +903,14 @@ class DocumentApiTests(unittest.TestCase):
             self.assertEqual(version.embedding_dimensions, 768)
             self.assertEqual(version.document.active_version_id, version.id)
             self.assertIsNone(job.lease_token)
+            event = session.scalar(
+                select(AdminAuditLog).where(
+                    AdminAuditLog.action == "document.version_activated",
+                    AdminAuditLog.target_id == version.document_id,
+                )
+            )
+            self.assertIsNone(event.actor_user_id)
+            self.assertEqual(event.event_details["document_version_id"], str(version.id))
 
     def test_worker_claim_lease_prevents_duplicate_claim_until_expiry(self):
         response = self.upload("admin", "claim.txt", b"claim me", "text/plain")

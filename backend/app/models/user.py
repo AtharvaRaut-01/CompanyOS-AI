@@ -47,6 +47,11 @@ class User(Base):
         DateTime(timezone=True),
         nullable=True,
     )
+    auth_version: Mapped[int] = mapped_column(
+        nullable=False,
+        default=0,
+        server_default="0",
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,

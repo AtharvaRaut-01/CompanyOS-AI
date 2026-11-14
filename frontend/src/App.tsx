@@ -10,6 +10,8 @@ import IngestionJobPage from './pages/IngestionJobPage'
 import IngestionJobsPage from './pages/IngestionJobsPage'
 import LoginPage from './pages/LoginPage'
 import AdminDashboardPage from './pages/AdminDashboardPage'
+import ChangePasswordPage from './pages/ChangePasswordPage'
+import PasswordChangeCompleteRoute from './components/PasswordChangeCompleteRoute'
 
 function RootRedirect() {
   const { isAuthenticated, isLoading } = useAuth()
@@ -25,14 +27,17 @@ export default function App() {
       <Route path="/" element={<RootRedirect />} />
       <Route path="/login" element={<LoginPage />} />
       <Route element={<ProtectedRoute />}>
-        <Route element={<AuthenticatedLayout />}>
-          <Route path="/chat" element={<ChatPage />} />
-          <Route path="/documents" element={<DocumentsPage />} />
-          <Route path="/documents/:documentId" element={<DocumentDetailPage />} />
-          <Route element={<AdminRoute />}>
-            <Route path="/admin" element={<AdminDashboardPage />} />
-            <Route path="/ingestion-jobs" element={<IngestionJobsPage />} />
-            <Route path="/ingestion-jobs/:jobId" element={<IngestionJobPage />} />
+        <Route path="/change-password" element={<ChangePasswordPage />} />
+        <Route element={<PasswordChangeCompleteRoute />}>
+          <Route element={<AuthenticatedLayout />}>
+            <Route path="/chat" element={<ChatPage />} />
+            <Route path="/documents" element={<DocumentsPage />} />
+            <Route path="/documents/:documentId" element={<DocumentDetailPage />} />
+            <Route element={<AdminRoute />}>
+              <Route path="/admin" element={<AdminDashboardPage />} />
+              <Route path="/ingestion-jobs" element={<IngestionJobsPage />} />
+              <Route path="/ingestion-jobs/:jobId" element={<IngestionJobPage />} />
+            </Route>
           </Route>
         </Route>
       </Route>

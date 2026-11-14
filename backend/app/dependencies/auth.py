@@ -35,7 +35,7 @@ def get_current_user(
         raise unauthorized
 
     try:
-        user_id: uuid.UUID = decode_access_token(credentials.credentials)
+        user_id, token_version = decode_access_token(credentials.credentials)
     except jwt.InvalidTokenError:
         raise unauthorized from None
     except HTTPException:
@@ -49,6 +49,7 @@ def get_current_user(
                 User.id == user_id,
                 User.is_active.is_(True),
                 User.is_verified.is_(True),
+                User.auth_version == token_version,
             )
         )
     except SQLAlchemyError as error:

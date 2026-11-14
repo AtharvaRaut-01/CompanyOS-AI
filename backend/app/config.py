@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic import Field, SecretStr, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     DATABASE_URL: SecretStr | None = None
     JWT_SECRET_KEY: SecretStr | None = None
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=30, gt=0, le=1440)
+    CORS_ALLOWED_ORIGINS: list[str] = Field(
+        default_factory=lambda: ["http://localhost:5173"]
+    )
+    CORS_ALLOW_CREDENTIALS: bool = False
     DOCUMENT_STORAGE_DIR: str = "private_document_storage"
     DOCUMENT_MAX_UPLOAD_SIZE_BYTES: int = Field(
         default=DEFAULT_DOCUMENT_MAX_UPLOAD_SIZE_BYTES,
@@ -34,6 +38,29 @@ class Settings(BaseSettings):
     DOCUMENT_WORKER_LEASE_RENEWAL_SECONDS: int = Field(default=60, ge=1)
     CHAT_HISTORY_TOKEN_BUDGET: int = Field(default=2400, ge=0, le=20_000)
     CHAT_HISTORY_MAX_MESSAGES: int = Field(default=24, ge=0, le=200)
+    RATE_LIMIT_LOGIN_REQUESTS: int = Field(default=10, ge=1, le=1000)
+    RATE_LIMIT_LOGIN_WINDOW_SECONDS: int = Field(default=60, ge=1, le=86400)
+    RATE_LIMIT_PASSWORD_CHANGE_REQUESTS: int = Field(default=5, ge=1, le=1000)
+    RATE_LIMIT_PASSWORD_CHANGE_WINDOW_SECONDS: int = Field(default=300, ge=1, le=86400)
+    RATE_LIMIT_CHAT_REQUESTS: int = Field(default=20, ge=1, le=1000)
+    RATE_LIMIT_CHAT_WINDOW_SECONDS: int = Field(default=60, ge=1, le=86400)
+    RATE_LIMIT_ADMIN_PROVISION_REQUESTS: int = Field(default=10, ge=1, le=1000)
+    RATE_LIMIT_ADMIN_PROVISION_WINDOW_SECONDS: int = Field(default=60, ge=1, le=86400)
+    RATE_LIMIT_DOCUMENT_UPLOAD_REQUESTS: int = Field(default=10, ge=1, le=1000)
+    RATE_LIMIT_DOCUMENT_UPLOAD_WINDOW_SECONDS: int = Field(default=60, ge=1, le=86400)
+
+    @field_validator("CORS_ALLOWED_ORIGINS")
+    @classmethod
+    def validate_cors_origins(cls, origins: list[str]) -> list[str]:
+        normalized = list(dict.fromkeys(origin.rstrip("/") for origin in origins))
+        if not normalized:
+            raise ValueError("CORS_ALLOWED_ORIGINS must contain at least one origin.")
+        if any(
+            origin == "*" or not origin.startswith(("http://", "https://"))
+            for origin in normalized
+        ):
+            raise ValueError("CORS origins must be explicit HTTP or HTTPS origins.")
+        return normalized
 
     @model_validator(mode="after")
     def validate_document_processing_settings(self) -> "Settings":

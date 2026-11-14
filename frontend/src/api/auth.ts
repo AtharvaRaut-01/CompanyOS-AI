@@ -21,6 +21,25 @@ export function getCurrentUser(): Promise<User> {
   return apiRequest<User>('/api/auth/me')
 }
 
+export function changePassword(
+  currentPassword: string,
+  newPassword: string,
+): Promise<User> {
+  return apiRequest<LoginResponse>('/api/auth/change-password', {
+    method: 'POST',
+    body: JSON.stringify({
+      current_password: currentPassword,
+      new_password: newPassword,
+    }),
+  }).then((response) => {
+    if (!response.access_token || !response.user?.id) {
+      throw new Error('The server returned an unexpected password-change response.')
+    }
+    window.sessionStorage.setItem(ACCESS_TOKEN_KEY, response.access_token)
+    return response.user
+  })
+}
+
 export function clearAccessToken(): void {
   window.sessionStorage.removeItem(ACCESS_TOKEN_KEY)
 }

@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.config import Settings
 from app.models import Document, DocumentChunk, DocumentVersion, IngestionJob, User
 from app.schemas.documents import DocumentVisibility
+from app.services.audit import record_admin_audit
 from app.services.document_access import (
     is_admin,
     manageable_document_predicate,
@@ -247,8 +248,21 @@ def update_document_visibility(
     if document is None:
         return None
 
+    previous_visibility = document.visibility
     document.visibility = visibility.value
     try:
+        if previous_visibility != visibility.value:
+            record_admin_audit(
+                session,
+                actor_user_id=user.id,
+                action="document.classification_changed",
+                target_type="document",
+                target_id=document.id,
+                details={
+                    "previous_visibility": previous_visibility,
+                    "new_visibility": visibility.value,
+                },
+            )
         session.commit()
     except SQLAlchemyError:
         session.rollback()
@@ -270,6 +284,36 @@ def soft_delete_document(
     deleted_at = datetime.now(UTC)
     document.deleted_at = deleted_at
     document.updated_at = deleted_at
+    active_jobs = session.execute(
+        select(IngestionJob, DocumentVersion)
+        .join(
+            DocumentVersion,
+            IngestionJob.document_version_id == DocumentVersion.id,
+        )
+        .where(
+            DocumentVersion.document_id == document.id,
+            IngestionJob.status.in_(("pending", "running")),
+        )
+    ).all()
+    for job, version in active_jobs:
+        job.status = "failed"
+        job.error_code = "document_deleted"
+        job.error_message = "Processing stopped because the document was deleted."
+        job.claimed_at = None
+        job.lease_expires_at = None
+        job.lease_token = None
+        if version.extraction_status != "complete":
+            version.extraction_status = "failed"
+        elif version.embedding_status != "complete":
+            version.embedding_status = "failed"
+    record_admin_audit(
+        session,
+        actor_user_id=user.id,
+        action="document.deleted",
+        target_type="document",
+        target_id=document.id,
+        details={"interrupted_ingestion_jobs": len(active_jobs)},
+    )
     session.commit()
 
 
@@ -300,6 +344,18 @@ def _persist_upload(
     job = IngestionJob(document_version=version, status="pending")
     session.add(document)
     session.flush()
+    record_admin_audit(
+        session,
+        actor_user_id=user.id,
+        action="document.uploaded",
+        target_type="document",
+        target_id=document.id,
+        details={
+            "visibility": visibility.value,
+            "document_version_id": str(version.id),
+            "ingestion_job_id": str(job.id),
+        },
+    )
     session.commit()
     return document, version, job
 

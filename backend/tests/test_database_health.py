@@ -1,16 +1,16 @@
 import unittest
 from unittest.mock import MagicMock
 
-from fastapi.testclient import TestClient
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.database import get_db
 from app.main import app
+from support import isolated_test_client
 
 
 class DatabaseHealthRouteTests(unittest.TestCase):
     def setUp(self):
-        self.client = TestClient(app)
+        self.client = isolated_test_client(app)
         self.session = MagicMock()
         app.dependency_overrides[get_db] = lambda: self.session
 

@@ -418,6 +418,13 @@ def chat(
                 result.source.chunk_id for result in usable_results
             }
 
+    # History and retrieval results are fully materialized. Release their read
+    # transaction and row locks before waiting on the external model provider;
+    # current authorization is locked and checked again before persistence.
+    conversation_id = conversation.id if conversation is not None else None
+    user_id = user.id
+    session.rollback()
+
     try:
         if answer_mode == "general":
             if history:
@@ -469,7 +476,6 @@ def chat(
             detail="The AI service is currently unavailable. Please try again later.",
         ) from error
 
-    conversation_id = conversation.id if conversation is not None else None
     try:
         final_dependencies = {
             (document_id, version_id)
@@ -482,7 +488,7 @@ def chat(
             )
         user = _revalidate_before_commit(
             session,
-            user.id,
+            user_id,
             final_dependencies,
         )
         if conversation_id is not None:

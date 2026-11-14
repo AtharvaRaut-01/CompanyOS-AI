@@ -5,7 +5,7 @@ from datetime import UTC, datetime, timedelta
 from unittest.mock import patch
 
 import jwt
-from fastapi.testclient import TestClient
+from support import isolated_test_client
 from sqlalchemy import create_engine, select
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
@@ -14,7 +14,7 @@ from app.config import get_settings
 from app.database import Base, get_db
 from app.main import app
 from app.models import Role, User
-from app.services.auth import create_access_token, hash_password
+from app.services.auth import create_access_token, hash_password, verify_login_password
 
 
 JWT_TEST_SECRET = "unit-test-secret-that-is-long-enough-123456"
@@ -45,7 +45,7 @@ class AuthenticationRouteTests(unittest.TestCase):
                 yield session
 
         app.dependency_overrides[get_db] = override_get_db
-        self.client = TestClient(app)
+        self.client = isolated_test_client(app)
 
     def tearDown(self):
         app.dependency_overrides.pop(get_db, None)
@@ -139,6 +139,7 @@ class AuthenticationRouteTests(unittest.TestCase):
             algorithms=["HS256"],
         )
         self.assertEqual(claims["sub"], response.json()["user"]["id"])
+        self.assertEqual(claims["ver"], 0)
 
     def test_login_rejects_invalid_credentials(self):
         with Session(self.engine) as session:
@@ -157,6 +158,24 @@ class AuthenticationRouteTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 401)
         self.assertEqual(response.json()["detail"], "Invalid email or password.")
+
+        unknown = self.client.post(
+            "/api/auth/login",
+            json={
+                "email": "unknown@example.com",
+                "password": "incorrect-password",
+            },
+        )
+        self.assertEqual(unknown.status_code, 401)
+        self.assertEqual(unknown.json(), response.json())
+
+    def test_unknown_account_login_still_performs_password_verification(self):
+        with patch("app.services.auth.verify_password", return_value=False) as verify:
+            self.assertFalse(verify_login_password("candidate-password", None))
+
+        verify.assert_called_once()
+        self.assertEqual(verify.call_args.args[0], "candidate-password")
+        self.assertTrue(verify.call_args.args[1])
 
     def test_me_requires_and_accepts_a_valid_token(self):
         with Session(self.engine) as session:
@@ -223,6 +242,54 @@ class AuthenticationRouteTests(unittest.TestCase):
             expired.json()["detail"],
             "Invalid or expired access token.",
         )
+
+    def test_password_change_revokes_old_token_and_returns_working_replacement(self):
+        with Session(self.engine) as session:
+            role = Role(name="employee")
+            user = User(name="Employee", email="versioned@example.com", password_hash=hash_password("old-password-123"), role=role, is_verified=True)
+            session.add_all([role, user])
+            session.commit()
+            user_id = user.id
+        login = self.client.post("/api/auth/login", json={"email": "versioned@example.com", "password": "old-password-123"})
+        old_token = login.json()["access_token"]
+        changed = self.client.post(
+            "/api/auth/change-password",
+            headers={"Authorization": f"Bearer {old_token}"},
+            json={"current_password": "old-password-123", "new_password": "new-password-456"},
+        )
+        self.assertEqual(changed.status_code, 200)
+        self.assertIn("access_token", changed.json())
+        self.assertEqual(self.client.get("/api/auth/me", headers={"Authorization": f"Bearer {old_token}"}).status_code, 401)
+        replacement = changed.json()["access_token"]
+        self.assertEqual(self.client.get("/api/auth/me", headers={"Authorization": f"Bearer {replacement}"}).status_code, 200)
+        with Session(self.engine) as session:
+            self.assertEqual(session.get(User, user_id).auth_version, 1)
+
+    def test_deactivation_then_reactivation_does_not_revive_old_token(self):
+        with Session(self.engine) as session:
+            employee_role = Role(name="employee")
+            admin_role = Role(name="admin")
+            employee = User(name="Employee", email="reactivate@example.com", password_hash=hash_password("employee-password"), role=employee_role, is_verified=True)
+            admin = User(name="Admin", email="reactivate-admin@example.com", password_hash=hash_password("admin-password"), role=admin_role, is_verified=True)
+            session.add_all([employee_role, admin_role, employee, admin])
+            session.commit()
+            employee_id, admin_id = employee.id, admin.id
+        employee_token = create_access_token(employee_id, 0)
+        admin_token = create_access_token(admin_id, 0)
+        deactivated = self.client.post(
+            f"/api/admin/users/{employee_id}/deactivate",
+            headers={"Authorization": f"Bearer {admin_token}"},
+        )
+        self.assertEqual(deactivated.status_code, 200)
+        with Session(self.engine) as session:
+            employee = session.get(User, employee_id)
+            employee.is_active = True
+            session.commit()
+        stale = self.client.get("/api/auth/me", headers={"Authorization": f"Bearer {employee_token}"})
+        self.assertEqual(stale.status_code, 401)
+        replacement = self.client.post("/api/auth/login", json={"email": "reactivate@example.com", "password": "employee-password"})
+        self.assertEqual(replacement.status_code, 200)
+        self.assertEqual(self.client.get("/api/auth/me", headers={"Authorization": f"Bearer {replacement.json()['access_token']}"}).status_code, 200)
 
 
 if __name__ == "__main__":
