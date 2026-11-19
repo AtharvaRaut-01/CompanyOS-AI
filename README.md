@@ -3,6 +3,48 @@
 CompanyOS AI is a local AI chat workspace with a React/Vite frontend and a
 FastAPI backend powered by Google's Gemini API.
 
+## Run the isolated Docker stack
+
+Docker Compose runs a separate PostgreSQL 18/pgvector database, API, ingestion
+worker, and Nginx-served frontend. It does not connect to or copy data from the
+Windows development database. PostgreSQL has no host port; only the frontend is
+published, on `http://localhost:8080`.
+
+1. Install Docker Desktop with Compose support.
+2. Copy `.env.docker.example` to `.env.docker`. Set unique, strong values for
+   `POSTGRES_PASSWORD` and `JWT_SECRET_KEY`, and add your `GEMINI_API_KEY`.
+   Keep `.env.docker` private; it is ignored by Git and excluded from images.
+3. Start the stack from the repository root:
+
+   ```powershell
+   docker compose --env-file .env.docker up --build -d
+   ```
+
+   Compose waits for PostgreSQL health, runs Alembic to `head` using the same
+   backend image, then starts the API and worker after migration succeeds. The
+   frontend starts after the API health check passes.
+4. Open `http://localhost:8080`. Check status/logs with
+   `docker compose --env-file .env.docker ps` and
+   `docker compose --env-file .env.docker logs -f db migrate backend worker frontend`.
+5. Stop containers with
+   `docker compose --env-file .env.docker down`. Named volumes
+   `companyos-ai-pgdata` and `companyos-ai-documents` persist database contents
+   and private uploads across restarts. Do not remove these volumes unless you
+   intend to permanently delete this Docker stack's data.
+
+For a schema change, the normal startup migration service applies pending
+migrations. To apply explicitly, run
+`docker compose --env-file .env.docker run --rm migrate`. Troubleshoot startup
+by checking `db` health first, then `migrate` logs; API readiness is available
+internally at `/health/database`. The Nginx proxy accepts uploads up to 11 MiB
+to allow the default 10 MiB file plus multipart overhead, and gives API
+requests up to 120 seconds to complete.
+
+The Compose database uses the fixed `companyos_docker` database and
+`companyos_app` role, and its URL targets the internal `db` service. If you
+change the Compose project/resource names, verify the new volume/network names
+before startup so an unrelated existing Docker resource is never reused.
+
 ## Requirements
 
 - Python 3.10 or newer

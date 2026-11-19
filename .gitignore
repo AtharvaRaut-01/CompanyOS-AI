@@ -1,5 +1,6 @@
 .env*
 !.env.example
+!.env.docker.example
 .venv/
 backend/.venv/
 backend/private_document_storage/
