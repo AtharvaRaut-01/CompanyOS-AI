@@ -21,12 +21,14 @@ from app.services.conversation_memory import (
     ConversationContextMessage,
     build_contextual_retrieval_query,
 )
+from postgres_test_config import create_postgres_test_schema, validate_postgres_test_url
 
 
 EVALUATION_DIR = Path(__file__).resolve().parents[1] / "evaluation"
 CORPUS = json.loads((EVALUATION_DIR / "rag_corpus.json").read_text(encoding="utf-8"))
 QUESTIONS = json.loads((EVALUATION_DIR / "rag_questions.json").read_text(encoding="utf-8"))["questions"]
-PG_URL = os.getenv("DOCUMENT_RETRIEVAL_TEST_DATABASE_URL")
+_PG_URL = os.getenv("DOCUMENT_RETRIEVAL_TEST_DATABASE_URL")
+PG_URL = validate_postgres_test_url(_PG_URL) if _PG_URL else None
 _TOKEN = re.compile(r"[a-z0-9]+", re.IGNORECASE)
 
 
@@ -118,7 +120,7 @@ class PostgreSQLRAGEvaluationTests(unittest.TestCase):
         self.connection.commit()
         self.connection.execute(text(f'SET search_path TO "{self.schema}", public'))
         self.connection.commit()
-        Base.metadata.create_all(self.connection)
+        create_postgres_test_schema(self.connection, Base.metadata)
         self.session = Session(self.connection, expire_on_commit=False)
 
     def tearDown(self):

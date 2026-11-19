@@ -16,12 +16,18 @@ from app.models import (
 )
 from app.services.document_retrieval import DocumentRetrievalService
 from app.services.embedding_service import EMBEDDING_DIMENSIONS
+from postgres_test_config import create_postgres_test_schema, validate_postgres_test_url
 
 
 EMBEDDING_MODEL = "gemini-embedding-2"
 
 
-POSTGRES_TEST_URL = os.getenv("DOCUMENT_RETRIEVAL_TEST_DATABASE_URL")
+_POSTGRES_TEST_URL = os.getenv("DOCUMENT_RETRIEVAL_TEST_DATABASE_URL")
+POSTGRES_TEST_URL = (
+    validate_postgres_test_url(_POSTGRES_TEST_URL)
+    if _POSTGRES_TEST_URL
+    else None
+)
 
 
 @unittest.skipUnless(
@@ -57,7 +63,7 @@ class PostgreSQLDocumentRetrievalTests(unittest.TestCase):
                 text(f'SET search_path TO "{self.schema}", public')
             )
             self.connection.commit()
-            Base.metadata.create_all(self.connection)
+            create_postgres_test_schema(self.connection, Base.metadata)
         except BaseException as setup_error:
             try:
                 self._cleanup()
