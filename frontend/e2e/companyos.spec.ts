@@ -1,5 +1,45 @@
 import { expect, test, type Page } from '@playwright/test'
 
+const browserIssues = new WeakMap<Page, string[]>()
+
+test.beforeEach(async ({ page }) => {
+  const issues: string[] = []
+  const handledClientErrors: number[] = []
+  browserIssues.set(page, issues)
+  page.on('console', (message) => {
+    if (message.type() !== 'error') return
+    const failedResponseStatus = message.text().match(/status of (4\d{2})/)
+    if (failedResponseStatus) {
+      const index = handledClientErrors.indexOf(Number(failedResponseStatus[1]))
+      if (index !== -1) {
+        handledClientErrors.splice(index, 1)
+        return
+      }
+    }
+    issues.push(`console: ${message.text()}`)
+  })
+  page.on('pageerror', (error) => issues.push(`pageerror: ${error.message}`))
+  page.on('requestfailed', (request) => {
+    const failure = request.failure()?.errorText ?? 'unknown request failure'
+    if (failure !== 'net::ERR_ABORTED') issues.push(`request: ${request.method()} ${request.url()} (${failure})`)
+  })
+  page.on('response', (response) => {
+    if (response.status() >= 400 && response.status() < 500) {
+      handledClientErrors.push(response.status())
+    }
+    if (response.status() >= 500) issues.push(`http ${response.status()}: ${response.url()}`)
+  })
+})
+
+test.afterEach(async ({ page }, testInfo) => {
+  const issues = browserIssues.get(page) ?? []
+  await testInfo.attach('browser-console-and-network', {
+    body: Buffer.from(issues.length ? issues.join('\n') : 'No console errors, uncaught page errors, failed requests, or HTTP 5xx responses.'),
+    contentType: 'text/plain',
+  })
+  expect(issues, 'Unexpected browser console, runtime, or network errors').toEqual([])
+})
+
 const employeeEmail = 'e2e.employee@example.com'
 const changedPassword = 'E2E-Employee-Changed-2026!'
 const annualLeaveQuestion = 'Explain the annual leave policy.'
@@ -96,6 +136,7 @@ test('admin provisions an employee who changes password, chats, reloads history,
   await page.getByLabel('Confirm new password').fill(changedPassword)
   await page.getByRole('button', { name: 'Change password' }).click()
   await expect(page.getByRole('heading', { name: 'How can I help you today?' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Administration' })).toHaveCount(0)
 
   const employeeAuthorization = await readEmployeeAuthorization(page)
   expect(employeeAuthorization.adminOverview).toBe(403)
@@ -136,6 +177,31 @@ test('admin provisions an employee who changes password, chats, reloads history,
   await expect(sourceDialog.locator('.source-excerpt')).toContainText(
     'Employees receive 18 days of annual leave',
   )
+  await sourceDialog.getByRole('button', { name: 'Close source excerpt' }).click()
+
+  const employeeConversationId = await page.evaluate(async () => {
+    const token = sessionStorage.getItem('companyos_access_token')
+    const response = await fetch('/api/chat/conversations', {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+    const conversations = await response.json() as Array<{ id: string }>
+    return conversations[0]?.id
+  })
+  expect(employeeConversationId).toBeTruthy()
+
+  await page.getByRole('button', { name: 'Log out' }).click()
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('companyos_access_token'))).toBeNull()
+  await signIn(page, process.env.E2E_HR_EMAIL!, process.env.E2E_HR_PASSWORD!)
+  await expect(page.getByRole('heading', { name: 'How can I help you today?' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Administration' })).toHaveCount(0)
+  const otherUserConversationStatus = await page.evaluate(async (conversationId) => {
+    const token = sessionStorage.getItem('companyos_access_token')
+    const response = await fetch(`/api/chat/conversations/${conversationId}`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+    return response.status
+  }, employeeConversationId!)
+  expect(otherUserConversationStatus).toBe(404)
 })
 
 test('HR can see HR documents but not private documents and is denied admin APIs', async ({ page }) => {
@@ -179,4 +245,83 @@ test('HR can see HR documents but not private documents and is denied admin APIs
   expect(authorization.documents.map((document) => document.title)).not.toContain(
     'E2E Private Admin Notes',
   )
+})
+
+test('admin uploads a synthetic document and sees its ingestion status', async ({ page }) => {
+  await signIn(page, process.env.E2E_ADMIN_EMAIL!, process.env.E2E_ADMIN_PASSWORD!)
+  await expect(page.getByRole('heading', { name: 'How can I help you today?' })).toBeVisible()
+  await page.goto('/documents')
+  await page.getByRole('button', { name: 'Upload document' }).click()
+
+  const dialog = page.getByRole('dialog', { name: 'Upload a document' })
+  await dialog.locator('input[type="file"]').setInputFiles({
+    name: 'e2e-synthetic-upload.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('Synthetic browser upload fixture. No company information.'),
+  })
+  await dialog.locator('#document-title').fill('E2E Synthetic Upload')
+  await dialog.getByLabel('Visibility').selectOption('COMPANY')
+  await dialog.getByRole('button', { name: 'Upload document' }).click()
+
+  const uploadStatus = page.locator('.upload-success')
+  await expect(uploadStatus).toContainText('Document uploaded successfully')
+  await expect(uploadStatus).toContainText('Ingestion status: pending')
+  await uploadStatus.getByRole('link', { name: 'View ingestion job' }).click()
+  await expect(page.locator('.header-title')).toHaveText('Ingestion job')
+  await expect(page.locator('.job-status-pill').first()).toHaveText('Completed', { timeout: 15_000 })
+})
+
+test('admin provisions an HR account that completes its forced password change', async ({ page }) => {
+  await signIn(page, process.env.E2E_ADMIN_EMAIL!, process.env.E2E_ADMIN_PASSWORD!)
+  await expect(page.getByRole('heading', { name: 'How can I help you today?' })).toBeVisible()
+  await page.getByRole('link', { name: 'Administration' }).click()
+  await page.getByRole('button', { name: 'Create account' }).click()
+
+  const dialog = page.locator('.admin-account-dialog')
+  await dialog.getByLabel('Name').fill('E2E Created HR')
+  await dialog.getByLabel('Email').fill('e2e.created.hr@example.com')
+  await dialog.getByLabel('Role').selectOption('hr')
+  await dialog.getByRole('button', { name: 'Create account' }).click()
+  const temporaryPassword = await page.locator('.temporary-password code').textContent()
+  expect(temporaryPassword).toBeTruthy()
+  await page.getByRole('button', { name: 'Done' }).click()
+  await page.getByRole('button', { name: 'Log out' }).click()
+
+  await signIn(page, 'e2e.created.hr@example.com', temporaryPassword!)
+  await expect(page.getByRole('heading', { name: 'Choose your permanent password' })).toBeVisible()
+  await page.getByLabel('Temporary password').fill(temporaryPassword!)
+  await page.getByLabel('New password', { exact: true }).fill('E2E-HR-Permanent-2026!')
+  await page.getByLabel('Confirm new password').fill('E2E-HR-Permanent-2026!')
+  await page.getByRole('button', { name: 'Change password' }).click()
+  await expect(page.getByRole('heading', { name: 'How can I help you today?' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Administration' })).toHaveCount(0)
+})
+
+test('unauthenticated document navigation redirects to login', async ({ page }) => {
+  await page.goto('/documents')
+  await expect(page).toHaveURL(/\/login$/)
+  await expect(page.getByRole('heading', { name: /sign in/i })).toBeVisible()
+})
+
+test('invalid browser session is cleared and protected navigation returns to login', async ({ page }) => {
+  await page.goto('/login')
+  await page.evaluate(() => sessionStorage.setItem('companyos_access_token', 'expired.synthetic.token'))
+  await page.goto('/documents')
+  await expect(page).toHaveURL(/\/login$/)
+  await expect.poll(() => page.evaluate(() => sessionStorage.getItem('companyos_access_token'))).toBeNull()
+})
+
+test('document chat shows abstention and a retryable provider error', async ({ page }) => {
+  await signIn(page, process.env.E2E_HR_EMAIL!, process.env.E2E_HR_PASSWORD!)
+  await page.getByRole('button', { name: 'Company Documents' }).click()
+  const input = page.getByLabel('Message CompanyOS AI')
+  await input.fill('Fixture missing policy')
+  await page.getByRole('button', { name: 'Send message' }).click()
+  await expect(page.locator('.message-insufficient-evidence')).toContainText("I couldn't find relevant information")
+  await expect(page.getByRole('region', { name: 'Sources' })).toHaveCount(0)
+  await input.fill('Fixture quota check')
+  const quota = page.waitForResponse(r => r.url().endsWith('/api/chat') && r.request().method() === 'POST')
+  await page.getByRole('button', { name: 'Send message' }).click()
+  expect((await quota).status()).toBe(429)
+  await expect(page.getByRole('alert')).toContainText(/limit|try again/i)
 })

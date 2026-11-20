@@ -1,4 +1,5 @@
 import json
+import httpx
 from dataclasses import dataclass
 from functools import lru_cache
 from collections.abc import Sequence
@@ -51,7 +52,7 @@ def _get_client() -> genai.Client:
     if api_key is None or not api_key.get_secret_value().strip():
         raise LLMConfigurationError("Gemini API key is not configured.")
 
-    return genai.Client(api_key=api_key.get_secret_value())
+    return genai.Client(api_key=api_key.get_secret_value(), http_options=types.HttpOptions(timeout=30_000, retry_options=types.HttpRetryOptions(attempts=1)))
 
 
 def generate_response(
@@ -87,7 +88,7 @@ def generate_response(
         if error.code == 429:
             raise LLMRateLimitError("Gemini rate limit reached.") from None
         raise LLMProviderError("Gemini rejected the request.") from None
-    except errors.APIError:
+    except (errors.APIError, httpx.TransportError):
         raise LLMProviderError("Gemini request failed.") from None
 
     if not response.text or not response.text.strip():
@@ -142,6 +143,9 @@ def generate_grounded_response(
                     "retrieved evidence; do not invent document facts. If "
                     "the evidence does not support an "
                     "answer, clearly acknowledge that it is insufficient. "
+                    "If sources conflict, report both claims and cite both sources. "
+                    "If ambiguity prevents an answer, ask for clarification. "
+                    "Check every number and date against the cited passage. "
                     "Return only JSON with exactly an 'answer' string and a "
                     "'citation_ids' array of source_id strings. Cite only "
                     "source_id values present in the supplied evidence; use "
@@ -156,7 +160,7 @@ def generate_grounded_response(
         if error.code == 429:
             raise LLMRateLimitError("Gemini rate limit reached.") from None
         raise LLMProviderError("Gemini rejected the request.") from None
-    except errors.APIError:
+    except (errors.APIError, httpx.TransportError):
         raise LLMProviderError("Gemini request failed.") from None
 
     if not response.text or not response.text.strip():
@@ -169,6 +173,7 @@ def generate_grounded_response(
 
     if (
         not isinstance(payload, dict)
+        or set(payload) != {"answer", "citation_ids"}
         or not isinstance(payload.get("answer"), str)
         or not payload["answer"].strip()
         or not isinstance(payload.get("citation_ids"), list)

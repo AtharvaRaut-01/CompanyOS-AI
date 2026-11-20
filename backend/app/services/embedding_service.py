@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import math
+import httpx
 import time
 from collections.abc import Callable, Sequence
 from functools import lru_cache
@@ -35,7 +36,7 @@ class EmbeddingServiceError(Exception):
 def _get_client(api_key: str) -> genai.Client:
     return genai.Client(
         api_key=api_key,
-        http_options=types.HttpOptions(timeout=30_000),
+        http_options=types.HttpOptions(timeout=30_000, retry_options=types.HttpRetryOptions(attempts=1)),
     )
 
 
@@ -102,7 +103,10 @@ class GeminiEmbeddingService:
                     "The embedding provider returned an invalid response.",
                     retriable=False,
                 )
-            vector = [float(value) for value in embeddings[0].values]
+            try:
+                vector = [float(value) for value in embeddings[0].values]
+            except (TypeError, ValueError, OverflowError):
+                raise EmbeddingServiceError("invalid_embedding_values", "Invalid embedding values.", retriable=False) from None
             if len(vector) != EMBEDDING_DIMENSIONS:
                 raise EmbeddingServiceError(
                     "invalid_embedding_dimensions",
@@ -123,8 +127,8 @@ class GeminiEmbeddingService:
         for attempt in range(self.settings.DOCUMENT_EMBEDDING_MAX_RETRIES + 1):
             try:
                 return operation(client)
-            except errors.APIError as error:
-                retriable = (
+            except (errors.APIError, httpx.TransportError) as error:
+                retriable = isinstance(error, httpx.TransportError) or (
                     error.code in _TRANSIENT_HTTP_CODES
                     or (error.code is not None and error.code >= 500)
                 )

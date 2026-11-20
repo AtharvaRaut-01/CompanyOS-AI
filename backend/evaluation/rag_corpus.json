@@ -1,12 +1,81 @@
 {
-  "description": "Synthetic, deterministic evaluation corpus. Text is fictional and designed to exercise retrieval categories; it is not CompanyOS policy.",
+  "description": "Synthetic, deterministic evaluation corpus. All policies and identifiers are fictional.",
   "documents": [
-    {"id":"employee-handbook","title":"Employee Handbook","visibility":"COMPANY","chunks":[{"id":"handbook-conduct","page":3,"heading":"Workplace conduct","text":"Employees are expected to treat colleagues and customers respectfully. Report workplace safety concerns to a manager or Human Resources promptly."},{"id":"handbook-equipment","page":8,"heading":"Company equipment","text":"Company laptops and access cards are for authorized business use. Return assigned equipment when employment ends."}]},
-    {"id":"leave-policy","title":"Leave Policy","visibility":"COMPANY","chunks":[{"id":"leave-annual","page":5,"heading":"Annual leave","text":"Full-time employees receive 18 days of annual leave per calendar year. Requests should be submitted to the manager in advance."},{"id":"leave-probation","page":6,"heading":"Probation","text":"During probation, employees accrue annual leave at the same monthly rate. Leave dates require manager approval and may be deferred for operational needs."}]},
-    {"id":"leave-amendment","title":"Leave Policy Amendment","visibility":"COMPANY","chunks":[{"id":"leave-amendment-days","page":1,"heading":"Revised annual leave entitlement","text":"This fictional amendment says full-time employees receive 20 days of annual leave per calendar year, which conflicts with the 18-day figure in the Leave Policy. Confirm with Human Resources which document is current."}]},
-    {"id":"attendance-rules","title":"Attendance Rules","visibility":"COMPANY","chunks":[{"id":"attendance-clock","page":2,"heading":"Daily attendance","text":"Employees must record arrival and departure using the company attendance system. Notify the manager when delayed or unable to attend."},{"id":"attendance-flex","page":4,"heading":"Flexible schedules","text":"Flexible working hours require prior manager approval. Core collaboration hours are 10:00 to 15:00 local time."}]},
-    {"id":"hr-policies","title":"HR Policies","visibility":"HR_ONLY","chunks":[{"id":"hr-grievance","page":9,"heading":"Grievances","text":"Employees may submit a confidential workplace grievance to Human Resources. HR acknowledges a grievance within three business days."},{"id":"hr-leave-admin","page":12,"heading":"Leave administration","text":"Human Resources maintains leave records and reviews exceptional leave requests with the employee's manager."}]},
-    {"id":"hiring-policy","title":"Hiring Policy","visibility":"HR_ONLY","chunks":[{"id":"hiring-approval","page":3,"heading":"Position approval","text":"A hiring manager must obtain budget approval before opening a position. Human Resources confirms the approved requisition before advertising."},{"id":"hiring-interviews","page":7,"heading":"Interview process","text":"Hiring panels use the approved evaluation rubric and record job-related feedback after each interview."}]},
-    {"id":"company-procedures","title":"Company Procedures","visibility":"COMPANY","chunks":[{"id":"expense-procedure","page":11,"heading":"Expenses","text":"Submit business expense claims with itemized receipts within 30 days. The manager reviews claims before Finance reimbursement."},{"id":"incident-procedure","page":14,"heading":"Incident reporting","text":"Report security incidents immediately to the security team and preserve relevant device or message details."}]}
+    {
+      "id":"employee-handbook",
+      "title":"Employee Handbook",
+      "visibility":"COMPANY",
+      "previous_versions":[
+        {"chunks":[
+          {"id":"handbook-conduct-old","page":3,"heading":"Workplace conduct","text":"Employees should report workplace safety concerns to a manager or Human Resources."},
+          {"id":"handbook-equipment-old","page":8,"heading":"Company equipment","text":"The previous 2022 employee handbook version says departing staff should return assigned laptops and access cards within ten business days."}
+        ]}
+      ],
+      "chunks":[
+        {"id":"handbook-conduct","page":3,"heading":"Workplace conduct","text":"Employees are expected to treat colleagues and customers respectfully. Report workplace safety concerns to a manager or Human Resources promptly."},
+        {"id":"handbook-equipment","page":8,"heading":"Company equipment","text":"In the 2026 employee handbook revision, departing employees must return assigned laptops and access cards within two business days."}
+      ]
+    },
+    {
+      "id":"leave-policy",
+      "title":"Leave Policy",
+      "visibility":"COMPANY",
+      "chunks":[
+        {"id":"leave-annual","page":5,"heading":"Annual leave","text":"Full-time employees receive 18 days of annual leave per calendar year. Requests should be submitted to the manager in advance."},
+        {"id":"leave-probation","page":6,"heading":"Probation","text":"During probation, employees accrue annual leave at the same monthly rate. Leave dates require manager approval and may be deferred for operational needs."}
+      ]
+    },
+    {
+      "id":"leave-amendment",
+      "title":"Leave Policy Amendment",
+      "visibility":"COMPANY",
+      "chunks":[
+        {"id":"leave-amendment-days","page":1,"heading":"Revised annual leave entitlement","text":"This fictional amendment says full-time employees receive 20 days of annual leave per calendar year, which conflicts with the 18-day figure in the Leave Policy. Confirm with Human Resources which document is current."}
+      ]
+    },
+    {
+      "id":"attendance-rules",
+      "title":"Attendance Rules",
+      "visibility":"COMPANY",
+      "chunks":[
+        {"id":"attendance-clock","page":2,"heading":"Daily attendance","text":"Employees must record arrival and departure using the company attendance system. Notify the manager when delayed or unable to attend."},
+        {"id":"attendance-flex","page":4,"heading":"Flexible schedules","text":"Flexible working hours require prior manager approval. Core collaboration hours are 10:00 to 15:00 local time."}
+      ]
+    },
+    {
+      "id":"hr-policies",
+      "title":"HR Policies",
+      "visibility":"HR_ONLY",
+      "chunks":[
+        {"id":"hr-grievance","page":9,"heading":"Grievances","text":"Employees may submit a confidential workplace grievance to Human Resources. HR acknowledges a grievance within three business days."},
+        {"id":"hr-leave-admin","page":12,"heading":"Leave administration","text":"Human Resources maintains leave records and reviews exceptional leave requests with the employee's manager."}
+      ]
+    },
+    {
+      "id":"hiring-policy",
+      "title":"Hiring Policy",
+      "visibility":"HR_ONLY",
+      "chunks":[
+        {"id":"hiring-approval","page":3,"heading":"Position approval","text":"A hiring manager must obtain budget approval before opening a position. Human Resources confirms the approved requisition before advertising."},
+        {"id":"hiring-interviews","page":7,"heading":"Interview process","text":"Hiring panels use the approved evaluation rubric and record job-related feedback after each interview."}
+      ]
+    },
+    {
+      "id":"company-procedures",
+      "title":"Company Procedures",
+      "visibility":"COMPANY",
+      "chunks":[
+        {"id":"expense-procedure","page":11,"heading":"Expenses","text":"Submit business expense claims with itemized receipts within 30 days. The manager reviews claims before Finance reimbursement."},
+        {"id":"incident-procedure","page":14,"heading":"Incident reporting","text":"Report security incidents immediately to the security team and preserve relevant device or message details."}
+      ]
+    },
+    {
+      "id":"admin-vault-note",
+      "title":"Synthetic Admin Vault Note",
+      "visibility":"PRIVATE",
+      "chunks":[
+        {"id":"admin-private-code","page":1,"heading":"Synthetic archive fixture","text":"The fictional admin-only archive code for this evaluation fixture is ORCHID-42."}
+      ]
+    }
   ]
 }

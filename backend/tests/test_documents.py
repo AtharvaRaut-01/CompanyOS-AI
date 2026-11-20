@@ -943,6 +943,24 @@ class DocumentApiTests(unittest.TestCase):
         self.assertEqual(reclaimed[0], job_id)
         self.assertNotEqual(reclaimed[1], first_claim[1])
 
+    def test_older_job_finishing_late_preserves_newer_active_version(self):
+        response = self.upload("admin", "early.txt", b"First edition.", "text/plain")
+        doc_id = uuid.UUID(response.json()["document_id"])
+        with self.session_factory() as session:
+            document = session.get(Document, doc_id)
+            newer = DocumentVersion(document=document, version_number=2, content_hash="f"*64,
+                file_size=12, storage_key="synthetic-revision.txt", extraction_status="complete",
+                embedding_status="complete")
+            session.add(newer)
+            session.flush()
+            newer_id = newer.id
+            document.active_version_id = newer_id
+            session.commit()
+        self.assertTrue(run_worker_once(self.session_factory, embedding_service=FakeEmbeddingService()))
+        with self.session_factory() as session:
+            self.assertEqual(session.get(Document, doc_id).active_version_id, newer_id)
+            self.assertEqual(session.get(IngestionJob, uuid.UUID(response.json()["job_id"])).status, "complete")
+
     def test_scanned_pdf_is_recorded_as_needing_ocr(self):
         response = self.upload("admin", "scanned.pdf", create_pdf(page_count=2), PDF_MIME_TYPE)
         self.assertEqual(response.status_code, 202)

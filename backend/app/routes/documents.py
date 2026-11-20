@@ -36,7 +36,7 @@ router = APIRouter(tags=["documents"])
 
 
 def _database_unavailable() -> HTTPException:
-    logger.exception("Database operation failed while processing a document request")
+    logger.error("Database operation failed while processing a document request")
     return HTTPException(
         status_code=503,
         detail="The document service is currently unavailable.",

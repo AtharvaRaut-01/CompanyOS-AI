@@ -123,7 +123,7 @@ def upload_document(
     except SQLAlchemyError as error:
         session.rollback()
         _cleanup_upload(stored_file, settings)
-        logger.exception("Database operation failed while creating a document upload")
+        logger.error("Database operation failed while creating a document upload")
         raise DocumentRequestError(503, "The document upload could not be saved.") from error
     except StorageError as error:
         _cleanup_upload(stored_file, settings)
@@ -374,4 +374,4 @@ def _cleanup_upload(stored_file: StoredFile, settings: Settings) -> None:
     try:
         delete_storage_file(stored_file.storage_key, settings.DOCUMENT_STORAGE_DIR)
     except StorageError:
-        logger.exception("Failed to clean up an uncommitted document upload")
+        logger.error("Failed to clean up an uncommitted document upload")

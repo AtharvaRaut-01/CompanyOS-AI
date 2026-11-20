@@ -63,6 +63,7 @@ class PostgreSQLDocumentRetrievalTests(unittest.TestCase):
                 text(f'SET search_path TO "{self.schema}", public')
             )
             self.connection.commit()
+            self.connection.execution_options(schema_translate_map={None: self.schema})
             create_postgres_test_schema(self.connection, Base.metadata)
         except BaseException as setup_error:
             try:

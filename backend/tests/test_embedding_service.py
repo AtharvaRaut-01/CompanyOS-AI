@@ -94,6 +94,16 @@ class EmbeddingServiceTests(unittest.TestCase):
                 with self.assertRaises(EmbeddingServiceError):
                     service.embed_texts(["chunk"], document_title="Policy")
 
+    def test_transport_failure_exhausts_exact_budget(self):
+        import httpx
+        models = FakeModels(failures=[httpx.ReadTimeout("private")] * 2)
+        service = self.make_service(models, settings=Settings(DOCUMENT_EMBEDDING_MAX_RETRIES=1))
+        with self.assertRaises(EmbeddingServiceError) as caught:
+            service.embed_texts(["fixture"], document_title="fixture")
+        self.assertTrue(caught.exception.retriable)
+        self.assertEqual(len(models.embedding_requests), 2)
+        self.assertNotIn("private", str(caught.exception))
+
     def test_rejects_provider_authentication_error_without_retry(self):
         models = FakeModels(
             failures=[errors.APIError(code=403, response_json={})],

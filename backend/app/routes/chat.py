@@ -1,5 +1,6 @@
 import logging
 import uuid
+from time import perf_counter
 from datetime import UTC, datetime, timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -61,7 +62,7 @@ REDACTED_HISTORY_RESPONSE = (
 
 
 def _database_unavailable(error: SQLAlchemyError) -> HTTPException:
-    logger.exception("Database operation failed while processing chat")
+    logger.error("Database operation failed while processing chat")
     return HTTPException(
         status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
         detail="Chat history is currently unavailable.",
@@ -368,6 +369,7 @@ def chat(
     except SQLAlchemyError as error:
         raise _database_unavailable(error) from error
 
+    request_id = uuid.uuid4().hex
     answer_mode = request.answer_mode
     citations: list[dict[str, object]] = []
     retrieved_results: list[RetrievalResult] = []
@@ -375,12 +377,14 @@ def chat(
     supplied_chunk_ids: set[uuid.UUID] = set()
     if answer_mode == "grounded":
         try:
+            started = perf_counter()
             retrieval_results = document_retrieval_service.retrieve(
                 session,
                 query=build_contextual_retrieval_query(history, request.message),
                 user=user,
             )
             retrieved_results = retrieval_results
+            logger.info("rag_retrieval request=%s chunks=%d ms=%.1f", request_id, len(retrieved_results), (perf_counter()-started)*1000)
         except EmbeddingServiceError as error:
             logger.error("Gemini query embedding failed: %s", error.code)
             raise HTTPException(
@@ -426,6 +430,7 @@ def chat(
     session.rollback()
 
     try:
+        generation_started = perf_counter()
         if answer_mode == "general":
             if history:
                 ai_response = generate_response(request.message, history=history)
@@ -447,30 +452,31 @@ def chat(
                 str(result.source.chunk_id): result
                 for result in usable_results
             }
+            valid_ids = set(grounded_generation.citation_ids).issubset(sources_by_id)
             citations = [
                 _citation_payload(sources_by_id[source_id])
                 for source_id in dict.fromkeys(grounded_generation.citation_ids)
-                if source_id in sources_by_id
-            ]
+            ] if valid_ids else []
             if citations:
                 ai_response = grounded_generation.answer
             else:
                 answer_mode = "insufficient_evidence"
                 ai_response = INSUFFICIENT_EVIDENCE_RESPONSE
+        logger.info("chat_generation request=%s mode=%s outcome=%s ms=%.1f", request_id, request.answer_mode, answer_mode, (perf_counter()-generation_started)*1000)
     except LLMRateLimitError as error:
-        logger.warning("Gemini rate limit reached")
+        logger.warning("Gemini rate limit reached request=%s", request_id)
         raise HTTPException(
             status_code=429,
             detail="The AI service is rate limited. Please try again later.",
         ) from error
     except LLMConfigurationError as error:
-        logger.error("Gemini API key is not configured")
+        logger.error("Gemini API key is not configured request=%s", request_id)
         raise HTTPException(
             status_code=503,
             detail="The AI service is not configured.",
         ) from error
     except LLMProviderError as error:
-        logger.error("Gemini provider request failed")
+        logger.error("Gemini provider request failed request=%s", request_id)
         raise HTTPException(
             status_code=502,
             detail="The AI service is currently unavailable. Please try again later.",

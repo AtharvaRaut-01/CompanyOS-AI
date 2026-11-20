@@ -50,6 +50,23 @@ class _FixtureEmbeddings:
 
 
 class RetrievalMetricTests(unittest.TestCase):
+    def test_synthetic_question_set_covers_requested_rag_cases(self):
+        self.assertGreaterEqual(len(QUESTIONS), 20)
+        self.assertTrue(all("answerable" in question for question in QUESTIONS))
+        self.assertTrue(all("expected_facts" in question for question in QUESTIONS))
+        categories = {question["category"] for question in QUESTIONS}
+        self.assertTrue(
+            {
+                "direct_fact",
+                "multi_chunk",
+                "paraphrase",
+                "no_support",
+                "contradiction",
+                "document_revision",
+                "cross_role",
+            }.issubset(categories)
+        )
+
     def test_metrics_and_empty_relevance_are_defined(self):
         cases = [
             RetrievalCaseResult("a", ("wrong", "right"), frozenset({"right"}), 10),
@@ -120,6 +137,7 @@ class PostgreSQLRAGEvaluationTests(unittest.TestCase):
         self.connection.commit()
         self.connection.execute(text(f'SET search_path TO "{self.schema}", public'))
         self.connection.commit()
+        self.connection.execution_options(schema_translate_map={None: self.schema})
         create_postgres_test_schema(self.connection, Base.metadata)
         self.session = Session(self.connection, expire_on_commit=False)
 
@@ -147,43 +165,169 @@ class PostgreSQLRAGEvaluationTests(unittest.TestCase):
         return user
 
     def test_retrieval_baseline_on_representative_synthetic_corpus(self):
-        users = {name: self._user(name) for name in ("employee", "hr")}
+        self._evaluate(CORPUS["documents"], QUESTIONS, historical=True)
+
+    def test_challenge_retrieval(self):
+        docs = json.loads((EVALUATION_DIR / "challenge_corpus.json").read_text())["documents"]
+        cases = json.loads((EVALUATION_DIR / "challenge_questions.json").read_text())["questions"]
+        self._evaluate(CORPUS["documents"] + docs, cases, historical=False)
+
+    def _evaluate(self, documents, questions, *, historical):
+        from statistics import mean
+        from app.services.document_retrieval import _retrieval_conditions
+        from sqlalchemy import func, literal_column
+        users = {name: self._user(name) for name in ("employee", "hr", "admin")}
         chunk_ids: dict[str, uuid.UUID] = {}
-        for doc in CORPUS["documents"]:
+        chunk_visibility: dict[str, str] = {}
+        active_chunk_ids: set[str] = set()
+        for doc in documents:
             owner = users["hr"] if doc["visibility"] == "HR_ONLY" else users["employee"]
             document = Document(owner=owner, title=doc["title"], original_filename=f"{doc['id']}.txt", visibility=doc["visibility"])
-            version = DocumentVersion(document=document, version_number=1, content_hash=hashlib.sha256(doc["id"].encode()).hexdigest(), storage_key=f"evaluation/{doc['id']}", file_size=1, extraction_status="complete", embedding_status="complete", embedding_model="deterministic-fixture", embedding_dimensions=EMBEDDING_DIMENSIONS)
-            document.active_version = version
-            for index, chunk in enumerate(doc["chunks"]):
-                chunk_id = uuid.uuid5(uuid.NAMESPACE_URL, chunk["id"])
-                chunk_ids[chunk["id"]] = chunk_id
-                version.chunks.append(DocumentChunk(id=chunk_id, ordinal=index, text=chunk["text"], page_number=chunk["page"], heading=chunk["heading"], embedding=_deterministic_vector(chunk["text"])))
+            version_payloads = [
+                *doc.get("previous_versions", []),
+                {"chunks": doc["chunks"]},
+            ]
+            active_version = None
+            for version_number, payload in enumerate(version_payloads, start=1):
+                is_active_version = version_number == len(version_payloads)
+                version = DocumentVersion(
+                    id=uuid.uuid5(
+                        uuid.NAMESPACE_URL,
+                        f"evaluation-version:{doc['id']}:{version_number}",
+                    ),
+                    document=document,
+                    version_number=version_number,
+                    content_hash=hashlib.sha256(
+                        f"{doc['id']}:{version_number}".encode()
+                    ).hexdigest(),
+                    storage_key=f"evaluation/{doc['id']}/v{version_number}",
+                    file_size=1,
+                    extraction_status="complete",
+                    embedding_status="complete",
+                    embedding_model="deterministic-fixture",
+                    embedding_dimensions=EMBEDDING_DIMENSIONS,
+                )
+                for index, chunk in enumerate(payload["chunks"]):
+                    chunk_id = uuid.uuid5(uuid.NAMESPACE_URL, chunk["id"])
+                    chunk_ids[chunk["id"]] = chunk_id
+                    chunk_visibility[chunk["id"]] = doc["visibility"]
+                    if is_active_version:
+                        active_chunk_ids.add(chunk["id"])
+                    version.chunks.append(
+                        DocumentChunk(
+                            id=chunk_id,
+                            ordinal=index,
+                            text=chunk["text"],
+                            page_number=chunk["page"],
+                            heading=chunk["heading"],
+                            embedding=_deterministic_vector(chunk["text"]),
+                        )
+                    )
+                active_version = version
+            document.active_version = active_version
             self.session.add(document)
         self.session.commit()
 
-        outcomes: list[RetrievalCaseResult] = []
+        outcomes: dict[str, RetrievalCaseResult] = {}
         service = DocumentRetrievalService(
             _FixtureEmbeddings(),
             top_k=5,
             embedding_model="deterministic-fixture",
         )
-        for case in QUESTIONS:
+        variants = {"cosine <= 0.85": [], "lexical fusion": []}
+        context_words = {1: [], 3: [], 5: []}
+        for case in questions:
             started = perf_counter()
             results = service.retrieve(self.session, query=case["query"], user=users[case["role"]])
             elapsed_ms = (perf_counter() - started) * 1000
-            outcomes.append(RetrievalCaseResult(
+            retrieved_ids = tuple(
+                next(key for key, value in chunk_ids.items() if value == item.source.chunk_id)
+                for item in results
+            )
+            self.assertTrue(
+                set(retrieved_ids).issubset(active_chunk_ids),
+                f"{case['id']} returned a chunk from an inactive document version",
+            )
+            allowed_visibilities = {
+                "employee": {"COMPANY"},
+                "hr": {"COMPANY", "HR_ONLY"},
+                "admin": {"COMPANY", "HR_ONLY", "PRIVATE"},
+            }[case["role"]]
+            self.assertTrue(
+                all(chunk_visibility[chunk_id] in allowed_visibilities for chunk_id in retrieved_ids),
+                f"{case['id']} returned content outside the role's visibility",
+            )
+            self.assertTrue(
+                set(retrieved_ids).isdisjoint(case.get("forbidden_chunks", [])),
+                f"{case['id']} returned an explicitly forbidden chunk",
+            )
+            for k in context_words:
+                context_words[k].append(sum(len(item.text.split()) for item in results[:k]))
+            if not historical:
+                # Candidate fusion experiment, using the same authorization predicates as retrieval.
+                config = literal_column("'english'::regconfig")
+                vector = func.to_tsvector(config, DocumentChunk.text)
+                query = func.plainto_tsquery(config, case["query"])
+                statement = (select(DocumentChunk.id).join(DocumentVersion, DocumentVersion.id == DocumentChunk.document_version_id)
+                    .join(Document, Document.id == DocumentVersion.document_id)
+                    .where(*_retrieval_conditions(users[case["role"]], "deterministic-fixture"), vector.op("@@")(query))
+                    .order_by(func.ts_rank(vector, query).desc(), DocumentChunk.id).limit(5))
+                lookup = {value: key for key, value in chunk_ids.items()}
+                lexical = [lookup[key] for key in self.session.scalars(statement)]
+                scores = {}
+                for ranking in (retrieved_ids, lexical):
+                    for rank, item in enumerate(ranking, 1):
+                        scores[item] = scores.get(item, 0) + 1 / (60 + rank)
+                compared = {"lexical fusion": sorted(scores, key=scores.get, reverse=True)[:5],
+                            "cosine <= 0.85": [name for name, item in zip(retrieved_ids, results) if item.cosine_distance <= 0.85]}
+                for name, ranking in compared.items():
+                    self.assertTrue(all(item in active_chunk_ids and chunk_visibility[item] in allowed_visibilities for item in ranking))
+                    variants[name].append(RetrievalCaseResult(case["id"], tuple(ranking), frozenset(case["relevant_chunks"]), 0))
+            outcomes[case["id"]] = RetrievalCaseResult(
                 query_id=case["id"],
-                retrieved_ids=tuple(next(key for key, value in chunk_ids.items() if value == item.source.chunk_id) for item in results),
+                retrieved_ids=retrieved_ids,
                 relevant_ids=frozenset(case["relevant_chunks"]),
                 latency_ms=elapsed_ms,
-            ))
-        metrics = {f"@{k}": retrieval_metrics(outcomes, k=k) for k in (1, 3, 5)}
+            )
+        answerable_outcomes = [
+            outcomes[case["id"]] for case in questions if case["answerable"]
+        ]
+        unanswerable_outcomes = [
+            outcomes[case["id"]] for case in questions if not case["answerable"]
+        ]
+        metrics = {
+            f"@{k}": retrieval_metrics(answerable_outcomes, k=k)
+            for k in (1, 3, 5)
+        }
         misses_at_1 = [
             {"query": item.query_id, "retrieved_first": item.retrieved_ids[0] if item.retrieved_ids else None}
-            for item in outcomes
+            for item in answerable_outcomes
             if not item.retrieved_ids or item.retrieved_ids[0] not in item.relevant_ids
         ]
-        print("RAG_EVALUATION_BASELINE=" + json.dumps({"metrics": metrics, "misses_at_1": misses_at_1}, sort_keys=True))
-        self.assertEqual(int(metrics["@5"]["query_count"]), len(QUESTIONS))
-        self.assertGreaterEqual(metrics["@5"]["retrieval_success_rate"], 0.8)
+        no_support_candidates = sum(bool(item.retrieved_ids) for item in unanswerable_outcomes)
+        print(
+            "RAG_EVALUATION_BASELINE="
+            + json.dumps(
+                {
+                    "dataset_size": len(questions),
+                    "answerable_count": len(answerable_outcomes),
+                    "unanswerable_count": len(unanswerable_outcomes),
+                    "unanswerable_queries_with_retrieval_candidates": no_support_candidates,
+                    "metrics_answerable_only": metrics,
+                    "misses_at_1": misses_at_1,
+                    "access_and_active_version_checks": "passed",
+                },
+                sort_keys=True,
+            )
+        )
+        self.assertEqual(int(metrics["@5"]["query_count"]), len(answerable_outcomes))
+        print("MEAN_CONTEXT_WORDS", {k: round(mean(v), 1) for k, v in context_words.items()})
+        if historical:
+            self.assertGreaterEqual(metrics["@5"]["retrieval_success_rate"], 0.8)
+        else:
+            for name, rows in variants.items():
+                positive = [row for row in rows if row.relevant_ids]
+                metric = retrieval_metrics(positive, k=5)
+                print(name, "recall/mrr", metric["recall_at_k"], metric["mrr_at_k"],
+                      "negative queries with candidates", sum(bool(row.retrieved_ids) for row in rows if not row.relevant_ids))
 

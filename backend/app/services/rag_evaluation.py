@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import re
+from math import ceil
 from statistics import fmean, median
 from typing import Sequence
 
@@ -44,7 +46,15 @@ def retrieval_metrics(cases: Sequence[RetrievalCaseResult], *, k: int) -> dict[s
         "retrieval_success_rate": fmean(successes),
         "mean_latency_ms": fmean(latencies),
         "median_latency_ms": median(latencies),
+        "p95_latency_ms": sorted(latencies)[ceil(0.95 * len(latencies)) - 1],
     }
+
+
+def unsupported_numbers(answer: str, cited_texts: Sequence[str]) -> set[str]:
+    """Offline review flag for literal numeric claims. Units and entailment require review."""
+    pattern = r"(?<!\w)\d+(?:[.,]\d+)*(?!\w)"
+    evidence_numbers = set(re.findall(pattern, " ".join(cited_texts)))
+    return set(re.findall(pattern, answer)) - evidence_numbers
 
 
 @dataclass(frozen=True)

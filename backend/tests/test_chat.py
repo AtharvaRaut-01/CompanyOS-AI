@@ -515,11 +515,103 @@ class ChatRouteTests(unittest.TestCase):
             self.assertEqual(session.scalar(select(func.count(Conversation.id))), 0)
             self.assertEqual(session.scalar(select(func.count(Message.id))), 0)
 
+    def test_labeled_answerability_challenge(self):
+        # Each row is one labeled claim. Include a valid citation with a false
+        # claim so the scorer distinguishes reference integrity from support.
+        passage = self.make_retrieval_result(text="The sensor return deadline is 14 May.")
+        self.persist_citation_source(passage)
+        source = str(passage.source.chunk_id)
+        cases = [
+            ("When is the sensor due?", True, "14 May", [source], True),
+            ("Which month?", True, "May", [source], True),
+            ("Who pays?", False, "The supplier", [], False),
+            ("How much is freight?", False, "47 credits", [source], False),
+            ("What is its weight?", False, "7 kg", [source, "unknown"], False),
+            ("What is the deadline?", True, "Insufficient evidence", [], False),
+        ]
+        from app.services.rag_evaluation import unsupported_numbers
+        flagged = 0
+        correct = tp = predicted = negatives = valid = supported = answered = 0
+        for query, answerable, answer, ids, supports in cases:
+            with patch.object(chat_route.document_retrieval_service, "retrieve", return_value=[passage]), patch.object(
+                chat_route, "generate_grounded_response", return_value=GroundedGeneration(answer, ids)
+            ):
+                response = self.post_chat("first", query, answer_mode="grounded")
+            self.assertEqual(response.status_code, 200)
+            body = response.json()
+            abstains = body["answer_mode"] == "insufficient_evidence"
+            correct += abstains != answerable
+            tp += abstains and not answerable
+            predicted += abstains
+            negatives += not answerable
+            if not abstains:
+                answered += 1
+                valid += [c["chunk_id"] for c in body["citations"]] == [source]
+                supported += supports
+                flagged += bool(unsupported_numbers(body["response"], [passage.text]))
+        print("Answerability challenge: correct,total,true_abstain,predicted_abstain,unanswerable,valid,supported,answered",
+              correct, len(cases), tp, predicted, negatives, valid, supported, answered)
+        print("Numeric review flags:", flagged)
+        self.assertEqual(valid, answered)
+        self.assertGreaterEqual(tp, 2)
+        self.assertGreaterEqual(correct, 4)
+        self.assertEqual(flagged, answered - supported)
+
     def test_empty_grounded_citation_ids_return_insufficient_evidence(self):
         self._assert_uncited_grounded_answer_is_rejected([])
 
     def test_fabricated_grounded_citation_ids_return_insufficient_evidence(self):
         self._assert_uncited_grounded_answer_is_rejected([str(uuid.uuid4())])
+
+    def test_model_cannot_cite_known_inaccessible_private_chunk(self):
+        private_result = self.make_retrieval_result(
+            text="PRIVATE fixture content must never be supplied to the model."
+        )
+        self.persist_citation_source(private_result, visibility="PRIVATE")
+        allowed_result = self.make_retrieval_result(text="Public company policy.")
+        generated_answer = "Answer based on an inaccessible private source."
+
+        with (
+            patch.object(
+                chat_route.document_retrieval_service,
+                "retrieve",
+                return_value=[allowed_result],
+            ),
+            patch.object(
+                chat_route,
+                "generate_grounded_response",
+                return_value=GroundedGeneration(
+                    answer=generated_answer,
+                    citation_ids=[str(private_result.source.chunk_id), str(allowed_result.source.chunk_id)],
+                ),
+            ) as grounded,
+            patch.object(chat_route, "generate_response") as general,
+        ):
+            response = self.post_chat(
+                "first",
+                "What does company policy say?",
+                answer_mode="grounded",
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["response"],
+            chat_route.INSUFFICIENT_EVIDENCE_RESPONSE,
+        )
+        self.assertEqual(response.json()["answer_mode"], "insufficient_evidence")
+        self.assertEqual(response.json()["citations"], [])
+        self.assertNotIn(generated_answer, response.text)
+        self.assertNotIn(str(private_result.source.chunk_id), response.text)
+        supplied_evidence = grounded.call_args.args[1]
+        self.assertEqual(
+            [item.source_id for item in supplied_evidence],
+            [str(allowed_result.source.chunk_id)],
+        )
+        self.assertNotIn(
+            "PRIVATE fixture content",
+            " ".join(item.text for item in supplied_evidence),
+        )
+        general.assert_not_called()
 
     def _assert_uncited_grounded_answer_is_rejected(self, citation_ids):
         result = self.make_retrieval_result()
@@ -582,7 +674,6 @@ class ChatRouteTests(unittest.TestCase):
                 return_value=GroundedGeneration(
                     answer="The policy says 20 days.",
                     citation_ids=[
-                        fabricated_id,
                         str(result.source.chunk_id),
                         str(result.source.chunk_id),
                     ],

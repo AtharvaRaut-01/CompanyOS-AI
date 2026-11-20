@@ -171,6 +171,7 @@ def run_worker_once(
         return False
 
     job_id, lease_token = claimed
+    started = time.perf_counter()
     logger.info("[INFO] Job claimed.")
     with factory() as session:
         job = session.get(IngestionJob, job_id)
@@ -331,7 +332,7 @@ def run_worker_once(
             stage="extraction",
         )
     except Exception:
-        logger.exception("Unexpected document ingestion failure; details withheld")
+        logger.error("Unexpected document ingestion failure; details withheld")
         _record_failure(
             factory,
             job_id,
@@ -342,6 +343,8 @@ def run_worker_once(
             retriable=True,
             stage=failure_stage,
         )
+    finally:
+        logger.info("ingestion_attempt job=%s elapsed_ms=%.1f", job_id, (time.perf_counter()-started)*1000)
     return True
 
 
@@ -354,7 +357,7 @@ def run_worker_forever() -> None:
         try:
             claimed = run_worker_once(settings=settings)
         except SQLAlchemyError:
-            logger.exception("Database operation failed in document ingestion worker")
+            logger.error("Database operation failed in document ingestion worker")
             claimed = False
         if not claimed:
             time.sleep(settings.DOCUMENT_WORKER_POLL_INTERVAL_SECONDS)
@@ -613,14 +616,17 @@ def _finalize_version(
                 retriable=True,
             )
 
-        document = session.get(Document, version.document_id)
+        document = session.scalar(select(Document).where(Document.id == version.document_id).with_for_update())
         if document is None or document.deleted_at is not None:
             return False
         version.embedding_status = "complete"
         session.flush([version])
         version.embedding_model = embedding_model
         version.embedding_dimensions = EMBEDDING_DIMENSIONS
-        document.active_version_id = version.id
+        current = session.get(DocumentVersion, document.active_version_id) if document.active_version_id else None
+        activate = current is None or version.version_number >= current.version_number
+        if activate:
+            document.active_version_id = version.id
         document.updated_at = datetime.now(UTC)
         job.status = "complete"
         job.error_code = None
@@ -629,7 +635,7 @@ def _finalize_version(
         record_admin_audit(
             session,
             actor_user_id=None,
-            action="document.version_activated",
+            action="document.version_activated" if activate else "document.version_completed",
             target_type="document",
             target_id=document.id,
             details={

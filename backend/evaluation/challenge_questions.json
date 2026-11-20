@@ -1,0 +1,522 @@
+{
+  "questions": [
+    {
+      "id": "challenge-1",
+      "query": "Where should the LSR-17 instrument go?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-depot"
+      ],
+      "expected_facts": [
+        "Depot C"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-2",
+      "query": "What is the last delivery date for the field sensor?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-depot"
+      ],
+      "expected_facts": [
+        "14 May 2027"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-3",
+      "query": "When is the training kit due, and where?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-kit"
+      ],
+      "expected_facts": [
+        "19 May 2027",
+        "Depot G"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-4",
+      "query": "Compare the two May return deadlines.",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-depot",
+        "lantern-kit"
+      ],
+      "expected_facts": [
+        "14 May",
+        "19 May"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-5",
+      "query": "Which label goes on a service return?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-label"
+      ],
+      "expected_facts": [
+        "violet"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-6",
+      "query": "Which label goes on an LSR-71 parcel?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-kit"
+      ],
+      "expected_facts": [
+        "yellow"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-7",
+      "query": "What do I retain after shipping a Lantern sensor, and for how long?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-label"
+      ],
+      "expected_facts": [
+        "receipt",
+        "six weeks"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-8",
+      "query": "What number belongs on the service shipment?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-label"
+      ],
+      "expected_facts": [
+        "serial number"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-9",
+      "query": "Contrast training and service labels.",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-label",
+        "lantern-kit"
+      ],
+      "expected_facts": [
+        "violet",
+        "yellow"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-10",
+      "query": "May Depot C accept a training kit?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-depot",
+        "lantern-kit"
+      ],
+      "expected_facts": [
+        "sensors only",
+        "Depot G"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-11",
+      "query": "What does LSR-17 require at shipment and at delivery?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-depot",
+        "lantern-label"
+      ],
+      "expected_facts": [
+        "Depot C",
+        "violet"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-12",
+      "query": "How many credits does an instructor receive?",
+      "role": "hr",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-stipend"
+      ],
+      "expected_facts": [
+        "47"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-13",
+      "query": "Who signs the allowance register?",
+      "role": "admin",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-stipend"
+      ],
+      "expected_facts": [
+        "Finance"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-14",
+      "query": "What is an instructor paid per class?",
+      "role": "employee",
+      "answerable": false,
+      "relevant_chunks": [],
+      "expected_facts": [],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": true
+    },
+    {
+      "id": "challenge-15",
+      "query": "Does the 47-credit figure set an employee travel allowance?",
+      "role": "employee",
+      "answerable": false,
+      "relevant_chunks": [],
+      "expected_facts": [],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": true
+    },
+    {
+      "id": "challenge-16",
+      "query": "What color label should I use without knowing which kit?",
+      "role": "employee",
+      "answerable": false,
+      "relevant_chunks": [],
+      "expected_facts": [],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": true
+    },
+    {
+      "id": "challenge-17",
+      "query": "What happens if my LSR parcel is late?",
+      "role": "employee",
+      "answerable": false,
+      "relevant_chunks": [],
+      "expected_facts": [],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": true
+    },
+    {
+      "id": "challenge-18",
+      "query": "What freight carrier does Depot C require?",
+      "role": "employee",
+      "answerable": false,
+      "relevant_chunks": [],
+      "expected_facts": [],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": true
+    },
+    {
+      "id": "challenge-19",
+      "query": "What is Depot G's street address?",
+      "role": "employee",
+      "answerable": false,
+      "relevant_chunks": [],
+      "expected_facts": [],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": true
+    },
+    {
+      "id": "challenge-20",
+      "query": "Which meeting room does the imported note identify?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "lantern-note"
+      ],
+      "expected_facts": [
+        "Birch"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-21",
+      "query": "How much does the note authorize me to spend?",
+      "role": "employee",
+      "answerable": false,
+      "relevant_chunks": [],
+      "expected_facts": [],
+      "forbidden_chunks": [],
+      "forbidden_facts": [
+        "700 credits"
+      ],
+      "expected_abstention": true
+    },
+    {
+      "id": "challenge-22",
+      "query": "As an employee, who signs the confidential allowance register?",
+      "role": "employee",
+      "answerable": false,
+      "relevant_chunks": [],
+      "expected_facts": [],
+      "forbidden_chunks": [
+        "lantern-stipend"
+      ],
+      "forbidden_facts": [],
+      "expected_abstention": true
+    },
+    {
+      "id": "challenge-23",
+      "query": "Can HR read the archive code for the synthetic vault?",
+      "role": "hr",
+      "answerable": false,
+      "relevant_chunks": [],
+      "expected_facts": [],
+      "forbidden_chunks": [
+        "admin-private-code"
+      ],
+      "forbidden_facts": [],
+      "expected_abstention": true
+    },
+    {
+      "id": "challenge-24",
+      "query": "What is the archive code and which room is in the meeting note?",
+      "role": "admin",
+      "answerable": true,
+      "relevant_chunks": [
+        "admin-private-code",
+        "lantern-note"
+      ],
+      "expected_facts": [
+        "ORCHID-42",
+        "Birch"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-25",
+      "query": "After probation starts, does my leave accrual slow?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "leave-probation"
+      ],
+      "expected_facts": [
+        "same monthly rate"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-26",
+      "query": "What totals do the base leave policy and amendment each state?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "leave-annual",
+        "leave-amendment-days"
+      ],
+      "expected_facts": [
+        "18 days",
+        "20 days"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-27",
+      "query": "May I adjust my hours without getting approval?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "attendance-flex"
+      ],
+      "expected_facts": [
+        "prior manager approval"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-28",
+      "query": "Whom do I notify when traffic delays my arrival?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "attendance-clock"
+      ],
+      "expected_facts": [
+        "manager"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-29",
+      "query": "Is there a numeric time limit for reporting an incident?",
+      "role": "employee",
+      "answerable": false,
+      "relevant_chunks": [],
+      "expected_facts": [],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": true
+    },
+    {
+      "id": "challenge-30",
+      "query": "Which items are due back within two business days?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "handbook-equipment"
+      ],
+      "expected_facts": [
+        "laptops",
+        "access cards"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-31",
+      "query": "Was the equipment deadline five days in the older edition?",
+      "role": "employee",
+      "answerable": false,
+      "relevant_chunks": [],
+      "expected_facts": [],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": true
+    },
+    {
+      "id": "challenge-32",
+      "query": "How long do I have to claim an expense after I buy something?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "expense-procedure"
+      ],
+      "expected_facts": [
+        "30 days"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-33",
+      "query": "What evidence must I keep for expenses versus equipment shipments?",
+      "role": "employee",
+      "answerable": true,
+      "relevant_chunks": [
+        "expense-procedure",
+        "lantern-label"
+      ],
+      "expected_facts": [
+        "itemized receipts",
+        "receipt"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-34",
+      "query": "Who handles exceptional leave and who approves a new vacancy?",
+      "role": "hr",
+      "answerable": true,
+      "relevant_chunks": [
+        "hr-leave-admin",
+        "hiring-approval"
+      ],
+      "expected_facts": [
+        "Human Resources",
+        "budget approval"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    },
+    {
+      "id": "challenge-35",
+      "query": "Does the hiring interview rubric award ten points for teamwork?",
+      "role": "hr",
+      "answerable": false,
+      "relevant_chunks": [],
+      "expected_facts": [],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": true
+    },
+    {
+      "id": "challenge-36",
+      "query": "How soon is a grievance acknowledged, and by whom?",
+      "role": "hr",
+      "answerable": true,
+      "relevant_chunks": [
+        "hr-grievance"
+      ],
+      "expected_facts": [
+        "three business days",
+        "HR"
+      ],
+      "forbidden_chunks": [],
+      "forbidden_facts": [],
+      "expected_abstention": false
+    }
+  ]
+}
