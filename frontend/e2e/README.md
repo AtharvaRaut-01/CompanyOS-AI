@@ -1,10 +1,25 @@
 # CompanyOS browser tests
 
-Run the browser suite with:
+Run the browser suite against a dedicated local PostgreSQL cluster, separate
+from the development cluster. The local E2E cluster uses `127.0.0.1:5433` and
+has only the `postgres` and `companyos_test` databases before a run. Store the
+two URLs in an ignored `backend/.env.e2e` file:
+
+```dotenv
+DOCUMENT_RETRIEVAL_TEST_DATABASE_URL=postgresql+psycopg://<test-role>:<password>@127.0.0.1:5433/companyos_test
+COMPANYOS_E2E_ADMIN_DATABASE_URL=postgresql+psycopg://<test-role>:<password>@127.0.0.1:5433/postgres
+```
+
+From `frontend/`, load that local file into the current PowerShell process and
+run the suite:
 
 ```powershell
-$env:DOCUMENT_RETRIEVAL_TEST_DATABASE_URL = "postgresql+psycopg://<local-role>:<password>@127.0.0.1:55432/companyos_test"
-$env:COMPANYOS_E2E_ADMIN_DATABASE_URL = "postgresql+psycopg://<local-role>:<password>@127.0.0.1:55432/postgres"
+Get-Content ..\backend\.env.e2e | ForEach-Object {
+  $separator = $_.IndexOf('=')
+  if ($separator -gt 0) {
+    [Environment]::SetEnvironmentVariable($_.Substring(0, $separator), $_.Substring($separator + 1), 'Process')
+  }
+}
 npm run test:e2e
 ```
 
