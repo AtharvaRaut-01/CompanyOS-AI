@@ -28,7 +28,7 @@ Added an E2E scenario for model abstention and provider quota exhaustion. Next r
 
 Full regression passed with 186 backend tests, 69 subtests, 7 Chrome journeys, lint and TypeScript/Vite build. See COMPANYOS_PHASE2_REPORT.md for fixed-corpus before/after measurements, challenge variants and query plans. The test cluster has only its two original databases. No migration was necessary. Changed paths are listed below.
 
-- Evaluation: backend/evaluation/{challenge_corpus.json,challenge_questions.json,benchmark.py,live_smoke.py,README.md}, backend/app/services/rag_evaluation.py and backend/tests/{test_rag_evaluation.py,test_document_retrieval_postgres.py,test_smoke_protocol.py}.
+- Evaluation: backend/evaluation/{challenge_corpus.json,challenge_questions.json,live_smoke.py,README.md}, backend/app/services/rag_evaluation.py and backend/tests/{test_rag_evaluation.py,test_document_retrieval_postgres.py,test_smoke_protocol.py}.
 - Backend: backend/app/routes/{chat.py,documents.py}, services/{embedding_service.py,llm_service.py,document_service.py} under backend/app, and backend/app/workers/ingest_documents.py. Regressions in backend/tests/{test_chat.py,test_documents.py,test_embedding_service.py,test_llm_service.py}.
 - Browser: backend/e2e/run_e2e.py, frontend/e2e/companyos.spec.ts. Reports at repository root.
 

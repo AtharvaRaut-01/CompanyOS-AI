@@ -307,7 +307,7 @@ to be running.
 Run backend checks from `backend` with its virtual environment activated:
 
 ```powershell
-python -m unittest discover -s tests -v
+python -m pytest -q -rs
 python -m compileall -q app tests
 python -m pip check
 ```
@@ -320,7 +320,7 @@ against a dedicated test database with pgvector installed:
 
 ```powershell
 $env:DOCUMENT_RETRIEVAL_TEST_DATABASE_URL = 'postgresql+psycopg://user:password@localhost/companyos_test'
-python -m unittest tests.test_document_retrieval_postgres -v
+python -m pytest -q tests/test_document_retrieval_postgres.py tests/test_document_ingestion_postgres.py tests/test_rag_evaluation.py tests/test_smoke_protocol.py
 ```
 
 Run frontend checks from `frontend`:

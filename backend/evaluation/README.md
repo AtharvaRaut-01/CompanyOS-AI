@@ -26,14 +26,13 @@ Reference run (isolated local PostgreSQL/pgvector, deterministic feature hashing
 
 All 6 no-support/inaccessible cases returned one or more candidates. This fixture demonstrates that vector retrieval is not itself an abstention mechanism. Latencies are local synthetic benchmark timings, not production or Gemini latency.
 
-## Phase 2 reproduction
+## Integration test setup
 
-Run from backend with the repository venv active. Set DOCUMENT_RETRIEVAL_TEST_DATABASE_URL to the Step 3 loopback companyos_test URL. Supply blank application DATABASE_URL and GEMINI_API_KEY for offline runs. The benchmark uses one transaction with a generated schema and rolls it back. The retrieval tests create and clean up their own qualified schemas.
+Run from backend with the repository venv active. Set DOCUMENT_RETRIEVAL_TEST_DATABASE_URL to the isolated loopback `companyos_test` URL. Supply blank application DATABASE_URL and GEMINI_API_KEY for offline runs. PostgreSQL retrieval and ingestion tests create and clean up isolated schemas.
 
 ```powershell
 python -m pytest -qs tests/test_rag_evaluation.py
 python -m pytest -qs tests/test_chat.py -k labeled_answerability
-python -m evaluation.benchmark
 python -m pytest -q tests/test_smoke_protocol.py
 ```
 
@@ -43,8 +42,6 @@ For each answerable query, recall is distinct relevant hits divided by eligible 
 
 The API challenge uses independently specified answerability and support labels. Abstention precision divides correct abstentions by all abstentions. Recall divides by all unanswerable cases. Support and unsupported-claim rates use returned claims as denominator. Literal-number mismatches flag passages for human review. See the Phase 2 report for results.
 
-### Approved live smoke
-
-Run only with an explicitly designated test key in the process environment and the isolated PostgreSQL URL. From backend run `python -m evaluation.live_smoke --approved-four-calls`. The smoke uses a fresh transactional schema, restricts HTTP requests to Google's Gemini endpoint and shares one capped client across adapters. It embeds one fictional document and one query, reuses the document vector for a private distractor, tests employee retrieval and submits two questions with the authorized evidence. Check both printed synthetic answers, the cited fact and abstention. On provider failure stop and check attempts before any rerun. The approved budget applies cumulatively. An offline protocol test covers the same SDK code using local mock responses.
+The mocked SDK protocol test exercises the retrieval permission boundary, citation handling, and abstention without contacting Gemini. Live-provider validation is outside this repository test workflow.
 
 Configured client is google-genai 2.34.0. Standard paid prices listed by Google are $0.10 per million embedding input tokens and $0.30/$2.50 per million generation input/output tokens. Account-specific charges and quota can differ. See [Google pricing](https://ai.google.dev/gemini-api/docs/pricing) and [embedding documentation](https://ai.google.dev/gemini-api/docs/embeddings).
