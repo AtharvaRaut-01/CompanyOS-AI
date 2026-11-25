@@ -200,9 +200,94 @@ class ChatRouteTests(unittest.TestCase):
         with patch.object(chat_route, "generate_response") as generate_response:
             response = self.post_chat("first", "  ")
 
-        self.assertEqual(response.status_code, 400)
-        self.assertEqual(response.json()["detail"], "Message cannot be empty.")
+        self.assertEqual(response.status_code, 422)
+        self.assertIn("Message cannot be empty", response.json()["detail"][0]["msg"])
         generate_response.assert_not_called()
+
+    def assert_invalid_chat_has_no_side_effects(self, message, *, answer_mode="general"):
+        conversation_count_before = self.client.get(
+            "/api/chat/conversations",
+            headers={"Authorization": f"Bearer {self.tokens['first']}"},
+        ).json()
+        with (
+            patch.object(chat_route, "generate_response") as generate_response,
+            patch.object(chat_route, "generate_grounded_response") as generate_grounded,
+            patch.object(chat_route.document_retrieval_service, "retrieve") as retrieve,
+            patch.object(chat_route.history_token_counter, "count_tokens") as count_tokens,
+        ):
+            response = self.post_chat("first", message, answer_mode=answer_mode)
+
+        self.assertEqual(response.status_code, 422)
+        generate_response.assert_not_called()
+        generate_grounded.assert_not_called()
+        retrieve.assert_not_called()
+        count_tokens.assert_not_called()
+        self.assertEqual(
+            self.client.get(
+                "/api/chat/conversations",
+                headers={"Authorization": f"Bearer {self.tokens['first']}"},
+            ).json(),
+            conversation_count_before,
+        )
+        with Session(self.engine) as session:
+            self.assertEqual(session.scalar(select(func.count()).select_from(Conversation)), 0)
+            self.assertEqual(session.scalar(select(func.count()).select_from(Message)), 0)
+
+    def test_rejects_empty_message_with_standard_validation_response(self):
+        self.assert_invalid_chat_has_no_side_effects("")
+
+    def test_rejects_whitespace_only_messages_in_both_modes(self):
+        for answer_mode in ("general", "grounded"):
+            with self.subTest(answer_mode=answer_mode):
+                self.assert_invalid_chat_has_no_side_effects(
+                    " \t\n", answer_mode=answer_mode
+                )
+
+    def test_accepts_message_at_8000_character_limit_in_general_mode(self):
+        message = "x" * 8_000
+        with patch.object(chat_route, "generate_response", return_value="Accepted") as generate:
+            response = self.post_chat("first", message)
+
+        self.assertEqual(response.status_code, 200)
+        generate.assert_called_once_with(message)
+
+    def test_rejects_message_over_8000_characters_in_both_modes(self):
+        message = "x" * 8_001
+        for answer_mode in ("general", "grounded"):
+            with self.subTest(answer_mode=answer_mode):
+                self.assert_invalid_chat_has_no_side_effects(
+                    message, answer_mode=answer_mode
+                )
+
+    def test_accepts_unicode_and_preserves_intentional_whitespace(self):
+        message = "  नमस्ते 😀  "
+        with patch.object(chat_route, "generate_response", return_value="Accepted") as generate:
+            response = self.post_chat("first", message)
+
+        self.assertEqual(response.status_code, 200)
+        generate.assert_called_once_with(message)
+        with Session(self.engine) as session:
+            stored = session.scalar(select(Message).where(Message.role == "user"))
+            self.assertEqual(stored.content, message)
+
+    def test_accepts_8000_multibyte_unicode_characters_in_grounded_mode(self):
+        message = "界" * 8_000
+        with (
+            patch.object(
+                chat_route.document_retrieval_service,
+                "retrieve",
+                return_value=[],
+            ) as retrieve,
+        ):
+            response = self.post_chat("first", message, answer_mode="grounded")
+
+        self.assertEqual(response.status_code, 200)
+        retrieve.assert_called_once()
+
+    def test_validation_runs_after_authentication_is_still_required(self):
+        response = self.client.post("/api/chat", json={"message": " "})
+
+        self.assertEqual(response.status_code, 401)
 
     def test_authenticated_chat_persists_messages_for_current_user(self):
         with patch.object(

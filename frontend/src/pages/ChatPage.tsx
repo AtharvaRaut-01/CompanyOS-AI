@@ -292,8 +292,25 @@ export default function ChatPage() {
       )
     } catch (requestError) {
       if (requestError instanceof ApiError && requestError.status === 401) return
+      if (requestError instanceof ApiError && requestError.status === 422) {
+        setConversations((current) =>
+          current.map((conversation) =>
+            conversation.id === requestConversationId
+              ? {
+                  ...conversation,
+                  messages: conversation.messages.filter(
+                    (item) => item.id !== userMessage.id,
+                  ),
+                }
+              : conversation,
+          ),
+        )
+        setDraft(message)
+      }
       setError(
-        requestError instanceof TypeError
+        requestError instanceof ApiError && requestError.status === 422
+          ? 'Enter a message containing text and no more than 8,000 characters.'
+          : requestError instanceof TypeError
           ? 'Could not reach the backend. Make sure the API server is running.'
           : requestError instanceof Error
             ? requestError.message

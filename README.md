@@ -173,6 +173,17 @@ the `conversation_id` returned by its previous response to continue that
 conversation; when omitted, a new conversation is created. The authenticated
 user is taken from the JWT, never from a request-body user ID.
 
+Chat messages may contain up to 8,000 Unicode characters (counted as Unicode
+code points). Empty and whitespace-only messages, and longer messages, receive
+FastAPI's standard `422 Unprocessable Entity` validation response before chat
+history, retrieval, model generation, or persistence is reached. Valid input is
+stored and sent without trimming or truncation, including intentional leading
+and trailing whitespace. This limit applies to both General and Company
+Documents mode. The JSON payload for an 8,000-character message is at most
+about 32 KiB of UTF-8 text plus JSON framing; deployments should retain their
+normal gateway request-body limits, and the application does not add a separate
+chat-specific byte limit.
+
 Conversation lists and histories are scoped to their owner. Accessing a
 conversation that belongs to another user returns `404`, the same response
 used for a conversation that does not exist. Missing, invalid, or expired
