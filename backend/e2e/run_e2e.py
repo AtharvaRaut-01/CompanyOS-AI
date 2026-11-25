@@ -312,6 +312,7 @@ def _start_mocked_api(database_url: str, api_port: int):
         port=api_port,
         log_level="warning",
         access_log=False,
+        proxy_headers=False,
     )
     server = uvicorn.Server(config)
     thread = threading.Thread(target=server.run, name="companyos-e2e-api", daemon=True)

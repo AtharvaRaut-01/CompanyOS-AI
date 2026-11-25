@@ -36,13 +36,14 @@ services:
   backend:
     build:
       context: ./backend
-    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers"]
     env_file:
       - path: .env.docker
         required: false
     environment:
       DATABASE_URL: postgresql+psycopg://companyos_app:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.docker}@db:5432/companyos_docker
       DOCUMENT_STORAGE_DIR: /var/lib/companyos/documents
+      TRUSTED_PROXY_IPS: '["172.30.42.2"]'
       CORS_ALLOWED_ORIGINS: '["http://localhost:8080"]'
     volumes:
       - companyos_documents:/var/lib/companyos/documents
@@ -57,7 +58,10 @@ services:
       timeout: 5s
       retries: 5
       start_period: 15s
-    networks: [app]
+    networks:
+      app:
+      proxy:
+        ipv4_address: 172.30.42.3
     restart: unless-stopped
 
   worker:
@@ -88,10 +92,16 @@ services:
     depends_on:
       backend:
         condition: service_healthy
-    networks: [app]
+    networks:
+      proxy:
+        ipv4_address: 172.30.42.2
     restart: unless-stopped
 
 networks:
+  proxy:
+    ipam:
+      config:
+        - subnet: 172.30.42.0/29
   app:
     name: companyos-ai-internal
 

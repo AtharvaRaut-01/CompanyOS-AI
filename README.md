@@ -122,7 +122,7 @@ before use.
 Start the API from the `backend` directory:
 
 ```powershell
-uvicorn app.main:app --reload
+uvicorn app.main:app --reload --no-proxy-headers
 ```
 
 The API and interactive docs are available at `http://127.0.0.1:8000` and
@@ -348,9 +348,36 @@ npm run lint
   your local `backend/.env`.
 - The API includes configurable process-local fixed-window limits for login,
   password changes, chat, admin provisioning, and document upload. They are
-  keyed by the ASGI peer IP; `X-Forwarded-For` is intentionally ignored. If
-  deployed behind a proxy, configure a trusted proxy layer or add validated
-  proxy-header support before relying on client IP limits. Counters are not
+  keyed by the resolved ASGI client IP (see trusted proxy identity below).
+  Counters are not
   shared across workers or instances and reset on restart, so use a shared
   limiter or gateway for multi-instance production. Configure
   `CORS_ALLOWED_ORIGINS` for only the deployed frontend origin.
+
+## Trusted proxy identity
+
+Run Uvicorn with `--no-proxy-headers` so application middleware resolves client
+identity exactly once. `TRUSTED_PROXY_IPS` is a JSON list of exact IP literals;
+it defaults to an empty list (trust nobody). Invalid addresses, names, wildcards
+and network ranges fail configuration validation.
+
+Compose supports one Nginx hop: Nginx uses 172.30.42.2 on the dedicated
+172.30.42.0/29 proxy network, and the backend trusts only that address.
+Reserve this subnet without overlap with host/VPN networks. Only frontend and
+backend join this network; do not attach untrusted containers or publish backend
+port 8000. Docker host administrators remain trusted. The backend also retains
+its application network for database access; peers there are untrusted proxies.
+
+Nginx overwrites X-Forwarded-For with its socket peer and clears X-Real-IP and
+Forwarded. The ASGI resolver accepts exactly one bare IPv4/IPv6 address from an
+explicit trusted peer. Missing, duplicate, malformed or multiple-hop headers
+fall back to the socket peer. All forwarding headers from other peers are
+ignored. Direct backend requests use their network address. Additional load
+balancers/CDNs are unsupported until their trust chain is designed explicitly.
+Docker Desktop/NAT may hide distinct external addresses; quotas then reflect
+the address Nginx actually sees. Client identity does not establish authentication.
+
+For rollback, clear TRUSTED_PROXY_IPS and restart the backend, retaining
+--no-proxy-headers. Proxied clients then share the proxy quota. Rate limiting
+remains process-local: multiple workers/instances have separate counters,
+restarts reset counters, and clients sharing a NAT address share a quota.

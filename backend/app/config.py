@@ -1,4 +1,5 @@
 from functools import lru_cache
+from ipaddress import ip_address
 
 from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -9,6 +10,15 @@ DEFAULT_DOCUMENT_MAX_UPLOAD_SIZE_BYTES = 10 * 1024 * 1024
 
 
 class Settings(BaseSettings):
+    TRUSTED_PROXY_IPS: list[str] = Field(default_factory=list)
+
+    @field_validator("TRUSTED_PROXY_IPS")
+    @classmethod
+    def validate_proxy_ips(cls, values: list[str]) -> list[str]:
+        if any("%" in value for value in values):
+            raise ValueError("Proxy addresses must be unscoped IP literals.")
+        return [str(ip_address(value)) for value in values]
+
     GEMINI_API_KEY: SecretStr | None = None
     GEMINI_MODEL: str = DEFAULT_GEMINI_MODEL
     GEMINI_EMBEDDING_MODEL: str = "gemini-embedding-2"

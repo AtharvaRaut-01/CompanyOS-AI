@@ -16,6 +16,7 @@ from app.routes.rbac import router as rbac_router
 from app.middleware.request_size_limit import DocumentRequestSizeLimitMiddleware
 from app.middleware.rate_limit import ProcessLocalRateLimitMiddleware
 from app.config import get_settings
+from app.middleware.trusted_proxy import TrustedProxyMiddleware
 
 
 # Create the main FastAPI application instance.
@@ -55,6 +56,7 @@ app.add_middleware(
 )
 
 app.add_middleware(DocumentRequestSizeLimitMiddleware)
+app.add_middleware(TrustedProxyMiddleware, trusted_ips=settings.TRUSTED_PROXY_IPS)
 
 
 # Define a GET endpoint at /health.
