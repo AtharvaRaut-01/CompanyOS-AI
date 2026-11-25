@@ -179,10 +179,13 @@ FastAPI's standard `422 Unprocessable Entity` validation response before chat
 history, retrieval, model generation, or persistence is reached. Valid input is
 stored and sent without trimming or truncation, including intentional leading
 and trailing whitespace. This limit applies to both General and Company
-Documents mode. The JSON payload for an 8,000-character message is at most
-about 32 KiB of UTF-8 text plus JSON framing; deployments should retain their
-normal gateway request-body limits, and the application does not add a separate
-chat-specific byte limit.
+Documents mode.
+
+Chat messages are limited to 8,000 Unicode code points after JSON decoding.
+This is a character-count limit, not a strict HTTP request-body byte limit.
+JSON escaping, whitespace, and other request fields may increase the encoded
+payload size. Production deployments should enforce an independently configured
+request-body size limit at the reverse proxy.
 
 Conversation lists and histories are scoped to their owner. Accessing a
 conversation that belongs to another user returns `404`, the same response
