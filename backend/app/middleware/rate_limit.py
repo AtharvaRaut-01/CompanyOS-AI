@@ -51,7 +51,7 @@ def _policy(scope: Scope) -> tuple[str, int, int] | None:
 
 
 class ProcessLocalRateLimitMiddleware:
-    """Fixed-window, per-process limits using the resolved ASGI client identity."""
+    """Sliding-window, per-process limits using the resolved ASGI client identity."""
 
     def __init__(
         self,

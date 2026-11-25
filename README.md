@@ -122,7 +122,7 @@ before use.
 Start the API from the `backend` directory:
 
 ```powershell
-uvicorn app.main:app --reload --no-proxy-headers
+uvicorn app.main:app --reload --no-proxy-headers --workers 1
 ```
 
 The API and interactive docs are available at `http://127.0.0.1:8000` and
@@ -346,7 +346,7 @@ npm run lint
 - Never put an API key in frontend code or commit a real `.env` file.
 - If an API key is exposed, revoke it in Google AI Studio and replace it in
   your local `backend/.env`.
-- The API includes configurable process-local fixed-window limits for login,
+- The API includes configurable process-local sliding-window limits for login,
   password changes, chat, admin provisioning, and document upload. They are
   keyed by the resolved ASGI client IP (see trusted proxy identity below).
   Counters are not
@@ -381,3 +381,46 @@ For rollback, clear TRUSTED_PROXY_IPS and restart the backend, retaining
 --no-proxy-headers. Proxied clients then share the proxy quota. Rate limiting
 remains process-local: multiple workers/instances have separate counters,
 restarts reset counters, and clients sharing a NAT address share a quota.
+
+## Rate limiting deployment decision (Sprint 4.3)
+
+The supported deployment has exactly one API process in one API container.
+Compose passes `--workers 1` explicitly, overriding `WEB_CONCURRENCY`, and
+sets `container_name: companyos-ai-api`; Compose refuses to scale services with
+an explicit container name. The fixed backend proxy address also prevents
+replicas on that network. The ingestion worker is a separate service, not an
+API worker. Do not bypass these constraints with custom launchers, Compose
+overrides, or additional Compose projects pointing at the same application.
+The deployment regression tests detect changes to these invariants.
+
+| Option | Correctness and security | Availability / operations | Latency / tests / scaling |
+| --- | --- | --- | --- |
+| A: one API process (selected) | Existing per-IP quotas work within one process | No new dependency; API restart resets counters; no API redundancy | In-memory checks; concurrency and deployment tests; cannot scale API replicas |
+| B: trusted gateway limits | Can cover multiple API workers if every relevant request crosses one enforcing gateway | Gateway becomes quota authority; reload/state behavior needs verification; direct backend paths need controls | No backend store call; must reproduce endpoint windows, JSON 429 and Retry-After; multiple gateways need shared state |
+| C: shared store | Atomic counters can enforce quotas across workers | Adds store provisioning, credentials, bounded timeouts, recovery and explicit failure policy | Network round trip; race/failure tests required; supports API scaling |
+
+No repository deployment requirement calls for multiple API instances today.
+Option A retains the existing implementation and avoids changing quota semantics.
+Before adding API workers, replicas, high availability or rolling deployments
+with overlapping instances, reconsider B or C and validate global quotas first.
+
+Limits apply to POST requests, keyed by endpoint policy and resolved client IP:
+login 10/60s, password change 5/300s, chat 20/60s, user provisioning 10/60s,
+and document upload 10/60s. Existing RATE_LIMIT_* settings remain configurable.
+The algorithm is a sliding timestamp window, not an aligned fixed window.
+Attempts consume quota before route authentication/validation, including failed
+requests. Denied attempts return the existing JSON HTTP 429 and rounded-up
+Retry-After seconds without adding a timestamp. Other routes retain their
+existing authentication and authorization, but do not acquire new quotas.
+
+Counters expire by elapsed time and reset on process restart. There is no
+external limiter store or store-failure mode. API failure makes the API
+unavailable; restart restores service with empty quotas. High-cardinality bucket
+eviction can discard active history, and NAT users share an IP quota. These
+limits are a bounded-memory abuse control, not durable account lockouts.
+
+Deploy with the documented Compose command after stopping the old API container
+during a maintenance window; its explicit name changes in this sprint. Preserve
+all database/document volumes. Verify one API container and one Uvicorn worker.
+For rollback, restore the previous configuration while retaining `--workers 1`
+and `--no-proxy-headers`; do not scale replicas. Rollback/restart resets quotas.

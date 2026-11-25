@@ -34,9 +34,10 @@ services:
     restart: "no"
 
   backend:
+    container_name: companyos-ai-api
     build:
       context: ./backend
-    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers"]
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-proxy-headers", "--workers", "1"]
     env_file:
       - path: .env.docker
         required: false
