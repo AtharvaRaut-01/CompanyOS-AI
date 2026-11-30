@@ -71,8 +71,8 @@ class SourcePassage:
     def __post_init__(self) -> None:
         if not isinstance(self.source, RetrievalSource):
             raise ValueError("source must identify an original document passage")
-        if not self.text.strip():
-            raise ValueError("source passage text must not be empty")
+        if not isinstance(self.text, str):
+            raise ValueError("source passage text must be a string")
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -92,8 +92,8 @@ class RetrievedEvidence:
     score: RetrievalScore | None = None
 
     def __post_init__(self) -> None:
-        if not self.evidence_id.strip() or not self.text.strip():
-            raise ValueError("evidence must have an ID and text")
+        if not self.evidence_id.strip() or not isinstance(self.text, str):
+            raise ValueError("evidence must have an ID and text string")
         if type(self.rank) is not int or self.rank < 1:
             raise ValueError("rank must be a positive one-based integer")
         if not isinstance(self.passages, tuple) or not self.passages or not all(isinstance(p, SourcePassage) for p in self.passages):

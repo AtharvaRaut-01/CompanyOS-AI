@@ -98,8 +98,7 @@ def test_evidence_cannot_omit_or_duplicate_provenance(passage):
         replace(item, passages=())
     with pytest.raises(ValueError):
         replace(item, passages=(passage, passage))
-    with pytest.raises(ValueError):
-        replace(passage, text=" ")
+    assert replace(passage, text=" ").text == " "  # Retrieved but not supplied by chat.
     with pytest.raises(ValueError):
         replace(item, rank=0)
 

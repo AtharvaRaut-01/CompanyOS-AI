@@ -1,9 +1,10 @@
-# Retrieval contract (Phase 1.1)
+# Retrieval contract (Phases 1.1–1.3)
 
 The internal definitions live in `backend/app/services/retrieval_contracts.py`.
 Phase 1.2 adds `VectorRetrievalStrategy` in
-`backend/app/services/vector_retrieval_strategy.py`. The existing chat route and
-`DocumentRetrievalService` remain unchanged; the adapter is not wired to chat.
+`backend/app/services/vector_retrieval_strategy.py`. Phase 1.3 wires that
+strategy into grounded chat. `DocumentRetrievalService` still performs the same
+embedding and authorized exact-cosine SQL query.
 
 ## Contract
 
@@ -37,8 +38,9 @@ def retrieve_candidates(session, authenticated_user, query, strategy: RetrievalS
 ```
 
 The concrete vector adapter uses `exact_pgvector_cosine` as its stable strategy ID.
-It creates the existing `DocumentRetrievalService` for each request with the
-requested Top-K and an optional injected embedding provider/model. It forwards
+It uses an injected `DocumentRetrievalService` when its Top-K matches the request;
+otherwise it creates one with the requested Top-K and the same provider/model.
+Without an injected service, it creates one per request. It forwards
 the query and authenticated User unchanged. This preserves the existing service's
 embedding, SQL filters, exact cosine order, UUID tie break, and error behavior.
 
@@ -56,8 +58,20 @@ candidates = strategy.retrieve(session, request=request)
 
 `provider` may be a deterministic embedding provider in tests; omitting it uses
 the existing Gemini embedding service when retrieval is explicitly invoked.
-The adapter is not used by the chat route yet. Its returned evidence remains a
-retrieval candidate, not `GroundedEvidence` supplied to generation.
+The chat route installs one `VectorRetrievalStrategy`, injecting its existing
+`DocumentRetrievalService`. Grounded requests create a `RetrievalRequest` with
+the contextualized query, server-authenticated `User`, and service Top-K. One
+strategy call delegates to one service call. General chat never calls retrieval.
+
+The route treats `StrategyRetrievalResult.evidence` as retrieved candidates.
+Only candidates with nonblank text become `GroundedEvidence` supplied to
+generation. Thus a blank source passage may be a valid retrieved candidate,
+but cannot enter the prompt. Each current vector candidate must contain exactly
+one original passage with `evidence_id == str(source.chunk_id)`. The route uses
+that original chunk UUID for the model citation ID, API citation, and persisted
+retrieved/supplied/cited flags. It preserves source location and document/version
+IDs. The existing context budget and evidence selection run in the generation
+service as before; the strategy does not rerank, trim, or normalize scores.
 
 ## Security and generation boundaries
 
@@ -69,11 +83,14 @@ Unknown roles must fail closed. A Protocol cannot verify SQL policy enforcement;
 each implementation needs PostgreSQL role/lifecycle integration coverage.
 
 Returned candidates are not automatically supplied to the model. The existing
-`GroundedEvidence` remains the generation input. A future adapter must explicitly
-select supplied passages, retain dependency IDs and validate citations against
-the supplied set. Derived evidence IDs alone must never become authorized chunk
-citations. All original supporting passages must participate in post-generation
-authorization/version revalidation and access-sensitive history redaction.
+`GroundedEvidence` remains the generation input. Citation IDs are checked against
+the supplied original chunks. Supplied document/version pairs participate in
+post-generation authorization revalidation, and persisted dependencies drive
+access-sensitive history redaction. The current chat mapping intentionally
+rejects multi-passage derived evidence. A later strategy integration must define
+how each original supporting passage is supplied, cited, revalidated, and
+persisted before it can enter the chat route. Derived evidence IDs alone must
+never become authorized chunk citations.
 
 Current citation validation, revalidation before commit, and history redaction
 remain in `backend/app/routes/chat.py`. No bypass or new retrieval query is added.

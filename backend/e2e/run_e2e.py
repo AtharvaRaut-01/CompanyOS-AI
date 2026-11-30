@@ -231,7 +231,7 @@ def _seed_database(database_url: str) -> dict[str, str]:
                         paragraph_number=1,
                         heading=title,
                         token_count=len(excerpt.split()),
-                        embedding=[0.0] * EMBEDDING_DIMENSIONS,
+                        embedding=[1.0] + [0.0] * (EMBEDDING_DIMENSIONS - 1),
                     )
                 )
                 document_metadata[visibility] = ":".join(
@@ -296,7 +296,7 @@ def _start_mocked_api(database_url: str, api_port: int):
 
     def fake_embeddings(texts, *, document_title=""):
         del document_title
-        return [[0.0] * EMBEDDING_DIMENSIONS for _ in texts]
+        return [[1.0] + [0.0] * (EMBEDDING_DIMENSIONS - 1) for _ in texts]
 
     chat_route.generate_response = fake_general_response
     chat_route.generate_grounded_response = fake_grounded_response

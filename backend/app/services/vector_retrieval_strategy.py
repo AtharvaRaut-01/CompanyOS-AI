@@ -28,20 +28,24 @@ class VectorRetrievalStrategy:
         embedding_service: GeminiEmbeddingService | None = None,
         *,
         embedding_model: str | None = None,
+        retrieval_service: DocumentRetrievalService | None = None,
     ) -> None:
         self.embedding_service = embedding_service
         self.embedding_model = embedding_model
+        self.retrieval_service = retrieval_service
 
     def retrieve(
         self, session: Session, *, request: RetrievalRequest
     ) -> StrategyRetrievalResult:
         # The existing service owns query embedding, authorization SQL, lifecycle
         # predicates, exact cosine ordering, UUID tie breaking, and error behavior.
-        service = DocumentRetrievalService(
-            self.embedding_service,
-            top_k=request.top_k,
-            embedding_model=self.embedding_model,
-        )
+        service = self.retrieval_service
+        if service is None or service.top_k != request.top_k:
+            service = DocumentRetrievalService(
+                self.embedding_service if service is None else service.embedding_service,
+                top_k=request.top_k,
+                embedding_model=self.embedding_model if service is None else service.embedding_model,
+            )
         results = service.retrieve(session, query=request.query, user=request.user)
         return StrategyRetrievalResult(
             strategy_id=self.strategy_id,

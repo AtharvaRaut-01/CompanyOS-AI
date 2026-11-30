@@ -15,10 +15,12 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.config import get_settings
 from app.database import Base, get_db
 from app.main import app
-from app.models import Document, DocumentChunk, IngestionJob, Role, User
+from app.models import Document, DocumentChunk, DocumentVersion, IngestionJob, Role, User
+from app.routes import chat as chat_route
 from app.services.auth import create_access_token
 from app.services.document_retrieval import DocumentRetrievalService
 from app.services.embedding_service import EMBEDDING_DIMENSIONS
+from app.services.llm_service import GroundedGeneration
 from app.workers.ingest_documents import run_worker_once
 from postgres_test_config import create_postgres_test_schema, validate_postgres_test_url
 from support import isolated_test_client
@@ -80,9 +82,9 @@ class PostgreSQLDocumentIngestionTests(unittest.TestCase):
             admin = User(name="Synthetic Admin", email=f"{uuid.uuid4().hex}@test.invalid", password_hash="unused", role=admin_role, is_verified=True)
             session.add_all([self.employee, admin])
             session.commit()
-            self.employee_id, admin_id = self.employee.id, admin.id
+            self.employee_id, self.admin_id = self.employee.id, admin.id
         self.token = create_access_token(self.employee_id)
-        self.admin_token = create_access_token(admin_id)
+        self.admin_token = create_access_token(self.admin_id)
 
         def override_get_db():
             with self.sessions() as session:
@@ -136,4 +138,69 @@ class PostgreSQLDocumentIngestionTests(unittest.TestCase):
             employee = session.get(User, self.employee_id)
             results = DocumentRetrievalService(_SyntheticEmbeddings(), embedding_model=settings.GEMINI_EMBEDDING_MODEL).retrieve(session, query="What is the blue comet archive code ORBIT-731?", user=employee)
             self.assertTrue(any("ORBIT-731" in result.text for result in results))
+
+    def test_grounded_chat_uses_pgvector_strategy_with_role_filtered_sources(self):
+        query_vector = [1.0] + [0.0] * (EMBEDDING_DIMENSIONS - 1)
+
+        class FixedEmbeddings:
+            def embed_texts(self, texts, *, document_title):
+                if len(texts) != 1 or document_title != "":
+                    raise AssertionError("Expected one query embedding call")
+                return [query_vector]
+
+        with self.sessions() as session:
+            hr_role = Role(name="hr")
+            session.add(hr_role)
+            session.flush()
+            hr_user = User(name="Synthetic HR", email=f"{uuid.uuid4().hex}@test.invalid", password_hash="unused", role=hr_role, is_verified=True)
+            session.add(hr_user)
+            session.flush()
+            hr_id = hr_user.id
+            owners = {
+                "COMPANY": session.get(User, self.employee_id),
+                "HR_ONLY": hr_user,
+                "PRIVATE": session.get(User, self.admin_id),
+            }
+            for visibility, similarity in (("COMPANY", 0.8), ("HR_ONLY", 0.9), ("PRIVATE", 1.0)):
+                document = Document(
+                    owner=owners[visibility], title=f"Synthetic {visibility}",
+                    original_filename=f"{visibility.lower()}.txt", visibility=visibility,
+                )
+                version = DocumentVersion(
+                    document=document, version_number=1, content_hash=uuid.uuid4().hex * 2,
+                    storage_key=f"synthetic/{uuid.uuid4().hex}.txt", file_size=20,
+                    extraction_status="complete", embedding_status="complete",
+                    embedding_model=chat_route.document_retrieval_service.embedding_model,
+                    embedding_dimensions=EMBEDDING_DIMENSIONS,
+                )
+                document.active_version = version
+                version.chunks.append(DocumentChunk(
+                    ordinal=0, text=f"Synthetic {visibility} policy",
+                    embedding=[similarity, (1 - similarity**2) ** 0.5] + [0.0] * (EMBEDDING_DIMENSIONS - 2),
+                ))
+                session.add(document)
+            session.commit()
+
+        seen_sources = []
+
+        def generate(_question, evidence):
+            seen_sources.append([item.document_title for item in evidence])
+            return GroundedGeneration(answer="Synthetic answer", citation_ids=[evidence[0].source_id])
+
+        with (
+            patch.object(chat_route.document_retrieval_service, "embedding_service", FixedEmbeddings()),
+            patch.object(chat_route, "generate_grounded_response", side_effect=generate),
+        ):
+            for token, expected in (
+                (self.token, ["Synthetic COMPANY"]),
+                (create_access_token(hr_id), ["Synthetic HR_ONLY", "Synthetic COMPANY"]),
+                (self.admin_token, ["Synthetic PRIVATE", "Synthetic HR_ONLY", "Synthetic COMPANY"]),
+            ):
+                response = self.client.post(
+                    "/api/chat", headers={"Authorization": f"Bearer {token}"},
+                    json={"message": "synthetic query", "answer_mode": "grounded"},
+                )
+                self.assertEqual(response.status_code, 200, response.text)
+                self.assertEqual(seen_sources[-1], expected)
+                self.assertEqual(response.json()["citations"][0]["document_title"], expected[0])
 
