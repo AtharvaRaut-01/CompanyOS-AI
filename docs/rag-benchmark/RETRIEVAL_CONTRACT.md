@@ -1,10 +1,9 @@
 # Retrieval contract (Phase 1.1)
 
-The new internal definitions live in `backend/app/services/retrieval_contracts.py`.
-No strategy implementation, API route, dependency injection, registry or factory
-is added. The existing chat route and `DocumentRetrievalService` remain unchanged.
-The existing service does not yet implement the new Protocol; adaptation is a
-separate phase.
+The internal definitions live in `backend/app/services/retrieval_contracts.py`.
+Phase 1.2 adds `VectorRetrievalStrategy` in
+`backend/app/services/vector_retrieval_strategy.py`. The existing chat route and
+`DocumentRetrievalService` remain unchanged; the adapter is not wired to chat.
 
 ## Contract
 
@@ -37,10 +36,28 @@ def retrieve_candidates(session, authenticated_user, query, strategy: RetrievalS
     return strategy.retrieve(session, request=request)
 ```
 
-No production implementation of that call is wired in Phase 1.1. When adapting
-an existing vector result, preserve its text and source, use `str(source.chunk_id)`
-as evidence ID, enumerate the existing SQL order starting at one, and label its
-score `cosine_distance` / `lower_is_better`. Do not sort or change retrieval SQL.
+The concrete vector adapter uses `exact_pgvector_cosine` as its stable strategy ID.
+It creates the existing `DocumentRetrievalService` for each request with the
+requested Top-K and an optional injected embedding provider/model. It forwards
+the query and authenticated User unchanged. This preserves the existing service's
+embedding, SQL filters, exact cosine order, UUID tie break, and error behavior.
+
+For each returned chunk it copies the original text and `RetrievalSource` into
+one `SourcePassage`, sets `evidence_id = str(source.chunk_id)`, assigns a one-based
+rank in the returned order, and labels its original numeric distance as
+`cosine_distance` / `lower_is_better`. An empty result maps to empty evidence.
+No score normalization, threshold, rerank or Python authorization filter is used.
+
+```python
+strategy = VectorRetrievalStrategy(embedding_service=provider)
+request = RetrievalRequest(query=question, user=authenticated_user, top_k=5)
+candidates = strategy.retrieve(session, request=request)
+```
+
+`provider` may be a deterministic embedding provider in tests; omitting it uses
+the existing Gemini embedding service when retrieval is explicitly invoked.
+The adapter is not used by the chat route yet. Its returned evidence remains a
+retrieval candidate, not `GroundedEvidence` supplied to generation.
 
 ## Security and generation boundaries
 
