@@ -26,14 +26,20 @@ from app.schemas.chat import (
     MessageResponse,
 )
 from app.services.llm_service import (
-    GroundedEvidence,
     LLMConfigurationError,
     LLMProviderError,
     LLMRateLimitError,
     generate_grounded_response,
     generate_response,
 )
-from app.services.document_retrieval import DocumentRetrievalService, RetrievalSource
+from app.services.document_retrieval import DocumentRetrievalService
+from app.services.grounded_vector_evidence import (
+    INSUFFICIENT_EVIDENCE_RESPONSE,
+    cited_vector_evidence,
+    prepare_vector_evidence,
+    vector_citation_payload,
+    vector_source,
+)
 from app.services.retrieval_contracts import (
     RetrievalRequest,
     RetrievalStrategy,
@@ -58,10 +64,6 @@ retrieval_strategy: RetrievalStrategy = VectorRetrievalStrategy(
     retrieval_service=document_retrieval_service,
 )
 history_token_counter = GeminiEmbeddingService()
-INSUFFICIENT_EVIDENCE_RESPONSE = (
-    "I couldn't find relevant information in documents you are authorized "
-    "to access, so I can't answer this from company documents."
-)
 REDACTED_HISTORY_RESPONSE = (
     "This grounded response is no longer available because one or more source "
     "documents are not accessible to you."
@@ -103,28 +105,6 @@ def _get_owned_conversation(
 def _conversation_title(message: str) -> str:
     normalized = " ".join(message.split())
     return normalized if len(normalized) <= 255 else f"{normalized[:252].rstrip()}..."
-
-
-def _vector_source(result: RetrievedEvidence) -> RetrievalSource:
-    """Current vector candidates contain exactly one original chunk."""
-    (passage,) = result.passages
-    source = passage.source
-    if result.evidence_id != str(source.chunk_id):
-        raise ValueError("Vector evidence ID must identify its source chunk.")
-    return source
-
-
-def _citation_payload(result: RetrievedEvidence) -> dict[str, object]:
-    source = _vector_source(result)
-    return {
-        "document_id": str(source.document_id),
-        "document_version_id": str(source.document_version_id),
-        "chunk_id": str(source.chunk_id),
-        "document_title": source.document_title,
-        "page_number": source.page_number,
-        "paragraph_number": source.paragraph_number,
-        "heading": source.heading,
-    }
 
 
 def _redact_inaccessible_history(
@@ -417,28 +397,15 @@ def chat(
         except SQLAlchemyError as error:
             raise _database_unavailable(error) from error
 
-        usable_results = [
-            result
-            for result in retrieved_results
-            if result.text.strip()
-        ]
+        supplied_results, prompt_evidence = prepare_vector_evidence(retrieved_results)
+        usable_results = list(supplied_results)
         if not usable_results:
             answer_mode = "insufficient_evidence"
             ai_response = INSUFFICIENT_EVIDENCE_RESPONSE
         else:
-            evidence = []
-            for result in usable_results:
-                source = _vector_source(result)
-                evidence.append(GroundedEvidence(
-                    source_id=str(source.chunk_id),
-                    document_title=source.document_title,
-                    text=result.passages[0].text,
-                    page_number=source.page_number,
-                    paragraph_number=source.paragraph_number,
-                    heading=source.heading,
-                ))
+            evidence = list(prompt_evidence)
             supplied_chunk_ids = {
-                _vector_source(result).chunk_id for result in usable_results
+                vector_source(result).chunk_id for result in usable_results
             }
 
     # History and retrieval results are fully materialized. Release their read
@@ -467,15 +434,12 @@ def chat(
                     request.message,
                     evidence,
                 )
-            sources_by_id = {
-                str(_vector_source(result).chunk_id): result
-                for result in usable_results
-            }
-            valid_ids = set(grounded_generation.citation_ids).issubset(sources_by_id)
+            cited_results = cited_vector_evidence(
+                usable_results, grounded_generation.citation_ids,
+            )
             citations = [
-                _citation_payload(sources_by_id[source_id])
-                for source_id in dict.fromkeys(grounded_generation.citation_ids)
-            ] if valid_ids else []
+                vector_citation_payload(result) for result in cited_results
+            ]
             if citations:
                 ai_response = grounded_generation.answer
             else:
@@ -508,7 +472,7 @@ def chat(
         } if answer_mode != "insufficient_evidence" else set()
         if answer_mode == "grounded":
             final_dependencies.update(
-                (_vector_source(result).document_id, _vector_source(result).document_version_id)
+                (vector_source(result).document_id, vector_source(result).document_version_id)
                 for result in usable_results
             )
         user = _revalidate_before_commit(
@@ -558,7 +522,7 @@ def chat(
             }
             provenance_by_chunk: dict[uuid.UUID, dict[str, object]] = {}
             for result in retrieved_results:
-                source = _vector_source(result)
+                source = vector_source(result)
                 provenance_by_chunk[source.chunk_id] = {
                     "document_id": source.document_id,
                     "document_version_id": source.document_version_id,
