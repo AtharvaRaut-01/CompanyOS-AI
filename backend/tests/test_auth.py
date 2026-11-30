@@ -207,7 +207,7 @@ class AuthenticationRouteTests(unittest.TestCase):
         login = self.client.post("/api/auth/login", json={"email": "pending@example.com", "password": "a-long-test-password"})
         self.assertEqual(login.status_code, 401)
         headers = {"Authorization": f"Bearer {token}"}
-        for path, method in (("/api/auth/me", "get"), ("/api/rbac/employee", "get"), ("/api/documents", "get"), ("/api/chat", "post")):
+        for path, method in (("/api/auth/me", "get"), ("/api/documents", "get"), ("/api/chat", "post")):
             with self.subTest(path=path):
                 response = self.client.request(method.upper(), path, headers=headers, json={"message": "hello"} if method == "post" else None)
                 self.assertEqual(response.status_code, 401)

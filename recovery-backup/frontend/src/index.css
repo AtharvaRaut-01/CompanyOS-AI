@@ -1,0 +1,76 @@
+﻿:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #1a1d27;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --page: #f5f7fb;
+  --surface: #ffffff;
+  --surface-strong: #edf2ff;
+  --surface-muted: #f8f9fc;
+  --border: #e7ebf2;
+  --border-strong: #dfe4ee;
+  --text: #1a1d27;
+  --muted: #697386;
+  --muted-soft: #a0a8bc;
+  --brand: #5267d8;
+  --brand-soft: rgba(82, 103, 216, 0.12);
+  --brand-line: rgba(82, 103, 216, 0.25);
+  --sidebar-bg: #171b2b;
+  --sidebar-alt: #20263a;
+  --sidebar-text: #f5f6fa;
+  --sidebar-muted: #a0a8bc;
+  --sidebar-border: rgba(160, 168, 188, 0.18);
+  --danger: #b94a42;
+  --danger-bg: #fff1f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+input,
+textarea {
+  border: none;
+  background: none;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(82, 103, 216, 0.2);
+  outline-offset: 2px;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(82, 103, 216, 0.18);
+  color: var(--text);
+}

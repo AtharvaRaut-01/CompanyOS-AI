@@ -272,9 +272,6 @@ Example protected routes:
 
 | Route | Allowed roles |
 | --- | --- |
-| `GET /api/rbac/employee` | employee, hr, admin |
-| `GET /api/rbac/hr` | hr, admin |
-| `GET /api/rbac/admin` | admin |
 
 Unauthenticated requests receive `401`; authenticated users without the
 required role receive `403`.

@@ -130,14 +130,14 @@ class AdminUserApiTests(unittest.TestCase):
         token = self.client.post("/api/auth/login", json={"email": "forced@example.com", "password": created["temporary_password"]}).json()["access_token"]
         headers = {"Authorization": f"Bearer {token}"}
         self.assertEqual(self.client.get("/api/auth/me", headers=headers).status_code, 200)
-        self.assertEqual(self.client.get("/api/rbac/employee", headers=headers).status_code, 403)
+        self.assertEqual(self.client.get("/api/documents", headers=headers).status_code, 403)
         changed = self.client.post("/api/auth/change-password", headers=headers, json={"current_password": created["temporary_password"], "new_password": "a-new-secure-password"})
         self.assertEqual(changed.status_code, 200)
         self.assertFalse(changed.json()["user"]["must_change_password"])
         replacement_headers = {"Authorization": f"Bearer {changed.json()['access_token']}"}
         self.assertEqual(self.client.get("/api/auth/me", headers=replacement_headers).status_code, 200)
         self.assertEqual(self.client.get("/api/auth/me", headers=headers).status_code, 401)
-        self.assertEqual(self.client.get("/api/rbac/employee", headers=replacement_headers).status_code, 200)
+        self.assertEqual(self.client.get("/api/documents", headers=replacement_headers).status_code, 200)
         with Session(self.engine) as session:
             self.assertIsNotNone(session.get(User, uuid.UUID(user_id)).password_changed_at)
 

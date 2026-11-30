@@ -12,7 +12,6 @@ from app.routes.auth import router as auth_router
 from app.routes.admin import router as admin_router
 from app.routes.documents import router as documents_router
 from app.routes.health import router as health_router
-from app.routes.rbac import router as rbac_router
 from app.middleware.request_size_limit import DocumentRequestSizeLimitMiddleware
 from app.middleware.rate_limit import ProcessLocalRateLimitMiddleware
 from app.config import get_settings
@@ -78,5 +77,4 @@ app.include_router(health_router)
 app.include_router(auth_router)
 app.include_router(admin_user_router)
 app.include_router(admin_router)
-app.include_router(rbac_router)
 app.include_router(documents_router)
