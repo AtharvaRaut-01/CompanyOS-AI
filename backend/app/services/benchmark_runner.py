@@ -1,0 +1,343 @@
+"""Internal sequential, offline benchmark orchestration over an owned database."""
+from __future__ import annotations
+
+from collections import Counter
+from dataclasses import asdict
+from datetime import UTC, datetime
+import hashlib
+from importlib.metadata import version as package_version
+import io
+import json
+import math
+from pathlib import Path
+import platform
+import random
+import re
+import secrets
+import subprocess
+from tempfile import TemporaryDirectory
+from typing import Literal
+import uuid
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from sqlalchemy import MetaData, func, select, text
+from sqlalchemy.exc import DBAPIError
+from sqlalchemy.orm import Session, selectinload, sessionmaker
+
+from app.config import Settings
+from app.database import Base
+from app.models import Conversation, Document, DocumentChunk, DocumentVersion, IngestionJob, Message, Role, User
+from app.schemas.documents import DocumentVisibility
+from app.services.auth import hash_password
+from app.services.benchmark_dataset import load_dataset
+from app.services.benchmark_executor import BenchmarkAuthorizationError, BenchmarkExecutionRequest, BenchmarkExecutor
+from app.services.benchmark_isolation import disposable_database
+from app.services.benchmark_mapping import MappingError, map_document
+from app.services.document_service import upload_document
+from app.services.embedding_service import EmbeddingServiceError
+from app.services.llm_service import GroundedGeneration, LLMProviderError
+from app.services.vector_retrieval_strategy import VECTOR_STRATEGY_ID, VectorRetrievalStrategy
+from app.workers.ingest_documents import run_worker_once
+
+PROVIDER = 'shake256-offline-v1'
+CHUNKING = dict(target=700, overlap=100, minimum=100, maximum=800)
+
+
+class BatchConfig(BaseModel):
+    model_config = ConfigDict(extra='forbid', frozen=True)
+    dataset: Path
+    expected_fingerprint: str = Field(pattern=r'^[0-9a-f]{64}$')
+    output: Path
+    strategy: Literal['exact_pgvector_cosine'] = VECTOR_STRATEGY_ID
+    provider: Literal['shake256-offline-v1'] = PROVIDER
+    split: Literal['development', 'test'] = 'development'
+    allow_held_out: bool = False
+    question_ids: tuple[str, ...] = ()
+    categories: tuple[str, ...] = ()
+    roles: tuple[Literal['employee', 'hr', 'admin'], ...] = ()
+    limit: int | None = Field(default=None, ge=1, strict=True)
+    top_k: int = Field(default=5, ge=1, le=100, strict=True)
+    repetitions: int = Field(default=1, ge=1, le=100, strict=True)
+    seed: int | None = Field(default=None, strict=True)
+    mode: Literal['retrieval_only', 'retrieval_and_generation'] = 'retrieval_only'
+
+    @model_validator(mode='after')
+    def safe_options(self):
+        if (self.split == 'test') != self.allow_held_out:
+            raise ValueError('test split requires explicit held-out opt-in; opt-in is invalid for development')
+        if self.output.resolve().is_relative_to(self.dataset.resolve().parent):
+            raise ValueError('output must be outside the dataset directory')
+        return self
+
+
+def select_questions(dataset, config):
+    ids = {q.question_id for q in dataset.questions}
+    categories = {q.category for q in dataset.questions}
+    if set(config.question_ids) - ids or set(config.categories) - categories:
+        raise ValueError('unknown question or category filter')
+    if any(q.split != config.split for q in dataset.questions if q.question_id in config.question_ids):
+        raise ValueError('question filter crosses selected split')
+    selected = sorted((q for q in dataset.questions if q.split == config.split
+                       and (not config.question_ids or q.question_id in config.question_ids)
+                       and (not config.categories or q.category in config.categories)
+                       and (not config.roles or q.role in config.roles)), key=lambda q: q.question_id)
+    if config.seed is not None:
+        random.Random(config.seed).shuffle(selected)
+    selected = selected[:config.limit]
+    if not selected:
+        raise ValueError('no eligible questions')
+    return selected
+
+
+def fingerprint(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False).encode()).hexdigest()
+
+
+class DeterministicProvider:
+    """Hash vectors and whitespace token counts test wiring, not semantic quality."""
+    @staticmethod
+    def count_tokens(value):
+        return len(value.split())
+
+    def embed_texts(self, texts, *, document_title):
+        vectors = []
+        for value in texts:
+            raw = hashlib.shake_256((document_title + '\0' + value).encode()).digest(768 * 2)
+            vector = [(int.from_bytes(raw[i:i+2], 'big') + 1) / 65536 for i in range(0, len(raw), 2)]
+            norm = math.sqrt(sum(x*x for x in vector))
+            vectors.append([x/norm for x in vector])
+        return vectors
+
+
+def mock_generation(query, evidence):
+    # No dataset labels, role expectations or facts are available to this callable.
+    if not evidence:
+        return GroundedGeneration(answer='Insufficient evidence', citation_ids=[])
+    return GroundedGeneration(answer='[Offline mock excerpt] ' + evidence[0].text[:160],
+                              citation_ids=[evidence[0].source_id])
+
+
+def resolve_user(session, user_ids, role):
+    if role not in user_ids:
+        raise BenchmarkAuthorizationError('unprovisioned_role')
+    user = session.scalar(select(User).options(selectinload(User.role)).where(User.id == user_ids[role]))
+    if user is None or user.role.name != role or not user.is_active or not user.is_verified or user.must_change_password:
+        raise BenchmarkAuthorizationError('invalid_evaluation_identity')
+    return user
+
+
+def prepare_corpus(engine, dataset, config, storage):
+    """Called only after owned-container attestation, never with an application URL."""
+    with engine.connect() as conn:
+        if conn.execute(text('SELECT current_database(), current_user')).one() != ('companyos_benchmark', 'benchmark_runner'):
+            raise ValueError('isolated_database_required')
+        if conn.scalar(text("SELECT count(*) FROM information_schema.tables WHERE table_schema='public'")):
+            raise ValueError('fresh_empty_database_required')
+    metadata = MetaData()
+    for table in Base.metadata.tables.values():
+        table.to_metadata(metadata)
+    metadata.create_all(engine)
+    factory = sessionmaker(engine, expire_on_commit=False)
+    settings = Settings(_env_file=None, DATABASE_URL=None, GEMINI_API_KEY=None,
+                        DOCUMENT_STORAGE_DIR=str(storage), GEMINI_EMBEDDING_MODEL=PROVIDER,
+                        DOCUMENT_CHUNK_TARGET_TOKENS=700, DOCUMENT_CHUNK_OVERLAP_TOKENS=100,
+                        DOCUMENT_CHUNK_MIN_TOKENS=100, DOCUMENT_CHUNK_MAX_TOKENS=800,
+                        DOCUMENT_EMBEDDING_BATCH_SIZE=8, DOCUMENT_MAX_INGESTION_ATTEMPTS=3,
+                        DOCUMENT_WORKER_LEASE_SECONDS=300, DOCUMENT_WORKER_LEASE_RENEWAL_SECONDS=60)
+    provider = DeterministicProvider()
+    user_ids = {}
+    with factory() as session:
+        for label in ('employee', 'hr', 'admin'):
+            role = Role(name=label)
+            user = User(name='Isolated benchmark ' + label, email=label + '@benchmark.invalid',
+                        role=role, password_hash=hash_password(secrets.token_urlsafe(40)),
+                        is_active=True, is_verified=True, must_change_password=False)
+            session.add(user)
+            session.flush()
+            user_ids[label] = user.id
+        session.commit()
+    runtime = []
+    for doc in dataset.documents:
+        # Recheck immediately before upload; no directory crawl or authoring files.
+        content = (config.dataset.parent / doc.path).read_bytes()
+        if hashlib.sha256(content).hexdigest() != doc.content_sha256:
+            raise ValueError('document_changed_before_ingestion')
+        with factory() as session:
+            admin = resolve_user(session, user_ids, 'admin')
+            document, version, job = upload_document(session=session, user=admin, source=io.BytesIO(content),
+                filename=Path(doc.path).name, content_type='text/plain', title=doc.title,
+                visibility=DocumentVisibility(doc.visibility), settings=settings)
+            version.version_number = int(doc.version)
+            session.commit()
+            runtime.append((doc, document.id, version.id, job.id, content.decode('utf-8-sig')))
+    # Existing worker owns leases, extraction, chunk persistence, vector validation,
+    # readiness and active-version transitions. Maximum calls are bounded.
+    for _ in range(len(runtime)):
+        if not run_worker_once(factory, settings=settings, embedding_service=provider):
+            raise ValueError('incomplete_ingestion_queue')
+    mappings = []
+    with factory() as session:
+        for doc, doc_id, version_id, job_id, original in runtime:
+            document, version, job = session.get(Document, doc_id), session.get(DocumentVersion, version_id), session.get(IngestionJob, job_id)
+            if (document.active_version_id != version_id or document.visibility != doc.visibility
+                    or version.extraction_status != 'complete' or version.embedding_status != 'complete'
+                    or job.status != 'complete' or version.embedding_model != PROVIDER or version.embedding_dimensions != 768):
+                raise ValueError('ingestion_not_complete')
+            chunks = list(session.scalars(select(DocumentChunk).where(DocumentChunk.document_version_id == version_id).order_by(DocumentChunk.ordinal)))
+            if not chunks or any(c.embedding is None for c in chunks):
+                raise ValueError('incomplete_chunk_embeddings')
+            for c in chunks:
+                # Stable fixture chunk IDs preserve the frozen UUID tie-break reproducibly.
+                # No message/evidence dependency exists yet in this empty benchmark DB.
+                c.id = uuid.uuid5(uuid.NAMESPACE_URL, dataset.fingerprint + '/' + doc.document_id + '/' + doc.version + '/' + str(c.ordinal))
+            session.flush()
+            mapping = map_document(document_id=doc.document_id, version=doc.version, original=original,
+                extracted=version.extracted_text, sources=[s for s in dataset.sources if s.document_id == doc.document_id],
+                chunks=[dict(chunk_id=str(c.id), ordinal=c.ordinal, text=c.text,
+                             runtime_document_id=str(doc_id), runtime_version_id=str(version_id),
+                             location=dict(page=c.page_number, paragraph=c.paragraph_number, heading=c.heading)) for c in chunks])
+            mapping.update(runtime_document_id=str(doc_id), runtime_version_id=str(version_id),
+                           visibility=doc.visibility, checksum=doc.content_sha256)
+            mappings.append(mapping)
+        session.commit()
+    return factory, user_ids, provider, mappings
+
+
+def repository_metadata():
+    root = Path(__file__).resolve().parents[3]
+    def git(*args):
+        return subprocess.run(['git', '-C', str(root), *args], capture_output=True, timeout=30)
+    head, status, diff, staged = git('rev-parse', 'HEAD'), git('status', '--porcelain=v1', '-uno'), git('diff', '--binary', 'HEAD'), git('diff', '--cached', '--quiet')
+    if head.returncode or status.returncode or diff.returncode or status.stderr or diff.stderr:
+        raise ValueError('repository_state_unverifiable')
+    return dict(commit=head.stdout.decode().strip(), tracked_dirty=bool(status.stdout),
+                tracked_status_sha256=hashlib.sha256(status.stdout).hexdigest(),
+                tracked_diff_sha256=hashlib.sha256(diff.stdout).hexdigest(), staged_changes=staged.returncode == 1,
+                runner_code_checksums={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in
+                                       sorted(Path(__file__).parent.glob('benchmark_*.py'))})
+
+
+def serialize_result(result, mapping_by_chunk):
+    retrieved = []
+    for item in result.retrieved_evidence:
+        passages = []
+        for passage in item.passages:
+            source = passage.source
+            mapping = mapping_by_chunk.get(str(source.chunk_id))
+            if mapping is None or mapping['runtime_document_id'] != str(source.document_id) or mapping['runtime_version_id'] != str(source.document_version_id):
+                raise MappingError('retrieved_identity_mismatch')
+            passages.append(dict(runtime_source=asdict(source), mapping=mapping))
+        retrieved.append(dict(evidence_id=item.evidence_id, rank=item.rank,
+                              score=asdict(item.score) if item.score else None, passages=passages))
+    return dict(status='success', outcome=result.status, strategy_id=result.strategy_id,
+                retrieved_evidence=retrieved, supplied_evidence=[asdict(e) for e in result.supplied_evidence],
+                answer=result.answer, citations=[asdict(c) for c in result.citations], abstained=result.abstained,
+                latency_ns={name: getattr(result, name) for name in ('retrieval_ns', 'preparation_ns', 'generation_ns', 'total_ns')})
+
+
+def execute_questions(factory, user_ids, selected, config, executor, mappings, persist):
+    by_chunk = {c['chunk_id']: c for doc in mappings for c in doc['chunks']}
+    rows = []
+    for repetition in range(1, config.repetitions + 1):
+        for question in selected:
+            row = dict(question_id=question.question_id, split=question.split, category=question.category,
+                       role=question.role, repetition=repetition, strategy_id=config.strategy)
+            try:
+                # A new session/transaction per attempt; rollback releases executor row locks.
+                with factory() as session:
+                    try:
+                        user = resolve_user(session, user_ids, question.role)
+                        result = executor.execute(session, request=BenchmarkExecutionRequest(
+                            query=question.text, user=user, top_k=config.top_k, mode=config.mode))
+                        row.update(serialize_result(result, by_chunk))
+                    finally:
+                        session.rollback()
+            except (BenchmarkAuthorizationError, MappingError, LLMProviderError, EmbeddingServiceError) as error:
+                row.update(status='failed', failure_class=type(error).__name__)
+            except DBAPIError:
+                # Database faults can undermine corpus validity: record and abort safely.
+                row.update(status='failed', failure_class='database_error')
+                rows.append(row)
+                persist(rows, 'incomplete')
+                raise RuntimeError('database_execution_failed') from None
+            except Exception:
+                row.update(status='failed', failure_class='unexpected_execution_error')
+                rows.append(row)
+                persist(rows, 'incomplete')
+                raise RuntimeError('execution_aborted') from None
+            rows.append(row)
+            persist(rows, 'running')
+    return rows
+
+
+def run_batch(config: BatchConfig):
+    dataset = load_dataset(config.dataset)
+    if dataset.fingerprint != config.expected_fingerprint:
+        raise ValueError('expected_fingerprint_mismatch')
+    if dataset.corpus_metadata.origin != 'synthetic':
+        raise ValueError('only_synthetic_artifacts_approved')
+    if any(d.format != 'txt' or d.path is None or not re.fullmatch(r'[1-9][0-9]*', d.version) for d in dataset.documents):
+        raise ValueError('runner_requires_file_backed_txt_and_positive_integer_versions')
+    selected = select_questions(dataset, config)
+    repo = repository_metadata()
+    experimental = config.model_dump(mode='json', exclude={'dataset', 'output'})
+    experimental.update(dataset_id=dataset.dataset_id, dataset_version=dataset.dataset_version,
+                        selected_question_ids=[q.question_id for q in selected], chunking=CHUNKING,
+                        token_counter='whitespace-offline-v1', embedding_dimensions=768,
+                        ingestion=dict(batch_size=8, maximum_attempts=3, lease_seconds=300, renewal_seconds=60,
+                                       extractor='document-extraction-v2', chunk_id_scheme='dataset-fingerprint-document-version-ordinal-uuid5'),
+                        generation='mock-first-excerpt-v1' if config.mode == 'retrieval_and_generation' else None,
+                        repository=repo, software={name: package_version(name) for name in ('sqlalchemy', 'psycopg', 'pgvector', 'pydantic')},
+                        python=platform.python_version())
+    artifact = dict(artifact_schema_version=1, run_id=str(uuid.uuid4()), status='incomplete',
+                    started_at=datetime.now(UTC).isoformat(), ended_at=None,
+                    dataset_fingerprint=dataset.fingerprint, configuration=experimental,
+                    source_file_checksums=dataset.source_file_checksums,
+                    verification_only=True, timing_boundaries='BenchmarkExecutor: retrieval includes query embedding and SQL; total includes authorization; preparation/generation null in retrieval-only.',
+                    results=[])
+    config.output.mkdir(parents=True, exist_ok=False)
+    path = config.output / 'run.json'
+
+    def persist(rows, status):
+        artifact.update(results=rows, status=status)
+        successes = sum(r['status'] == 'success' for r in rows)
+        artifact['counts'] = dict(selected=len(selected), planned=len(selected)*config.repetitions,
+                                 executed=len(rows), success=successes, failed=len(rows)-successes,
+                                 skipped=len(selected)*config.repetitions-len(rows))
+        pending = path.with_suffix('.pending')
+        with pending.open('w', encoding='utf-8', newline='\n') as handle:
+            json.dump(artifact, handle, indent=2, default=str, allow_nan=False)
+            handle.write('\n')
+            handle.flush()
+        pending.replace(path)  # Only inside the exclusively-created run directory.
+
+    persist([], 'incomplete')
+    try:
+        with disposable_database() as (engine, isolation), TemporaryDirectory(prefix='companyos-benchmark-') as storage:
+            with engine.connect() as conn:
+                experimental['database'] = dict(postgresql=conn.scalar(text('SHOW server_version')),
+                    pgvector=conn.scalar(text("SELECT extversion FROM pg_extension WHERE extname='vector'")), **isolation)
+            artifact['configuration_fingerprint'] = fingerprint(experimental)
+            factory, users, provider, mappings = prepare_corpus(engine, dataset, config, storage)
+            artifact['corpus'] = dict(documents=len(mappings), chunks=sum(len(d['chunks']) for d in mappings),
+                words=sum(len((config.dataset.parent/d.path).read_text(encoding='utf-8').split()) for d in dataset.documents),
+                mapping=mappings,
+                chunk_alignment_counts=dict(Counter(c['alignment']['status'] for d in mappings for c in d['chunks'])),
+                source_alignment_counts=dict(Counter(s['status'] for d in mappings for s in d['sources'].values())))
+            executor = BenchmarkExecutor(VectorRetrievalStrategy(embedding_service=provider, embedding_model=PROVIDER), generate=mock_generation)
+            rows = execute_questions(factory, users, selected, config, executor, mappings, persist)
+            with factory() as session:
+                artifact['conversation_rows'] = session.scalar(select(func.count()).select_from(Conversation))
+                artifact['message_rows'] = session.scalar(select(func.count()).select_from(Message))
+                if artifact['conversation_rows'] or artifact['message_rows']:
+                    raise RuntimeError('unexpected_conversation_persistence')
+            artifact['ended_at'] = datetime.now(UTC).isoformat()
+            persist(rows, 'completed_with_failures' if any(r['status'] == 'failed' for r in rows) else 'completed')
+        artifact['disposable_database_removed'] = True
+        persist(rows, artifact['status'])
+    except BaseException as error:
+        artifact['ended_at'] = datetime.now(UTC).isoformat()
+        artifact['failure_class'] = type(error).__name__  # No exception messages/URLs.
+        persist(artifact['results'], 'incomplete')
+        raise RuntimeError('benchmark_run_incomplete') from None
+    return path

@@ -1,0 +1,46 @@
+"""Offline sequential benchmark CLI. Owns a new disposable pgvector container."""
+import argparse
+import os
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# Before importing application modules: no application engine or provider secret.
+os.environ['DATABASE_URL'] = ''
+os.environ['GEMINI_API_KEY'] = ''
+
+from app.services.benchmark_runner import BatchConfig, run_batch
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--dataset', type=Path, required=True)
+    parser.add_argument('--expected-fingerprint', required=True)
+    parser.add_argument('--output', type=Path, required=True, help='New run directory; existing directories are refused')
+    parser.add_argument('--split', choices=['development', 'test'], default='development')
+    parser.add_argument('--allow-held-out', action='store_true')
+    parser.add_argument('--strategy', choices=['exact_pgvector_cosine'], default='exact_pgvector_cosine')
+    parser.add_argument('--provider', choices=['shake256-offline-v1'], default='shake256-offline-v1')
+    parser.add_argument('--mode', choices=['retrieval_only', 'retrieval_and_generation'], default='retrieval_only')
+    parser.add_argument('--top-k', type=int, default=5)
+    parser.add_argument('--repetitions', type=int, default=1)
+    parser.add_argument('--seed', type=int)
+    parser.add_argument('--limit', type=int)
+    parser.add_argument('--question-id', dest='question_ids', action='append', default=[])
+    parser.add_argument('--category', dest='categories', action='append', default=[])
+    parser.add_argument('--role', dest='roles', choices=['employee', 'hr', 'admin'], action='append', default=[])
+    args = vars(parser.parse_args(argv))
+    try:
+        config = BatchConfig(**args)
+    except ValueError:
+        parser.error('Invalid configuration: check fingerprint, limits, output separation and held-out opt-in.')
+    try:
+        result = run_batch(config)
+    except (ValueError, RuntimeError, OSError):
+        parser.exit(1, 'Benchmark did not complete. Check configuration, Docker availability and any incomplete run artifact. No live providers are supported.\n')
+    print(result)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
