@@ -1,0 +1,2 @@
+The fictional service desk assigns incident code COMET-17 to blue sensor returns.
+Employees file a service ticket before shipping a blue sensor to Depot C.

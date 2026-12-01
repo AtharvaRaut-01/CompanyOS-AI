@@ -1,0 +1,49 @@
+Veyra Circuit Systems
+Expense policy
+Policy FIN-301 version 2
+Effective 1 April 2028
+Classification COMPANY
+Owner Finance
+Fictional benchmark material
+SECTION 1 - Decision and procedure
+
+Claims must be submitted within thirty calendar days of purchase. This requirement belongs to FIN-301, section 1, version 2, effective 1 April 2028 at Veyra Circuit Systems. Finance is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within FIN-302, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 1, the intake record uses reference FIN-301-R01. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 2 - Decision and procedure
+
+Purchases above 120 credits require an itemized receipt. This requirement belongs to FIN-301, section 2, version 2, effective 1 April 2028 at Veyra Circuit Systems. Finance is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within FIN-302, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 2, the intake record uses reference FIN-301-R02. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 3 - Decision and procedure
+
+Alcohol is not reimbursable even when included on a meal receipt. This requirement belongs to FIN-301, section 3, version 2, effective 1 April 2028 at Veyra Circuit Systems. Finance is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within FIN-302, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 3, the intake record uses reference FIN-301-R03. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 4 - Decision and procedure
+
+Managers may approve claims up to 500 credits. This requirement belongs to FIN-301, section 4, version 2, effective 1 April 2028 at Veyra Circuit Systems. Finance is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within FIN-302, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 4, the intake record uses reference FIN-301-R04. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 5 - Decision and procedure
+
+Finance reviews claims above 500 credits. This requirement belongs to FIN-301, section 5, version 2, effective 1 April 2028 at Veyra Circuit Systems. Finance is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within FIN-302, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 5, the intake record uses reference FIN-301-R05. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 6 - Decision and procedure
+
+A lost receipt declaration is limited to two claims per quarter. This requirement belongs to FIN-301, section 6, version 2, effective 1 April 2028 at Veyra Circuit Systems. Finance is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within FIN-302, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 6, the intake record uses reference FIN-301-R06. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+Expense decision table
+Condition | Required action | Authority
+Purchase above 120 credits | Attach itemized receipt | Claimant
+Claim up to 500 credits | Obtain manager approval | Manager
+Claim above 500 credits | Route to Finance review | Finance
+Alcohol on a meal receipt | Exclude alcohol amount | Claimant

@@ -1,0 +1,42 @@
+Veyra Circuit Systems
+Access control policy
+Policy SEC-401 version 2
+Effective 1 April 2028
+Classification COMPANY
+Owner Security
+Fictional benchmark material
+SECTION 1 - Decision and procedure
+
+Employee accounts can read COMPANY documents only. This requirement belongs to SEC-401, section 1, version 2, effective 1 April 2028 at Veyra Circuit Systems. Security is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within SEC-403, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 1, the intake record uses reference SEC-401-R01. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 2 - Decision and procedure
+
+HR accounts can read COMPANY and HR_ONLY documents. This requirement belongs to SEC-401, section 2, version 2, effective 1 April 2028 at Veyra Circuit Systems. Security is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within SEC-403, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 2, the intake record uses reference SEC-401-R02. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 3 - Decision and procedure
+
+Administrator accounts can read COMPANY HR_ONLY and PRIVATE documents. This requirement belongs to SEC-401, section 3, version 2, effective 1 April 2028 at Veyra Circuit Systems. Security is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within SEC-403, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 3, the intake record uses reference SEC-401-R03. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 4 - Decision and procedure
+
+Document ownership does not override classification restrictions. This requirement belongs to SEC-401, section 4, version 2, effective 1 April 2028 at Veyra Circuit Systems. Security is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within SEC-403, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 4, the intake record uses reference SEC-401-R04. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 5 - Decision and procedure
+
+Temporary privileged access expires after eight hours. This requirement belongs to SEC-401, section 5, version 2, effective 1 April 2028 at Veyra Circuit Systems. Security is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within SEC-403, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 5, the intake record uses reference SEC-401-R05. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 6 - Decision and procedure
+
+Access reviews occur every ninety calendar days. This requirement belongs to SEC-401, section 6, version 2, effective 1 April 2028 at Veyra Circuit Systems. Security is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within SEC-403, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 6, the intake record uses reference SEC-401-R06. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.

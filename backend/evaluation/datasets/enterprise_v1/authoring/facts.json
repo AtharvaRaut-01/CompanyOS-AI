@@ -1,0 +1,2705 @@
+{
+  "ingest": false,
+  "facts": [
+    {
+      "fact_id": "fact-handbook-01",
+      "statement": "Conduct complaints go to the People duty officer within two business days",
+      "document_id": "handbook",
+      "document_version": "2",
+      "source_ids": [
+        "handbook-s01"
+      ],
+      "applicability": "HR-101 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-handbook-02",
+      "statement": "Equipment must be returned within three business days of departure",
+      "document_id": "handbook",
+      "document_version": "2",
+      "source_ids": [
+        "handbook-s02"
+      ],
+      "applicability": "HR-101 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-handbook-03",
+      "statement": "Employees disclose outside paid work before accepting it",
+      "document_id": "handbook",
+      "document_version": "2",
+      "source_ids": [
+        "handbook-s03"
+      ],
+      "applicability": "HR-101 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-handbook-04",
+      "statement": "Managers cannot approve their own conduct complaint outcome",
+      "document_id": "handbook",
+      "document_version": "2",
+      "source_ids": [
+        "handbook-s04"
+      ],
+      "applicability": "HR-101 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-handbook-05",
+      "statement": "Workplace adjustments are reviewed within ten business days",
+      "document_id": "handbook",
+      "document_version": "2",
+      "source_ids": [
+        "handbook-s05"
+      ],
+      "applicability": "HR-101 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-handbook-06",
+      "statement": "Retaliation concerns bypass the reporting manager",
+      "document_id": "handbook",
+      "document_version": "2",
+      "source_ids": [
+        "handbook-s06"
+      ],
+      "applicability": "HR-101 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-leave-01",
+      "statement": "Full time staff receive 22 annual leave days from 1 April 2028",
+      "document_id": "leave",
+      "document_version": "2",
+      "source_ids": [
+        "leave-s01"
+      ],
+      "applicability": "HR-102 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "attendance"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-leave-02",
+      "statement": "Part time entitlement is prorated by contracted weekly hours divided by 40",
+      "document_id": "leave",
+      "document_version": "2",
+      "source_ids": [
+        "leave-s02"
+      ],
+      "applicability": "HR-102 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "attendance"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-leave-03",
+      "statement": "Requests exceeding five consecutive days need ten business days notice",
+      "document_id": "leave",
+      "document_version": "2",
+      "source_ids": [
+        "leave-s03"
+      ],
+      "applicability": "HR-102 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "attendance"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-leave-04",
+      "statement": "Emergency care leave permits notice on the next business day",
+      "document_id": "leave",
+      "document_version": "2",
+      "source_ids": [
+        "leave-s04"
+      ],
+      "applicability": "HR-102 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "attendance"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-leave-05",
+      "statement": "No more than five unused days carry into the next leave year",
+      "document_id": "leave",
+      "document_version": "2",
+      "source_ids": [
+        "leave-s05"
+      ],
+      "applicability": "HR-102 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "attendance"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-leave-06",
+      "statement": "Probation does not suspend monthly leave accrual",
+      "document_id": "leave",
+      "document_version": "2",
+      "source_ids": [
+        "leave-s06"
+      ],
+      "applicability": "HR-102 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "attendance"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-attendance-01",
+      "statement": "Core collaboration hours are 11:00 to 15:00 office local time",
+      "document_id": "attendance",
+      "document_version": "2",
+      "source_ids": [
+        "attendance-s01"
+      ],
+      "applicability": "HR-103 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "remote"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-attendance-02",
+      "statement": "Unexpected absence must be reported before the first scheduled meeting",
+      "document_id": "attendance",
+      "document_version": "2",
+      "source_ids": [
+        "attendance-s02"
+      ],
+      "applicability": "HR-103 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "remote"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-attendance-03",
+      "statement": "Time corrections require employee confirmation within seven days",
+      "document_id": "attendance",
+      "document_version": "2",
+      "source_ids": [
+        "attendance-s03"
+      ],
+      "applicability": "HR-103 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "remote"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-attendance-04",
+      "statement": "On call response time is tracked separately from office attendance",
+      "document_id": "attendance",
+      "document_version": "2",
+      "source_ids": [
+        "attendance-s04"
+      ],
+      "applicability": "HR-103 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "remote"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-attendance-05",
+      "statement": "Field technicians may use a recorded asynchronous handover",
+      "document_id": "attendance",
+      "document_version": "2",
+      "source_ids": [
+        "attendance-s05"
+      ],
+      "applicability": "HR-103 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "remote"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-attendance-06",
+      "statement": "Repeated lateness is reviewed after three events in thirty days",
+      "document_id": "attendance",
+      "document_version": "2",
+      "source_ids": [
+        "attendance-s06"
+      ],
+      "applicability": "HR-103 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "remote"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-compensation-01",
+      "statement": "Band C engineering roles have a fictional annual range of 62000 to 84000 credits",
+      "document_id": "compensation",
+      "document_version": "2",
+      "source_ids": [
+        "compensation-s01"
+      ],
+      "applicability": "HR-104 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "budgets"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-compensation-02",
+      "statement": "Salary changes require People and Finance approval",
+      "document_id": "compensation",
+      "document_version": "2",
+      "source_ids": [
+        "compensation-s02"
+      ],
+      "applicability": "HR-104 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "budgets"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-compensation-03",
+      "statement": "Off cycle adjustments above eight percent require executive approval",
+      "document_id": "compensation",
+      "document_version": "2",
+      "source_ids": [
+        "compensation-s03"
+      ],
+      "applicability": "HR-104 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "budgets"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-compensation-04",
+      "statement": "Managers receive band guidance without individual colleague salaries",
+      "document_id": "compensation",
+      "document_version": "2",
+      "source_ids": [
+        "compensation-s04"
+      ],
+      "applicability": "HR-104 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "budgets"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-compensation-05",
+      "statement": "Payroll corrections close on the twentieth calendar day",
+      "document_id": "compensation",
+      "document_version": "2",
+      "source_ids": [
+        "compensation-s05"
+      ],
+      "applicability": "HR-104 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "budgets"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-compensation-06",
+      "statement": "Temporary duty allowances expire after ninety days unless renewed",
+      "document_id": "compensation",
+      "document_version": "2",
+      "source_ids": [
+        "compensation-s06"
+      ],
+      "applicability": "HR-104 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "budgets"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-performance-01",
+      "statement": "Calibration uses evidence from the preceding six calendar months",
+      "document_id": "performance",
+      "document_version": "2",
+      "source_ids": [
+        "performance-s01"
+      ],
+      "applicability": "HR-105 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "compensation"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-performance-02",
+      "statement": "Ratings require two documented work examples",
+      "document_id": "performance",
+      "document_version": "2",
+      "source_ids": [
+        "performance-s02"
+      ],
+      "applicability": "HR-105 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "compensation"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-performance-03",
+      "statement": "Protected leave must not reduce an impact rating",
+      "document_id": "performance",
+      "document_version": "2",
+      "source_ids": [
+        "performance-s03"
+      ],
+      "applicability": "HR-105 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "compensation"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-performance-04",
+      "statement": "Managers submit calibration packets by 15 September 2028",
+      "document_id": "performance",
+      "document_version": "2",
+      "source_ids": [
+        "performance-s04"
+      ],
+      "applicability": "HR-105 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "compensation"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-performance-05",
+      "statement": "Employees may appeal within ten business days",
+      "document_id": "performance",
+      "document_version": "2",
+      "source_ids": [
+        "performance-s05"
+      ],
+      "applicability": "HR-105 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "compensation"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-performance-06",
+      "statement": "Promotion evidence requires sustained scope across two review cycles",
+      "document_id": "performance",
+      "document_version": "2",
+      "source_ids": [
+        "performance-s06"
+      ],
+      "applicability": "HR-105 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "compensation"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-onboarding-01",
+      "statement": "New hires complete identity checks before account activation",
+      "document_id": "onboarding",
+      "document_version": "2",
+      "source_ids": [
+        "onboarding-s01"
+      ],
+      "applicability": "HR-106 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "credentials"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-onboarding-02",
+      "statement": "Managers request a standard laptop five business days before arrival",
+      "document_id": "onboarding",
+      "document_version": "2",
+      "source_ids": [
+        "onboarding-s02"
+      ],
+      "applicability": "HR-106 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "credentials"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-onboarding-03",
+      "statement": "Training on classification is due within ten business days",
+      "document_id": "onboarding",
+      "document_version": "2",
+      "source_ids": [
+        "onboarding-s03"
+      ],
+      "applicability": "HR-106 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "credentials"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-onboarding-04",
+      "statement": "Production access is never included in the default starter bundle",
+      "document_id": "onboarding",
+      "document_version": "2",
+      "source_ids": [
+        "onboarding-s04"
+      ],
+      "applicability": "HR-106 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "credentials"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-onboarding-05",
+      "statement": "Buddies schedule a check in on days two and ten",
+      "document_id": "onboarding",
+      "document_version": "2",
+      "source_ids": [
+        "onboarding-s05"
+      ],
+      "applicability": "HR-106 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "credentials"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-onboarding-06",
+      "statement": "People closes onboarding only after the manager confirms role scope",
+      "document_id": "onboarding",
+      "document_version": "2",
+      "source_ids": [
+        "onboarding-s06"
+      ],
+      "applicability": "HR-106 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "credentials"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-architecture-01",
+      "statement": "Lumen Gateway authenticates device telemetry before routing",
+      "document_id": "architecture",
+      "document_version": "2",
+      "source_ids": [
+        "architecture-s01"
+      ],
+      "applicability": "ENG-201 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-architecture-02",
+      "statement": "Tern Queue retains unacknowledged events for seventy two hours",
+      "document_id": "architecture",
+      "document_version": "2",
+      "source_ids": [
+        "architecture-s02"
+      ],
+      "applicability": "ENG-201 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-architecture-03",
+      "statement": "Atlas Store is authoritative for accepted device registrations",
+      "document_id": "architecture",
+      "document_version": "2",
+      "source_ids": [
+        "architecture-s03"
+      ],
+      "applicability": "ENG-201 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-architecture-04",
+      "statement": "Reef Cache may serve stale inventory for at most sixty seconds",
+      "document_id": "architecture",
+      "document_version": "2",
+      "source_ids": [
+        "architecture-s04"
+      ],
+      "applicability": "ENG-201 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-architecture-05",
+      "statement": "A request correlation identifier passes through every service hop",
+      "document_id": "architecture",
+      "document_version": "2",
+      "source_ids": [
+        "architecture-s05"
+      ],
+      "applicability": "ENG-201 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-architecture-06",
+      "statement": "Architecture changes affecting retention require Security review",
+      "document_id": "architecture",
+      "document_version": "2",
+      "source_ids": [
+        "architecture-s06"
+      ],
+      "applicability": "ENG-201 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-api-01",
+      "statement": "POST /v2/devices requires a unique client request identifier",
+      "document_id": "api",
+      "document_version": "2",
+      "source_ids": [
+        "api-s01"
+      ],
+      "applicability": "ENG-202 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "architecture"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-api-02",
+      "statement": "Error REG-409 means a device serial already exists",
+      "document_id": "api",
+      "document_version": "2",
+      "source_ids": [
+        "api-s02"
+      ],
+      "applicability": "ENG-202 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "architecture"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-api-03",
+      "statement": "Error REG-429 means the caller exceeded sixty requests per minute",
+      "document_id": "api",
+      "document_version": "2",
+      "source_ids": [
+        "api-s03"
+      ],
+      "applicability": "ENG-202 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "architecture"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-api-04",
+      "statement": "A successful registration returns status 201 and a registration reference",
+      "document_id": "api",
+      "document_version": "2",
+      "source_ids": [
+        "api-s04"
+      ],
+      "applicability": "ENG-202 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "architecture"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-api-05",
+      "statement": "Pagination returns at most one hundred device records per page",
+      "document_id": "api",
+      "document_version": "2",
+      "source_ids": [
+        "api-s05"
+      ],
+      "applicability": "ENG-202 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "architecture"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-api-06",
+      "statement": "Deleting a registration requires a second authorized confirmation",
+      "document_id": "api",
+      "document_version": "2",
+      "source_ids": [
+        "api-s06"
+      ],
+      "applicability": "ENG-202 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "architecture"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-incident-01",
+      "statement": "SEV-1 means total customer telemetry ingestion failure",
+      "document_id": "incident",
+      "document_version": "2",
+      "source_ids": [
+        "incident-s01"
+      ],
+      "applicability": "ENG-203 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "continuity"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-incident-02",
+      "statement": "The incident commander is assigned within ten minutes",
+      "document_id": "incident",
+      "document_version": "2",
+      "source_ids": [
+        "incident-s02"
+      ],
+      "applicability": "ENG-203 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "continuity"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-incident-03",
+      "statement": "Lumen health is checked before restarting Tern consumers",
+      "document_id": "incident",
+      "document_version": "2",
+      "source_ids": [
+        "incident-s03"
+      ],
+      "applicability": "ENG-203 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "continuity"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-incident-04",
+      "statement": "Queue replay begins only after Atlas reconciliation completes",
+      "document_id": "incident",
+      "document_version": "2",
+      "source_ids": [
+        "incident-s04"
+      ],
+      "applicability": "ENG-203 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "continuity"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-incident-05",
+      "statement": "Customer updates are issued every thirty minutes during SEV-1",
+      "document_id": "incident",
+      "document_version": "2",
+      "source_ids": [
+        "incident-s05"
+      ],
+      "applicability": "ENG-203 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "continuity"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-incident-06",
+      "statement": "A blameless review is due within five business days",
+      "document_id": "incident",
+      "document_version": "2",
+      "source_ids": [
+        "incident-s06"
+      ],
+      "applicability": "ENG-203 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "continuity"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-deployment-01",
+      "statement": "Production changes run Tuesday through Thursday from 09:00 to 16:00 UTC",
+      "document_id": "deployment",
+      "document_version": "2",
+      "source_ids": [
+        "deployment-s01"
+      ],
+      "applicability": "ENG-204 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-deployment-02",
+      "statement": "Two reviewers approve changes affecting device registration",
+      "document_id": "deployment",
+      "document_version": "2",
+      "source_ids": [
+        "deployment-s02"
+      ],
+      "applicability": "ENG-204 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-deployment-03",
+      "statement": "Canary traffic starts at five percent for fifteen minutes",
+      "document_id": "deployment",
+      "document_version": "2",
+      "source_ids": [
+        "deployment-s03"
+      ],
+      "applicability": "ENG-204 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-deployment-04",
+      "statement": "Rollback begins if registration errors exceed two percent for five minutes",
+      "document_id": "deployment",
+      "document_version": "2",
+      "source_ids": [
+        "deployment-s04"
+      ],
+      "applicability": "ENG-204 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-deployment-05",
+      "statement": "Emergency releases need an incident reference and a retrospective review",
+      "document_id": "deployment",
+      "document_version": "2",
+      "source_ids": [
+        "deployment-s05"
+      ],
+      "applicability": "ENG-204 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-deployment-06",
+      "statement": "Database schema changes use an expand then contract sequence",
+      "document_id": "deployment",
+      "document_version": "2",
+      "source_ids": [
+        "deployment-s06"
+      ],
+      "applicability": "ENG-204 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-catalog-01",
+      "statement": "LUM-17 identifies Lumen Gateway owned by Edge Systems",
+      "document_id": "catalog",
+      "document_version": "2",
+      "source_ids": [
+        "catalog-s01"
+      ],
+      "applicability": "ENG-205 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "organization"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-catalog-02",
+      "statement": "LUM-71 identifies the Learning Upload Module owned by People Operations",
+      "document_id": "catalog",
+      "document_version": "2",
+      "source_ids": [
+        "catalog-s02"
+      ],
+      "applicability": "ENG-205 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "organization"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-catalog-03",
+      "statement": "TERN-04 identifies the telemetry queue owned by Platform Reliability",
+      "document_id": "catalog",
+      "document_version": "2",
+      "source_ids": [
+        "catalog-s03"
+      ],
+      "applicability": "ENG-205 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "organization"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-catalog-04",
+      "statement": "ATLAS-02 identifies the registration store owned by Data Systems",
+      "document_id": "catalog",
+      "document_version": "2",
+      "source_ids": [
+        "catalog-s04"
+      ],
+      "applicability": "ENG-205 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "organization"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-catalog-05",
+      "statement": "REEF-08 identifies the inventory cache owned by Edge Systems",
+      "document_id": "catalog",
+      "document_version": "2",
+      "source_ids": [
+        "catalog-s05"
+      ],
+      "applicability": "ENG-205 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "organization"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-catalog-06",
+      "statement": "CAT-201 catalog entries require a named backup owner",
+      "document_id": "catalog",
+      "document_version": "2",
+      "source_ids": [
+        "catalog-s06"
+      ],
+      "applicability": "ENG-205 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "organization"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-troubleshooting-01",
+      "statement": "LUM-E17 indicates an expired device enrollment certificate",
+      "document_id": "troubleshooting",
+      "document_version": "2",
+      "source_ids": [
+        "troubleshooting-s01"
+      ],
+      "applicability": "ENG-206 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "api"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-troubleshooting-02",
+      "statement": "LUM-E71 indicates an unsupported learning attachment format",
+      "document_id": "troubleshooting",
+      "document_version": "2",
+      "source_ids": [
+        "troubleshooting-s02"
+      ],
+      "applicability": "ENG-206 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "api"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-troubleshooting-03",
+      "statement": "Queue lag above twelve minutes triggers consumer health inspection",
+      "document_id": "troubleshooting",
+      "document_version": "2",
+      "source_ids": [
+        "troubleshooting-s03"
+      ],
+      "applicability": "ENG-206 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "api"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-troubleshooting-04",
+      "statement": "A cache miss is retried once against Atlas before escalation",
+      "document_id": "troubleshooting",
+      "document_version": "2",
+      "source_ids": [
+        "troubleshooting-s04"
+      ],
+      "applicability": "ENG-206 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "api"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-troubleshooting-05",
+      "statement": "Clock skew exceeding ninety seconds prevents signed device registration",
+      "document_id": "troubleshooting",
+      "document_version": "2",
+      "source_ids": [
+        "troubleshooting-s05"
+      ],
+      "applicability": "ENG-206 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "api"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-troubleshooting-06",
+      "statement": "Operators capture correlation references before rotating a failing instance",
+      "document_id": "troubleshooting",
+      "document_version": "2",
+      "source_ids": [
+        "troubleshooting-s06"
+      ],
+      "applicability": "ENG-206 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "api"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-expenses-01",
+      "statement": "Claims must be submitted within thirty calendar days of purchase",
+      "document_id": "expenses",
+      "document_version": "2",
+      "source_ids": [
+        "expenses-s01"
+      ],
+      "applicability": "FIN-301 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "travel"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-expenses-02",
+      "statement": "Purchases above 120 credits require an itemized receipt",
+      "document_id": "expenses",
+      "document_version": "2",
+      "source_ids": [
+        "expenses-s02"
+      ],
+      "applicability": "FIN-301 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "travel"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-expenses-03",
+      "statement": "Alcohol is not reimbursable even when included on a meal receipt",
+      "document_id": "expenses",
+      "document_version": "2",
+      "source_ids": [
+        "expenses-s03"
+      ],
+      "applicability": "FIN-301 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "travel"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-expenses-04",
+      "statement": "Managers may approve claims up to 500 credits",
+      "document_id": "expenses",
+      "document_version": "2",
+      "source_ids": [
+        "expenses-s04"
+      ],
+      "applicability": "FIN-301 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "travel"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-expenses-05",
+      "statement": "Finance reviews claims above 500 credits",
+      "document_id": "expenses",
+      "document_version": "2",
+      "source_ids": [
+        "expenses-s05"
+      ],
+      "applicability": "FIN-301 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "travel"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-expenses-06",
+      "statement": "A lost receipt declaration is limited to two claims per quarter",
+      "document_id": "expenses",
+      "document_version": "2",
+      "source_ids": [
+        "expenses-s06"
+      ],
+      "applicability": "FIN-301 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "travel"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-travel-01",
+      "statement": "Domestic lodging is capped at 140 credits per night",
+      "document_id": "travel",
+      "document_version": "2",
+      "source_ids": [
+        "travel-s01"
+      ],
+      "applicability": "FIN-302 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "expenses"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-travel-02",
+      "statement": "Rail travel uses standard class unless accessibility requires otherwise",
+      "document_id": "travel",
+      "document_version": "2",
+      "source_ids": [
+        "travel-s02"
+      ],
+      "applicability": "FIN-302 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "expenses"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-travel-03",
+      "statement": "Meal reimbursement is capped at 45 credits per travel day",
+      "document_id": "travel",
+      "document_version": "2",
+      "source_ids": [
+        "travel-s03"
+      ],
+      "applicability": "FIN-302 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "expenses"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-travel-04",
+      "statement": "A trip longer than seven nights needs department head approval",
+      "document_id": "travel",
+      "document_version": "2",
+      "source_ids": [
+        "travel-s04"
+      ],
+      "applicability": "FIN-302 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "expenses"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-travel-05",
+      "statement": "Emergency incident travel may be approved after departure within two days",
+      "document_id": "travel",
+      "document_version": "2",
+      "source_ids": [
+        "travel-s05"
+      ],
+      "applicability": "FIN-302 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "expenses"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-travel-06",
+      "statement": "Personal extensions must be separated from business booking costs",
+      "document_id": "travel",
+      "document_version": "2",
+      "source_ids": [
+        "travel-s06"
+      ],
+      "applicability": "FIN-302 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "expenses"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-procurement-01",
+      "statement": "Orders above 3000 credits require two comparable quotations",
+      "document_id": "procurement",
+      "document_version": "2",
+      "source_ids": [
+        "procurement-s01"
+      ],
+      "applicability": "FIN-303 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "vendors"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-procurement-02",
+      "statement": "Orders above 15000 credits require a procurement review board",
+      "document_id": "procurement",
+      "document_version": "2",
+      "source_ids": [
+        "procurement-s02"
+      ],
+      "applicability": "FIN-303 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "vendors"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-procurement-03",
+      "statement": "Software handling HR_ONLY material requires a classification review",
+      "document_id": "procurement",
+      "document_version": "2",
+      "source_ids": [
+        "procurement-s03"
+      ],
+      "applicability": "FIN-303 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "vendors"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-procurement-04",
+      "statement": "Purchase splitting to avoid approval thresholds is prohibited",
+      "document_id": "procurement",
+      "document_version": "2",
+      "source_ids": [
+        "procurement-s04"
+      ],
+      "applicability": "FIN-303 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "vendors"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-procurement-05",
+      "statement": "Receiving staff confirm quantities before invoice authorization",
+      "document_id": "procurement",
+      "document_version": "2",
+      "source_ids": [
+        "procurement-s05"
+      ],
+      "applicability": "FIN-303 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "vendors"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-procurement-06",
+      "statement": "Renewal requests begin forty five days before contract expiry",
+      "document_id": "procurement",
+      "document_version": "2",
+      "source_ids": [
+        "procurement-s06"
+      ],
+      "applicability": "FIN-303 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "vendors"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-vendors-01",
+      "statement": "Vendor assurance dossiers are restricted to HR and administrators",
+      "document_id": "vendors",
+      "document_version": "2",
+      "source_ids": [
+        "vendors-s01"
+      ],
+      "applicability": "FIN-304 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-vendors-02",
+      "statement": "New payroll vendors require a Security questionnaire and Finance review",
+      "document_id": "vendors",
+      "document_version": "2",
+      "source_ids": [
+        "vendors-s02"
+      ],
+      "applicability": "FIN-304 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-vendors-03",
+      "statement": "High risk suppliers are reassessed every six months",
+      "document_id": "vendors",
+      "document_version": "2",
+      "source_ids": [
+        "vendors-s03"
+      ],
+      "applicability": "FIN-304 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-vendors-04",
+      "statement": "A material ownership change triggers reassessment within thirty days",
+      "document_id": "vendors",
+      "document_version": "2",
+      "source_ids": [
+        "vendors-s04"
+      ],
+      "applicability": "FIN-304 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-vendors-05",
+      "statement": "Procurement records the designated supplier incident contact",
+      "document_id": "vendors",
+      "document_version": "2",
+      "source_ids": [
+        "vendors-s05"
+      ],
+      "applicability": "FIN-304 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-vendors-06",
+      "statement": "Supplier removal requires evidence of returned or deleted restricted data",
+      "document_id": "vendors",
+      "document_version": "2",
+      "source_ids": [
+        "vendors-s06"
+      ],
+      "applicability": "FIN-304 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-budgets-01",
+      "statement": "The Engineering training allocation for Q2 2028 is 48000 credits",
+      "document_id": "budgets",
+      "document_version": "2",
+      "source_ids": [
+        "budgets-s01"
+      ],
+      "applicability": "FIN-305 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "procurement"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-budgets-02",
+      "statement": "The People training allocation for Q2 2028 is 12000 credits",
+      "document_id": "budgets",
+      "document_version": "2",
+      "source_ids": [
+        "budgets-s02"
+      ],
+      "applicability": "FIN-305 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "procurement"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-budgets-03",
+      "statement": "Transfers above 5000 credits require both department heads",
+      "document_id": "budgets",
+      "document_version": "2",
+      "source_ids": [
+        "budgets-s03"
+      ],
+      "applicability": "FIN-305 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "procurement"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-budgets-04",
+      "statement": "Forecasts distinguish committed orders from paid invoices",
+      "document_id": "budgets",
+      "document_version": "2",
+      "source_ids": [
+        "budgets-s04"
+      ],
+      "applicability": "FIN-305 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "procurement"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-budgets-05",
+      "statement": "Unspent training funds do not automatically transfer between departments",
+      "document_id": "budgets",
+      "document_version": "2",
+      "source_ids": [
+        "budgets-s05"
+      ],
+      "applicability": "FIN-305 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "procurement"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-budgets-06",
+      "statement": "Finance freezes the quarterly forecast on the last business day",
+      "document_id": "budgets",
+      "document_version": "2",
+      "source_ids": [
+        "budgets-s06"
+      ],
+      "applicability": "FIN-305 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "procurement"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-access-01",
+      "statement": "Employee accounts can read COMPANY documents only",
+      "document_id": "access",
+      "document_version": "2",
+      "source_ids": [
+        "access-s01"
+      ],
+      "applicability": "SEC-401 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-access-02",
+      "statement": "HR accounts can read COMPANY and HR_ONLY documents",
+      "document_id": "access",
+      "document_version": "2",
+      "source_ids": [
+        "access-s02"
+      ],
+      "applicability": "SEC-401 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-access-03",
+      "statement": "Administrator accounts can read COMPANY HR_ONLY and PRIVATE documents",
+      "document_id": "access",
+      "document_version": "2",
+      "source_ids": [
+        "access-s03"
+      ],
+      "applicability": "SEC-401 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-access-04",
+      "statement": "Document ownership does not override classification restrictions",
+      "document_id": "access",
+      "document_version": "2",
+      "source_ids": [
+        "access-s04"
+      ],
+      "applicability": "SEC-401 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-access-05",
+      "statement": "Temporary privileged access expires after eight hours",
+      "document_id": "access",
+      "document_version": "2",
+      "source_ids": [
+        "access-s05"
+      ],
+      "applicability": "SEC-401 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-access-06",
+      "statement": "Access reviews occur every ninety calendar days",
+      "document_id": "access",
+      "document_version": "2",
+      "source_ids": [
+        "access-s06"
+      ],
+      "applicability": "SEC-401 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-security-response-01",
+      "statement": "Suspected credential exposure is reported immediately to Security Operations",
+      "document_id": "security-response",
+      "document_version": "2",
+      "source_ids": [
+        "security-response-s01"
+      ],
+      "applicability": "SEC-402 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-security-response-02",
+      "statement": "Service incidents with no suspected compromise remain under ENG-203",
+      "document_id": "security-response",
+      "document_version": "2",
+      "source_ids": [
+        "security-response-s02"
+      ],
+      "applicability": "SEC-402 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-security-response-03",
+      "statement": "Security containment takes priority over routine deployment windows",
+      "document_id": "security-response",
+      "document_version": "2",
+      "source_ids": [
+        "security-response-s03"
+      ],
+      "applicability": "SEC-402 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-security-response-04",
+      "statement": "Evidence copies retain original timestamps and a custody record",
+      "document_id": "security-response",
+      "document_version": "2",
+      "source_ids": [
+        "security-response-s04"
+      ],
+      "applicability": "SEC-402 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-security-response-05",
+      "statement": "Only the designated spokesperson releases external incident statements",
+      "document_id": "security-response",
+      "document_version": "2",
+      "source_ids": [
+        "security-response-s05"
+      ],
+      "applicability": "SEC-402 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-security-response-06",
+      "statement": "Containment closure requires confirmation that revoked access remains disabled",
+      "document_id": "security-response",
+      "document_version": "2",
+      "source_ids": [
+        "security-response-s06"
+      ],
+      "applicability": "SEC-402 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-classification-01",
+      "statement": "COMPANY material is available to all authenticated staff roles",
+      "document_id": "classification",
+      "document_version": "2",
+      "source_ids": [
+        "classification-s01"
+      ],
+      "applicability": "SEC-403 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-classification-02",
+      "statement": "HR_ONLY material is limited to HR and administrator roles",
+      "document_id": "classification",
+      "document_version": "2",
+      "source_ids": [
+        "classification-s02"
+      ],
+      "applicability": "SEC-403 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-classification-03",
+      "statement": "PRIVATE material is available only to administrators",
+      "document_id": "classification",
+      "document_version": "2",
+      "source_ids": [
+        "classification-s03"
+      ],
+      "applicability": "SEC-403 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-classification-04",
+      "statement": "Aggregated public announcements need separate release approval",
+      "document_id": "classification",
+      "document_version": "2",
+      "source_ids": [
+        "classification-s04"
+      ],
+      "applicability": "SEC-403 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-classification-05",
+      "statement": "Derived summaries inherit the most restrictive contributing classification",
+      "document_id": "classification",
+      "document_version": "2",
+      "source_ids": [
+        "classification-s05"
+      ],
+      "applicability": "SEC-403 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-classification-06",
+      "statement": "Classification changes require an owner reason and an audit entry",
+      "document_id": "classification",
+      "document_version": "2",
+      "source_ids": [
+        "classification-s06"
+      ],
+      "applicability": "SEC-403 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-credentials-01",
+      "statement": "Staff passwords require at least fourteen characters",
+      "document_id": "credentials",
+      "document_version": "2",
+      "source_ids": [
+        "credentials-s01"
+      ],
+      "applicability": "SEC-404 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "security-response"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-credentials-02",
+      "statement": "Service credentials must be stored in an approved secret store",
+      "document_id": "credentials",
+      "document_version": "2",
+      "source_ids": [
+        "credentials-s02"
+      ],
+      "applicability": "SEC-404 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "security-response"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-credentials-03",
+      "statement": "Runbooks contain credential references rather than secret values",
+      "document_id": "credentials",
+      "document_version": "2",
+      "source_ids": [
+        "credentials-s03"
+      ],
+      "applicability": "SEC-404 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "security-response"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-credentials-04",
+      "statement": "Suspected exposure requires immediate credential rotation",
+      "document_id": "credentials",
+      "document_version": "2",
+      "source_ids": [
+        "credentials-s04"
+      ],
+      "applicability": "SEC-404 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "security-response"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-credentials-05",
+      "statement": "Recovery approvals require two authorized administrators",
+      "document_id": "credentials",
+      "document_version": "2",
+      "source_ids": [
+        "credentials-s05"
+      ],
+      "applicability": "SEC-404 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "security-response"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-credentials-06",
+      "statement": "Shared interactive staff accounts are prohibited",
+      "document_id": "credentials",
+      "document_version": "2",
+      "source_ids": [
+        "credentials-s06"
+      ],
+      "applicability": "SEC-404 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "security-response"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-compliance-01",
+      "statement": "Restricted audit evidence is retained for eighteen months",
+      "document_id": "compliance",
+      "document_version": "2",
+      "source_ids": [
+        "compliance-s01"
+      ],
+      "applicability": "SEC-405 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-compliance-02",
+      "statement": "Evidence export requests identify purpose recipient and retention date",
+      "document_id": "compliance",
+      "document_version": "2",
+      "source_ids": [
+        "compliance-s02"
+      ],
+      "applicability": "SEC-405 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-compliance-03",
+      "statement": "Quarterly access reviews require a signed reviewer record",
+      "document_id": "compliance",
+      "document_version": "2",
+      "source_ids": [
+        "compliance-s03"
+      ],
+      "applicability": "SEC-405 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-compliance-04",
+      "statement": "Legal preservation requests suspend routine deletion for named records",
+      "document_id": "compliance",
+      "document_version": "2",
+      "source_ids": [
+        "compliance-s04"
+      ],
+      "applicability": "SEC-405 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-compliance-05",
+      "statement": "Assurance findings require an owner and a due date",
+      "document_id": "compliance",
+      "document_version": "2",
+      "source_ids": [
+        "compliance-s05"
+      ],
+      "applicability": "SEC-405 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-compliance-06",
+      "statement": "Closed findings retain the remediation verification result",
+      "document_id": "compliance",
+      "document_version": "2",
+      "source_ids": [
+        "compliance-s06"
+      ],
+      "applicability": "SEC-405 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "classification"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-facilities-01",
+      "statement": "The fictional North Quay office opens from 07:00 to 20:00 on weekdays",
+      "document_id": "facilities",
+      "document_version": "2",
+      "source_ids": [
+        "facilities-s01"
+      ],
+      "applicability": "OPS-501 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "continuity"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-facilities-02",
+      "statement": "Visitors need a named host and temporary badge",
+      "document_id": "facilities",
+      "document_version": "2",
+      "source_ids": [
+        "facilities-s02"
+      ],
+      "applicability": "OPS-501 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "continuity"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-facilities-03",
+      "statement": "Laboratory access requires a completed equipment induction",
+      "document_id": "facilities",
+      "document_version": "2",
+      "source_ids": [
+        "facilities-s03"
+      ],
+      "applicability": "OPS-501 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "continuity"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-facilities-04",
+      "statement": "Facilities acknowledges urgent water leaks within fifteen minutes",
+      "document_id": "facilities",
+      "document_version": "2",
+      "source_ids": [
+        "facilities-s04"
+      ],
+      "applicability": "OPS-501 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "continuity"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-facilities-05",
+      "statement": "Emergency exits must remain clear during delivery work",
+      "document_id": "facilities",
+      "document_version": "2",
+      "source_ids": [
+        "facilities-s05"
+      ],
+      "applicability": "OPS-501 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "continuity"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-facilities-06",
+      "statement": "Meeting room reservations expire after fifteen minutes of no attendance",
+      "document_id": "facilities",
+      "document_version": "2",
+      "source_ids": [
+        "facilities-s06"
+      ],
+      "applicability": "OPS-501 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "continuity"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-remote-01",
+      "statement": "Regular remote work requires an agreed location and working schedule",
+      "document_id": "remote",
+      "document_version": "2",
+      "source_ids": [
+        "remote-s01"
+      ],
+      "applicability": "OPS-502 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-remote-02",
+      "statement": "Public wireless networks require the managed secure connection",
+      "document_id": "remote",
+      "document_version": "2",
+      "source_ids": [
+        "remote-s02"
+      ],
+      "applicability": "OPS-502 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-remote-03",
+      "statement": "Remote equipment faults use the normal support queue",
+      "document_id": "remote",
+      "document_version": "2",
+      "source_ids": [
+        "remote-s03"
+      ],
+      "applicability": "OPS-502 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-remote-04",
+      "statement": "Cross border remote work requires People review twenty business days ahead",
+      "document_id": "remote",
+      "document_version": "2",
+      "source_ids": [
+        "remote-s04"
+      ],
+      "applicability": "OPS-502 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-remote-05",
+      "statement": "Managers may request an onsite planning day with five days notice",
+      "document_id": "remote",
+      "document_version": "2",
+      "source_ids": [
+        "remote-s05"
+      ],
+      "applicability": "OPS-502 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-remote-06",
+      "statement": "Accessibility adjustments can override standard onsite planning frequency",
+      "document_id": "remote",
+      "document_version": "2",
+      "source_ids": [
+        "remote-s06"
+      ],
+      "applicability": "OPS-502 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "access"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-continuity-01",
+      "statement": "Customer registration recovery time objective is four hours",
+      "document_id": "continuity",
+      "document_version": "2",
+      "source_ids": [
+        "continuity-s01"
+      ],
+      "applicability": "OPS-503 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-continuity-02",
+      "statement": "Telemetry recovery point objective is fifteen minutes",
+      "document_id": "continuity",
+      "document_version": "2",
+      "source_ids": [
+        "continuity-s02"
+      ],
+      "applicability": "OPS-503 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-continuity-03",
+      "statement": "Continuity exercises occur twice per calendar year",
+      "document_id": "continuity",
+      "document_version": "2",
+      "source_ids": [
+        "continuity-s03"
+      ],
+      "applicability": "OPS-503 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-continuity-04",
+      "statement": "A continuity coordinator records each recovery decision",
+      "document_id": "continuity",
+      "document_version": "2",
+      "source_ids": [
+        "continuity-s04"
+      ],
+      "applicability": "OPS-503 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-continuity-05",
+      "statement": "Alternate workspace activation follows a four hour office closure forecast",
+      "document_id": "continuity",
+      "document_version": "2",
+      "source_ids": [
+        "continuity-s05"
+      ],
+      "applicability": "OPS-503 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-continuity-06",
+      "statement": "Restored services require a sample registration and queue reconciliation",
+      "document_id": "continuity",
+      "document_version": "2",
+      "source_ids": [
+        "continuity-s06"
+      ],
+      "applicability": "OPS-503 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "incident"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-support-01",
+      "statement": "People Desk handles leave eligibility and onboarding questions",
+      "document_id": "support",
+      "document_version": "2",
+      "source_ids": [
+        "support-s01"
+      ],
+      "applicability": "OPS-504 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-support-02",
+      "statement": "Platform Duty handles Lumen and Tern operational failures",
+      "document_id": "support",
+      "document_version": "2",
+      "source_ids": [
+        "support-s02"
+      ],
+      "applicability": "OPS-504 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-support-03",
+      "statement": "Finance Desk handles rejected claims and invoice matching",
+      "document_id": "support",
+      "document_version": "2",
+      "source_ids": [
+        "support-s03"
+      ],
+      "applicability": "OPS-504 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-support-04",
+      "statement": "Security Operations handles suspected compromise and classification questions",
+      "document_id": "support",
+      "document_version": "2",
+      "source_ids": [
+        "support-s04"
+      ],
+      "applicability": "OPS-504 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-support-05",
+      "statement": "Facilities Desk handles office badges and building faults",
+      "document_id": "support",
+      "document_version": "2",
+      "source_ids": [
+        "support-s05"
+      ],
+      "applicability": "OPS-504 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-support-06",
+      "statement": "SUP-17 identifies a service request while SUP-71 identifies a safety report",
+      "document_id": "support",
+      "document_version": "2",
+      "source_ids": [
+        "support-s06"
+      ],
+      "applicability": "OPS-504 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-strategy-01",
+      "statement": "The 2028 strategy prioritizes fleet reliability before geographic expansion",
+      "document_id": "strategy",
+      "document_version": "2",
+      "source_ids": [
+        "strategy-s01"
+      ],
+      "applicability": "EXE-601 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "quarterly"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-strategy-02",
+      "statement": "A new regional launch requires three months of stable registration availability",
+      "document_id": "strategy",
+      "document_version": "2",
+      "source_ids": [
+        "strategy-s02"
+      ],
+      "applicability": "EXE-601 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "quarterly"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-strategy-03",
+      "statement": "Investment proposals include a customer impact measure and exit criterion",
+      "document_id": "strategy",
+      "document_version": "2",
+      "source_ids": [
+        "strategy-s03"
+      ],
+      "applicability": "EXE-601 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "quarterly"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-strategy-04",
+      "statement": "Executive reviews consider reliability and cash resilience together",
+      "document_id": "strategy",
+      "document_version": "2",
+      "source_ids": [
+        "strategy-s04"
+      ],
+      "applicability": "EXE-601 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "quarterly"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-strategy-05",
+      "statement": "Quarterly strategy changes require a recorded board decision",
+      "document_id": "strategy",
+      "document_version": "2",
+      "source_ids": [
+        "strategy-s05"
+      ],
+      "applicability": "EXE-601 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "quarterly"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-strategy-06",
+      "statement": "Speculative acquisition ideas are not authorized operating commitments",
+      "document_id": "strategy",
+      "document_version": "2",
+      "source_ids": [
+        "strategy-s06"
+      ],
+      "applicability": "EXE-601 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "quarterly"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-organization-01",
+      "statement": "The chief executive oversees Engineering People Finance Security and Operations",
+      "document_id": "organization",
+      "document_version": "2",
+      "source_ids": [
+        "organization-s01"
+      ],
+      "applicability": "EXE-602 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-organization-02",
+      "statement": "Edge Systems and Data Systems report to the engineering director",
+      "document_id": "organization",
+      "document_version": "2",
+      "source_ids": [
+        "organization-s02"
+      ],
+      "applicability": "EXE-602 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-organization-03",
+      "statement": "Platform Reliability owns incident coordination across engineering services",
+      "document_id": "organization",
+      "document_version": "2",
+      "source_ids": [
+        "organization-s03"
+      ],
+      "applicability": "EXE-602 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-organization-04",
+      "statement": "The security lead has an independent escalation path to the chief executive",
+      "document_id": "organization",
+      "document_version": "2",
+      "source_ids": [
+        "organization-s04"
+      ],
+      "applicability": "EXE-602 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-organization-05",
+      "statement": "People Operations owns employee policy interpretation",
+      "document_id": "organization",
+      "document_version": "2",
+      "source_ids": [
+        "organization-s05"
+      ],
+      "applicability": "EXE-602 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-organization-06",
+      "statement": "Department heads appoint a deputy for absence coverage",
+      "document_id": "organization",
+      "document_version": "2",
+      "source_ids": [
+        "organization-s06"
+      ],
+      "applicability": "EXE-602 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "catalog"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-quarterly-01",
+      "statement": "Q1 2028 registration availability was 99.91 percent",
+      "document_id": "quarterly",
+      "document_version": "2",
+      "source_ids": [
+        "quarterly-s01"
+      ],
+      "applicability": "EXE-603 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "budgets"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-quarterly-02",
+      "statement": "Q1 2028 telemetry delay exceeded twelve minutes on four occasions",
+      "document_id": "quarterly",
+      "document_version": "2",
+      "source_ids": [
+        "quarterly-s02"
+      ],
+      "applicability": "EXE-603 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "budgets"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-quarterly-03",
+      "statement": "Q1 2028 recognized fictional revenue was 2.4 million credits",
+      "document_id": "quarterly",
+      "document_version": "2",
+      "source_ids": [
+        "quarterly-s03"
+      ],
+      "applicability": "EXE-603 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "budgets"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-quarterly-04",
+      "statement": "Quarterly operating variance was six percent above plan",
+      "document_id": "quarterly",
+      "document_version": "2",
+      "source_ids": [
+        "quarterly-s04"
+      ],
+      "applicability": "EXE-603 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "budgets"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-quarterly-05",
+      "statement": "The executive reliability target for Q2 is 99.95 percent",
+      "document_id": "quarterly",
+      "document_version": "2",
+      "source_ids": [
+        "quarterly-s05"
+      ],
+      "applicability": "EXE-603 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "budgets"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-quarterly-06",
+      "statement": "Revenue figures are management estimates until Finance closes the quarter",
+      "document_id": "quarterly",
+      "document_version": "2",
+      "source_ids": [
+        "quarterly-s06"
+      ],
+      "applicability": "EXE-603 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "budgets"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-restructuring-01",
+      "statement": "Scenario Cedar proposes moving Reef ownership to Data Systems on 1 July 2028",
+      "document_id": "restructuring",
+      "document_version": "2",
+      "source_ids": [
+        "restructuring-s01"
+      ],
+      "applicability": "EXE-604 section 1; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "organization"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-restructuring-02",
+      "statement": "Scenario Cedar is unapproved and does not change current service ownership",
+      "document_id": "restructuring",
+      "document_version": "2",
+      "source_ids": [
+        "restructuring-s02"
+      ],
+      "applicability": "EXE-604 section 2; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "organization"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-restructuring-03",
+      "statement": "People review must precede individual role change discussions",
+      "document_id": "restructuring",
+      "document_version": "2",
+      "source_ids": [
+        "restructuring-s03"
+      ],
+      "applicability": "EXE-604 section 3; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "organization"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-restructuring-04",
+      "statement": "The implementation decision is scheduled for 20 June 2028",
+      "document_id": "restructuring",
+      "document_version": "2",
+      "source_ids": [
+        "restructuring-s04"
+      ],
+      "applicability": "EXE-604 section 4; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "organization"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-restructuring-05",
+      "statement": "Only administrators can read the unreleased scenario assumptions",
+      "document_id": "restructuring",
+      "document_version": "2",
+      "source_ids": [
+        "restructuring-s05"
+      ],
+      "applicability": "EXE-604 section 5; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "organization"
+      ],
+      "intentional_conflict": null
+    },
+    {
+      "fact_id": "fact-restructuring-06",
+      "statement": "The contingency preserves Platform Reliability incident command during transition",
+      "document_id": "restructuring",
+      "document_version": "2",
+      "source_ids": [
+        "restructuring-s06"
+      ],
+      "applicability": "EXE-604 section 6; see recorded case conditions",
+      "effective_date": "2028-04-01",
+      "relationships": [
+        "organization"
+      ],
+      "intentional_conflict": null
+    }
+  ]
+}
