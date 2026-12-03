@@ -15,6 +15,7 @@ import random
 import re
 import secrets
 import subprocess
+from time import perf_counter_ns
 from tempfile import TemporaryDirectory
 from typing import Literal
 import uuid
@@ -33,7 +34,12 @@ from app.services.benchmark_dataset import load_dataset
 from app.services.benchmark_executor import BenchmarkAuthorizationError, BenchmarkExecutionRequest, BenchmarkExecutor
 from app.services.benchmark_isolation import disposable_database
 from app.services.benchmark_mapping import MappingError, map_document
+from app.services.benchmark_live_provider import BudgetedGeminiEmbeddingService
+from app.services.benchmark_queue import drain_queue
+from app.services.benchmark_embedding_cache import EmbeddingCache, embedding_config, estimate_requests
 from app.services.document_service import upload_document
+from app.services.document_extraction import extract_document
+from app.services.document_chunking import chunk_extraction
 from app.services.embedding_service import EmbeddingServiceError
 from app.services.llm_service import GroundedGeneration, LLMProviderError
 from app.services.vector_retrieval_strategy import VECTOR_STRATEGY_ID, VectorRetrievalStrategy
@@ -49,7 +55,12 @@ class BatchConfig(BaseModel):
     expected_fingerprint: str = Field(pattern=r'^[0-9a-f]{64}$')
     output: Path
     strategy: Literal['exact_pgvector_cosine'] = VECTOR_STRATEGY_ID
-    provider: Literal['shake256-offline-v1'] = PROVIDER
+    provider: Literal['shake256-offline-v1', 'gemini-live'] = PROVIDER
+    live_opt_in: bool = False
+    maximum_requests: int | None = Field(default=None, ge=1, le=132, strict=True)
+    full_development: bool = False
+    request_interval_seconds: float = Field(default=1.0, ge=0, le=60)
+    smoke_document_ids: tuple[str, ...] = ()
     split: Literal['development', 'test'] = 'development'
     allow_held_out: bool = False
     question_ids: tuple[str, ...] = ()
@@ -63,6 +74,18 @@ class BatchConfig(BaseModel):
 
     @model_validator(mode='after')
     def safe_options(self):
+        if self.provider == 'gemini-live':
+            if not self.live_opt_in or self.maximum_requests is None or self.mode != 'retrieval_only' or self.split != 'development':
+                raise ValueError('live mode requires explicit opt-in, budget and development retrieval-only mode')
+            if self.repetitions != 1:
+                raise ValueError('live mode requires one repetition')
+            if self.full_development:
+                if self.smoke_document_ids or self.question_ids or self.limit or self.categories or self.roles or self.seed is not None or self.top_k != 5:
+                    raise ValueError('full development requires the frozen corpus, split, K and 132-attempt cap')
+            elif not self.smoke_document_ids or not self.question_ids or self.maximum_requests > 5:
+                raise ValueError('live smoke requires explicit subsets and at most five attempts')
+        elif self.live_opt_in or self.maximum_requests is not None or self.smoke_document_ids or self.full_development:
+            raise ValueError('live options require live provider')
         if (self.split == 'test') != self.allow_held_out:
             raise ValueError('test split requires explicit held-out opt-in; opt-in is invalid for development')
         if self.output.resolve().is_relative_to(self.dataset.resolve().parent):
@@ -126,7 +149,7 @@ def resolve_user(session, user_ids, role):
     return user
 
 
-def prepare_corpus(engine, dataset, config, storage):
+def prepare_corpus(engine, dataset, config, storage, on_provider=None):
     """Called only after owned-container attestation, never with an application URL."""
     with engine.connect() as conn:
         if conn.execute(text('SELECT current_database(), current_user')).one() != ('companyos_benchmark', 'benchmark_runner'):
@@ -138,13 +161,21 @@ def prepare_corpus(engine, dataset, config, storage):
         table.to_metadata(metadata)
     metadata.create_all(engine)
     factory = sessionmaker(engine, expire_on_commit=False)
-    settings = Settings(_env_file=None, DATABASE_URL=None, GEMINI_API_KEY=None,
-                        DOCUMENT_STORAGE_DIR=str(storage), GEMINI_EMBEDDING_MODEL=PROVIDER,
+    live = config.provider == 'gemini-live'
+    live_model = Settings(DATABASE_URL=None, GEMINI_API_KEY=None).GEMINI_EMBEDDING_MODEL if live else PROVIDER
+    settings = Settings(_env_file=None if not live else '.env', DATABASE_URL=None,
+                        DOCUMENT_STORAGE_DIR=str(storage), GEMINI_EMBEDDING_MODEL=live_model if live else PROVIDER,
                         DOCUMENT_CHUNK_TARGET_TOKENS=700, DOCUMENT_CHUNK_OVERLAP_TOKENS=100,
                         DOCUMENT_CHUNK_MIN_TOKENS=100, DOCUMENT_CHUNK_MAX_TOKENS=800,
                         DOCUMENT_EMBEDDING_BATCH_SIZE=8, DOCUMENT_MAX_INGESTION_ATTEMPTS=3,
                         DOCUMENT_WORKER_LEASE_SECONDS=300, DOCUMENT_WORKER_LEASE_RENEWAL_SECONDS=60)
-    provider = DeterministicProvider()
+    provider = (BudgetedGeminiEmbeddingService(settings=settings, maximum_requests=config.maximum_requests,
+                    request_interval_seconds=config.request_interval_seconds,
+                    cache_path=Path(__file__).resolve().parents[2]/'evaluation/cache/gemini-embeddings.sqlite3',
+                    document_identities={d.title: dict(document_id=d.document_id, version=d.version) for d in dataset.documents})
+                if live else DeterministicProvider())
+    if on_provider is not None:
+        on_provider(provider)
     user_ids = {}
     with factory() as session:
         for label in ('employee', 'hr', 'admin'):
@@ -158,6 +189,8 @@ def prepare_corpus(engine, dataset, config, storage):
         session.commit()
     runtime = []
     for doc in dataset.documents:
+        if live and not config.full_development and doc.document_id not in config.smoke_document_ids:
+            continue
         # Recheck immediately before upload; no directory crawl or authoring files.
         content = (config.dataset.parent / doc.path).read_bytes()
         if hashlib.sha256(content).hexdigest() != doc.content_sha256:
@@ -172,16 +205,29 @@ def prepare_corpus(engine, dataset, config, storage):
             runtime.append((doc, document.id, version.id, job.id, content.decode('utf-8-sig')))
     # Existing worker owns leases, extraction, chunk persistence, vector validation,
     # readiness and active-version transitions. Maximum calls are bounded.
-    for _ in range(len(runtime)):
-        if not run_worker_once(factory, settings=settings, embedding_service=provider):
-            raise ValueError('incomplete_ingestion_queue')
+    def queue_snapshot():
+        rows = []
+        with factory() as session:
+            for _, doc_id, version_id, job_id, _ in runtime:
+                job, version, document = session.get(IngestionJob,job_id), session.get(DocumentVersion,version_id), session.get(Document,doc_id)
+                if job is None or version is None or document is None:
+                    raise ValueError('benchmark_missing_ingestion_state')
+                lease = job.lease_expires_at
+                if lease is not None and lease.tzinfo is None:
+                    lease = lease.replace(tzinfo=UTC)
+                delay = max(0,(lease-datetime.now(UTC)).total_seconds()) if lease else 0
+                ready = job.status == 'complete' and version.extraction_status == 'complete' and version.embedding_status == 'complete' and document.active_version_id == version_id
+                rows.append((str(job_id),job.status,job.attempt_count,ready,delay))
+        return rows
+    drain_queue(queue_snapshot, lambda: run_worker_once(factory, settings=settings, embedding_service=provider),
+                budget_exhausted=lambda: live and provider.attempted >= config.maximum_requests)
     mappings = []
     with factory() as session:
         for doc, doc_id, version_id, job_id, original in runtime:
             document, version, job = session.get(Document, doc_id), session.get(DocumentVersion, version_id), session.get(IngestionJob, job_id)
             if (document.active_version_id != version_id or document.visibility != doc.visibility
                     or version.extraction_status != 'complete' or version.embedding_status != 'complete'
-                    or job.status != 'complete' or version.embedding_model != PROVIDER or version.embedding_dimensions != 768):
+                    or job.status != 'complete' or version.embedding_model != settings.GEMINI_EMBEDDING_MODEL or version.embedding_dimensions != 768):
                 raise ValueError('ingestion_not_complete')
             chunks = list(session.scalars(select(DocumentChunk).where(DocumentChunk.document_version_id == version_id).order_by(DocumentChunk.ordinal)))
             if not chunks or any(c.embedding is None for c in chunks):
@@ -194,6 +240,7 @@ def prepare_corpus(engine, dataset, config, storage):
             mapping = map_document(document_id=doc.document_id, version=doc.version, original=original,
                 extracted=version.extracted_text, sources=[s for s in dataset.sources if s.document_id == doc.document_id],
                 chunks=[dict(chunk_id=str(c.id), ordinal=c.ordinal, text=c.text,
+                             chunk_text=c.text, chunk_text_sha256=hashlib.sha256(c.text.encode('utf-8')).hexdigest(),
                              runtime_document_id=str(doc_id), runtime_version_id=str(version_id),
                              location=dict(page=c.page_number, paragraph=c.paragraph_number, heading=c.heading)) for c in chunks])
             mapping.update(runtime_document_id=str(doc_id), runtime_version_id=str(version_id),
@@ -279,17 +326,46 @@ def run_batch(config: BatchConfig):
     if any(d.format != 'txt' or d.path is None or not re.fullmatch(r'[1-9][0-9]*', d.version) for d in dataset.documents):
         raise ValueError('runner_requires_file_backed_txt_and_positive_integer_versions')
     selected = select_questions(dataset, config)
+    preflight = None
+    if config.provider == 'gemini-live':
+        cache_path = Path(__file__).resolve().parents[2]/'evaluation/cache/gemini-embeddings.sqlite3'
+        if cache_path.resolve().is_relative_to(config.dataset.resolve().parent):
+            raise ValueError('embedding cache must be outside ingestible corpus')
+        if config.full_development:
+            if len(dataset.documents) != 30 or len(selected) != 60:
+                raise ValueError('full development scope changed')
+        else:
+            if set(config.smoke_document_ids) - {d.document_id for d in dataset.documents} or len(set(config.smoke_document_ids)) != len(config.smoke_document_ids):
+                raise ValueError('invalid smoke document subset')
+            if len(selected) != len(config.question_ids) or len(selected) > 3 or len(config.smoke_document_ids) > 2:
+                raise ValueError('live smoke scope exceeds two documents or three questions')
+        live_settings = Settings(DATABASE_URL=None)
+        if live_settings.GEMINI_API_KEY is None or not live_settings.GEMINI_API_KEY.get_secret_value().strip():
+            raise ValueError('live embedding credential is not configured')
+        selected_docs = [d for d in dataset.documents if config.full_development or d.document_id in config.smoke_document_ids]
+        inputs = [embedding_config(chunk.text, d.title, live_settings.GEMINI_EMBEDDING_MODEL)
+                  for d in selected_docs for chunk in chunk_extraction(extract_document(config.dataset.parent/d.path, d.format),
+                          DeterministicProvider.count_tokens, settings=live_settings.model_copy(update={
+                              'DOCUMENT_CHUNK_TARGET_TOKENS': 700, 'DOCUMENT_CHUNK_OVERLAP_TOKENS': 100,
+                              'DOCUMENT_CHUNK_MIN_TOKENS': 100, 'DOCUMENT_CHUNK_MAX_TOKENS': 800}))]
+        chunk_count = len(inputs)
+        if config.full_development and chunk_count != 60:
+            raise ValueError('full development chunk count changed; reassess before live calls')
+        preflight = estimate_requests(inputs, EmbeddingCache(cache_path, read_only=True), len(selected), config.maximum_requests)
     repo = repository_metadata()
     experimental = config.model_dump(mode='json', exclude={'dataset', 'output'})
     experimental.update(dataset_id=dataset.dataset_id, dataset_version=dataset.dataset_version,
+                        request_preflight=preflight,
                         selected_question_ids=[q.question_id for q in selected], chunking=CHUNKING,
                         token_counter='whitespace-offline-v1', embedding_dimensions=768,
+                        embedding_model=Settings(DATABASE_URL=None, GEMINI_API_KEY=None).GEMINI_EMBEDDING_MODEL if config.provider == 'gemini-live' else PROVIDER,
+                        embedding_task_config=dict(document='title-prefix; task_type-unspecified', query='title-prefix; task_type-unspecified'),
                         ingestion=dict(batch_size=8, maximum_attempts=3, lease_seconds=300, renewal_seconds=60,
                                        extractor='document-extraction-v2', chunk_id_scheme='dataset-fingerprint-document-version-ordinal-uuid5'),
                         generation='mock-first-excerpt-v1' if config.mode == 'retrieval_and_generation' else None,
                         repository=repo, software={name: package_version(name) for name in ('sqlalchemy', 'psycopg', 'pgvector', 'pydantic')},
                         python=platform.python_version())
-    artifact = dict(artifact_schema_version=1, run_id=str(uuid.uuid4()), status='incomplete',
+    artifact = dict(artifact_schema_version=2, chunk_hash_convention='sha256-exact-utf8-no-normalization', run_id=str(uuid.uuid4()), status='incomplete',
                     started_at=datetime.now(UTC).isoformat(), ended_at=None,
                     dataset_fingerprint=dataset.fingerprint, configuration=experimental,
                     source_file_checksums=dataset.source_file_checksums,
@@ -297,9 +373,13 @@ def run_batch(config: BatchConfig):
                     results=[])
     config.output.mkdir(parents=True, exist_ok=False)
     path = config.output / 'run.json'
+    provider_state = {'value': None}
 
     def persist(rows, status):
         artifact.update(results=rows, status=status)
+        if provider_state['value'] is not None:
+            artifact['provider_requests'] = provider_state['value'].budget_metadata()
+            artifact['embedding_recovery'] = provider_state['value'].recovery_metadata()
         successes = sum(r['status'] == 'success' for r in rows)
         artifact['counts'] = dict(selected=len(selected), planned=len(selected)*config.repetitions,
                                  executed=len(rows), success=successes, failed=len(rows)-successes,
@@ -318,14 +398,27 @@ def run_batch(config: BatchConfig):
                 experimental['database'] = dict(postgresql=conn.scalar(text('SHOW server_version')),
                     pgvector=conn.scalar(text("SELECT extversion FROM pg_extension WHERE extname='vector'")), **isolation)
             artifact['configuration_fingerprint'] = fingerprint(experimental)
-            factory, users, provider, mappings = prepare_corpus(engine, dataset, config, storage)
+            preparation_start = perf_counter_ns()
+            factory, users, provider, mappings = prepare_corpus(engine, dataset, config, storage,
+                on_provider=(lambda p: provider_state.__setitem__('value', p)) if config.provider == 'gemini-live' else None)
+            artifact['corpus_preparation_ns'] = perf_counter_ns() - preparation_start
+            if config.provider == 'gemini-live':
+                artifact['provider_requests'] = provider.budget_metadata()
+                if provider.attempted >= config.maximum_requests:
+                    raise ValueError('budget_exhausted_during_corpus_preparation')
             artifact['corpus'] = dict(documents=len(mappings), chunks=sum(len(d['chunks']) for d in mappings),
                 words=sum(len((config.dataset.parent/d.path).read_text(encoding='utf-8').split()) for d in dataset.documents),
                 mapping=mappings,
                 chunk_alignment_counts=dict(Counter(c['alignment']['status'] for d in mappings for c in d['chunks'])),
                 source_alignment_counts=dict(Counter(s['status'] for d in mappings for s in d['sources'].values())))
-            executor = BenchmarkExecutor(VectorRetrievalStrategy(embedding_service=provider, embedding_model=PROVIDER), generate=mock_generation)
+            model = experimental['embedding_model']
+            if config.provider == 'gemini-live':
+                provider.stage = 'query'  # Primary query latency always includes a live embedding.
+                provider.reset_deadline()
+            executor = BenchmarkExecutor(VectorRetrievalStrategy(embedding_service=provider, embedding_model=model), generate=mock_generation)
             rows = execute_questions(factory, users, selected, config, executor, mappings, persist)
+            if config.provider == 'gemini-live':
+                artifact['provider_requests'] = provider.budget_metadata()
             with factory() as session:
                 artifact['conversation_rows'] = session.scalar(select(func.count()).select_from(Conversation))
                 artifact['message_rows'] = session.scalar(select(func.count()).select_from(Message))
@@ -336,6 +429,8 @@ def run_batch(config: BatchConfig):
         artifact['disposable_database_removed'] = True
         persist(rows, artifact['status'])
     except BaseException as error:
+        if provider_state['value'] is not None:
+            artifact['provider_requests'] = provider_state['value'].budget_metadata()
         artifact['ended_at'] = datetime.now(UTC).isoformat()
         artifact['failure_class'] = type(error).__name__  # No exception messages/URLs.
         persist(artifact['results'], 'incomplete')

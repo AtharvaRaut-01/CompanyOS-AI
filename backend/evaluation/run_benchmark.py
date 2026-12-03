@@ -7,7 +7,6 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 # Before importing application modules: no application engine or provider secret.
 os.environ['DATABASE_URL'] = ''
-os.environ['GEMINI_API_KEY'] = ''
 
 from app.services.benchmark_runner import BatchConfig, run_batch
 
@@ -20,7 +19,12 @@ def main(argv=None):
     parser.add_argument('--split', choices=['development', 'test'], default='development')
     parser.add_argument('--allow-held-out', action='store_true')
     parser.add_argument('--strategy', choices=['exact_pgvector_cosine'], default='exact_pgvector_cosine')
-    parser.add_argument('--provider', choices=['shake256-offline-v1'], default='shake256-offline-v1')
+    parser.add_argument('--provider', choices=['shake256-offline-v1', 'gemini-live'], default='shake256-offline-v1')
+    parser.add_argument('--live-opt-in', action='store_true')
+    parser.add_argument('--full-development', action='store_true')
+    parser.add_argument('--request-interval-seconds', type=float, default=1.0)
+    parser.add_argument('--maximum-requests', type=int)
+    parser.add_argument('--smoke-document-id', dest='smoke_document_ids', action='append', default=[])
     parser.add_argument('--mode', choices=['retrieval_only', 'retrieval_and_generation'], default='retrieval_only')
     parser.add_argument('--top-k', type=int, default=5)
     parser.add_argument('--repetitions', type=int, default=1)
@@ -37,7 +41,7 @@ def main(argv=None):
     try:
         result = run_batch(config)
     except (ValueError, RuntimeError, OSError):
-        parser.exit(1, 'Benchmark did not complete. Check configuration, Docker availability and any incomplete run artifact. No live providers are supported.\n')
+        parser.exit(1, 'Benchmark did not complete. Check configuration, Docker availability and any incomplete run artifact.\n')
     print(result)
     return 0
 

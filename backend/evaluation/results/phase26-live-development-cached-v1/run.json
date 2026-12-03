@@ -1,0 +1,391 @@
+{
+  "artifact_schema_version": 2,
+  "chunk_hash_convention": "sha256-exact-utf8-no-normalization",
+  "run_id": "2cdc3279-622c-4a96-af31-91e862407917",
+  "status": "incomplete",
+  "started_at": "2026-12-02T05:26:54.721525+00:00",
+  "ended_at": "2026-12-02T05:28:16.696419+00:00",
+  "dataset_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+  "configuration": {
+    "expected_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+    "strategy": "exact_pgvector_cosine",
+    "provider": "gemini-live",
+    "live_opt_in": true,
+    "maximum_requests": 132,
+    "full_development": true,
+    "smoke_document_ids": [],
+    "split": "development",
+    "allow_held_out": false,
+    "question_ids": [],
+    "categories": [],
+    "roles": [],
+    "limit": null,
+    "top_k": 5,
+    "repetitions": 1,
+    "seed": null,
+    "mode": "retrieval_only",
+    "dataset_id": "veyra-enterprise",
+    "dataset_version": "1.1.0",
+    "selected_question_ids": [
+      "veyra-q004",
+      "veyra-q005",
+      "veyra-q007",
+      "veyra-q008",
+      "veyra-q010",
+      "veyra-q013",
+      "veyra-q019",
+      "veyra-q025",
+      "veyra-q026",
+      "veyra-q029",
+      "veyra-q031",
+      "veyra-q032",
+      "veyra-q035",
+      "veyra-q039",
+      "veyra-q046",
+      "veyra-q047",
+      "veyra-q048",
+      "veyra-q050",
+      "veyra-q051",
+      "veyra-q061",
+      "veyra-q062",
+      "veyra-q064",
+      "veyra-q068",
+      "veyra-q073",
+      "veyra-q079",
+      "veyra-q085",
+      "veyra-q088",
+      "veyra-q089",
+      "veyra-q093",
+      "veyra-q102",
+      "veyra-q103",
+      "veyra-q107",
+      "veyra-q109",
+      "veyra-q112",
+      "veyra-q115",
+      "veyra-q121",
+      "veyra-q122",
+      "veyra-q127",
+      "veyra-q129",
+      "veyra-q130",
+      "veyra-q132",
+      "veyra-q141",
+      "veyra-q144",
+      "veyra-q145",
+      "veyra-q147",
+      "veyra-q152",
+      "veyra-q155",
+      "veyra-q157",
+      "veyra-q164",
+      "veyra-q165",
+      "veyra-q169",
+      "veyra-q174",
+      "veyra-q175",
+      "veyra-q176",
+      "veyra-q177",
+      "veyra-q178",
+      "veyra-q191",
+      "veyra-q192",
+      "veyra-q197",
+      "veyra-q199"
+    ],
+    "chunking": {
+      "target": 700,
+      "overlap": 100,
+      "minimum": 100,
+      "maximum": 800
+    },
+    "token_counter": "whitespace-offline-v1",
+    "embedding_dimensions": 768,
+    "embedding_model": "gemini-embedding-2",
+    "embedding_task_config": {
+      "document": "title-prefix; task_type-unspecified",
+      "query": "title-prefix; task_type-unspecified"
+    },
+    "ingestion": {
+      "batch_size": 8,
+      "maximum_attempts": 3,
+      "lease_seconds": 300,
+      "renewal_seconds": 60,
+      "extractor": "document-extraction-v2",
+      "chunk_id_scheme": "dataset-fingerprint-document-version-ordinal-uuid5"
+    },
+    "generation": null,
+    "repository": {
+      "commit": "66257a075b541dd509b274e9105ba6dec3c86738",
+      "tracked_dirty": true,
+      "tracked_status_sha256": "273b74fd6c3754a9e5227189ac34e31996d706626b26c7e105de1d39bed7f5b6",
+      "tracked_diff_sha256": "09d3c5b782de0ecc554519fc8733bf215ba708c4b9c6a10063749d27a7efb21d",
+      "staged_changes": false,
+      "runner_code_checksums": {
+        "benchmark_dataset.py": "e12a1d547db200df0d4f262d3b79edf2f40fe5c9710d85ee4967aa4aa1b08352",
+        "benchmark_embedding_cache.py": "5d2e48602d0583179f12664499af5b5a267cb4bf3e68c612060e2fbc2d1cca2e",
+        "benchmark_executor.py": "1fd83148c25ad6b7d5af1c12574eda62c311d862bafe47e8d805663847f61f84",
+        "benchmark_isolation.py": "553750cf205a570c077c778930e5b6297e2119d521db6f999f27e4ce8c0bb0e0",
+        "benchmark_live_provider.py": "e0e133ea693f1c0cdf883b6f7e1484a40ce6d0222fa7b8d87b3871fb809b3caf",
+        "benchmark_mapping.py": "3cc00bf1a74b501507de7d217ded0d9f8223d1e861f0d09c5f7b6e98da73947c",
+        "benchmark_metrics.py": "4f4e02918b19a2e04df9c1895ae357993211690cae956814b76717330f52d0dc",
+        "benchmark_reporting.py": "e9612802a94861c71411328ef272b7cef04e82d0b04987ab330438d332c3c02f",
+        "benchmark_retrieval_evaluator.py": "cdf5047773dc8ceb1fc2b94782645087105dfe8a12f86b95e7f349b19a29e0dd",
+        "benchmark_runner.py": "0319535151b289cc9956ddae1659e1f2559e8ae9cefc6ccb73a69a3ef70e7abf"
+      }
+    },
+    "software": {
+      "sqlalchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "pgvector": "0.5.1",
+      "pydantic": "2.14.2"
+    },
+    "python": "3.13.5",
+    "database": {
+      "postgresql": "18.7 (Debian 18.7-1.pgdg13+2)",
+      "pgvector": "0.8.7",
+      "isolation": "owned-disposable-container",
+      "image": "pgvector/pgvector:pg18-trixie",
+      "image_id": "sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa"
+    }
+  },
+  "source_file_checksums": {
+    "documents/handbook.txt": "39ecb9c236d3a87da764f8db6a5a7f6e6fcab6531bacd6460850e2da5db0edbc",
+    "documents/leave.txt": "a25e180ea83ff4e9cb641ccf32a263350caa9eeb238e41701e753d4bca0ba26e",
+    "documents/attendance.txt": "7105e9be2a04d8cc2826ba4d43a4b5085d01825c86baa7209ca9fd59dbe729ff",
+    "documents/compensation.txt": "c3b7ff022b2e49c65d8cc05dc5c066473f00362e9488be6ecf5e1110497a6b44",
+    "documents/performance.txt": "dd11daf09d130ed3a64d1f816f84d9c4ee5ba2c7c42ba4c49e1c52e27220a9eb",
+    "documents/onboarding.txt": "31a40ac059b0aec9c3f49e6354a8d7b7592d58a95f9ab97be9241fe02eff945e",
+    "documents/architecture.txt": "87a453ef46d2db8da807c3cb516da0580b5b6be4f1ef1f6bc935fcf576c12042",
+    "documents/api.txt": "04441fead826f90db8b507876a1211f197aca17361074af4dde1933aaecde1ec",
+    "documents/incident.txt": "4fcf23f323a5557d19babb41a3062ccf5f37142cfac13dc9fed8174e03e14bbb",
+    "documents/deployment.txt": "a52cd74f36c4c3f056c64a51d72cc1e59ff1442bcf9bbf65e8a9d713ce94439b",
+    "documents/catalog.txt": "25ac9d48eb7382d5ba05f0ce0305d2032ca374a79762e75aab666f05e0164291",
+    "documents/troubleshooting.txt": "259bd6c3f89f47c32eaf49285e4c6d0fff78262b48a5e605c2e7b1b982dd9e68",
+    "documents/expenses.txt": "b53ee6df495ac3e79af460ab623e77f3f276e9f2bd998bfe053a77d24143c375",
+    "documents/travel.txt": "df9b241afed698868be4629895f63858d4947b8cfa66614fc298f2262b5e4ad5",
+    "documents/procurement.txt": "081876abeba1949e0183de53b17fac8f8370c98869c98d71b0498ad7723edceb",
+    "documents/vendors.txt": "7baa6fa743d9e4336546dd9ad6de0dd85d540c6cb59a05f8f2431c6e38e68e01",
+    "documents/budgets.txt": "ce9ebfd19a51ef4aa811a00d3964c1bbe304ff2bc962a73e75ab4040187436c6",
+    "documents/access.txt": "99bd392e4dd3e75b6b9adaeb81c79901cd6f98c8e90e7c06c035878b633982cc",
+    "documents/security-response.txt": "3b13760b89ce256856da0beeaec2a3845d095eaa70265f7fb2122c881b6eed77",
+    "documents/classification.txt": "389d3ab2db7cfc02db171c1e92465697a46a67b36d5d004590e8198d7df2a662",
+    "documents/credentials.txt": "7972d2917474e61f50cff7a665b2d0c3af160f5865d58df15e5c026aa73cbc09",
+    "documents/compliance.txt": "f04efdf87d9528bd15900c69394191a12713e77186a220beba32ea90402b6764",
+    "documents/facilities.txt": "e0ccd405d6b57e941ca39e458ea364727eae8b30c199f307523063d41d57dd47",
+    "documents/remote.txt": "8f36adfe7787a3ca1f11b7e207f83f66b3f6fa610451c67f0cec3b6644b0ef60",
+    "documents/continuity.txt": "ebd6f3ef6708f77630a7d728277d147181b0b35dc969a004e06e2a77792ef5c7",
+    "documents/support.txt": "1f37f1485a609de10667ecdd6c5935e07a901b2dfbdcec8980192a55ea2bd517",
+    "documents/strategy.txt": "41418752a20ec489b70274aae6804d7e225a41e1af7d78426021ee0a219e5b41",
+    "documents/organization.txt": "9b49e87e59d2969ea38ee9c9dbaafbbe996b2459ebc2a6f21485f7f944e56746",
+    "documents/quarterly.txt": "163707373f637e51eb561629a558cfad0d2838c70bd2f4641253b928b927c66b",
+    "documents/restructuring.txt": "939dd48524a9b5a1695ac20130c07f3d7ec13296f88c3457dad5df7a4c324aa4"
+  },
+  "verification_only": true,
+  "timing_boundaries": "BenchmarkExecutor: retrieval includes query embedding and SQL; total includes authorization; preparation/generation null in retrieval-only.",
+  "results": [],
+  "counts": {
+    "selected": 60,
+    "planned": 60,
+    "executed": 0,
+    "success": 0,
+    "failed": 0,
+    "skipped": 60
+  },
+  "configuration_fingerprint": "be296a7e790db1ffbb01f4657a8904f9eba0ae301742f6394140b2918b66b77c",
+  "provider_requests": {
+    "embedding_inputs": 58,
+    "maximum_requests": 132,
+    "attempted": 68,
+    "successful": 56,
+    "failed": 12,
+    "prevented": 0,
+    "retries": 10
+  },
+  "failure_class": "ValueError",
+  "embedding_recovery": {
+    "cache": {
+      "hits": 0,
+      "misses": 58,
+      "writes": 56,
+      "rejected": 0
+    },
+    "cached_preparation_ns": 0,
+    "uncached_preparation_ns": 69112362000,
+    "diagnostics": [
+      {
+        "stage": "document",
+        "input_sha256": "da4b0ef954d59ecd4c3fe3d94cbb5fca5582cf5bf9c6b7259915a21d38c0bf9f",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "attempt": 41,
+        "retry_attempt": 1,
+        "exception_class": "provider_http",
+        "http_status": 429,
+        "retryable": true
+      },
+      {
+        "stage": "document",
+        "input_sha256": "e551c8a78983863014beb1051ab147982073c5e726f210578b9dc47c50bb06fd",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "attempt": 43,
+        "retry_attempt": 1,
+        "exception_class": "provider_http",
+        "http_status": 429,
+        "retryable": true
+      },
+      {
+        "stage": "document",
+        "input_sha256": "e551c8a78983863014beb1051ab147982073c5e726f210578b9dc47c50bb06fd",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "attempt": 44,
+        "retry_attempt": 2,
+        "exception_class": "provider_http",
+        "http_status": 429,
+        "retryable": true
+      },
+      {
+        "stage": "document",
+        "input_sha256": "e551c8a78983863014beb1051ab147982073c5e726f210578b9dc47c50bb06fd",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "attempt": 45,
+        "retry_attempt": 3,
+        "exception_class": "provider_http",
+        "http_status": 429,
+        "retryable": true
+      },
+      {
+        "stage": "document",
+        "input_sha256": "e551c8a78983863014beb1051ab147982073c5e726f210578b9dc47c50bb06fd",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "attempt": 46,
+        "retry_attempt": 4,
+        "exception_class": "provider_http",
+        "http_status": 429,
+        "retryable": true
+      },
+      {
+        "stage": "document",
+        "input_sha256": "e551c8a78983863014beb1051ab147982073c5e726f210578b9dc47c50bb06fd",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "category": "embedding_provider_unavailable",
+        "retryable": true,
+        "attempted": 46
+      },
+      {
+        "stage": "document",
+        "input_sha256": "e551c8a78983863014beb1051ab147982073c5e726f210578b9dc47c50bb06fd",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "attempt": 47,
+        "retry_attempt": 1,
+        "exception_class": "provider_http",
+        "http_status": 429,
+        "retryable": true
+      },
+      {
+        "stage": "document",
+        "input_sha256": "e551c8a78983863014beb1051ab147982073c5e726f210578b9dc47c50bb06fd",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "attempt": 48,
+        "retry_attempt": 2,
+        "exception_class": "provider_http",
+        "http_status": 429,
+        "retryable": true
+      },
+      {
+        "stage": "document",
+        "input_sha256": "e551c8a78983863014beb1051ab147982073c5e726f210578b9dc47c50bb06fd",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "attempt": 49,
+        "retry_attempt": 3,
+        "exception_class": "provider_http",
+        "http_status": 429,
+        "retryable": true
+      },
+      {
+        "stage": "document",
+        "input_sha256": "e551c8a78983863014beb1051ab147982073c5e726f210578b9dc47c50bb06fd",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "attempt": 50,
+        "retry_attempt": 4,
+        "exception_class": "provider_http",
+        "http_status": 429,
+        "retryable": true
+      },
+      {
+        "stage": "document",
+        "input_sha256": "e551c8a78983863014beb1051ab147982073c5e726f210578b9dc47c50bb06fd",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "category": "embedding_provider_unavailable",
+        "retryable": true,
+        "attempted": 50
+      },
+      {
+        "stage": "document",
+        "input_sha256": "e551c8a78983863014beb1051ab147982073c5e726f210578b9dc47c50bb06fd",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "attempt": 51,
+        "retry_attempt": 1,
+        "exception_class": "provider_http",
+        "http_status": 429,
+        "retryable": true
+      },
+      {
+        "stage": "document",
+        "input_sha256": "e551c8a78983863014beb1051ab147982073c5e726f210578b9dc47c50bb06fd",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "attempt": 52,
+        "retry_attempt": 2,
+        "exception_class": "provider_http",
+        "http_status": 429,
+        "retryable": true
+      },
+      {
+        "stage": "document",
+        "input_sha256": "e551c8a78983863014beb1051ab147982073c5e726f210578b9dc47c50bb06fd",
+        "document": {
+          "document_id": "credentials",
+          "version": "2"
+        },
+        "attempt": 53,
+        "retry_attempt": 3,
+        "exception_class": "provider_http",
+        "http_status": 429,
+        "retryable": true
+      }
+    ]
+  }
+}
