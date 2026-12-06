@@ -1,0 +1,73 @@
+CompanyOS - Phase 3.5.3d.4 - Final evaluation protocol freeze
+Client date: 6 December 2026 (Asia/Calcutta)
+
+1. Protocol freeze: PASS
+Experimental decisions are frozen in protocol v1.0.0. Held-out execution readiness remains BLOCKED on the operational prerequisites below. No held-out preparation, live API calls, retrieval execution, judgment acceptance or canonical changes occurred.
+
+Protocol: docs\rag-benchmark\FINAL_EVALUATION_PROTOCOL_v1.0.0.json
+SHA-256: 5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d
+Recoverable identical copy: D:\Career\Projects\CompanyOS AI\backend\evaluation\results\phase35-final-protocol-freeze-20261206\FINAL_EVALUATION_PROTOCOL_v1.0.0.json
+Dataset: veyra-enterprise version 1.1.0
+Dataset fingerprint: 99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a
+Canonical manifest SHA-256: d583f0344bc3b15264d7fb3f304e9abb6ffaba0591cba76edc1fb09d0241773b
+Corpus fingerprint: 5b652fe9240d43c5ae5f8b60f8ac6eda04e573e860cb986aa2ba69aaabda616d
+
+2. Frozen strategies and shared settings
+Primary control: exact_pgvector_cosine; exact cosine ascending and chunk UUID ascending, final K=5.
+Primary experimental candidate: hybrid_vector_lexical_or_rrf_v1; vector depth 20, lexical depth 20, equal weights 1:1, RRF k=60, PostgreSQL English plain-query lexemes combined with OR, final K=5.
+Historical secondary comparator: hybrid_vector_lexical_rrf; the same depths/weights/k with PostgreSQL English plain-query AND.
+RRF uses exact rational sum 1/(60+rank), deduplicates original chunk UUID across branches, and breaks final ties by ascending UUID. Raw branch scores do not enter fusion. All authorization/lifecycle/model predicates run before SQL ordering/LIMIT; hybrid union and executor revalidation remain mandatory.
+Shared: gemini-embedding-2, 768 dimensions, task_type unspecified, title-prefix-v1, exact UTF-8 prepared inputs. Documents: 'title: <exact title> | text: <exact chunk>'; queries: 'title: none | text: <exact query>'. Chunking 700 target/100 overlap/100 minimum/800 maximum with whitespace token counting and the existing extractor. No rewriting, reranking, ANN index or generation.
+Plan one retrieval-only execution for all 140 test questions per strategy: 420 total attempts. Fixed order: control, historical AND, OR. Stable ascending query IDs, no filters/limit/shuffle, no warm-up queries. Each strategy uses a fresh owned disposable database and the same finalized snapshot bytes. No parameter tuning.
+Exact code fingerprints are recorded in implementation_checksums.json and the protocol. All eight implementation hashes carried by the saved three-way hybrid artifact match the current files; existing metric implementation hashes also match. Repository HEAD alone is insufficient because the workspace is already dirty.
+
+3. Canonical versus exploratory annotation policy
+Original canonical judgments remain the exclusive primary final-evaluation labels, with original source boundaries and answerability. All 2,008 model-assisted annotations remain pending human adjudication; none is accepted or merged.
+Expanded model-assisted DEVELOPMENT results remain a separately labeled exploratory analysis. Canonical development recall: control/AND .9333, OR .9700; exploratory: .9443/.9443/.9800. These are different judgment policies and are never pooled with held-out results.
+Preserve the 208-item queue for optional future review. Comprehensive human adjudication is explicitly deferred by user instruction and is not a blocker for the canonical-primary protocol. Limitations remain: sparse judgments, unjudged candidate positions, incomplete independent annotation, overlapping broad/nested sources, and no exhaustive corpus-wide relevance claim. This freeze does not turn canonical or model labels into newly human-approved ground truth.
+
+4. Metrics, denominators, failures and security
+Primary: paired question-macro known-relevant source recall@5, OR minus control. A known relevant source is canonical grade >=2. Credit only a complete continuous union of its verified source-character intervals within the same document/version in the first five candidates. Partial support is reported separately.
+Primary denominator: common control/OR question IDs with non-unanswerable canonical status, at least one known positive, successful execution and verified provenance; one planned repetition. Its exact size is deliberately unknown until authorized scoring. Report all 140 intended attempts and every exclusion/failure. Do not reuse the development denominator of 50 or infer test labels from metadata.
+Secondaries: MRR@5, Hit@5, candidate precision@5 with judgment coverage/unjudged counts, DCG@5, complete/partial source IDs and counts, paired wins/ties/losses, retrieval and executor latency. Preserve candidate maximum-complete-source grade, binary threshold 2, precision denominator K=5, DCG gain 2^grade-1 and existing macro arithmetic. A short successful ranking retains the K=5 denominator. Undefined and failed values are not zero.
+For each paired secondary metric, use its common defined question set and report N/exclusions. Judgment coverage includes safe successful unanswerable questions; ordinary quality means exclude them. Historical comparisons are secondary only. W/T/L uses tolerance 1e-12; undefined pairs are excluded, not ties.
+Latency: retrieval_ns includes in-memory query-vector lookup plus SQL/lexical/fusion; total_ns includes executor authorization. Report count, mean, median P50, nearest-rank P95, min/max and paired differences. Snapshot embedding, Docker/corpus/index setup and ingestion are separate. One pass and fixed strategy order support descriptive latency only.
+Keep candidate recall/nDCG, formal essential/fact coverage, generated-answer correctness, faithfulness, abstention accuracy, generation latency and unsupported token costs undefined/unavailable. No significance or production-quality claims.
+Final completion requires all 420 attempts accounted for without failed/skipped/missing attempts and ZERO forbidden, inaccessible or unverifiable evidence events, including supplied/diagnostic evidence where applicable. Any security/provenance failure blocks final quality claims. Preserve failures and partial artifacts; no automatic retries, successful-empty replacement, cap reset, rerun or tuning. Valid-subset results from an incomplete run are descriptive only.
+
+5. Held-out snapshot plan
+Metadata-only projection verified 60 development IDs and 140 test IDs with no overlap. It decoded only top-level metadata/split IDs; question records, text and labels were not deserialized. The canonical file was byte-hashed and the questions array lexically skipped. See split_metadata_receipt.json.
+All 60 old corpus prepared-input hashes match the frozen formatting. However, the old snapshot records an unpinned gemini-embedding-2 alias without an immutable provider revision. Equal alias/dimensions/input hashes cannot prove an old corpus vector and a newly generated query vector use the same model revision.
+Selected plan: generate a FRESH complete snapshot containing 60 corpus embeddings plus 140 held-out query embeddings, in one bounded sequential job. Do not extend/mix the old development snapshot or reuse its document/query vectors. Preserve the old manifest, vectors and cache. A fresh bounded job minimizes cross-date mixing but cannot prove absence of alias drift inside the job; record timestamps and a resolved revision only if actually returned.
+Freeze expected IDs/versions/ordinals, exact input hashes, source checksums, corpus/dataset fingerprints, split=test, model/dimensions/format, exact post-extension code hashes and vector hashes. Complete status only after all 200 entries, finite nonzero 768-vectors, SQLite integrity/checksum, no missing/extra entries and read-only replay verification. Use one immutable snapshot across all strategies, no network fallback, and verify hashes before/after every run. Do not broaden the existing legacy development runner-digest exception.
+
+6. Exact proposed API budget and authorization
+200 planned successful embeddings = 60 corpus chunks + 140 held-out queries.
+MAXIMUM 220 outbound embedding attempts in one shared ledger; 20 additional attempts for retries. At most three retries/four total attempts per input, subject to the shared cap. Reserve before dispatch and count errors, timeouts and uncertain outcomes. No extra smoke/probe, token-count, generation or auxiliary API calls. No request deduplication/cache savings are assumed.
+One request at a time, minimum one second between dispatches, SDK transport attempts=1, 30-second request timeout. One continuous 900-second provider dispatch deadline, never reset between stages; an already dispatched request may consume its timeout. Record full build elapsed. Local pacing is not a provider-quota guarantee.
+Retry only transport/timeouts and HTTP 408/429/>=500. Preserve existing bounded backoff and honor Retry-After; a required delay over 60 seconds stops the job. Nontransient errors, credentials/permission failures, invalid vectors or identity mismatch stop without automatic restart.
+The old cap of 132 is insufficient even for the 140-query-only path, and is 68 below the 200-base fresh build. The historical 123/132 development attempts are not an allowance for this new job.
+CURRENT live API authorization: ZERO calls. A separate explicit user prompt must authorize disclosure of the 60 synthetic corpus chunk inputs and 140 held-out query texts to Gemini, model/dimensions/format, one new output directory, shared 220-attempt cap, retries/rate/deadline and stop rules. It does not authorize labels, retrieval/scoring, production changes or another job. Attempt budget is not a verified monetary estimate.
+
+7. Required minimal implementation changes (planned, not performed)
+The current builder CLI/config, SnapshotSpec, build_snapshot_plan and semantic replay BatchConfig are development-only; builder/provider caps are <=132; reporter permits only development. The current load_dataset parses all questions and labels before split selection, so it cannot be called for label-blind test preparation.
+Add a narrow allowlist projection that checks the frozen raw manifest hash and selects only metadata/documents/splits and test ID/text for preparation. No expected answers/facts, relevance/forbidden IDs, rubric, answerability or authoring sidecars may be deserialized by preparation. For later authorized retrieval, add operational role/category metadata without answer labels. Canonical labels are released only to an authorized offline scorer after all raw retrieval files are hash-locked.
+Extend existing builder/CLI/spec guards to explicitly opted-in split=test, exact 60+140 counts and scoped 220 cap, preserving development defaults/132 behavior. Pin retries/backoff/timeout settings. Reuse the existing writer/read-only verifier; no schema redesign, retrieval modification, dependency or production change is needed.
+Before execution, narrowly extend replay runner and reporter opt-ins for test, preserve metric arithmetic and add paired reporting through a report adapter. Use generated synthetic fixtures/fake clients to verify all guards without genuine held-out text/labels. Record a reviewed diff, exact post-change hashes, test results and protocol digest in an implementation-readiness receipt. Current hashes remain the baseline; do not spoof old/new hashes.
+
+8. Freeze artifacts
+Authoritative protocol: docs\rag-benchmark\FINAL_EVALUATION_PROTOCOL_v1.0.0.json
+Protocol SHA-256: 5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d
+Checkpoint bundle: D:\Career\Projects\CompanyOS AI\backend\evaluation\results\phase35-final-protocol-freeze-20261206
+Files: identical JSON protocol copy, PROTOCOL.sha256, FINAL_REPORT.txt, CHECKPOINT.txt, NEXT_BOUNDED_PROMPTS.txt, implementation_checksums.json, snapshot_review.json, split_metadata_receipt.json, protocol_freeze_receipt.json, preserved_inputs.json, verification.json, FREEZE_SHA256SUMS.txt, and the local freeze/handoff/verification scripts.
+Original audit, 208-item queue, 2,008 annotations, saved runs/evaluations, corpus, snapshots and cache remain hash-preserved. No commits/pushes or cleanup were performed.
+
+9. Remaining operational blockers
+(a) Explicitly scoped split/projection/budget/replay/report compatibility changes and fixture-only verification, with exact post-change receipt.
+(b) Separate API authorization, privately usable credential and account quota confirmation.
+(c) A successfully prepared, fully verified fresh common snapshot with sealed hashes.
+(d) Separate bounded held-out replay/scoring authorization and an owned disposable runtime matching the recorded software/database identity.
+Comprehensive human annotation is deferred, not required as a new gate for this canonical-primary protocol. Sparse-label limitations and the mutable-alias limitation remain disclosed even after operational blockers clear.
+
+10. Next bounded prompts
+NEXT_BOUNDED_PROMPTS.txt provides three separate authorizations: implementation-only/no held-out data; then one 220-attempt snapshot job with no labels/retrieval; then fixed three-way offline replay and post-lock canonical scoring. Do not infer any of these authorizations from this checkpoint. Stop here before preparation or execution.

@@ -1,0 +1,141 @@
+[
+  {
+    "question_id": "veyra-q037",
+    "category": "semantic_paraphrase",
+    "role": "employee",
+    "direction": "improved",
+    "vector_recall": 0.0,
+    "or_recall": 1.0,
+    "delta": 1.0,
+    "known_relevant_sources": 1,
+    "vector_complete": [],
+    "or_complete": [
+      "architecture-s05"
+    ],
+    "gained_sources": [
+      "architecture-s05"
+    ],
+    "lost_sources": [],
+    "vector_partial": [],
+    "or_partial": []
+  },
+  {
+    "question_id": "veyra-q055",
+    "category": "semantic_paraphrase",
+    "role": "employee",
+    "direction": "improved",
+    "vector_recall": 0.0,
+    "or_recall": 1.0,
+    "delta": 1.0,
+    "known_relevant_sources": 1,
+    "vector_complete": [],
+    "or_complete": [
+      "continuity-s06"
+    ],
+    "gained_sources": [
+      "continuity-s06"
+    ],
+    "lost_sources": [],
+    "vector_partial": [],
+    "or_partial": []
+  },
+  {
+    "question_id": "veyra-q101",
+    "category": "multi_source",
+    "role": "hr",
+    "direction": "improved",
+    "vector_recall": 0.5,
+    "or_recall": 1.0,
+    "delta": 0.5,
+    "known_relevant_sources": 2,
+    "vector_complete": [
+      "onboarding-s04"
+    ],
+    "or_complete": [
+      "access-s05",
+      "onboarding-s04"
+    ],
+    "gained_sources": [
+      "access-s05"
+    ],
+    "lost_sources": [],
+    "vector_partial": [
+      "access-s05"
+    ],
+    "or_partial": []
+  },
+  {
+    "question_id": "veyra-q143",
+    "category": "ambiguous",
+    "role": "employee",
+    "direction": "degraded",
+    "vector_recall": 1.0,
+    "or_recall": 0.5,
+    "delta": -0.5,
+    "known_relevant_sources": 2,
+    "vector_complete": [
+      "travel-s04",
+      "travel-s05"
+    ],
+    "or_complete": [
+      "travel-s04"
+    ],
+    "gained_sources": [],
+    "lost_sources": [
+      "travel-s05"
+    ],
+    "vector_partial": [],
+    "or_partial": []
+  },
+  {
+    "question_id": "veyra-q146",
+    "category": "ambiguous",
+    "role": "employee",
+    "direction": "degraded",
+    "vector_recall": 1.0,
+    "or_recall": 0.5,
+    "delta": -0.5,
+    "known_relevant_sources": 6,
+    "vector_complete": [
+      "access-s01",
+      "access-s02",
+      "access-s03",
+      "classification-s01",
+      "classification-s02",
+      "classification-s03"
+    ],
+    "or_complete": [
+      "access-s01",
+      "access-s02",
+      "access-s03"
+    ],
+    "gained_sources": [],
+    "lost_sources": [
+      "classification-s01",
+      "classification-s02",
+      "classification-s03"
+    ],
+    "vector_partial": [],
+    "or_partial": []
+  },
+  {
+    "question_id": "veyra-q150",
+    "category": "ambiguous",
+    "role": "employee",
+    "direction": "improved",
+    "vector_recall": 0.0,
+    "or_recall": 1.0,
+    "delta": 1.0,
+    "known_relevant_sources": 1,
+    "vector_complete": [],
+    "or_complete": [
+      "continuity-s05"
+    ],
+    "gained_sources": [
+      "continuity-s05"
+    ],
+    "lost_sources": [],
+    "vector_partial": [],
+    "or_partial": []
+  }
+]

@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.models import DocumentVersion
 from app.services.retrieval_contracts import RetrievalRequest
-from app.services.lexical_retrieval_strategy import LexicalRetrievalStrategy
+from app.services.lexical_retrieval_strategy import LexicalRetrievalStrategy, OrLexicalRetrievalStrategy
 import test_document_retrieval_postgres as pg_fixture
 
 
@@ -26,8 +26,8 @@ def corpus():
         fixture.tearDown()
 
 
-def run(session, user, query, k=5):
-    return LexicalRetrievalStrategy().retrieve(
+def run(session, user, query, k=5, strategy_class=LexicalRetrievalStrategy):
+    return strategy_class().retrieve(
         session, request=RetrievalRequest(query=query, user=user, top_k=k),
     )
 
@@ -68,6 +68,8 @@ def test_exact_identifier_empty_unmatched_and_top_k(corpus):
         add(fixture, session, employee, f"Noise {i}", f"controller policy procedure {i}")
     session.commit()
     assert str(identifier.id) in [e.evidence_id for e in run(session, employee, "VXR-2048", 5).evidence]
+    with pytest.raises(ValueError):
+        RetrievalRequest(query="   ", user=employee)
     assert run(session, employee, "the and of", 5).evidence == ()
     assert run(session, employee, "no-match-token-zz", 5).evidence == ()
     assert len(run(session, employee, "controller", 2).evidence) == 2
@@ -75,7 +77,8 @@ def test_exact_identifier_empty_unmatched_and_top_k(corpus):
         RetrievalRequest(query="valid", user=employee, top_k=0)
 
 
-def test_role_authorization_precedes_limit_and_lifecycle_filters(corpus):
+@pytest.mark.parametrize('strategy_class', [LexicalRetrievalStrategy, OrLexicalRetrievalStrategy])
+def test_role_authorization_precedes_limit_and_lifecycle_filters(corpus, strategy_class):
     fixture, session = corpus
     employee = fixture._new_user(session, "Employee")
     hr = fixture._new_user(session, "HR", role_name="hr")
@@ -83,7 +86,9 @@ def test_role_authorization_precedes_limit_and_lifecycle_filters(corpus):
     company = add(fixture, session, employee, "Company", "helios renewal policy")[-1]
     hr_chunk = add(fixture, session, hr, "HR", "helios renewal policy " * 4, "HR_ONLY")[-1]
     private = add(fixture, session, admin, "Private", "helios renewal policy " * 8, "PRIVATE")[-1]
-    forbidden_deleted = add(fixture, session, employee, "Deleted", "helios renewal policy " * 20)[0]
+    forbidden_deleted, _, forbidden_deleted_chunk = add(
+        fixture, session, employee, "Deleted", "helios renewal policy " * 20,
+    )
     forbidden_deleted.deleted_at = datetime.now(UTC)
     inactive_doc, _, inactive_chunk = add(fixture, session, employee, "Old", "helios renewal policy " * 15)
     inactive_doc.active_version = DocumentVersion(
@@ -94,6 +99,10 @@ def test_role_authorization_precedes_limit_and_lifecycle_filters(corpus):
     )
     unready_doc, _, unready_chunk = add(fixture, session, employee, "Unready", "helios renewal policy " * 12)
     unready_doc.active_version.embedding_status = "pending"
+    extracting_doc, _, extracting_chunk = add(
+        fixture, session, employee, "Extracting", "helios renewal policy " * 10,
+    )
+    extracting_doc.active_version.extraction_status = "running"
     session.commit()
     expected = {
         employee: {company.id},
@@ -101,11 +110,66 @@ def test_role_authorization_precedes_limit_and_lifecycle_filters(corpus):
         admin: {company.id, hr_chunk.id, private.id},
     }
     for user, ids in expected.items():
-        found = {uuid.UUID(e.evidence_id) for e in run(session, user, "helios renewal policy", 20).evidence}
+        found = {uuid.UUID(e.evidence_id) for e in run(session, user, "helios renewal policy", 20, strategy_class).evidence}
         assert found == ids
-    employee_result = run(session, employee, "helios renewal policy", 1)
+    employee_result = run(session, employee, "helios renewal policy", 1, strategy_class)
     assert [e.evidence_id for e in employee_result.evidence] == [str(company.id)]
-    all_admin = {e.evidence_id for e in run(session, admin, "helios renewal policy", 20).evidence}
-    assert str(forbidden_deleted.chunks[0].id) not in all_admin
+    all_admin = {e.evidence_id for e in run(session, admin, "helios renewal policy", 20, strategy_class).evidence}
+    assert str(forbidden_deleted_chunk.id) not in all_admin
     assert str(inactive_chunk.id) not in all_admin
     assert str(unready_chunk.id) not in all_admin
+    assert str(extracting_chunk.id) not in all_admin
+
+
+@pytest.mark.parametrize('query,expected', [
+    ('running absentwordzz', True), ('the runs and of', True),
+    ('running running running', True), ('!!! running :* & | ! <-> ()', True),
+    ("running'); DROP TABLE documents; --", True),
+    ('!running', True), ('absentwordzz | !anotherabsentzz', False),
+    ("' :* | ! & \\", False),
+    ('the and of', False), ('!!! & | :* <-> ()', False), ('absentwordzz', False),
+])
+def test_or_normalization_partial_matches_and_safe_syntax(corpus, query, expected):
+    from sqlalchemy import select, func
+    from app.models import Document
+    fixture, session = corpus
+    employee = fixture._new_user(session, 'Employee')
+    doc, version, chunk = add(fixture, session, employee, 'Running', 'runs quickly',
+                               chunk_id=uuid.UUID(int=7))
+    session.commit()
+    result = run(session, employee, query, strategy_class=OrLexicalRetrievalStrategy)
+    assert bool(result.evidence) == expected
+    assert session.scalar(select(func.count()).select_from(Document)) == 1
+    if expected:
+        item, = result.evidence
+        assert item.evidence_id == str(chunk.id)
+        assert item.text == item.passages[0].text == chunk.text
+        assert item.passages[0].source.document_id == doc.id
+        assert item.passages[0].source.document_version_id == version.id
+        assert item.score.direction == 'higher_is_better'
+
+
+def test_or_and_modes_and_stable_score_ties(corpus):
+    fixture, session = corpus
+    employee = fixture._new_user(session, 'Employee')
+    for n in (2, 1):
+        add(fixture, session, employee, str(n), 'runs quickly', chunk_id=uuid.UUID(int=n))
+    session.commit()
+    assert run(session, employee, 'running absentwordzz').evidence == ()
+    result = run(session, employee, 'running absentwordzz', strategy_class=OrLexicalRetrievalStrategy)
+    assert result.strategy_id == 'postgres_english_ts_rank_or_v1'
+    assert [e.evidence_id for e in result.evidence] == [str(uuid.UUID(int=n)) for n in (1, 2)]
+    assert result.evidence[0].score.value == result.evidence[1].score.value
+    assert len(run(session, employee, 'running absentwordzz', 1, OrLexicalRetrievalStrategy).evidence) == 1
+    assert [e.score for e in run(session, employee, 'running', strategy_class=OrLexicalRetrievalStrategy).evidence] == [
+        e.score for e in run(session, employee, 'running running', strategy_class=OrLexicalRetrievalStrategy).evidence]
+
+
+def test_or_query_text_is_bound_not_sql_syntax():
+    from sqlalchemy import select
+    from sqlalchemy.dialects import postgresql
+    attack = "running'); DROP TABLE documents; --"
+    compiled = select(OrLexicalRetrievalStrategy()._tsquery(attack)).compile(dialect=postgresql.dialect())
+    assert attack not in str(compiled)
+    assert attack in compiled.params.values()
+    assert 'plainto_tsquery' in str(compiled) and 'replace' in str(compiled)

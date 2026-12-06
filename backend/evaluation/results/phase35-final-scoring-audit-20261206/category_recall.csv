@@ -1,0 +1,10 @@
+category,vector_n,vector_recall,vector_total,and_n,and_recall,and_total,or_n,or_recall,or_total,or_minus_vector_wins,or_minus_vector_ties,or_minus_vector_losses
+ambiguous,12,0.9166666666666666,12,12,0.9166666666666666,12,12,0.9166666666666666,12,1,9,2
+conflict,3,1.0,3,3,1.0,3,3,1.0,3,0,3,0
+direct_fact,20,1.0,20,20,1.0,20,20,1.0,20,0,20,0
+exact_identifier,18,1.0,18,18,1.0,18,18,1.0,18,0,18,0
+multi_source,18,0.925925925925926,18,18,0.925925925925926,18,18,0.9537037037037037,18,1,17,0
+numerical,13,1.0,13,13,1.0,13,13,1.0,13,0,13,0
+permission_sensitive,8,1.0,18,8,1.0,18,8,1.0,18,0,8,0
+semantic_paraphrase,21,0.9047619047619048,21,21,0.9047619047619048,21,21,1.0,21,2,19,0
+unanswerable,0,,17,0,,17,0,,17,0,0,0

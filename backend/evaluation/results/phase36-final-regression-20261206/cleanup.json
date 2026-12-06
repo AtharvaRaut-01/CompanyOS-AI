@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "logical_database_dump_unchanged": true,
+  "schemas": [
+    "public"
+  ],
+  "databases": [
+    "companyos_test",
+    "postgres"
+  ],
+  "residual_test_schemas": 0,
+  "owned_benchmark_containers_remaining": 0,
+  "original_container_running": false,
+  "restored_container_running": false,
+  "application_containers_untouched": true
+}

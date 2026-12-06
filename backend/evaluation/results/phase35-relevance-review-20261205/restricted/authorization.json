@@ -1,0 +1,25 @@
+{
+  "reviewer_id": "companyos-reviewer-001",
+  "name": "Atharva Raut",
+  "approved_role": "admin",
+  "capacity": "Project developer and designated human adjudicator; not an independent external reviewer",
+  "authorization_basis": "Explicit user confirmation in Phase 3.5.3d.3a",
+  "scope": "All 60 development questions and permitted synthetic Veyra corpus context only",
+  "question_role_visibility": {
+    "employee": [
+      "COMPANY"
+    ],
+    "hr": [
+      "COMPANY",
+      "HR_ONLY"
+    ],
+    "admin": [
+      "COMPANY",
+      "HR_ONLY",
+      "PRIVATE"
+    ]
+  },
+  "distribution_scope": "reviewer directory only; restricted files are coordinator-only until blind judgments are locked",
+  "os_acl_isolation": false,
+  "identity_verified_by": "User attestation; no external identity check performed"
+}

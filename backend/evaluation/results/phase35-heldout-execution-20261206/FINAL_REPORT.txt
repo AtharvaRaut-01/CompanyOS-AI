@@ -1,0 +1,78 @@
+{
+  "status": "FAIL_BLOCKED_BEFORE_RETRIEVAL",
+  "blocker": "repository_state_unverifiable: existing repository_metadata rejects any Git diff stderr, including informational LF-to-CRLF warnings despite Git exit code 0.",
+  "strategies": [
+    {
+      "strategy": "vector",
+      "invocations": 1,
+      "command_exit_code": 1,
+      "successful_questions": 0,
+      "failed_questions": 0,
+      "total_question_executions": 0,
+      "status": "pre_execution_failure",
+      "retrieval_latency": null,
+      "executor_latency": null,
+      "raw_artifact": null,
+      "raw_sha256": null,
+      "raw_lock": null
+    },
+    {
+      "strategy": "and",
+      "invocations": 0,
+      "command_exit_code": null,
+      "successful_questions": 0,
+      "failed_questions": 0,
+      "total_question_executions": 0,
+      "status": "not_launched",
+      "retrieval_latency": null,
+      "executor_latency": null,
+      "raw_artifact": null,
+      "raw_sha256": null,
+      "raw_lock": null
+    },
+    {
+      "strategy": "or",
+      "invocations": 0,
+      "command_exit_code": null,
+      "successful_questions": 0,
+      "failed_questions": 0,
+      "total_question_executions": 0,
+      "status": "not_launched",
+      "retrieval_latency": null,
+      "executor_latency": null,
+      "raw_artifact": null,
+      "raw_sha256": null,
+      "raw_lock": null
+    }
+  ],
+  "total_question_executions": 0,
+  "maximum_authorized_question_executions": 420,
+  "external_embedding_requests": 0,
+  "canonical_relevance_labels_accessed": false,
+  "retrieval_retries": 0,
+  "scoring_executed": false,
+  "protocol_and_readiness_and_implementation_preflight": "PASS",
+  "label_free_input_count": 140,
+  "snapshot_integrity": "PASS before and after failed invocation",
+  "snapshot_hashes": {
+    "backend/evaluation/results/phase35-semantic-heldout-v1/manifest.json": "54e8bfa3dd8a017a3e08701df409758bd0785f6569437b0a169f069c32f53c74",
+    "backend/evaluation/results/phase35-semantic-heldout-v1/vectors.sqlite3": "38c5bca46fa0c3b19d8cb1644510098cfefc5ca0cf0d14104ab6722e45f4a08c"
+  },
+  "historical_artifacts_unchanged": true,
+  "owned_containers_remaining": 0,
+  "database_started": false,
+  "cleanup_check_exit_code": 0,
+  "git_whitespace_exit_code": 0,
+  "raw_run_lock_receipt": null,
+  "raw_run_lock_sha256": null,
+  "readiness_for_scoring": false,
+  "remaining_blockers": [
+    "Explicit recovery authorization for the repository metadata Git-warning blocker. No repair or rerun was attempted. A code change would need a traceable compatibility/readiness update; frozen protocol remains unchanged.",
+    "After approved recovery, authorize the necessary remaining one-pass retrieval invocations. Scoring remains separately unauthorized."
+  ],
+  "timestamp_utc": "2026-12-06T10:32:17.873462+00:00"
+}
+Exact executed retrieval command (credentials disabled in child environment):
+& '.\backend\.venv\Scripts\python.exe' '.\backend\evaluation\run_benchmark.py' --dataset '.\backend\evaluation\datasets\enterprise_v1\evaluation_manifest.json' --expected-fingerprint '99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a' --protocol '.\docs\rag-benchmark\FINAL_EVALUATION_PROTOCOL_v1.0.0.json' --expected-protocol-sha256 '5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d' --readiness-receipt '.\backend\evaluation\results\phase35-heldout-readiness-20261206\readiness_receipt.json' --expected-readiness-sha256 '67a4c7d4624c5613bbcf2b261306427a256f25627526287d6f493fa2f792818d' --split test --allow-held-out --authorize-test-replay --provider semantic-snapshot-v1 --strategy exact_pgvector_cosine --embedding-snapshot '.\backend\evaluation\results\phase35-semantic-heldout-v1' --snapshot-model gemini-embedding-2 --expected-snapshot-manifest-sha256 '54e8bfa3dd8a017a3e08701df409758bd0785f6569437b0a169f069c32f53c74' --expected-snapshot-sqlite-sha256 '38c5bca46fa0c3b19d8cb1644510098cfefc5ca0cf0d14104ab6722e45f4a08c' --mode retrieval_only --top-k 5 --repetitions 1 --output '.\backend\evaluation\results\phase35-final-vector-v1'
+
+No AND/OR command was executed. Latency and raw hashes are undefined because no raw run was created. No lock receipt can be manufactured for nonexistent runs.

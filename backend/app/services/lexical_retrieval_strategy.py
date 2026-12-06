@@ -10,7 +10,8 @@ guaranteed by full-text search.
 
 from __future__ import annotations
 
-from sqlalchemy import func, select
+from sqlalchemy import Text, cast, func, select
+from sqlalchemy.dialects.postgresql import TSQUERY
 from sqlalchemy.orm import Session
 
 from app.models import Document, DocumentChunk, DocumentVersion
@@ -39,10 +40,13 @@ class LexicalRetrievalStrategy:
     def __init__(self, *, embedding_model: str | None = None) -> None:
         self.embedding_model = embedding_model
 
+    def _tsquery(self, query: str):
+        return func.plainto_tsquery(LEXICAL_TEXT_SEARCH_CONFIG, query)
+
     def retrieve(self, session: Session, *, request: RetrievalRequest) -> StrategyRetrievalResult:
         top_k = request.top_k
         # The contract request carries the validated configured candidate limit.
-        tsquery = func.plainto_tsquery(LEXICAL_TEXT_SEARCH_CONFIG, request.query)
+        tsquery = self._tsquery(request.query)
         vector = func.to_tsvector(LEXICAL_TEXT_SEARCH_CONFIG, DocumentChunk.text)
         rank = func.ts_rank(vector, tsquery)
         model = self.embedding_model or _current_embedding_model()
@@ -98,6 +102,22 @@ class LexicalRetrievalStrategy:
                 ),
             ))
         return StrategyRetrievalResult(strategy_id=self.strategy_id, evidence=tuple(evidence))
+
+
+class OrLexicalRetrievalStrategy(LexicalRetrievalStrategy):
+    """Experimental disjunction of PostgreSQL-normalized plain query lexemes.
+
+    Only PostgreSQL's canonical conjunction separators are changed. Raw input
+    is bound to plainto_tsquery, never interpreted as tsquery syntax. English
+    parser lexemes contain no whitespace, so the spaced separator cannot occur
+    inside one quoted lexeme. Empty queries remain empty, not match-all.
+    """
+
+    strategy_id = "postgres_english_ts_rank_or_v1"
+
+    def _tsquery(self, query: str):
+        normalized = super()._tsquery(query)
+        return cast(func.replace(cast(normalized, Text), " & ", " | "), TSQUERY)
 
 
 def _current_embedding_model() -> str:

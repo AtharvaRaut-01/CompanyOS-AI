@@ -1,0 +1,371 @@
+{
+  "protocol_sha256": "1fb648a270147691d1516f04c071bce0fef083241b6743ea1f90652d2624ecad",
+  "annotation_sha256": "f675627431d323a6f2eb6237fe807cd79cad31873c985ae319ddbca489fad0dd",
+  "targeted_pair_count": 171,
+  "remaining_population": 1837,
+  "sample_count": 37,
+  "strata": [
+    {
+      "model_grade": 0,
+      "question_role": "admin",
+      "eligible_population": 452,
+      "selected": 5,
+      "inclusion_probability": 0.011061946902654867
+    },
+    {
+      "model_grade": 0,
+      "question_role": "employee",
+      "eligible_population": 959,
+      "selected": 5,
+      "inclusion_probability": 0.005213764337851929
+    },
+    {
+      "model_grade": 0,
+      "question_role": "hr",
+      "eligible_population": 378,
+      "selected": 5,
+      "inclusion_probability": 0.013227513227513227
+    },
+    {
+      "model_grade": 1,
+      "question_role": "employee",
+      "eligible_population": 14,
+      "selected": 5,
+      "inclusion_probability": 0.35714285714285715
+    },
+    {
+      "model_grade": 1,
+      "question_role": "hr",
+      "eligible_population": 8,
+      "selected": 5,
+      "inclusion_probability": 0.625
+    },
+    {
+      "model_grade": 2,
+      "question_role": "employee",
+      "eligible_population": 1,
+      "selected": 1,
+      "inclusion_probability": 1.0
+    },
+    {
+      "model_grade": 3,
+      "question_role": "admin",
+      "eligible_population": 1,
+      "selected": 1,
+      "inclusion_probability": 1.0
+    },
+    {
+      "model_grade": 3,
+      "question_role": "employee",
+      "eligible_population": 19,
+      "selected": 5,
+      "inclusion_probability": 0.2631578947368421
+    },
+    {
+      "model_grade": 3,
+      "question_role": "hr",
+      "eligible_population": 5,
+      "selected": 5,
+      "inclusion_probability": 1.0
+    }
+  ],
+  "sample": [
+    {
+      "pair_review_id": "P-5890f49977dcf0373c39",
+      "model_grade": 0,
+      "question_role": "admin",
+      "selection_digest": "015f3a44f74467d67d2d6e6dcb430ac80de1b5bab1aa54429f82d093709b7a7c",
+      "stratum_population": 452,
+      "inclusion_probability": 0.011061946902654867
+    },
+    {
+      "pair_review_id": "P-dfed18f37c9f7f897ee8",
+      "model_grade": 0,
+      "question_role": "admin",
+      "selection_digest": "01a3ece4520dae8400c97cf310724201ccf425c39054d5a1dba895b0fe7b5731",
+      "stratum_population": 452,
+      "inclusion_probability": 0.011061946902654867
+    },
+    {
+      "pair_review_id": "P-64a91167c85a43b44c97",
+      "model_grade": 0,
+      "question_role": "admin",
+      "selection_digest": "01b896b4f5e49e67a8aedbb45674ed0d36e0d6efac669722f6d43164f80537b4",
+      "stratum_population": 452,
+      "inclusion_probability": 0.011061946902654867
+    },
+    {
+      "pair_review_id": "P-949640911d877a0b9b10",
+      "model_grade": 0,
+      "question_role": "admin",
+      "selection_digest": "01e8b9cdecdfcf4c97d61617c19c05cc7b56c1dba5fa97a72ab0aa788254defb",
+      "stratum_population": 452,
+      "inclusion_probability": 0.011061946902654867
+    },
+    {
+      "pair_review_id": "P-eced306dfe50e987f284",
+      "model_grade": 0,
+      "question_role": "admin",
+      "selection_digest": "02a3b2887cae22e4448ec8d376673ee7e9634b346a4efb73dc4bcd1a111c34d6",
+      "stratum_population": 452,
+      "inclusion_probability": 0.011061946902654867
+    },
+    {
+      "pair_review_id": "P-c5ab42cbecc41dfb9863",
+      "model_grade": 0,
+      "question_role": "employee",
+      "selection_digest": "0057024a65e636e369ea44aa83ac841cdcfeee62d62baef9bcdcc3d77fa9052d",
+      "stratum_population": 959,
+      "inclusion_probability": 0.005213764337851929
+    },
+    {
+      "pair_review_id": "P-46910620246b454948d4",
+      "model_grade": 0,
+      "question_role": "employee",
+      "selection_digest": "0071d640e427b37c7109dac6af1a0413778e675a8321500c086b71819da38f4e",
+      "stratum_population": 959,
+      "inclusion_probability": 0.005213764337851929
+    },
+    {
+      "pair_review_id": "P-54be843f5304d68cf315",
+      "model_grade": 0,
+      "question_role": "employee",
+      "selection_digest": "00d8615f8cdca2a73f9551b96c2f81918e52bbe841284326c2dafb39dba856bb",
+      "stratum_population": 959,
+      "inclusion_probability": 0.005213764337851929
+    },
+    {
+      "pair_review_id": "P-433a2ee9810341ab9f8f",
+      "model_grade": 0,
+      "question_role": "employee",
+      "selection_digest": "00db4fad30bddf0cb4cee81098754583cbf266f9300bc2299c1956012d87fe81",
+      "stratum_population": 959,
+      "inclusion_probability": 0.005213764337851929
+    },
+    {
+      "pair_review_id": "P-e4d113a241b5b3c15c80",
+      "model_grade": 0,
+      "question_role": "employee",
+      "selection_digest": "00e79ab069e30eefef6c94532775686617612080ad12eb732b9a5f5cc7682c08",
+      "stratum_population": 959,
+      "inclusion_probability": 0.005213764337851929
+    },
+    {
+      "pair_review_id": "P-419aac9e4d9971124439",
+      "model_grade": 0,
+      "question_role": "hr",
+      "selection_digest": "0008c8b024ba8cb493fa93590364d5419636080dd2065b7450484ff94a31cde8",
+      "stratum_population": 378,
+      "inclusion_probability": 0.013227513227513227
+    },
+    {
+      "pair_review_id": "P-f3f08c2b673ef069c8ab",
+      "model_grade": 0,
+      "question_role": "hr",
+      "selection_digest": "0063b4f2bf8fb3cbc1d983a298c2b362c965d0c0e874fd19a6fc945d4063cc5d",
+      "stratum_population": 378,
+      "inclusion_probability": 0.013227513227513227
+    },
+    {
+      "pair_review_id": "P-3a47e35549ccb3610372",
+      "model_grade": 0,
+      "question_role": "hr",
+      "selection_digest": "00cd484967eb4ff7311bf42faa5169ada5a057673e318ad14ad7dcf939eb3cb2",
+      "stratum_population": 378,
+      "inclusion_probability": 0.013227513227513227
+    },
+    {
+      "pair_review_id": "P-74ff84cd6f2f816dc9b0",
+      "model_grade": 0,
+      "question_role": "hr",
+      "selection_digest": "020c75f2febfb0274b47ce241e00025034068dcd37635b91aeeece8e72ab7208",
+      "stratum_population": 378,
+      "inclusion_probability": 0.013227513227513227
+    },
+    {
+      "pair_review_id": "P-d83027fc01609ac8a482",
+      "model_grade": 0,
+      "question_role": "hr",
+      "selection_digest": "027fceef253ae13e3da02b18a166492805d458308d8b885b3f3f545641d14269",
+      "stratum_population": 378,
+      "inclusion_probability": 0.013227513227513227
+    },
+    {
+      "pair_review_id": "P-a0eb930d68a8e901c7a2",
+      "model_grade": 1,
+      "question_role": "employee",
+      "selection_digest": "0cb77af4d7b01f1b680c9162df2ad090fd0a718e139c7791a2fd48d7ccdbc450",
+      "stratum_population": 14,
+      "inclusion_probability": 0.35714285714285715
+    },
+    {
+      "pair_review_id": "P-35a290ecf1d0e4f55ca0",
+      "model_grade": 1,
+      "question_role": "employee",
+      "selection_digest": "105f419989e33f7cf1d1af38fa43018f6bb0917fb8d50019746047cfd15c780d",
+      "stratum_population": 14,
+      "inclusion_probability": 0.35714285714285715
+    },
+    {
+      "pair_review_id": "P-5592e5ddddc864845058",
+      "model_grade": 1,
+      "question_role": "employee",
+      "selection_digest": "1bfb0aa2ce9e65c957671171153077d2250e1ed128a780d53db976bb0b616f25",
+      "stratum_population": 14,
+      "inclusion_probability": 0.35714285714285715
+    },
+    {
+      "pair_review_id": "P-d98f5c30db40c1b3b0fb",
+      "model_grade": 1,
+      "question_role": "employee",
+      "selection_digest": "35c5a69eafd1f19ed1f22d33dbe0a3990619d4e89f4412107ad17d924db1f835",
+      "stratum_population": 14,
+      "inclusion_probability": 0.35714285714285715
+    },
+    {
+      "pair_review_id": "P-c372e0dc7e8ef4c292f0",
+      "model_grade": 1,
+      "question_role": "employee",
+      "selection_digest": "49514240591efc52d179e886bb005e8a6243f9bb9fe2336e1591d21ea5d8afbd",
+      "stratum_population": 14,
+      "inclusion_probability": 0.35714285714285715
+    },
+    {
+      "pair_review_id": "P-67006d78cbbceed33038",
+      "model_grade": 1,
+      "question_role": "hr",
+      "selection_digest": "23281e17b9296910bf150646ec0c9b885a2261d605266feb77f3edd15e4eaedb",
+      "stratum_population": 8,
+      "inclusion_probability": 0.625
+    },
+    {
+      "pair_review_id": "P-3cc4f2d04297f466dc58",
+      "model_grade": 1,
+      "question_role": "hr",
+      "selection_digest": "59aa58ea9b04c914f025f807b8a1540edf47fdc7bdb0e29bd2e417236b177ebf",
+      "stratum_population": 8,
+      "inclusion_probability": 0.625
+    },
+    {
+      "pair_review_id": "P-4d4b4f0b77e59d49d7c4",
+      "model_grade": 1,
+      "question_role": "hr",
+      "selection_digest": "67d3aa98b91fb7478aba1c86e76340b3733d4bcc62e9321ed8a88a0048480034",
+      "stratum_population": 8,
+      "inclusion_probability": 0.625
+    },
+    {
+      "pair_review_id": "P-4db4bbb700420911fecc",
+      "model_grade": 1,
+      "question_role": "hr",
+      "selection_digest": "7dd5ff9e2090c0093a4a34154f1e000531f756799bfdc4c738f430488063dda5",
+      "stratum_population": 8,
+      "inclusion_probability": 0.625
+    },
+    {
+      "pair_review_id": "P-74673384f19e9019b1fc",
+      "model_grade": 1,
+      "question_role": "hr",
+      "selection_digest": "8c412ddfdf27bf9795c36600372a28c75b0ca895da82b79e49e47fc214898881",
+      "stratum_population": 8,
+      "inclusion_probability": 0.625
+    },
+    {
+      "pair_review_id": "P-d2d1321b6b08fa3b9eba",
+      "model_grade": 2,
+      "question_role": "employee",
+      "selection_digest": "6c2c46b0102a7ea9296d8bb46252200b18337476127f9734db0504ea1541d181",
+      "stratum_population": 1,
+      "inclusion_probability": 1.0
+    },
+    {
+      "pair_review_id": "P-f243934dcab355e198b2",
+      "model_grade": 3,
+      "question_role": "admin",
+      "selection_digest": "4582777ac4e8e2fc87ac6276b7809e453445ac75e8288e45e319f8a4ea992b66",
+      "stratum_population": 1,
+      "inclusion_probability": 1.0
+    },
+    {
+      "pair_review_id": "P-7d5258e3d2fbc1efb446",
+      "model_grade": 3,
+      "question_role": "employee",
+      "selection_digest": "06a2f6a9ef358cd859ce116db893448cec67307bcb1d36bf9206ddc32ec5684d",
+      "stratum_population": 19,
+      "inclusion_probability": 0.2631578947368421
+    },
+    {
+      "pair_review_id": "P-7d6d5f7a04038f7e27be",
+      "model_grade": 3,
+      "question_role": "employee",
+      "selection_digest": "08723d946932d3ae6b1e50e4414db3c5e78aad746adcf9caa4bff3d8b9c0480e",
+      "stratum_population": 19,
+      "inclusion_probability": 0.2631578947368421
+    },
+    {
+      "pair_review_id": "P-695d55f55a14aa7b11f3",
+      "model_grade": 3,
+      "question_role": "employee",
+      "selection_digest": "0b3b48be5497f6278280c2d64638671862e5d239ac603cc86c004a85b3256e7e",
+      "stratum_population": 19,
+      "inclusion_probability": 0.2631578947368421
+    },
+    {
+      "pair_review_id": "P-1daacb4dfca94e44022c",
+      "model_grade": 3,
+      "question_role": "employee",
+      "selection_digest": "1391b2879f6d02fd339310e152cc13198bc73fe603ea87db710e9e3f634907bc",
+      "stratum_population": 19,
+      "inclusion_probability": 0.2631578947368421
+    },
+    {
+      "pair_review_id": "P-25be3d32e5375c6b5fea",
+      "model_grade": 3,
+      "question_role": "employee",
+      "selection_digest": "37216ef5ca5c937e53119377bf4e94b43889d2673a0e1b2293056340143016e7",
+      "stratum_population": 19,
+      "inclusion_probability": 0.2631578947368421
+    },
+    {
+      "pair_review_id": "P-a07dd473b934d2b39531",
+      "model_grade": 3,
+      "question_role": "hr",
+      "selection_digest": "1406df103ff31f813fc0dd58c19adff01c667c183db5f357e63493a273a6bcbd",
+      "stratum_population": 5,
+      "inclusion_probability": 1.0
+    },
+    {
+      "pair_review_id": "P-8d94f3c33546cd497d52",
+      "model_grade": 3,
+      "question_role": "hr",
+      "selection_digest": "45dd237f6fd698472684db66a543f4f5385634c661d1b8d6922ce21b52f4bbe6",
+      "stratum_population": 5,
+      "inclusion_probability": 1.0
+    },
+    {
+      "pair_review_id": "P-588fbcaa91ea33627288",
+      "model_grade": 3,
+      "question_role": "hr",
+      "selection_digest": "6f535e86d75a27743bf50be5a389849f3c662a044732c6bb966690ecfdc5407c",
+      "stratum_population": 5,
+      "inclusion_probability": 1.0
+    },
+    {
+      "pair_review_id": "P-05252e7e45d798bf85d8",
+      "model_grade": 3,
+      "question_role": "hr",
+      "selection_digest": "737d9b2fc14ab6c6a4aa945dc8cc00a66d6f26a113915e8c25e72f59ca343453",
+      "stratum_population": 5,
+      "inclusion_probability": 1.0
+    },
+    {
+      "pair_review_id": "P-243e5ec958468c0e5848",
+      "model_grade": 3,
+      "question_role": "hr",
+      "selection_digest": "c890617d59163273f19e0ecf0004945bac18d6756367993d75d0772252e61936",
+      "stratum_population": 5,
+      "inclusion_probability": 1.0
+    }
+  ],
+  "correctness_inspection": "No correctness-based replacement, label change or acceptance performed."
+}

@@ -1,10 +1,20 @@
 # Phase 2.4 batch runner
 
+> Phase 3 closure, 6 December 2026: this document retains the initial runner
+> checkpoint. The final runner also supports explicit Hybrid OR and authorized
+> semantic snapshot replay. Test replay requires protocol/readiness/snapshot
+> pins, exact input counts and separate authorization; test scoring requires
+> all three completed raw locks and its own authorization. Vector remains the
+> default and production chat is unchanged. Current results and limitations:
+> [final comparison](FINAL_COMPARATIVE_BENCHMARK_REPORT.md) and
+> [Phase 3 completion](PHASE_3_COMPLETION.md). Historical commands are not
+> permission to repeat completed held-out runs.
+
 Status: internal offline execution infrastructure. Dataset 1.1.0 remains an automatically validated draft awaiting independent review. The runner reports raw results and coverage; deterministic vectors and mocked answers do not establish retrieval or answer quality.
 
 ## Architecture and isolation
 
-`backend/evaluation/run_benchmark.py` validates CLI options and calls `app.services.benchmark_runner.run_batch`. The runner loads and fingerprints the existing dataset contract, selects questions, creates a new temporary Docker `pgvector/pgvector:pg18-trixie` container, provisions users and documents, then calls the existing `BenchmarkExecutor` once per question/repetition. Only the existing vector strategy is accepted. Execution is sequential. There is no public API, chat history or benchmark table writer.
+`backend/evaluation/run_benchmark.py` validates CLI options and calls `app.services.benchmark_runner.run_batch`. The runner loads and fingerprints the existing dataset contract, selects questions, creates a new temporary Docker `pgvector/pgvector:pg18-trixie` container, provisions users and documents, then calls the existing `BenchmarkExecutor` once per question/repetition. The frozen vector strategy remains the default; hybrid retrieval requires `--strategy hybrid_vector_lexical_rrf`. Execution is sequential. There is no public API, chat history or benchmark table writer.
 
 The runner accepts **no database URL**. It creates its own random named container with a temporary PostgreSQL data filesystem, loopback only port binding and a random database password. It verifies the new container's ownership label, name, bind address, database identity and initially empty schema. It never uses `DATABASE_URL`; the CLI clears application and provider environment variables before importing application code. It removes only the container ID returned by its own `docker run`. Docker and the pinned image must be installed locally. Failure to establish isolation fails the run. No existing CompanyOS container or volume is selected.
 
@@ -24,12 +34,15 @@ The artifact records unmapped and ambiguous counts. A retrieved chunk must have 
 
 Defaults are development split, exact pgvector cosine, retrieval only, Top K 5, one repetition, stable question ID order and offline SHAKE256 provider. `--seed` records an explicit deterministic shuffle. `--limit`, repeated `--question-id`, `--category` and `--role` flags narrow selection. Test split requires both `--split test` and `--allow-held-out`; Phase 2.4 verification does **not** run it. Unsupported strategy/provider, empty selection, invalid fingerprint and incompatible options fail before corpus preparation. The output must be a new directory outside the dataset tree.
 
+Hybrid selection accepts optional `--hybrid-vector-depth`, `--hybrid-lexical-depth` (integers 1–100) and `--hybrid-rrf-k` (positive integer). Defaults are 20, 20 and 60. Each effective candidate depth is the larger of its configured depth and final `--top-k`. These options are rejected for vector runs. Hybrid configuration, effective depths, equal branch weights and checksums of the retrieval/executor modules are recorded in `configuration.strategy_configuration` and its fingerprint. The checksums also cover currently untracked Phase 3 modules, which the existing tracked Git diff hash cannot cover. Vector artifacts retain their existing configuration fields and schema. The runner serializes only final evidence, never component diagnostic rankings.
+
 From `backend`:
 
 ```text
 .venv/Scripts/python.exe evaluation/run_benchmark.py --help
 .venv/Scripts/python.exe evaluation/run_benchmark.py --dataset evaluation/datasets/enterprise_v1/evaluation_manifest.json --expected-fingerprint 99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a --output evaluation/results/my-new-run --question-id veyra-q004 --question-id veyra-q007 --question-id veyra-q029
 .venv/Scripts/python.exe evaluation/run_benchmark.py --dataset evaluation/datasets/enterprise_v1/evaluation_manifest.json --expected-fingerprint 99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a --output evaluation/results/my-new-mock-run --mode retrieval_and_generation --limit 3
+.venv/Scripts/python.exe evaluation/run_benchmark.py --dataset evaluation/datasets/enterprise_v1/evaluation_manifest.json --expected-fingerprint 99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a --output evaluation/results/my-new-hybrid-run --strategy hybrid_vector_lexical_rrf --hybrid-vector-depth 20 --hybrid-lexical-depth 20 --hybrid-rrf-k 60 --limit 3
 ```
 
 The second command uses a mocked generator that cites the first supplied passage. Its answer is an offline excerpt, not a correctness or faithfulness verdict. Ground truth is read by the dataset loader for selection and integrity but only the question text and trusted user reach the retriever/executor. Answers, relevance grades, forbidden IDs and reasoning sidecars never reach embedding, evidence selection or generation.
@@ -38,7 +51,7 @@ The second command uses a mocked generator that cites the first supplied passage
 
 Each new output directory contains versioned `run.json`. It starts `incomplete`, updates after every attempt via a temporary file and rename, and finishes `completed` or `completed_with_failures`. A failed run keeps an incomplete artifact. An existing output directory is refused, preserving prior results. The run ID is unique; the canonical JSON SHA256 **configuration fingerprint** omits run ID, timestamps, output path and measured latencies. It includes dataset identity/fingerprint, selected question IDs and order, split/filters/seed/repetitions, strategy, mode, provider and model ID, chunking, embedding dimensions, code checksums, Git commit/tracked diff, software/database versions and image ID. Identical configurations produce the same fingerprint while each execution has a distinct run ID.
 
-Run metadata also records timestamps, corpus file checksums, actual counts, full source mapping, Docker isolation attestation, timing boundaries, outcome counts, and zero conversation/message row checks. A result row records question ID, split, category, role, repetition, status, ordered evidence IDs/ranks, original cosine distance with score type and lower-is-better direction, stable source overlaps/coverage, supplied prompt evidence, answer/citations/abstention, stage times and sanitized failure class. No connection string, API key, database password or provider secret is stored. Only approved synthetic text can appear in raw answers and evidence. Retrieval-only has null generation time/answer/abstention; successful abstention and execution failure are distinct.
+Run metadata also records timestamps, corpus file checksums, actual counts, full source mapping, Docker isolation attestation, timing boundaries, outcome counts, and zero conversation/message row checks. A result row records question ID, split, category, role, repetition, status, ordered evidence IDs/ranks, strategy score and direction (cosine distance for vector; RRF score for hybrid), stable source overlaps/coverage, supplied prompt evidence, answer/citations/abstention, stage times and sanitized failure class. Component diagnostic rankings are not serialized. No connection string, API key, database password or provider secret is stored. Only approved synthetic text can appear in raw answers and evidence. Retrieval-only has null generation time/answer/abstention; successful abstention and execution failure are distinct.
 
 Each attempt uses a new session and rolls back after result serialization, releasing the executor's row locks before the next question. Known provider, mapping and authorization failures become failed rows and later questions continue. A database or unexpected failure records a failed row, leaves the artifact incomplete and aborts because isolation/corpus integrity may no longer be reliable. The runner checks no conversation or message rows were written.
 
@@ -50,4 +63,4 @@ Recovery verification at HEAD `b34b60b7bf50b2b7602d95e84be6d922043f7dea` on `fea
 
 Compilation passed for 104 Python files in app, tests, evaluation and Alembic. `git diff --check` and whitespace checks for eight new source/test/documentation files passed. The phase-owned regression database had zero residual test schemas and zero public tables before its container was stopped. Final tracked and staged Git diffs are empty; eight new implementation/test/documentation files and four preserved smoke artifacts are untracked. Permission-locked historical temporary directories were left untouched. No external provider was called, and no full held-out batch was run.
 
-Independent question review, source level metrics, answer scoring, cost/token use, live model evaluation, Hybrid/OKF execution, concurrency and PDF/DOCX mapping remain for later phases. Phase 2.5 should consume these raw artifacts only after reviewing the dataset and defining consistent source coverage, relevance and answer scoring rules. It must not treat an unjudged source as irrelevant or compare unlike strategy scores directly.
+Independent question review, source level metrics, answer scoring, cost/token use, live model evaluation, OKF execution, concurrency and PDF/DOCX mapping remain for later phases. Hybrid selection is available for controlled offline runs; comparative development and held-out runs are outside this checkpoint. Raw artifacts must not treat an unjudged source as irrelevant or compare unlike strategy scores directly.

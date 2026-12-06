@@ -1,0 +1,14 @@
+{
+  "staged_unchanged": true,
+  "staged_bytes": 0,
+  "preexisting_tracked_status_lines": 11,
+  "final_tracked_status_lines": 12,
+  "new_tracked_deletions": 0,
+  "recognized_line_ending_warnings": [
+    "warning: in the working copy of 'backend/app/services/benchmark_reporting.py', LF will be replaced by CRLF the next time Git touches it",
+    "warning: in the working copy of 'backend/evaluation/evaluate_benchmark.py', LF will be replaced by CRLF the next time Git touches it"
+  ],
+  "binary_diff_sha256": "fd97903246ba17bae0e85152e3fe51b1826f1c37872387e59792f8be3f3a171c",
+  "baseline_binary_diff_sha256": "a7def5a0c9174664007095dab062907012de148c134c3bfb2e114a9d605b0bd6",
+  "note": "Diff may change for the explicitly recorded test and documentation corrections; frozen implementations remain byte-identical."
+}

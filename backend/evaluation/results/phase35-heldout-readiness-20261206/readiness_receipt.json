@@ -1,0 +1,163 @@
+{
+  "status": "PASS",
+  "phase": "3.5.3e.1",
+  "client_date": "2026-12-06",
+  "client_timezone": "Asia/Calcutta",
+  "protocol_path": "docs/rag-benchmark/FINAL_EVALUATION_PROTOCOL_v1.0.0.json",
+  "protocol_sha256": "5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d",
+  "implementation_hashes": {
+    "backend/app/services/benchmark_heldout.py": "e606f59dde71dd728b97ab85d3fd8a99932372b061c0f2c158e32cba71c0ffaf",
+    "backend/app/services/benchmark_live_provider.py": "cb06c5d651769d824c94ebbfa0f5c1102bbafe3a1ce463fd83e73fc0fb839356",
+    "backend/app/services/benchmark_snapshot_builder.py": "2ddf610851d45d70b2727249699fd2cb84d0e96e8108a76ed1225b7f5a08d827",
+    "backend/app/services/benchmark_runner.py": "0ac849462e37a07c8be5ba937adff13aa15ce909954b3fb2ca98dc481616ac27",
+    "backend/app/services/benchmark_reporting.py": "ef1aa3a849cd664d06d7fac7b513050b84200077e26f28327867760a56d66727",
+    "backend/evaluation/build_semantic_snapshot.py": "97924434e6530f18cb7b8740c599fd050ba685c5343e6cbcc4cc3568d768ea4c",
+    "backend/evaluation/run_benchmark.py": "a68562dc90823da3c9bee2c42b47626324ed5398c6e2deb5ac0886d5bc5028cc",
+    "backend/evaluation/evaluate_benchmark.py": "27e14ec2f55a749dfe400fa9ba890ad3f9c564172c59e33e73a153a373ddacaf",
+    "backend/app/services/benchmark_heldout_scoring.py": "18cda4a1d1538ec56b4bf1c5f6a9bb2eebe001da37b06f93497b3d4b64b5382e"
+  },
+  "changed_files": [
+    "backend/app/services/benchmark_heldout.py",
+    "backend/app/services/benchmark_heldout_scoring.py",
+    "backend/app/services/benchmark_live_provider.py",
+    "backend/app/services/benchmark_snapshot_builder.py",
+    "backend/app/services/benchmark_runner.py",
+    "backend/app/services/benchmark_reporting.py",
+    "backend/evaluation/build_semantic_snapshot.py",
+    "backend/evaluation/run_benchmark.py",
+    "backend/evaluation/evaluate_benchmark.py",
+    "backend/tests/test_benchmark_heldout_readiness.py"
+  ],
+  "approved_compatibility_changes": [
+    "Allowlisted streaming projection skips label VALUES before deserialization; preparation ID/text/split, replay adds only role/category and source mapping context.",
+    "Explicit test-preparation/replay/scoring flags plus trusted frozen protocol, dataset byte/semantic hashes, exact 30-document/60-chunk/140-query scope, readiness receipt and fresh outputs.",
+    "Scoped 220-attempt provider, four attempts per input, shared 20 retry reservations, 200 single-input operations, serial access, one-second pacing, pinned retries and continuous dispatch deadline.",
+    "Test-only snapshot spec adapter reuses original validation and writer/replay integrity; original development SnapshotSpec and exact legacy runner-digest exception remain unchanged.",
+    "Replay projects no answer labels, pins the common snapshot and preparation binding; complete/clean raw runs receive exclusive hash-lock sidecars.",
+    "Scoring requires separate authorization and all three mutually compatible raw locks before canonical label loading; paired reporting reuses existing evaluator/arithmetic unchanged."
+  ],
+  "evidence": {
+    "focused_tests": {
+      "exit_code": 0,
+      "passed": 100,
+      "deselected": 3,
+      "seconds": 34.04816269999719,
+      "log": "focused-tests.log",
+      "details": "focused-tests.json",
+      "junit": "focused-tests.xml",
+      "excluded": "Real canonical-manifest development preflight, real-manifest preparation-failure test, and database execution integration test; generated synthetic fixture coverage used instead."
+    },
+    "compilation": {
+      "exit_code": 0,
+      "files": 68,
+      "method": "compile(source, path, exec) in memory; no module execution"
+    },
+    "git_checks": {
+      "status": "PASS",
+      "details": "verification.json",
+      "tracked_diff_check_exit": 0,
+      "staged_changes_check_exit": 0,
+      "no_index": "Expected no-index content-difference exit 1 is recorded; no whitespace diagnostics. Existing LF-to-CRLF Git warnings remain informational."
+    },
+    "database_cleanup": {
+      "applicable": false,
+      "reason": "Synthetic suite starts no database/container; connection guard reports zero network/database attempts. No runtime resources were created.",
+      "connections": 0,
+      "containers_started": 0
+    },
+    "network_or_database_connection_attempts": 0,
+    "real_canonical_manifest_open_attempts_in_tests": 0,
+    "unchanged_preserved_inputs": 189,
+    "authorized_modified_preserved_inputs": [
+      {
+        "path": "backend/app/services/benchmark_live_provider.py",
+        "before": "2ff44588fa8069a69d49383e14e565aa6ead267f1b111079c9b87d57af23abad",
+        "after": "cb06c5d651769d824c94ebbfa0f5c1102bbafe3a1ce463fd83e73fc0fb839356"
+      },
+      {
+        "path": "backend/app/services/benchmark_reporting.py",
+        "before": "e9612802a94861c71411328ef272b7cef04e82d0b04987ab330438d332c3c02f",
+        "after": "ef1aa3a849cd664d06d7fac7b513050b84200077e26f28327867760a56d66727"
+      },
+      {
+        "path": "backend/app/services/benchmark_runner.py",
+        "before": "584c590d3eebc736f83e3f04961a1d725f9c241e1de642aa388c5cb271b46441",
+        "after": "0ac849462e37a07c8be5ba937adff13aa15ce909954b3fb2ca98dc481616ac27"
+      },
+      {
+        "path": "backend/app/services/benchmark_snapshot_builder.py",
+        "before": "21dedff339b52d39d48ef33bbe3bc8ca046185fac3569254532b342c6fa60dbf",
+        "after": "2ddf610851d45d70b2727249699fd2cb84d0e96e8108a76ed1225b7f5a08d827"
+      },
+      {
+        "path": "backend/evaluation/build_semantic_snapshot.py",
+        "before": "a20b3d3db0b2453af6d3c1476e41df419a261de3a12e8f3700eb861c0827bc2c",
+        "after": "97924434e6530f18cb7b8740c599fd050ba685c5343e6cbcc4cc3568d768ea4c"
+      },
+      {
+        "path": "backend/evaluation/evaluate_benchmark.py",
+        "before": "09004b3c0b64abbd0094491a1a53a47563683fbd5f7e36e9def3e485c3f8e6b7",
+        "after": "27e14ec2f55a749dfe400fa9ba890ad3f9c564172c59e33e73a153a373ddacaf"
+      },
+      {
+        "path": "backend/evaluation/run_benchmark.py",
+        "before": "4975b37885e271004ccf2e51c97df7456fa5b912ca6d0204386f95367bfbec89",
+        "after": "a68562dc90823da3c9bee2c42b47626324ed5398c6e2deb5ac0886d5bc5028cc"
+      }
+    ],
+    "frozen_semantic_files_unchanged": 16,
+    "aggregate_ast_unchanged": true,
+    "legacy_snapshot_exception_ast_unchanged": true
+  },
+  "current_authorization": {
+    "live_api_calls": 0,
+    "real_held_out_question_inspection": false,
+    "real_held_out_label_inspection": false,
+    "real_snapshot_generation": false,
+    "real_held_out_retrieval": false,
+    "real_held_out_scoring": false,
+    "canonical_writes": false,
+    "judgment_acceptance": false
+  },
+  "future_request_plan": {
+    "document_embeddings": 60,
+    "query_embeddings": 140,
+    "planned_successes": 200,
+    "maximum_attempts": 220,
+    "shared_extra_retries": 20,
+    "per_input_attempts": 4,
+    "concurrency": 1,
+    "minimum_dispatch_spacing_seconds": 1,
+    "sdk_attempts": 1,
+    "timeout_ms": 30000,
+    "continuous_dispatch_deadline_seconds": 900
+  },
+  "future_commands": {
+    "dry_run": "& '.\\backend\\.venv\\Scripts\\python.exe' '.\\backend\\evaluation\\build_semantic_snapshot.py' --dataset '.\\backend\\evaluation\\datasets\\enterprise_v1\\evaluation_manifest.json' --expected-fingerprint '99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a' --protocol '.\\docs\\rag-benchmark\\FINAL_EVALUATION_PROTOCOL_v1.0.0.json' --expected-protocol-sha256 '5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d' --readiness-receipt '.\\backend\\evaluation\\results\\phase35-heldout-readiness-20261206\\readiness_receipt.json' --expected-readiness-sha256 $readinessSha256 --split test --authorize-test-preparation --model gemini-embedding-2 --expected-document-embeddings 60 --expected-query-embeddings 140 --maximum-requests 220 --request-interval-seconds 1 --output '.\\backend\\evaluation\\results\\phase35-semantic-heldout-v1' --dry-run",
+    "live_generation": "& '.\\backend\\.venv\\Scripts\\python.exe' '.\\backend\\evaluation\\build_semantic_snapshot.py' --dataset '.\\backend\\evaluation\\datasets\\enterprise_v1\\evaluation_manifest.json' --expected-fingerprint '99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a' --protocol '.\\docs\\rag-benchmark\\FINAL_EVALUATION_PROTOCOL_v1.0.0.json' --expected-protocol-sha256 '5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d' --readiness-receipt '.\\backend\\evaluation\\results\\phase35-heldout-readiness-20261206\\readiness_receipt.json' --expected-readiness-sha256 $readinessSha256 --split test --authorize-test-preparation --model gemini-embedding-2 --expected-document-embeddings 60 --expected-query-embeddings 140 --maximum-requests 220 --request-interval-seconds 1 --output '.\\backend\\evaluation\\results\\phase35-semantic-heldout-v1' --execute-live",
+    "replay_vector": "& '.\\backend\\.venv\\Scripts\\python.exe' '.\\backend\\evaluation\\run_benchmark.py' --dataset '.\\backend\\evaluation\\datasets\\enterprise_v1\\evaluation_manifest.json' --expected-fingerprint '99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a' --protocol '.\\docs\\rag-benchmark\\FINAL_EVALUATION_PROTOCOL_v1.0.0.json' --expected-protocol-sha256 '5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d' --readiness-receipt '.\\backend\\evaluation\\results\\phase35-heldout-readiness-20261206\\readiness_receipt.json' --expected-readiness-sha256 $readinessSha256 --split test --allow-held-out --authorize-test-replay --provider semantic-snapshot-v1 --strategy exact_pgvector_cosine --embedding-snapshot '.\\backend\\evaluation\\results\\phase35-semantic-heldout-v1' --snapshot-model gemini-embedding-2 --expected-snapshot-manifest-sha256 $approvedSnapshotManifestSha256 --expected-snapshot-sqlite-sha256 $approvedSnapshotSqliteSha256 --mode retrieval_only --top-k 5 --repetitions 1 --output '.\\backend\\evaluation\\results\\phase35-final-vector-v1'",
+    "replay_and": "& '.\\backend\\.venv\\Scripts\\python.exe' '.\\backend\\evaluation\\run_benchmark.py' --dataset '.\\backend\\evaluation\\datasets\\enterprise_v1\\evaluation_manifest.json' --expected-fingerprint '99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a' --protocol '.\\docs\\rag-benchmark\\FINAL_EVALUATION_PROTOCOL_v1.0.0.json' --expected-protocol-sha256 '5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d' --readiness-receipt '.\\backend\\evaluation\\results\\phase35-heldout-readiness-20261206\\readiness_receipt.json' --expected-readiness-sha256 $readinessSha256 --split test --allow-held-out --authorize-test-replay --provider semantic-snapshot-v1 --strategy hybrid_vector_lexical_rrf --embedding-snapshot '.\\backend\\evaluation\\results\\phase35-semantic-heldout-v1' --snapshot-model gemini-embedding-2 --expected-snapshot-manifest-sha256 $approvedSnapshotManifestSha256 --expected-snapshot-sqlite-sha256 $approvedSnapshotSqliteSha256 --mode retrieval_only --top-k 5 --repetitions 1 --output '.\\backend\\evaluation\\results\\phase35-final-and-v1' --hybrid-vector-depth 20 --hybrid-lexical-depth 20 --hybrid-rrf-k 60",
+    "replay_or": "& '.\\backend\\.venv\\Scripts\\python.exe' '.\\backend\\evaluation\\run_benchmark.py' --dataset '.\\backend\\evaluation\\datasets\\enterprise_v1\\evaluation_manifest.json' --expected-fingerprint '99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a' --protocol '.\\docs\\rag-benchmark\\FINAL_EVALUATION_PROTOCOL_v1.0.0.json' --expected-protocol-sha256 '5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d' --readiness-receipt '.\\backend\\evaluation\\results\\phase35-heldout-readiness-20261206\\readiness_receipt.json' --expected-readiness-sha256 $readinessSha256 --split test --allow-held-out --authorize-test-replay --provider semantic-snapshot-v1 --strategy hybrid_vector_lexical_or_rrf_v1 --embedding-snapshot '.\\backend\\evaluation\\results\\phase35-semantic-heldout-v1' --snapshot-model gemini-embedding-2 --expected-snapshot-manifest-sha256 $approvedSnapshotManifestSha256 --expected-snapshot-sqlite-sha256 $approvedSnapshotSqliteSha256 --mode retrieval_only --top-k 5 --repetitions 1 --output '.\\backend\\evaluation\\results\\phase35-final-or-v1' --hybrid-vector-depth 20 --hybrid-lexical-depth 20 --hybrid-rrf-k 60",
+    "scoring": "& '.\\backend\\.venv\\Scripts\\python.exe' '.\\backend\\evaluation\\evaluate_benchmark.py' --dataset '.\\backend\\evaluation\\datasets\\enterprise_v1\\evaluation_manifest.json' --protocol '.\\docs\\rag-benchmark\\FINAL_EVALUATION_PROTOCOL_v1.0.0.json' --expected-protocol-sha256 '5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d' --readiness-receipt '.\\backend\\evaluation\\results\\phase35-heldout-readiness-20261206\\readiness_receipt.json' --expected-readiness-sha256 $readinessSha256 --authorize-test-scoring --locked-run '.\\backend\\evaluation\\results\\phase35-final-vector-v1\\run.json' --locked-run '.\\backend\\evaluation\\results\\phase35-final-and-v1\\run.json' --locked-run '.\\backend\\evaluation\\results\\phase35-final-or-v1\\run.json' --output '.\\backend\\evaluation\\results\\phase35-final-scoring-v1'"
+  },
+  "command_variables": {
+    "readinessSha256": "Bind to the SHA-256 of this receipt recorded in READINESS.sha256 and the handoff; no self-referential field.",
+    "approvedSnapshotManifestSha256": "Unknown until separately authorized generation. Explicitly approve the sealed completed snapshot manifest digest before replay.",
+    "approvedSnapshotSqliteSha256": "Unknown until separately authorized generation. Explicitly approve the sealed SQLite digest before replay."
+  },
+  "remaining_requirements": [
+    "Separate explicit authorization to read only the actual 140 test ID/text inputs for a dry run/preparation; none were inspected in this implementation checkpoint.",
+    "Separate live authorization for one fresh 60+140 job, maximum 220 outbound attempts with the frozen retry/rate/deadline policy; usable private credential/account permission/quota and a fresh output path.",
+    "A complete verified snapshot and explicitly approved manifest/SQLite pins shared by all three strategies; mutable model-alias limitations remain unchanged.",
+    "Separate three-strategy offline replay authorization, an available owned disposable runtime, and no production connection. No real database execution was tested in this checkpoint.",
+    "Separate canonical held-out scoring authorization after all three raw artifacts are finalized and locked. No tuning, canonical/judgment changes, retries of failed runs or automatic restarts."
+  ],
+  "readiness": "Synthetic compatibility implementation and focused verification passed. Ready for separately authorized snapshot preparation; zero current permission to execute it.",
+  "limitations": [
+    "No actual held-out data, live service, production path or real database execution exercised.",
+    "Receipt/flags/hashes are explicit procedural authorization and integrity controls, not an OS access-control or signed authenticity system.",
+    "All primary judgments remain original canonical; model-assisted development labels and the optional human queue remain unaccepted.",
+    "The mutable embedding alias and one-pass descriptive latency limits are unchanged."
+  ],
+  "created_at_utc": "2026-12-06T09:06:47.003993+00:00"
+}

@@ -1,0 +1,135 @@
+{
+  "status": "PASS",
+  "strategies": [
+    {
+      "strategy": "exact_pgvector_cosine",
+      "short": "vector",
+      "counts": {
+        "selected": 140,
+        "planned": 140,
+        "executed": 140,
+        "success": 140,
+        "failed": 0,
+        "skipped": 0
+      },
+      "run_path": "backend\\evaluation\\results\\phase35-final-vector-v1\\run.json",
+      "run_sha256": "029c07cfd2c849d124eb07ef2e67a8dea71ba91f5b87c123ab0ba41734f5a161",
+      "lock_path": "backend\\evaluation\\results\\phase35-final-vector-v1\\run.lock.json",
+      "lock_sha256": "8d9fef0b5fcde71dc588066a78c58a1574fdef77448e17425d250bc896047087",
+      "configuration_fingerprint": "c8f99b73c0e5a855b64d3f7dadfee71d27a0312a573a537bd8640e1bebc3c83c",
+      "snapshot": {
+        "strategy": "exact_pgvector_cosine",
+        "manifest_sha256": "54e8bfa3dd8a017a3e08701df409758bd0785f6569437b0a169f069c32f53c74",
+        "sqlite_sha256": "38c5bca46fa0c3b19d8cb1644510098cfefc5ca0cf0d14104ab6722e45f4a08c"
+      },
+      "retrieval_latency": {
+        "count": 140,
+        "mean_ms": 3.445319285714286,
+        "p50_ms": 3.4148,
+        "p95_ms": 3.9484
+      },
+      "executor_latency": {
+        "count": 140,
+        "mean_ms": 7.8055771428571425,
+        "p50_ms": 7.7314,
+        "p95_ms": 8.9796
+      },
+      "candidate_appearances": 700,
+      "external_embedding_requests": 0,
+      "database_removed": true,
+      "failure_records": []
+    },
+    {
+      "strategy": "hybrid_vector_lexical_rrf",
+      "short": "and",
+      "counts": {
+        "selected": 140,
+        "planned": 140,
+        "executed": 140,
+        "success": 140,
+        "failed": 0,
+        "skipped": 0
+      },
+      "run_path": "backend\\evaluation\\results\\phase35-final-and-v1\\run.json",
+      "run_sha256": "a071e04060e0c22e9ae394a501609cc26fde5a691b1b909eff46c5e2c2fe534b",
+      "lock_path": "backend\\evaluation\\results\\phase35-final-and-v1\\run.lock.json",
+      "lock_sha256": "42dd6ff69f69a73f1ee2530d0861cbeca337eefc4234850c2f0b48fb54358571",
+      "configuration_fingerprint": "e0d1f44ac13a09993085c39c058db15284924a4b1662d7b63584c0253d058d3b",
+      "snapshot": {
+        "strategy": "hybrid_vector_lexical_rrf",
+        "manifest_sha256": "54e8bfa3dd8a017a3e08701df409758bd0785f6569437b0a169f069c32f53c74",
+        "sqlite_sha256": "38c5bca46fa0c3b19d8cb1644510098cfefc5ca0cf0d14104ab6722e45f4a08c"
+      },
+      "retrieval_latency": {
+        "count": 140,
+        "mean_ms": 35.31243142857142,
+        "p50_ms": 33.39385,
+        "p95_ms": 42.0634
+      },
+      "executor_latency": {
+        "count": 140,
+        "mean_ms": 39.34424357142858,
+        "p50_ms": 37.95235,
+        "p95_ms": 46.4807
+      },
+      "candidate_appearances": 700,
+      "external_embedding_requests": 0,
+      "database_removed": true,
+      "failure_records": []
+    },
+    {
+      "strategy": "hybrid_vector_lexical_or_rrf_v1",
+      "short": "or",
+      "counts": {
+        "selected": 140,
+        "planned": 140,
+        "executed": 140,
+        "success": 140,
+        "failed": 0,
+        "skipped": 0
+      },
+      "run_path": "backend\\evaluation\\results\\phase35-final-or-v1\\run.json",
+      "run_sha256": "d02c6ded769af5bda8e6f7aa0692a44966fa2a5145e6daab6f394d510b798517",
+      "lock_path": "backend\\evaluation\\results\\phase35-final-or-v1\\run.lock.json",
+      "lock_sha256": "1f97c4a7e921d32e9adf7598994059bb400e28018ecec4167365a7e38926e8a7",
+      "configuration_fingerprint": "8c1327834bfbd3a1847aa0973b938aa3cab0c2907c71dba4255849ebdf09175b",
+      "snapshot": {
+        "strategy": "hybrid_vector_lexical_or_rrf_v1",
+        "manifest_sha256": "54e8bfa3dd8a017a3e08701df409758bd0785f6569437b0a169f069c32f53c74",
+        "sqlite_sha256": "38c5bca46fa0c3b19d8cb1644510098cfefc5ca0cf0d14104ab6722e45f4a08c"
+      },
+      "retrieval_latency": {
+        "count": 140,
+        "mean_ms": 51.930147142857145,
+        "p50_ms": 50.78475,
+        "p95_ms": 66.3888
+      },
+      "executor_latency": {
+        "count": 140,
+        "mean_ms": 56.207103571428576,
+        "p50_ms": 54.97445,
+        "p95_ms": 70.458
+      },
+      "candidate_appearances": 700,
+      "external_embedding_requests": 0,
+      "database_removed": true,
+      "failure_records": []
+    }
+  ],
+  "total_question_executions": 420,
+  "total_successful": 420,
+  "total_failed": 0,
+  "canonical_relevance_labels_accessed": false,
+  "scoring_executed": false,
+  "external_api_requests": 0,
+  "snapshot_integrity": "PASS unchanged approved hashes",
+  "historical_integrity": "PASS",
+  "provenance_and_role_authorization": "PASS for all recorded candidates; canonical explicit forbidden-source labels remain unopened and their label-based checks are deferred to separately authorized scoring.",
+  "owned_containers_remaining": 0,
+  "databases_removed": true,
+  "git_whitespace_exit_code": 0,
+  "process_scoped_recovery": true,
+  "global_git_settings_changed": false,
+  "ready_for_separately_authorized_scoring": true,
+  "verified_at_utc": "2026-12-06T12:25:02.237645+00:00"
+}

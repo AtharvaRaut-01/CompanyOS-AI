@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "final": {
+    "collected": 628,
+    "passed": 628,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "excluded": 0,
+    "deselected": 0,
+    "subtests_passed": 86,
+    "subtests_failed": 0
+  },
+  "elapsed_seconds": 279.4712234999897,
+  "initial_run": {
+    "exit_code": 1,
+    "passed": 523,
+    "failed": 105,
+    "subtests_passed": 54,
+    "subtests_failed": 29,
+    "note": "Initial envelope blocked Windows asyncio loopback socketpair; one stale test expected arbitrary held-out subsets. A reproducibility test also observed tracked edits made during that initial run. All initial logs preserved. Final unfiltered run held tracked inputs fixed."
+  },
+  "runtime_corrections": 0,
+  "test_corrections": 1,
+  "envelope_corrections": 1
+}

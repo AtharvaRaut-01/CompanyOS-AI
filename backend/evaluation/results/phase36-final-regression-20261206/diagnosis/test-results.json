@@ -1,0 +1,41 @@
+{
+  "exit_code": 1,
+  "elapsed_seconds": 0.9436777000082657,
+  "collected": 1,
+  "nodeids": [
+    "tests/test_admin_dashboard.py::AdminDashboardApiTests::test_overview_uses_database_counts_and_excludes_deleted_documents"
+  ],
+  "reports": [
+    {
+      "nodeid": "tests/test_admin_dashboard.py::AdminDashboardApiTests::test_overview_uses_database_counts_and_excludes_deleted_documents",
+      "when": "setup",
+      "outcome": "passed",
+      "duration": 0.0003242999955546111,
+      "subtest": false,
+      "detail": null
+    },
+    {
+      "nodeid": "tests/test_admin_dashboard.py::AdminDashboardApiTests::test_overview_uses_database_counts_and_excludes_deleted_documents",
+      "when": "call",
+      "outcome": "failed",
+      "duration": 0.06458480001310818,
+      "subtest": false,
+      "detail": "tests\\test_admin_dashboard.py:121: in test_overview_uses_database_counts_and_excludes_deleted_documents\n    response = self.get_as(\"/api/admin/overview\", \"admin\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_admin_dashboard.py:118: in get_as\n    return self.client.get(path, headers={\"Authorization\": f\"Bearer {self.tokens[user]}\"})\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv\\Lib\\site-packages\\httpx2\\_client.py:1112: in get\n    return self.request(\n.venv\\Lib\\site-packages\\starlette\\testclient.py:518: in request\n    return super().request(\n.venv\\Lib\\site-packages\\httpx2\\_client.py:796: in request\n    return self.send(request, auth=auth, follow_redirects=follow_redirects)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv\\Lib\\site-packages\\httpx2\\_client.py:979: in send\n    response = self._send_handling_auth(\n.venv\\Lib\\site-packages\\httpx2\\_client.py:1007: in _send_handling_auth\n    response = self._send_handling_redirects(\n.venv\\Lib\\site-packages\\httpx2\\_client.py:1042: in _send_handling_redirects\n    response = self._send_single_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv\\Lib\\site-packages\\httpx2\\_client.py:1075: in _send_single_request\n    response = transport.handle_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv\\Lib\\site-packages\\starlette\\testclient.py:406: in handle_request\n    portal = stack.enter_context(self.portal_factory())\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py:530: in enter_context\n    result = _enter(cm)\n             ^^^^^^^^^^\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py:141: in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n.venv\\Lib\\site-packages\\starlette\\testclient.py:490: in _portal_factory\n    with anyio.from_thread.start_blocking_portal(**self.async_backend) as portal:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\contextlib.py:141: in __enter__\n    return next(self.gen)\n           ^^^^^^^^^^^^^^\n.venv\\Lib\\site-packages\\anyio\\from_thread.py:554: in start_blocking_portal\n    portal = future.result()\n             ^^^^^^^^^^^^^^^\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\concurrent\\futures\\_base.py:456: in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\concurrent\\futures\\_base.py:401: in __get_result\n    raise self._exception\n.venv\\Lib\\site-packages\\anyio\\from_thread.py:538: in run_blocking_portal\n    run_eventloop(\n.venv\\Lib\\site-packages\\anyio\\_core\\_eventloop.py:83: in run\n    return async_backend.run(func, args, {}, backend_options)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n.venv\\Lib\\site-packages\\anyio\\_backends\\_asyncio.py:2547: in run\n    with Runner(debug=debug, loop_factory=loop_factory) as runner:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\asyncio\\runners.py:58: in __enter__\n    self._lazy_init()\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\asyncio\\runners.py:137: in _lazy_init\n    self._loop = events.new_event_loop()\n                 ^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\asyncio\\events.py:837: in new_event_loop\n    return get_event_loop_policy().new_event_loop()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\asyncio\\events.py:734: in new_event_loop\n    return self._loop_factory()\n           ^^^^^^^^^^^^^^^^^^^^\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\asyncio\\windows_events.py:316: in __init__\n    super().__init__(proactor)\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\asyncio\\proactor_events.py:637: in __init__\n    self._make_self_pipe()\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\asyncio\\proactor_events.py:784: in _make_self_pipe\n    self._ssock, self._csock = socket.socketpair()\n                               ^^^^^^^^^^^^^^^^^^^\nC:\\Users\\ASUS\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\socket.py:623: in _fallback_socketpair\n    csock.connect((addr, port))\nevaluation\\results\\phase36-final-regression-20261206\\run_regression.py:36: in connect\n    def connect(self,address):check(address);return original_connect(self,address)\n                              ^^^^^^^^^^^^^^\nevaluation\\results\\phase36-final-regression-20261206\\run_regression.py:35: in check\n    guards['external_connection_attempts']+=1;raise AssertionError('external_network_forbidden')\n                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: external_network_forbidden"
+    },
+    {
+      "nodeid": "tests/test_admin_dashboard.py::AdminDashboardApiTests::test_overview_uses_database_counts_and_excludes_deleted_documents",
+      "when": "teardown",
+      "outcome": "passed",
+      "duration": 0.00024220001068897545,
+      "subtest": false,
+      "detail": null
+    }
+  ],
+  "guards": {
+    "external_connection_attempts": 1,
+    "unauthorized_database_attempts": 0,
+    "actual_heldout_execution_attempts": 0,
+    "actual_heldout_scoring_attempts": 0
+  },
+  "completed_at_utc": "2026-12-06T13:52:12.116267+00:00"
+}

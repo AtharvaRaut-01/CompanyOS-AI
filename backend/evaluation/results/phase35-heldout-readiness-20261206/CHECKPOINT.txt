@@ -1,0 +1,12 @@
+RECOVERABLE READINESS CHECKPOINT
+Phase: 3.5.3e.1
+Status: PASS - synthetic implementation ready; real execution remains unauthorized.
+Frozen protocol: docs/rag-benchmark/FINAL_EVALUATION_PROTOCOL_v1.0.0.json
+Protocol SHA-256: 5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d
+Readiness receipt: backend/evaluation/results/phase35-heldout-readiness-20261206/readiness_receipt.json
+Readiness SHA-256: 67a4c7d4624c5613bbcf2b261306427a256f25627526287d6f493fa2f792818d
+Review compatibility_diff.patch, verification.json and focused-tests.json. Check READINESS.sha256 and ARTIFACT_SHA256SUMS.txt; compare receipt implementation_hashes with current files before any future stage. Do not run the old freeze verifier expecting every operational file to retain its old hash: authorized changes are recorded separately here; no frozen fingerprint was replaced.
+Original development SnapshotSpec and the precise legacy development digest exception remain unchanged. Test support uses a scoped spec adapter with exact identities, not a broadened legacy waiver.
+Do not reset or clean the pre-existing dirty workspace, and do not rerun test helpers using an existing pytest basetemp. All stored test datasets/vectors/score artifacts in this directory are generated fixtures, not actual held-out evidence.
+Next step: obtain explicit permission for the bounded actual test-text dry-run/preparation stage described in FUTURE_COMMANDS.txt. API authorization is still zero. A new snapshot job has 200 planned successful inputs and at most 220 attempted calls; no automatic restart/resume or cap reset.
+No actual held-out text/labels were inspected. No real snapshot, API, database, retrieval or scoring was executed; no judgments/canonical data were changed; no dependencies/migrations, production changes, commits or pushes.

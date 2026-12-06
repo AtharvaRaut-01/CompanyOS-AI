@@ -46,8 +46,10 @@ def test_deterministic_selection_filters_limits_and_opt_in(tmp_path):
     assert len(selected) == 4
     assert selected == runner.select_questions(data, cfg)
     assert all(q.split == 'development' and q.role == 'employee' for q in selected)
-    heldout = runner.select_questions(data, config(tmp_path, split='test', allow_held_out=True, limit=1))
-    assert len(heldout) == 1 and heldout[0].split == 'test'  # Selection only; never executes held-out.
+    # Final protocol requires complete, explicitly authorized snapshot replay;
+    # the earlier arbitrary held-out subset configuration must now fail closed.
+    with pytest.raises(ValueError, match='explicit frozen test replay configuration required'):
+        config(tmp_path, split='test', allow_held_out=True, limit=1)
     cat = runner.select_questions(data, config(tmp_path, categories=['numerical']))
     assert all(q.category == 'numerical' for q in cat)
 

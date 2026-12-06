@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "aggregate_checks": 18,
+  "question_count": 140,
+  "primary_n": 113,
+  "recall_wins": 4,
+  "ties": 107,
+  "losses": 2,
+  "report_sha256": "c54d0d7a9c0bec4c7d3f1d19e6eca7a7cfb55aa4bb61875672ae8b6df0963edd",
+  "preserved_files": 321
+}

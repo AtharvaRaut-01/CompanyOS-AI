@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "independently_recomputed_query_evaluations": 360,
+  "independent_metric_cell_checks": 3240,
+  "strategy_candidate_appearances": 900,
+  "canonical_original_evaluations_reproduced": 180,
+  "unique_queue_pairs": 208,
+  "complete_disagreement_and_new_positive_queue": true,
+  "deterministic_sample_reproduced": true,
+  "original_inputs_unchanged": 128,
+  "frozen_annotation_sha256": "f675627431d323a6f2eb6237fe807cd79cad31873c985ae319ddbca489fad0dd",
+  "human_approvals": 0,
+  "verification_scope": "Independent interval/ranking arithmetic and file integrity only; no independent human grade validation.",
+  "verified_at_utc": "2026-12-05T17:51:58.019128+00:00"
+}

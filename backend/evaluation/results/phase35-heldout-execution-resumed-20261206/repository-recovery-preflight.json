@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "recognized_warnings": [
+    "warning: in the working copy of 'backend/app/services/benchmark_reporting.py', LF will be replaced by CRLF the next time Git touches it",
+    "warning: in the working copy of 'backend/evaluation/evaluate_benchmark.py', LF will be replaced by CRLF the next time Git touches it"
+  ],
+  "git_option": "core.safecrlf=false",
+  "scope": "Process and child commands only; restore afterward",
+  "unmodified_repository_metadata": {
+    "commit": "3299e83efbf784a63721ab645462890ec370d0cf",
+    "tracked_dirty": true,
+    "tracked_status_sha256": "08b3fd738d00f00b841810c0ceca08f77edfc89640f6296f8c6dfbae16dc4f29",
+    "tracked_diff_sha256": "a7def5a0c9174664007095dab062907012de148c134c3bfb2e114a9d605b0bd6",
+    "staged_changes": false,
+    "runner_code_checksums": {
+      "benchmark_dataset.py": "e12a1d547db200df0d4f262d3b79edf2f40fe5c9710d85ee4967aa4aa1b08352",
+      "benchmark_embedding_cache.py": "19ca26c75997b1661db51f707e145528ab73b54ff3d22e7c6c3d8859adf6f270",
+      "benchmark_embedding_snapshot.py": "1728e3bcb582b5a2a9bb78f23eb08a5c393c9c60a7246523a11056864ac0d29b",
+      "benchmark_executor.py": "ffea452905577fa3e5e5e8c6c49344c4c5378782562ca56c5cf1b698651563e5",
+      "benchmark_heldout.py": "e606f59dde71dd728b97ab85d3fd8a99932372b061c0f2c158e32cba71c0ffaf",
+      "benchmark_heldout_scoring.py": "18cda4a1d1538ec56b4bf1c5f6a9bb2eebe001da37b06f93497b3d4b64b5382e",
+      "benchmark_isolation.py": "553750cf205a570c077c778930e5b6297e2119d521db6f999f27e4ce8c0bb0e0",
+      "benchmark_live_provider.py": "cb06c5d651769d824c94ebbfa0f5c1102bbafe3a1ce463fd83e73fc0fb839356",
+      "benchmark_mapping.py": "3cc00bf1a74b501507de7d217ded0d9f8223d1e861f0d09c5f7b6e98da73947c",
+      "benchmark_metrics.py": "4f4e02918b19a2e04df9c1895ae357993211690cae956814b76717330f52d0dc",
+      "benchmark_queue.py": "d718c7b4d0abe47892585280536a9f20fe9e6f61cff4b316b324a8e52c4ad6d8",
+      "benchmark_reporting.py": "ef1aa3a849cd664d06d7fac7b513050b84200077e26f28327867760a56d66727",
+      "benchmark_retrieval_evaluator.py": "cdf5047773dc8ceb1fc2b94782645087105dfe8a12f86b95e7f349b19a29e0dd",
+      "benchmark_runner.py": "0ac849462e37a07c8be5ba937adff13aa15ce909954b3fb2ca98dc481616ac27",
+      "benchmark_snapshot_builder.py": "2ddf610851d45d70b2727249699fd2cb84d0e96e8108a76ed1225b7f5a08d827"
+    }
+  },
+  "raw_diff_bytes": 64447,
+  "raw_diff_sha256": "a7def5a0c9174664007095dab062907012de148c134c3bfb2e114a9d605b0bd6",
+  "command_stdout_identical": true,
+  "global_or_local_git_config_changed": false,
+  "runtime_source_changed": false,
+  "retrieval_executed": false
+}

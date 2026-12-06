@@ -13,3 +13,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .vscode/
+# Generated pytest fixture copies; canonical datasets remain under evaluation/.
+/backend/.tmp-phase23-final-full/
+/backend/.tmp-phase23-final-subsets/
+/backend/.tmp-phase23-focused-verified/
+/backend/.tmp-phase23-full-verified/

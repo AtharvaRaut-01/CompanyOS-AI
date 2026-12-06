@@ -1,0 +1,60 @@
+{
+  "canonical": {
+    "vector": {
+      "scored_questions": 50,
+      "known_relevant_pairs": 71,
+      "completely_covered_pairs": 67,
+      "partially_covered_pairs": 1,
+      "absent_pairs": 3,
+      "source_recall_micro_diagnostic": 0.9436619718309859,
+      "source_recall_reporting": "Official metric is question macro; this pooled ratio is separately labeled diagnostic."
+    },
+    "and": {
+      "scored_questions": 50,
+      "known_relevant_pairs": 71,
+      "completely_covered_pairs": 67,
+      "partially_covered_pairs": 1,
+      "absent_pairs": 3,
+      "source_recall_micro_diagnostic": 0.9436619718309859,
+      "source_recall_reporting": "Official metric is question macro; this pooled ratio is separately labeled diagnostic."
+    },
+    "or": {
+      "scored_questions": 50,
+      "known_relevant_pairs": 71,
+      "completely_covered_pairs": 69,
+      "partially_covered_pairs": 1,
+      "absent_pairs": 1,
+      "source_recall_micro_diagnostic": 0.971830985915493,
+      "source_recall_reporting": "Official metric is question macro; this pooled ratio is separately labeled diagnostic."
+    }
+  },
+  "provisional": {
+    "vector": {
+      "scored_questions": 50,
+      "known_relevant_pairs": 106,
+      "completely_covered_pairs": 96,
+      "partially_covered_pairs": 1,
+      "absent_pairs": 9,
+      "source_recall_micro_diagnostic": 0.9056603773584906,
+      "source_recall_reporting": "Official metric is question macro; this pooled ratio is separately labeled diagnostic."
+    },
+    "and": {
+      "scored_questions": 50,
+      "known_relevant_pairs": 106,
+      "completely_covered_pairs": 96,
+      "partially_covered_pairs": 1,
+      "absent_pairs": 9,
+      "source_recall_micro_diagnostic": 0.9056603773584906,
+      "source_recall_reporting": "Official metric is question macro; this pooled ratio is separately labeled diagnostic."
+    },
+    "or": {
+      "scored_questions": 50,
+      "known_relevant_pairs": 106,
+      "completely_covered_pairs": 103,
+      "partially_covered_pairs": 1,
+      "absent_pairs": 2,
+      "source_recall_micro_diagnostic": 0.9716981132075472,
+      "source_recall_reporting": "Official metric is question macro; this pooled ratio is separately labeled diagnostic."
+    }
+  }
+}

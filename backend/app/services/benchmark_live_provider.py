@@ -6,6 +6,7 @@ import time
 from datetime import datetime, UTC
 from email.utils import parsedate_to_datetime
 import math
+import threading
 import httpx
 from google.genai import errors
 from app.services.benchmark_embedding_cache import EmbeddingCache, embedding_config
@@ -22,8 +23,14 @@ class _Models:
         if owner.attempted >= owner.maximum_requests:
             owner.prevented += 1
             raise EmbeddingServiceError('benchmark_request_budget_exhausted', 'Embedding request budget exhausted.', retriable=False)
+        retry = owner.attempted > owner.operation_start
+        if owner.held_out_scope and (owner.attempted-owner.operation_start>=4 or retry and owner.retry_reservations>=20):
+            owner.prevented += 1
+            raise EmbeddingServiceError('benchmark_retry_budget_exhausted','Retry allowance exhausted.',retriable=False)
         owner.wait_for_dispatch()
         owner.attempted += 1  # reserve before dispatch
+        if owner.held_out_scope and retry:
+            owner.retry_reservations += 1
         owner.next_dispatch = owner.clock() + owner.request_interval_seconds
         try:
             response = self.underlying.embed_content(**kwargs)
@@ -45,6 +52,8 @@ class _Models:
                 if retry_after is not None and (not math.isfinite(retry_after) or retry_after < 0):
                     retry_after = None
                 delay = max(retry_after or 0, min(60, 5 * 2 ** min(4,owner.attempted-owner.operation_start-1)))
+                if owner.held_out_scope and delay > 60:
+                    raise EmbeddingServiceError('benchmark_retry_after_limit','Provider requested a delay beyond benchmark policy.',retriable=False) from None
                 owner.next_dispatch = max(owner.next_dispatch, owner.clock()+delay)
             owner.diagnostics.append(dict(stage=owner.stage, input_sha256=owner.input_hash,
                 document=owner.document_identity, attempt=owner.attempted,
@@ -68,10 +77,21 @@ class BudgetedGeminiEmbeddingService(GeminiEmbeddingService):
     """Count every service attempt; SDK transport retries must be disabled."""
 
     def __init__(self, *, maximum_requests: int, cache_path=None, document_identities=None,
-                 request_interval_seconds=0, clock=time.monotonic, **kwargs):
-        if not 1 <= maximum_requests <= 132:
+                 request_interval_seconds=0, clock=time.monotonic, held_out_scope=False, **kwargs):
+        if held_out_scope:
+            if maximum_requests!=220 or request_interval_seconds!=1.0 or cache_path is not None:
+                raise ValueError('held-out budget requires exact 220 cap, pacing and no cache')
+        elif not 1 <= maximum_requests <= 132:
             raise ValueError('live budget must be between one and 132 requests')
         super().__init__(**kwargs)
+        self.held_out_scope = held_out_scope
+        if held_out_scope and (self.settings.DOCUMENT_EMBEDDING_MAX_RETRIES!=3
+                or self.settings.DOCUMENT_EMBEDDING_RETRY_BACKOFF_SECONDS!=1.0
+                or self.settings.DOCUMENT_EMBEDDING_MAX_RETRY_BACKOFF_SECONDS!=30.0
+                or self.settings.GEMINI_EMBEDDING_MODEL!='gemini-embedding-2'):
+            raise ValueError('held-out embedding settings mismatch')
+        self.retry_reservations = 0
+        self._operation_lock = threading.Lock()
         self.clock = clock
         self.request_interval_seconds = request_interval_seconds
         self.next_dispatch = clock()
@@ -92,6 +112,8 @@ class BudgetedGeminiEmbeddingService(GeminiEmbeddingService):
         self.cached_preparation_ns = self.uncached_preparation_ns = 0
 
     def reset_deadline(self):
+        if self.held_out_scope:
+            raise ValueError('held-out dispatch deadline cannot be reset')
         self.deadline = self.clock()+900
 
     def bounded_sleep(self, seconds):
@@ -104,12 +126,26 @@ class BudgetedGeminiEmbeddingService(GeminiEmbeddingService):
         if delay > 60:
             raise EmbeddingServiceError('benchmark_retry_after_limit','Provider requested a delay beyond benchmark policy.',retriable=False)
         self.bounded_sleep(delay)
+        if self.held_out_scope and self.clock()>=self.deadline:
+            raise EmbeddingServiceError('benchmark_elapsed_limit','Dispatch deadline reached.',retriable=False)
 
     def count_tokens(self, text: str) -> int:
         # Fixed offline counter avoids thousands of unbudgeted token-count requests.
         return len(text.split())
 
     def embed_texts(self, texts, *, document_title):
+        if not self.held_out_scope:
+            return self._embed_texts(texts,document_title=document_title)
+        if not self._operation_lock.acquire(blocking=False):
+            raise ValueError('only one held-out embedding operation may run at once')
+        try:
+            if len(texts)!=1 or self.embedding_inputs>=200:
+                raise ValueError('held-out job permits exactly 200 single-input operations')
+            return self._embed_texts(texts,document_title=document_title)
+        finally:
+            self._operation_lock.release()
+
+    def _embed_texts(self, texts, *, document_title):
         self.embedding_inputs += len(texts)
         vectors = []
         for text in texts:

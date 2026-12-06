@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "protocol_sha256": "5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d",
+  "exact_protocol_copies": true,
+  "canonical_judgment_policy": "retained",
+  "model_judgments_accepted": 0,
+  "queue_items_preserved": 208,
+  "held_out_metadata_count": 140,
+  "held_out_question_records_deserialized": 0,
+  "held_out_labels_inspected": false,
+  "historical_document_input_hashes_verified": 60,
+  "implementation_files_verified": 35,
+  "preserved_input_files_verified": 196,
+  "frozen_primary_strategies": [
+    "exact_pgvector_cosine",
+    "hybrid_vector_lexical_or_rrf_v1"
+  ],
+  "historical_strategy": "hybrid_vector_lexical_rrf",
+  "current_api_authorization": 0,
+  "actual_api_requests": 0,
+  "actual_retrieval_attempts": 0,
+  "proposed_successful_embeddings": 200,
+  "proposed_maximum_api_attempts": 220,
+  "operational_readiness": false,
+  "runtime_implementation_changes": [],
+  "canonical_writes": false,
+  "dependencies_installed": false,
+  "commits_or_pushes": false,
+  "verification_scope": "Protocol consistency, metadata receipt, implementation and input integrity only; no dataset loader, snapshot planner/provider, retrieval or held-out scorer executed.",
+  "verified_at_utc": "2026-12-06T08:18:06.618089+00:00"
+}

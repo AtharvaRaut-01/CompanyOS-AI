@@ -1,0 +1,17 @@
+{
+  "command": "backend/.venv/Scripts/python.exe backend\\evaluation\\results\\phase36-final-regression-20261206\\run_regression.py",
+  "pytest_arguments": [
+    "tests",
+    "D:\\Career\\Projects\\CompanyOS AI\\backend\\evaluation\\results\\phase35-repository-recovery-20261206\\test_repository_recovery.py",
+    "-vv",
+    "-ra",
+    "--tb=short",
+    "--basetemp",
+    "D:\\Career\\Projects\\CompanyOS AI\\backend\\evaluation\\results\\phase36-final-regression-20261206\\diagnosis\\pytest-temp",
+    "--junitxml=D:\\Career\\Projects\\CompanyOS AI\\backend\\evaluation\\results\\phase36-final-regression-20261206\\diagnosis\\regression.xml"
+  ],
+  "deselection": [],
+  "heldout_read_authorization": "User explicitly authorized read-only manifest validation; actual held-out execution/scoring prohibited.",
+  "application_database_disabled": true,
+  "credentials_disabled": true
+}

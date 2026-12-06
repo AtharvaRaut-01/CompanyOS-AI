@@ -121,9 +121,16 @@ def _verified_row(row, corpus, dataset, dataset_path, schema_version=1):
     return result
 
 
-def evaluate_artifact(run_path: Path, dataset_path: Path):
+def evaluate_artifact(run_path: Path, dataset_path: Path, *, held_out_access=None, locked_runs=None):
     raw_bytes = run_path.read_bytes()
     raw = json.loads(raw_bytes)
+    test_run = raw.get('configuration',{}).get('split') == 'test'
+    if test_run:
+        from app.services.benchmark_heldout import verify_raw_locks, digest
+        require(held_out_access is not None and held_out_access.action=='score', 'Separate test scoring authorization required')
+        require(locked_runs is not None and Path(run_path).resolve() in {Path(p).resolve() for p in locked_runs}, 'All three locked runs required')
+        verify_raw_locks(locked_runs,held_out_access)
+        require(digest(dataset_path)==held_out_access.protocol['dataset']['canonical_manifest_sha256'], 'Canonical scoring bytes changed')
     dataset = load_dataset(dataset_path)
     require(raw.get('artifact_schema_version') in (1, 2), 'Unsupported raw artifact schema')
     if raw['artifact_schema_version'] == 2:
@@ -138,7 +145,7 @@ def evaluate_artifact(run_path: Path, dataset_path: Path):
     k = cfg.get('top_k')
     require(type(k) is int and k > 0, 'Invalid retrieval cutoff')
     require(cfg.get('mode') in ('retrieval_only','retrieval_and_generation'), 'Invalid execution mode')
-    require(cfg.get('split') == 'development', 'This reporting phase permits development artifacts only')
+    require(cfg.get('split') == 'development' or test_run and held_out_access is not None, 'Explicit test scoring boundary required')
     require(isinstance(raw.get('results'), list), 'Missing result records')
     selected = cfg.get('selected_question_ids', [])
     repetitions = cfg.get('repetitions')

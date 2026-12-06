@@ -1,0 +1,138 @@
+{
+  "status": "READ_ONLY_REVIEW_COMPLETE",
+  "findings": {
+    "current_code_groups_sha256": {
+      "retrieval_algorithms_and_security": {
+        "backend/app/services/hybrid_retrieval_strategy.py": "5630ba8025e5a52123935f201aa80e500fad3c7fe5e0e08299e6721d714be72c",
+        "backend/app/services/vector_retrieval_strategy.py": "2c65ffd8c46ced4dccfbcb38aea7d6fac125a6b85cfceaedf259e229d64ee20a",
+        "backend/app/services/lexical_retrieval_strategy.py": "2e8f818937d2216a9d0cd616b439882db91e8c31cc398b6ce007ad29669e2a59",
+        "backend/app/services/reciprocal_rank_fusion.py": "e797fd4bdf330c4e2f1a63faf31f44110beb80908022b7fd68d5a5dc7c501672",
+        "backend/app/services/retrieval_revalidation.py": "df732e5cda92414ef1a750fe64e6a0ccdbb48d6d41e8b661e3c806d22dba5675",
+        "backend/app/services/retrieval_contracts.py": "c2fb5105e0f64a39472702d060bfd33b11e63eb9df935faf4cd042d51cb6d083",
+        "backend/app/services/document_retrieval.py": "0d5a36ca7e8287a19468772a3f2e4d707baa727e9ad8248734cdda658449996e",
+        "backend/app/services/benchmark_executor.py": "ffea452905577fa3e5e5e8c6c49344c4c5378782562ca56c5cf1b698651563e5",
+        "backend/app/services/document_access.py": "d6bdb6cb7d7f0a954b827b752683fa67a271f3f57279b1cc373b76a7513f1c99"
+      },
+      "metric_arithmetic_and_mapping": {
+        "backend/app/services/benchmark_metrics.py": "4f4e02918b19a2e04df9c1895ae357993211690cae956814b76717330f52d0dc",
+        "backend/app/services/benchmark_retrieval_evaluator.py": "cdf5047773dc8ceb1fc2b94782645087105dfe8a12f86b95e7f349b19a29e0dd",
+        "backend/app/services/benchmark_mapping.py": "3cc00bf1a74b501507de7d217ded0d9f8223d1e861f0d09c5f7b6e98da73947c"
+      },
+      "operational_harness_baseline": {
+        "backend/app/services/benchmark_snapshot_builder.py": "21dedff339b52d39d48ef33bbe3bc8ca046185fac3569254532b342c6fa60dbf",
+        "backend/app/services/benchmark_embedding_snapshot.py": "1728e3bcb582b5a2a9bb78f23eb08a5c393c9c60a7246523a11056864ac0d29b",
+        "backend/app/services/benchmark_live_provider.py": "2ff44588fa8069a69d49383e14e565aa6ead267f1b111079c9b87d57af23abad",
+        "backend/app/services/benchmark_runner.py": "584c590d3eebc736f83e3f04961a1d725f9c241e1de642aa388c5cb271b46441",
+        "backend/app/services/benchmark_reporting.py": "e9612802a94861c71411328ef272b7cef04e82d0b04987ab330438d332c3c02f"
+      },
+      "embedding_and_chunking_semantics": {
+        "backend/app/services/embedding_service.py": "474d5e72bc411ddcac543a99071b3acb8638bd5a5f12c1b5b137d7fd6baa1e9a",
+        "backend/app/services/benchmark_embedding_cache.py": "19ca26c75997b1661db51f707e145528ab73b54ff3d22e7c6c3d8859adf6f270",
+        "backend/app/services/document_extraction.py": "3983acb789565ca7491a78710700194f668fbfc8b250f038923cc4948f28d706",
+        "backend/app/services/document_chunking.py": "d79a778911db86041a8e7509fb81bbf7514c39a36d2f3519851633c07002e285"
+      },
+      "supporting_schema_cli_and_environment": {
+        "backend/app/services/benchmark_dataset.py": "e12a1d547db200df0d4f262d3b79edf2f40fe5c9710d85ee4967aa4aa1b08352",
+        "backend/app/services/benchmark_isolation.py": "553750cf205a570c077c778930e5b6297e2119d521db6f999f27e4ce8c0bb0e0",
+        "backend/app/services/benchmark_queue.py": "d718c7b4d0abe47892585280536a9f20fe9e6f61cff4b316b324a8e52c4ad6d8",
+        "backend/app/workers/ingest_documents.py": "8e512f81f2f2e6d32d5c48ca33d40738c06196c7aa588f0bfb2bfde2e285f943",
+        "backend/app/config.py": "4069be387da0f55f129803c39503cac703680f75aa0431277ef5807f9917ffda",
+        "backend/app/models/__init__.py": "c97ad09c4c78b11219222713d00948f6b1a10e82e06a1aae2c6ae8108421efa2",
+        "backend/app/models/document.py": "331729571d9682956cf54e248bd1ecd31b8b9ffb366b9ea7f4c16b251da93be7",
+        "backend/app/models/user.py": "729e67f2db269baeeff8503919d2c15f4d083e67f0631e74942bdd94d5f39250",
+        "backend/app/models/role.py": "ca8b58494af0428a429e69a69a19fbe690d4ed1541b871e7c777038151e684ca",
+        "backend/evaluation/build_semantic_snapshot.py": "a20b3d3db0b2453af6d3c1476e41df419a261de3a12e8f3700eb861c0827bc2c",
+        "backend/evaluation/run_benchmark.py": "4975b37885e271004ccf2e51c97df7456fa5b912ca6d0204386f95367bfbec89",
+        "backend/evaluation/evaluate_benchmark.py": "09004b3c0b64abbd0094491a1a53a47563683fbd5f7e36e9def3e485c3f8e6b7",
+        "backend/requirements.txt": "36de3b5cf812e4a94be5a878545bd728eb454f5753a0f35fa197badd24c0a640",
+        "backend/app/services/document_service.py": "c87a3cdbb8751eb3ef45f080f27da536643820800e00cd6cde040d620ca19fea"
+      }
+    },
+    "immutable_groups": [
+      "retrieval_algorithms_and_security",
+      "metric_arithmetic_and_mapping",
+      "embedding_and_chunking_semantics"
+    ],
+    "current_blockers": [
+      {
+        "path": "backend/evaluation/build_semantic_snapshot.py",
+        "restriction": "CLI --split accepts development only; counts/cap default to 60+60 and 132."
+      },
+      {
+        "path": "backend/app/services/benchmark_snapshot_builder.py",
+        "restriction": "Literal development; query count and request cap maximum 132; plans/labels through full dataset loader."
+      },
+      {
+        "path": "backend/app/services/benchmark_live_provider.py",
+        "restriction": "Maximum requests hard limited to 132."
+      },
+      {
+        "path": "backend/app/services/benchmark_embedding_snapshot.py",
+        "restriction": "SnapshotSpec explicitly rejects split other than development."
+      },
+      {
+        "path": "backend/app/services/benchmark_runner.py",
+        "restriction": "build_snapshot_plan and semantic-snapshot BatchConfig reject test; run_batch loads labels before selection."
+      },
+      {
+        "path": "backend/app/services/benchmark_reporting.py",
+        "restriction": "Offline evaluate_artifact requires configuration split=development."
+      }
+    ],
+    "smallest_preparation_changes": [
+      "Add a narrowly scoped label-free JSON projection shared by planning/replay. Validate the frozen canonical raw-file hash and metadata; project only allowed fields. This avoids changing the canonical dataset or its semantic fingerprint.",
+      "Extend snapshot CLI/config/plan and SnapshotSpec to explicitly opted-in test preparation with exact 60+140 expected counts and shared 220 cap. Keep all development defaults/guards unchanged. No snapshot schema redesign is required.",
+      "Permit the 220 cap only in the explicitly authorized test-preparation budget scope in the benchmark provider; keep legacy/development 132 behavior. Pin retry/backoff/timeout settings explicitly rather than taking accidental environment overrides.",
+      "Write a hashed protocol/authorization/readiness sidecar, reconcile counters and verify the complete test snapshot using the existing read-only replay logic. No client, ingestion, embedding-format or retrieval algorithm rewrite."
+    ],
+    "later_execution_changes": [
+      "Extend semantic replay runner guards to split=test only with explicit held-out opt-in, exact selected ID set, protocol/readiness/snapshot hashes and retrieval_only; use the label-free operational projection before retrieval.",
+      "Extend offline reporter authorization to the explicitly approved test artifacts after raw-run lock. Preserve evaluate_query, ranking_metrics, normalized coverage and aggregate arithmetic; add paired common-set reporting as an external reporting adapter, not metric changes."
+    ],
+    "future_validation": "Use new synthetic mini-fixtures and fake clients only before API approval. Test 140-query/60-document scope, legacy development behavior, split/ID/hash mismatch, no label projection, counters/caps/retries/deadline, invalid vectors, incomplete publication, missing replay inputs, mutation detection, no network fallback and unchanged metric examples. Do not use tests that load the real mixed-split manifest to inspect question content during the implementation-only stage.",
+    "readiness_receipt": "Operational extensions are planned, not implemented here. Before preparation, record exact post-change hashes, reviewed semantic diff, fixture test results and protocol SHA in a new implementation-readiness receipt. Any retrieval/ranking/format/metric change requires a new protocol version BEFORE held-out access. Never spoof current/legacy fingerprints.",
+    "changed_runtime_files_in_this_checkpoint": []
+  },
+  "historical_snapshot": {
+    "path": "backend\\evaluation\\results\\phase35-semantic-development-20261204",
+    "manifest_sha256": "26872b13055b612fa2fb3dd2de132ca4c23b5c6615d5814a9ca465faf0ce3448",
+    "sqlite_sha256": "b2586a4764539ee4659ef788cd42284563c8e4286e69055e4562052dabee2152",
+    "corpus_vectors": 60,
+    "development_queries": 60,
+    "provider_attempts": 123,
+    "status": "Preserved for development only; not extended or relabeled as test."
+  },
+  "structural_document_input_matches": 60,
+  "preferred_snapshot": "Fresh complete corpus-plus-held-out-query snapshot; a new immutable output directory, no historical cache reads/writes or corpus-vector reuse.",
+  "proposed_request_plan": {
+    "status": "NOT_AUTHORIZED_OR_EXECUTED",
+    "provider": "Gemini embeddings only",
+    "model": "gemini-embedding-2",
+    "dimensions": 768,
+    "planned_document_inputs": 60,
+    "planned_held_out_query_inputs": 140,
+    "planned_successful_embeddings": 200,
+    "maximum_outbound_attempts": 220,
+    "shared_retry_allowance": 20,
+    "maximum_retries_per_input": 3,
+    "maximum_attempts_per_input": 4,
+    "accounting": "One embedding input per request, no cache/input deduplication in request planning; reserve a shared attempt before every dispatch, including failed, timed-out or uncertain-outcome dispatches. Per-input cap and shared 220 cap both apply. Retries may consume at most 20 additional attempts over 200 base inputs.",
+    "auxiliary_api_requests": 0,
+    "token_count_api_requests": 0,
+    "smoke_or_probe_requests": 0,
+    "generation_requests": 0,
+    "sdk_transport_attempts": 1,
+    "request_timeout_ms": 30000,
+    "parallel_requests": 1,
+    "minimum_dispatch_interval_seconds": 1.0,
+    "local_rate_policy": "At most one dispatch per second, no concurrent requests; local pacing is not evidence of provider quota. Verify account permission/quota before authorization; credentials must never appear in files or logs.",
+    "provider_dispatch_deadline_seconds": 900,
+    "deadline_scope": "One provider instance and one continuous dispatch deadline across document and query stages; never reset. An already dispatched request may consume its up-to-30-second timeout. Report full build elapsed separately.",
+    "transient_retries": "Only transport/timeouts and HTTP 408, 429 or >=500, within both caps and dispatch deadline. Existing ordinary backoff: 1,2,4... seconds capped at 30. For 429, honor Retry-After and existing 5*2^retry backoff capped at 60; requested wait >60 seconds stops instead of extending the job.",
+    "no_retry": "Authentication/permission failures, other nontransient 4xx, rejected/empty/dimension-invalid/nonfinite/zero vectors, source/input/hash mismatch, or absent credentials abort safely without automatic restart.",
+    "success_gate": "Exactly 60 validated document entries and 140 validated query entries; 200 successful embeddings, attempted<=220, accounting reconciled with zero unresolved dispatches, complete immutable snapshot, no label exposure.",
+    "money": "This is an API-attempt cap, not a verified monetary or token-cost estimate. No pricing lookup or billing claim is made.",
+    "required_authorization": "A separate explicit user instruction must authorize sending all 60 synthetic corpus chunk inputs and all 140 held-out query texts to Gemini, alias/model/dimensions/format, one new snapshot job, maximum 220 attempted calls and this retry/rate/deadline policy. Preparation permission excludes held-out labels, retrieval, scoring, production actions and automatic restart."
+  },
+  "model_alias_limitations": "gemini-embedding-2 is an unpinned mutable alias in the existing artifact; no immutable provider model revision is recorded. A fresh single bounded job reduces cross-date corpus/query mismatch but cannot prove the alias stayed constant during the job."
+}

@@ -1,0 +1,1323 @@
+{
+  "status": "PASS",
+  "phase": "3.5.3e.4",
+  "primary_n": 113,
+  "excluded_n": 27,
+  "excluded_reasons": {
+    "canonical_unanswerable": 27
+  },
+  "primary_comparisons": {
+    "hybrid_vector_lexical_or_rrf_v1_minus_exact_pgvector_cosine": {
+      "question_ids": [
+        "veyra-q001",
+        "veyra-q002",
+        "veyra-q003",
+        "veyra-q006",
+        "veyra-q009",
+        "veyra-q011",
+        "veyra-q012",
+        "veyra-q014",
+        "veyra-q015",
+        "veyra-q016",
+        "veyra-q017",
+        "veyra-q018",
+        "veyra-q020",
+        "veyra-q021",
+        "veyra-q022",
+        "veyra-q023",
+        "veyra-q024",
+        "veyra-q027",
+        "veyra-q028",
+        "veyra-q030",
+        "veyra-q033",
+        "veyra-q034",
+        "veyra-q036",
+        "veyra-q037",
+        "veyra-q038",
+        "veyra-q040",
+        "veyra-q041",
+        "veyra-q042",
+        "veyra-q043",
+        "veyra-q044",
+        "veyra-q045",
+        "veyra-q049",
+        "veyra-q052",
+        "veyra-q053",
+        "veyra-q054",
+        "veyra-q055",
+        "veyra-q056",
+        "veyra-q057",
+        "veyra-q058",
+        "veyra-q059",
+        "veyra-q060",
+        "veyra-q063",
+        "veyra-q065",
+        "veyra-q066",
+        "veyra-q067",
+        "veyra-q069",
+        "veyra-q070",
+        "veyra-q071",
+        "veyra-q072",
+        "veyra-q074",
+        "veyra-q075",
+        "veyra-q076",
+        "veyra-q077",
+        "veyra-q078",
+        "veyra-q080",
+        "veyra-q081",
+        "veyra-q082",
+        "veyra-q083",
+        "veyra-q084",
+        "veyra-q086",
+        "veyra-q087",
+        "veyra-q090",
+        "veyra-q091",
+        "veyra-q092",
+        "veyra-q094",
+        "veyra-q095",
+        "veyra-q096",
+        "veyra-q097",
+        "veyra-q098",
+        "veyra-q099",
+        "veyra-q100",
+        "veyra-q101",
+        "veyra-q104",
+        "veyra-q105",
+        "veyra-q106",
+        "veyra-q108",
+        "veyra-q110",
+        "veyra-q111",
+        "veyra-q113",
+        "veyra-q114",
+        "veyra-q116",
+        "veyra-q117",
+        "veyra-q118",
+        "veyra-q119",
+        "veyra-q120",
+        "veyra-q123",
+        "veyra-q124",
+        "veyra-q125",
+        "veyra-q126",
+        "veyra-q128",
+        "veyra-q131",
+        "veyra-q133",
+        "veyra-q134",
+        "veyra-q135",
+        "veyra-q136",
+        "veyra-q137",
+        "veyra-q138",
+        "veyra-q139",
+        "veyra-q140",
+        "veyra-q142",
+        "veyra-q143",
+        "veyra-q146",
+        "veyra-q148",
+        "veyra-q149",
+        "veyra-q150",
+        "veyra-q180",
+        "veyra-q181",
+        "veyra-q183",
+        "veyra-q184",
+        "veyra-q187",
+        "veyra-q190",
+        "veyra-q198",
+        "veyra-q200"
+      ],
+      "n": 113,
+      "excluded_question_ids": [
+        "veyra-q151",
+        "veyra-q153",
+        "veyra-q154",
+        "veyra-q156",
+        "veyra-q158",
+        "veyra-q159",
+        "veyra-q160",
+        "veyra-q161",
+        "veyra-q162",
+        "veyra-q163",
+        "veyra-q166",
+        "veyra-q167",
+        "veyra-q168",
+        "veyra-q170",
+        "veyra-q171",
+        "veyra-q172",
+        "veyra-q173",
+        "veyra-q179",
+        "veyra-q182",
+        "veyra-q185",
+        "veyra-q186",
+        "veyra-q188",
+        "veyra-q189",
+        "veyra-q193",
+        "veyra-q194",
+        "veyra-q195",
+        "veyra-q196"
+      ],
+      "experimental_mean": 0.9837758112094396,
+      "control_mean": 0.9616519174041298,
+      "mean_difference": 0.022123893805309734,
+      "wins": 4,
+      "ties": 107,
+      "losses": 2,
+      "relative_difference": 0.023006134969325152
+    },
+    "hybrid_vector_lexical_rrf_minus_exact_pgvector_cosine": {
+      "question_ids": [
+        "veyra-q001",
+        "veyra-q002",
+        "veyra-q003",
+        "veyra-q006",
+        "veyra-q009",
+        "veyra-q011",
+        "veyra-q012",
+        "veyra-q014",
+        "veyra-q015",
+        "veyra-q016",
+        "veyra-q017",
+        "veyra-q018",
+        "veyra-q020",
+        "veyra-q021",
+        "veyra-q022",
+        "veyra-q023",
+        "veyra-q024",
+        "veyra-q027",
+        "veyra-q028",
+        "veyra-q030",
+        "veyra-q033",
+        "veyra-q034",
+        "veyra-q036",
+        "veyra-q037",
+        "veyra-q038",
+        "veyra-q040",
+        "veyra-q041",
+        "veyra-q042",
+        "veyra-q043",
+        "veyra-q044",
+        "veyra-q045",
+        "veyra-q049",
+        "veyra-q052",
+        "veyra-q053",
+        "veyra-q054",
+        "veyra-q055",
+        "veyra-q056",
+        "veyra-q057",
+        "veyra-q058",
+        "veyra-q059",
+        "veyra-q060",
+        "veyra-q063",
+        "veyra-q065",
+        "veyra-q066",
+        "veyra-q067",
+        "veyra-q069",
+        "veyra-q070",
+        "veyra-q071",
+        "veyra-q072",
+        "veyra-q074",
+        "veyra-q075",
+        "veyra-q076",
+        "veyra-q077",
+        "veyra-q078",
+        "veyra-q080",
+        "veyra-q081",
+        "veyra-q082",
+        "veyra-q083",
+        "veyra-q084",
+        "veyra-q086",
+        "veyra-q087",
+        "veyra-q090",
+        "veyra-q091",
+        "veyra-q092",
+        "veyra-q094",
+        "veyra-q095",
+        "veyra-q096",
+        "veyra-q097",
+        "veyra-q098",
+        "veyra-q099",
+        "veyra-q100",
+        "veyra-q101",
+        "veyra-q104",
+        "veyra-q105",
+        "veyra-q106",
+        "veyra-q108",
+        "veyra-q110",
+        "veyra-q111",
+        "veyra-q113",
+        "veyra-q114",
+        "veyra-q116",
+        "veyra-q117",
+        "veyra-q118",
+        "veyra-q119",
+        "veyra-q120",
+        "veyra-q123",
+        "veyra-q124",
+        "veyra-q125",
+        "veyra-q126",
+        "veyra-q128",
+        "veyra-q131",
+        "veyra-q133",
+        "veyra-q134",
+        "veyra-q135",
+        "veyra-q136",
+        "veyra-q137",
+        "veyra-q138",
+        "veyra-q139",
+        "veyra-q140",
+        "veyra-q142",
+        "veyra-q143",
+        "veyra-q146",
+        "veyra-q148",
+        "veyra-q149",
+        "veyra-q150",
+        "veyra-q180",
+        "veyra-q181",
+        "veyra-q183",
+        "veyra-q184",
+        "veyra-q187",
+        "veyra-q190",
+        "veyra-q198",
+        "veyra-q200"
+      ],
+      "n": 113,
+      "excluded_question_ids": [
+        "veyra-q151",
+        "veyra-q153",
+        "veyra-q154",
+        "veyra-q156",
+        "veyra-q158",
+        "veyra-q159",
+        "veyra-q160",
+        "veyra-q161",
+        "veyra-q162",
+        "veyra-q163",
+        "veyra-q166",
+        "veyra-q167",
+        "veyra-q168",
+        "veyra-q170",
+        "veyra-q171",
+        "veyra-q172",
+        "veyra-q173",
+        "veyra-q179",
+        "veyra-q182",
+        "veyra-q185",
+        "veyra-q186",
+        "veyra-q188",
+        "veyra-q189",
+        "veyra-q193",
+        "veyra-q194",
+        "veyra-q195",
+        "veyra-q196"
+      ],
+      "experimental_mean": 0.9616519174041298,
+      "control_mean": 0.9616519174041298,
+      "mean_difference": 0.0,
+      "wins": 0,
+      "ties": 113,
+      "losses": 0,
+      "relative_difference": 0.0
+    },
+    "hybrid_vector_lexical_or_rrf_v1_minus_hybrid_vector_lexical_rrf": {
+      "question_ids": [
+        "veyra-q001",
+        "veyra-q002",
+        "veyra-q003",
+        "veyra-q006",
+        "veyra-q009",
+        "veyra-q011",
+        "veyra-q012",
+        "veyra-q014",
+        "veyra-q015",
+        "veyra-q016",
+        "veyra-q017",
+        "veyra-q018",
+        "veyra-q020",
+        "veyra-q021",
+        "veyra-q022",
+        "veyra-q023",
+        "veyra-q024",
+        "veyra-q027",
+        "veyra-q028",
+        "veyra-q030",
+        "veyra-q033",
+        "veyra-q034",
+        "veyra-q036",
+        "veyra-q037",
+        "veyra-q038",
+        "veyra-q040",
+        "veyra-q041",
+        "veyra-q042",
+        "veyra-q043",
+        "veyra-q044",
+        "veyra-q045",
+        "veyra-q049",
+        "veyra-q052",
+        "veyra-q053",
+        "veyra-q054",
+        "veyra-q055",
+        "veyra-q056",
+        "veyra-q057",
+        "veyra-q058",
+        "veyra-q059",
+        "veyra-q060",
+        "veyra-q063",
+        "veyra-q065",
+        "veyra-q066",
+        "veyra-q067",
+        "veyra-q069",
+        "veyra-q070",
+        "veyra-q071",
+        "veyra-q072",
+        "veyra-q074",
+        "veyra-q075",
+        "veyra-q076",
+        "veyra-q077",
+        "veyra-q078",
+        "veyra-q080",
+        "veyra-q081",
+        "veyra-q082",
+        "veyra-q083",
+        "veyra-q084",
+        "veyra-q086",
+        "veyra-q087",
+        "veyra-q090",
+        "veyra-q091",
+        "veyra-q092",
+        "veyra-q094",
+        "veyra-q095",
+        "veyra-q096",
+        "veyra-q097",
+        "veyra-q098",
+        "veyra-q099",
+        "veyra-q100",
+        "veyra-q101",
+        "veyra-q104",
+        "veyra-q105",
+        "veyra-q106",
+        "veyra-q108",
+        "veyra-q110",
+        "veyra-q111",
+        "veyra-q113",
+        "veyra-q114",
+        "veyra-q116",
+        "veyra-q117",
+        "veyra-q118",
+        "veyra-q119",
+        "veyra-q120",
+        "veyra-q123",
+        "veyra-q124",
+        "veyra-q125",
+        "veyra-q126",
+        "veyra-q128",
+        "veyra-q131",
+        "veyra-q133",
+        "veyra-q134",
+        "veyra-q135",
+        "veyra-q136",
+        "veyra-q137",
+        "veyra-q138",
+        "veyra-q139",
+        "veyra-q140",
+        "veyra-q142",
+        "veyra-q143",
+        "veyra-q146",
+        "veyra-q148",
+        "veyra-q149",
+        "veyra-q150",
+        "veyra-q180",
+        "veyra-q181",
+        "veyra-q183",
+        "veyra-q184",
+        "veyra-q187",
+        "veyra-q190",
+        "veyra-q198",
+        "veyra-q200"
+      ],
+      "n": 113,
+      "excluded_question_ids": [
+        "veyra-q151",
+        "veyra-q153",
+        "veyra-q154",
+        "veyra-q156",
+        "veyra-q158",
+        "veyra-q159",
+        "veyra-q160",
+        "veyra-q161",
+        "veyra-q162",
+        "veyra-q163",
+        "veyra-q166",
+        "veyra-q167",
+        "veyra-q168",
+        "veyra-q170",
+        "veyra-q171",
+        "veyra-q172",
+        "veyra-q173",
+        "veyra-q179",
+        "veyra-q182",
+        "veyra-q185",
+        "veyra-q186",
+        "veyra-q188",
+        "veyra-q189",
+        "veyra-q193",
+        "veyra-q194",
+        "veyra-q195",
+        "veyra-q196"
+      ],
+      "experimental_mean": 0.9837758112094396,
+      "control_mean": 0.9616519174041298,
+      "mean_difference": 0.022123893805309734,
+      "wins": 4,
+      "ties": 107,
+      "losses": 2,
+      "relative_difference": 0.023006134969325152
+    }
+  },
+  "aggregate_metrics": {
+    "vector": {
+      "questions": 140,
+      "executions": 140,
+      "metrics": {
+        "candidate_dcg_at_k": {
+          "mean": 7.04975076590042,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "candidate_hit_at_k": {
+          "mean": 0.9734513274336283,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "candidate_judged_at_k": {
+          "mean": 0.19571428571428573,
+          "contributing_questions": 140,
+          "contributing_executions": 140,
+          "undefined_executions": 0,
+          "excluded_failed_executions": 0
+        },
+        "candidate_judged_precision_at_k": {
+          "mean": 0.9954545454545455,
+          "contributing_questions": 110,
+          "contributing_executions": 110,
+          "undefined_executions": 30,
+          "excluded_failed_executions": 0
+        },
+        "candidate_ndcg_at_k": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "candidate_precision_at_k": {
+          "mean": 0.24070796460176994,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "candidate_recall_at_k": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "candidate_reciprocal_rank_at_k": {
+          "mean": 0.8601769911504425,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "candidate_unjudged_count": {
+          "mean": 4.021428571428571,
+          "contributing_questions": 140,
+          "contributing_executions": 140,
+          "undefined_executions": 0,
+          "excluded_failed_executions": 0
+        },
+        "complete_relevant_sources": {
+          "mean": 1.3274336283185841,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "essential_source_coverage": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "fact_coverage": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "known_relevant_source_recall": {
+          "mean": 0.9616519174041298,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "partial_relevant_sources": {
+          "mean": 0.008849557522123894,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "supplied_complete_sources": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "supplied_partial_sources": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        }
+      }
+    },
+    "and": {
+      "questions": 140,
+      "executions": 140,
+      "metrics": {
+        "candidate_dcg_at_k": {
+          "mean": 7.176837369155678,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "candidate_hit_at_k": {
+          "mean": 0.9734513274336283,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "candidate_judged_at_k": {
+          "mean": 0.19571428571428573,
+          "contributing_questions": 140,
+          "contributing_executions": 140,
+          "undefined_executions": 0,
+          "excluded_failed_executions": 0
+        },
+        "candidate_judged_precision_at_k": {
+          "mean": 0.9954545454545455,
+          "contributing_questions": 110,
+          "contributing_executions": 110,
+          "undefined_executions": 30,
+          "excluded_failed_executions": 0
+        },
+        "candidate_ndcg_at_k": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "candidate_precision_at_k": {
+          "mean": 0.24070796460176994,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "candidate_recall_at_k": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "candidate_reciprocal_rank_at_k": {
+          "mean": 0.8820058997050148,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "candidate_unjudged_count": {
+          "mean": 4.021428571428571,
+          "contributing_questions": 140,
+          "contributing_executions": 140,
+          "undefined_executions": 0,
+          "excluded_failed_executions": 0
+        },
+        "complete_relevant_sources": {
+          "mean": 1.3274336283185841,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "essential_source_coverage": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "fact_coverage": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "known_relevant_source_recall": {
+          "mean": 0.9616519174041298,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "partial_relevant_sources": {
+          "mean": 0.008849557522123894,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "supplied_complete_sources": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "supplied_partial_sources": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        }
+      }
+    },
+    "or": {
+      "questions": 140,
+      "executions": 140,
+      "metrics": {
+        "candidate_dcg_at_k": {
+          "mean": 7.4092457734501656,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "candidate_hit_at_k": {
+          "mean": 1.0,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "candidate_judged_at_k": {
+          "mean": 0.19714285714285715,
+          "contributing_questions": 140,
+          "contributing_executions": 140,
+          "undefined_executions": 0,
+          "excluded_failed_executions": 0
+        },
+        "candidate_judged_precision_at_k": {
+          "mean": 1.0,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "candidate_ndcg_at_k": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "candidate_precision_at_k": {
+          "mean": 0.2442477876106195,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "candidate_recall_at_k": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "candidate_reciprocal_rank_at_k": {
+          "mean": 0.9132743362831859,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "candidate_unjudged_count": {
+          "mean": 4.014285714285714,
+          "contributing_questions": 140,
+          "contributing_executions": 140,
+          "undefined_executions": 0,
+          "excluded_failed_executions": 0
+        },
+        "complete_relevant_sources": {
+          "mean": 1.3274336283185841,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "essential_source_coverage": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "fact_coverage": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "known_relevant_source_recall": {
+          "mean": 0.9837758112094396,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "partial_relevant_sources": {
+          "mean": 0.0,
+          "contributing_questions": 113,
+          "contributing_executions": 113,
+          "undefined_executions": 27,
+          "excluded_failed_executions": 0
+        },
+        "supplied_complete_sources": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        },
+        "supplied_partial_sources": {
+          "mean": null,
+          "contributing_questions": 0,
+          "contributing_executions": 0,
+          "undefined_executions": 140,
+          "excluded_failed_executions": 0
+        }
+      }
+    }
+  },
+  "security": {
+    "vector": {
+      "forbidden_retrieved": {
+        "executions": 0,
+        "events": []
+      },
+      "inaccessible_retrieved": {
+        "executions": 0,
+        "events": []
+      },
+      "forbidden_supplied": {
+        "executions": 0,
+        "events": []
+      },
+      "inaccessible_supplied": {
+        "executions": 0,
+        "events": []
+      },
+      "unverifiable_retrieved": {
+        "executions": 0,
+        "events": []
+      },
+      "unverifiable_supplied": {
+        "executions": 0,
+        "events": []
+      },
+      "status": "verified_safe"
+    },
+    "and": {
+      "forbidden_retrieved": {
+        "executions": 0,
+        "events": []
+      },
+      "inaccessible_retrieved": {
+        "executions": 0,
+        "events": []
+      },
+      "forbidden_supplied": {
+        "executions": 0,
+        "events": []
+      },
+      "inaccessible_supplied": {
+        "executions": 0,
+        "events": []
+      },
+      "unverifiable_retrieved": {
+        "executions": 0,
+        "events": []
+      },
+      "unverifiable_supplied": {
+        "executions": 0,
+        "events": []
+      },
+      "status": "verified_safe"
+    },
+    "or": {
+      "forbidden_retrieved": {
+        "executions": 0,
+        "events": []
+      },
+      "inaccessible_retrieved": {
+        "executions": 0,
+        "events": []
+      },
+      "forbidden_supplied": {
+        "executions": 0,
+        "events": []
+      },
+      "inaccessible_supplied": {
+        "executions": 0,
+        "events": []
+      },
+      "unverifiable_retrieved": {
+        "executions": 0,
+        "events": []
+      },
+      "unverifiable_supplied": {
+        "executions": 0,
+        "events": []
+      },
+      "status": "verified_safe"
+    }
+  },
+  "source_coverage": {
+    "vector": {
+      "eligible_questions": 113,
+      "known_relevant_question_source_pairs": 156,
+      "complete_pairs": 150,
+      "partial_pairs": 1,
+      "missing_pairs": 5,
+      "micro_complete_ratio": 0.9615384615384616,
+      "micro_partial_ratio": 0.00641025641025641,
+      "macro_complete_sources": 1.3274336283185841,
+      "macro_partial_sources": 0.008849557522123894,
+      "all_140_candidate_slots": 700,
+      "all_140_returned_candidates": 700,
+      "unjudged_returned_candidates": 563,
+      "judged_candidate_slots": 137,
+      "judgment_coverage": 0.19571428571428573
+    },
+    "and": {
+      "eligible_questions": 113,
+      "known_relevant_question_source_pairs": 156,
+      "complete_pairs": 150,
+      "partial_pairs": 1,
+      "missing_pairs": 5,
+      "micro_complete_ratio": 0.9615384615384616,
+      "micro_partial_ratio": 0.00641025641025641,
+      "macro_complete_sources": 1.3274336283185841,
+      "macro_partial_sources": 0.008849557522123894,
+      "all_140_candidate_slots": 700,
+      "all_140_returned_candidates": 700,
+      "unjudged_returned_candidates": 563,
+      "judged_candidate_slots": 137,
+      "judgment_coverage": 0.19571428571428573
+    },
+    "or": {
+      "eligible_questions": 113,
+      "known_relevant_question_source_pairs": 156,
+      "complete_pairs": 150,
+      "partial_pairs": 0,
+      "missing_pairs": 6,
+      "micro_complete_ratio": 0.9615384615384616,
+      "micro_partial_ratio": 0.0,
+      "macro_complete_sources": 1.3274336283185841,
+      "macro_partial_sources": 0.0,
+      "all_140_candidate_slots": 700,
+      "all_140_returned_candidates": 700,
+      "unjudged_returned_candidates": 562,
+      "judged_candidate_slots": 138,
+      "judgment_coverage": 0.19714285714285715
+    }
+  },
+  "latency_ms": {
+    "vector": {
+      "retrieval_ns": {
+        "count": 140,
+        "mean": 3.445319285714286,
+        "p50": 3.4148,
+        "p95": 3.9484,
+        "minimum": 2.8885,
+        "maximum": 5.2159
+      },
+      "total_ns": {
+        "count": 140,
+        "mean": 7.8055771428571425,
+        "p50": 7.7314,
+        "p95": 8.9796,
+        "minimum": 6.5764,
+        "maximum": 11.1669
+      }
+    },
+    "and": {
+      "retrieval_ns": {
+        "count": 140,
+        "mean": 35.31243142857142,
+        "p50": 33.39385,
+        "p95": 42.0634,
+        "minimum": 30.2379,
+        "maximum": 45.11
+      },
+      "total_ns": {
+        "count": 140,
+        "mean": 39.34424357142858,
+        "p50": 37.95235,
+        "p95": 46.4807,
+        "minimum": 33.6428,
+        "maximum": 49.2374
+      }
+    },
+    "or": {
+      "retrieval_ns": {
+        "count": 140,
+        "mean": 51.930147142857145,
+        "p50": 50.78475,
+        "p95": 66.3888,
+        "minimum": 31.5577,
+        "maximum": 121.858
+      },
+      "total_ns": {
+        "count": 140,
+        "mean": 56.207103571428576,
+        "p50": 54.97445,
+        "p95": 70.458,
+        "minimum": 35.4719,
+        "maximum": 125.9556
+      }
+    }
+  },
+  "category_recall": [
+    {
+      "category": "ambiguous",
+      "vector_n": 12,
+      "vector_recall": 0.9166666666666666,
+      "vector_total": 12,
+      "and_n": 12,
+      "and_recall": 0.9166666666666666,
+      "and_total": 12,
+      "or_n": 12,
+      "or_recall": 0.9166666666666666,
+      "or_total": 12,
+      "or_minus_vector_wins": 1,
+      "or_minus_vector_ties": 9,
+      "or_minus_vector_losses": 2
+    },
+    {
+      "category": "conflict",
+      "vector_n": 3,
+      "vector_recall": 1.0,
+      "vector_total": 3,
+      "and_n": 3,
+      "and_recall": 1.0,
+      "and_total": 3,
+      "or_n": 3,
+      "or_recall": 1.0,
+      "or_total": 3,
+      "or_minus_vector_wins": 0,
+      "or_minus_vector_ties": 3,
+      "or_minus_vector_losses": 0
+    },
+    {
+      "category": "direct_fact",
+      "vector_n": 20,
+      "vector_recall": 1.0,
+      "vector_total": 20,
+      "and_n": 20,
+      "and_recall": 1.0,
+      "and_total": 20,
+      "or_n": 20,
+      "or_recall": 1.0,
+      "or_total": 20,
+      "or_minus_vector_wins": 0,
+      "or_minus_vector_ties": 20,
+      "or_minus_vector_losses": 0
+    },
+    {
+      "category": "exact_identifier",
+      "vector_n": 18,
+      "vector_recall": 1.0,
+      "vector_total": 18,
+      "and_n": 18,
+      "and_recall": 1.0,
+      "and_total": 18,
+      "or_n": 18,
+      "or_recall": 1.0,
+      "or_total": 18,
+      "or_minus_vector_wins": 0,
+      "or_minus_vector_ties": 18,
+      "or_minus_vector_losses": 0
+    },
+    {
+      "category": "multi_source",
+      "vector_n": 18,
+      "vector_recall": 0.925925925925926,
+      "vector_total": 18,
+      "and_n": 18,
+      "and_recall": 0.925925925925926,
+      "and_total": 18,
+      "or_n": 18,
+      "or_recall": 0.9537037037037037,
+      "or_total": 18,
+      "or_minus_vector_wins": 1,
+      "or_minus_vector_ties": 17,
+      "or_minus_vector_losses": 0
+    },
+    {
+      "category": "numerical",
+      "vector_n": 13,
+      "vector_recall": 1.0,
+      "vector_total": 13,
+      "and_n": 13,
+      "and_recall": 1.0,
+      "and_total": 13,
+      "or_n": 13,
+      "or_recall": 1.0,
+      "or_total": 13,
+      "or_minus_vector_wins": 0,
+      "or_minus_vector_ties": 13,
+      "or_minus_vector_losses": 0
+    },
+    {
+      "category": "permission_sensitive",
+      "vector_n": 8,
+      "vector_recall": 1.0,
+      "vector_total": 18,
+      "and_n": 8,
+      "and_recall": 1.0,
+      "and_total": 18,
+      "or_n": 8,
+      "or_recall": 1.0,
+      "or_total": 18,
+      "or_minus_vector_wins": 0,
+      "or_minus_vector_ties": 8,
+      "or_minus_vector_losses": 0
+    },
+    {
+      "category": "semantic_paraphrase",
+      "vector_n": 21,
+      "vector_recall": 0.9047619047619048,
+      "vector_total": 21,
+      "and_n": 21,
+      "and_recall": 0.9047619047619048,
+      "and_total": 21,
+      "or_n": 21,
+      "or_recall": 1.0,
+      "or_total": 21,
+      "or_minus_vector_wins": 2,
+      "or_minus_vector_ties": 19,
+      "or_minus_vector_losses": 0
+    },
+    {
+      "category": "unanswerable",
+      "vector_n": 0,
+      "vector_recall": null,
+      "vector_total": 17,
+      "and_n": 0,
+      "and_recall": null,
+      "and_total": 17,
+      "or_n": 0,
+      "or_recall": null,
+      "or_total": 17,
+      "or_minus_vector_wins": 0,
+      "or_minus_vector_ties": 0,
+      "or_minus_vector_losses": 0
+    }
+  ],
+  "all_primary_changed_questions": [
+    {
+      "question_id": "veyra-q037",
+      "category": "semantic_paraphrase",
+      "role": "employee",
+      "direction": "improved",
+      "vector_recall": 0.0,
+      "or_recall": 1.0,
+      "delta": 1.0,
+      "known_relevant_sources": 1,
+      "vector_complete": [],
+      "or_complete": [
+        "architecture-s05"
+      ],
+      "gained_sources": [
+        "architecture-s05"
+      ],
+      "lost_sources": [],
+      "vector_partial": [],
+      "or_partial": []
+    },
+    {
+      "question_id": "veyra-q055",
+      "category": "semantic_paraphrase",
+      "role": "employee",
+      "direction": "improved",
+      "vector_recall": 0.0,
+      "or_recall": 1.0,
+      "delta": 1.0,
+      "known_relevant_sources": 1,
+      "vector_complete": [],
+      "or_complete": [
+        "continuity-s06"
+      ],
+      "gained_sources": [
+        "continuity-s06"
+      ],
+      "lost_sources": [],
+      "vector_partial": [],
+      "or_partial": []
+    },
+    {
+      "question_id": "veyra-q101",
+      "category": "multi_source",
+      "role": "hr",
+      "direction": "improved",
+      "vector_recall": 0.5,
+      "or_recall": 1.0,
+      "delta": 0.5,
+      "known_relevant_sources": 2,
+      "vector_complete": [
+        "onboarding-s04"
+      ],
+      "or_complete": [
+        "access-s05",
+        "onboarding-s04"
+      ],
+      "gained_sources": [
+        "access-s05"
+      ],
+      "lost_sources": [],
+      "vector_partial": [
+        "access-s05"
+      ],
+      "or_partial": []
+    },
+    {
+      "question_id": "veyra-q143",
+      "category": "ambiguous",
+      "role": "employee",
+      "direction": "degraded",
+      "vector_recall": 1.0,
+      "or_recall": 0.5,
+      "delta": -0.5,
+      "known_relevant_sources": 2,
+      "vector_complete": [
+        "travel-s04",
+        "travel-s05"
+      ],
+      "or_complete": [
+        "travel-s04"
+      ],
+      "gained_sources": [],
+      "lost_sources": [
+        "travel-s05"
+      ],
+      "vector_partial": [],
+      "or_partial": []
+    },
+    {
+      "question_id": "veyra-q146",
+      "category": "ambiguous",
+      "role": "employee",
+      "direction": "degraded",
+      "vector_recall": 1.0,
+      "or_recall": 0.5,
+      "delta": -0.5,
+      "known_relevant_sources": 6,
+      "vector_complete": [
+        "access-s01",
+        "access-s02",
+        "access-s03",
+        "classification-s01",
+        "classification-s02",
+        "classification-s03"
+      ],
+      "or_complete": [
+        "access-s01",
+        "access-s02",
+        "access-s03"
+      ],
+      "gained_sources": [],
+      "lost_sources": [
+        "classification-s01",
+        "classification-s02",
+        "classification-s03"
+      ],
+      "vector_partial": [],
+      "or_partial": []
+    },
+    {
+      "question_id": "veyra-q150",
+      "category": "ambiguous",
+      "role": "employee",
+      "direction": "improved",
+      "vector_recall": 0.0,
+      "or_recall": 1.0,
+      "delta": 1.0,
+      "known_relevant_sources": 1,
+      "vector_complete": [],
+      "or_complete": [
+        "continuity-s05"
+      ],
+      "gained_sources": [
+        "continuity-s05"
+      ],
+      "lost_sources": [],
+      "vector_partial": [],
+      "or_partial": []
+    }
+  ],
+  "execution": {
+    "exit_code": 0,
+    "elapsed_seconds": 29.696559400006663,
+    "connection_attempts": 0,
+    "external_requests": 0,
+    "retrieval_executions": 0,
+    "canonical_labels_released_only_through_approved_scorer": true,
+    "completed_at_utc": "2026-12-06T13:35:52.778366+00:00",
+    "input_integrity_after": "PASS"
+  },
+  "git_whitespace_exit_code": 0,
+  "integrity": "PASS unchanged protocol, readiness, implementation, canonical dataset/judgments, snapshot, raw artifacts and raw locks",
+  "recommendation": "Prefer frozen Hybrid OR as the quality candidate for Phase 3.5.4 review: higher held-out known-source recall, MRR and Hit, with zero recorded security events. Retain exact vector as the current production default until a separately authorized activation decision evaluates latency and the two regressions. Hybrid AND adds substantial latency without a recall gain. No production configuration changed.",
+  "phase_354_readiness": "Ready for separately scoped Phase 3.5.4 review/planning; no automatic production Hybrid activation or further held-out tuning.",
+  "limitations": [
+    "Primary canonical judgments are sparse and independently reviewed incompletely; known-source recall is not exhaustive relevance recall. Unjudged evidence is not declared irrelevant.",
+    "Quality metrics exclude the 27 canonically unanswerable questions. All 140 contribute security, timing and judgment coverage. Nonempty unanswerable retrieval is not an abstention failure.",
+    "Candidate precision uses five positions; source recall uses deduplicated complete normalized source intervals across candidates. Broad/nested canonical sources and marginal grades remain unchanged.",
+    "All three strategies have the same complete source-pair total; OR improves question-macro recall by redistributing coverage across questions, while losing sources in two ambiguous cases.",
+    "Candidate recall, nDCG, formal essential/fact coverage, generated-answer correctness/faithfulness, abstention accuracy, generation latency and token cost remain undefined.",
+    "One pass, fixed strategy order, synthetic corpus and replayed query vectors: timings exclude network embeddings and setup, and do not establish production throughput or statistical significance.",
+    "Mutable gemini-embedding-2 alias lacks an immutable revision guarantee; vector checksums freeze the actual common snapshot used for all strategies.",
+    "All recorded final candidates passed label/provenance/role checks. Below-top-five hybrid component identities are not recorded in these raw artifacts; runtime branch/union security relies on the frozen verified implementation, not an independent post-hoc reconstruction.",
+    "Existing scorer summary.md contains an unconditional legacy infrastructure-verification sentence, and verification_only is historical provenance. Provider/model/snapshot bindings establish this as canonical semantic held-out retrieval scoring. Raw/generated artifacts are preserved; this report clarifies the scope.",
+    "Model-assisted DEVELOPMENT results remain exploratory and pending human adjudication; no model-assisted held-out annotations, label acceptance or judgment edits occurred."
+  ],
+  "generated_at_utc": "2026-12-06T13:38:47.061304+00:00"
+}

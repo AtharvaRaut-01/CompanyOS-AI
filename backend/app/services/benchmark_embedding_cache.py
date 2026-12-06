@@ -12,9 +12,15 @@ def canonical(value):
 
 
 def embedding_config(text, title, model, stage='document'):
-    return dict(input_sha256=hashlib.sha256(f"title: {title or 'none'} | text: {text}".encode('utf-8')).hexdigest(),
-                provider='gemini', model=model, dimensions=768, task_type=None,
-                stage=stage, input_format='title-prefix-v1')
+    digest = hashlib.sha256(f"title: {title or 'none'} | text: {text}".encode('utf-8')).hexdigest()
+    return embedding_config_from_hash(digest, model, stage)
+
+
+def embedding_config_from_hash(input_sha256, model, stage='document'):
+    """Rebuild the same cache key without retaining prepared input text."""
+    return dict(input_sha256=input_sha256, provider='gemini', model=model,
+                dimensions=768, task_type=None, stage=stage,
+                input_format='title-prefix-v1')
 
 
 def estimate_requests(configs, cache, queries, budget):

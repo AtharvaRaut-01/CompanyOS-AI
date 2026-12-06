@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "manifest_sha256": "d583f0344bc3b15264d7fb3f304e9abb6ffaba0591cba76edc1fb09d0241773b",
+  "dataset_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+  "decoded_top_level_fields": [
+    "dataset_id",
+    "dataset_version",
+    "fingerprint",
+    "schema_version",
+    "source_file_checksums",
+    "splits"
+  ],
+  "skipped_top_level_fields": [
+    "description",
+    "corpus_metadata",
+    "documents",
+    "sources",
+    "questions"
+  ],
+  "development_count": 60,
+  "held_out_count": 140,
+  "held_out_split_name": "test",
+  "split_ids_disjoint": true,
+  "development_id_set_sha256": "a672500e5f1557d4ab70f8a594db404e4720d119eecdb63489a9ae7034a71364",
+  "held_out_id_set_sha256": "9e78a311e64a5195bb09a1c7aad3c614056418119478139f3cbb021e67bb9869",
+  "question_records_deserialized": 0,
+  "held_out_text_or_labels_emitted": false,
+  "explanation": "Only top-level metadata and split IDs were decoded. The questions array was lexically skipped without decoding its keys or values. No dataset loader, snapshot planner, provider or retrieval function was called."
+}

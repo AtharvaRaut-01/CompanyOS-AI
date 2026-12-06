@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "selected_questions": 60,
+  "dataset_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+  "corpus_fingerprint": "5b652fe9240d43c5ae5f8b60f8ac6eda04e573e860cb986aa2ba69aaabda616d",
+  "question_set_fingerprint": "dbed7967292b094ba14050fac350f8bf4a5630e270bbe855e863a7b44eac5f96",
+  "snapshot_manifest_sha256": "26872b13055b612fa2fb3dd2de132ca4c23b5c6615d5814a9ca465faf0ce3448",
+  "snapshot_sqlite_sha256": "b2586a4764539ee4659ef788cd42284563c8e4286e69055e4562052dabee2152",
+  "exact_legacy_pin_verified": true,
+  "pgvector": "0.8.7",
+  "live_credentials_disabled": true,
+  "implementation_fingerprints": {
+    "benchmark_runner.py": "584c590d3eebc736f83e3f04961a1d725f9c241e1de642aa388c5cb271b46441",
+    "benchmark_embedding_snapshot.py": "1728e3bcb582b5a2a9bb78f23eb08a5c393c9c60a7246523a11056864ac0d29b",
+    "benchmark_embedding_cache.py": "19ca26c75997b1661db51f707e145528ab73b54ff3d22e7c6c3d8859adf6f270",
+    "embedding_service.py": "474d5e72bc411ddcac543a99071b3acb8638bd5a5f12c1b5b137d7fd6baa1e9a",
+    "document_extraction.py": "3983acb789565ca7491a78710700194f668fbfc8b250f038923cc4948f28d706",
+    "document_chunking.py": "d79a778911db86041a8e7509fb81bbf7514c39a36d2f3519851633c07002e285",
+    "ingest_documents.py": "8e512f81f2f2e6d32d5c48ca33d40738c06196c7aa588f0bfb2bfde2e285f943"
+  }
+}

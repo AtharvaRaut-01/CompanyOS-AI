@@ -1,0 +1,11 @@
+{
+  "backend\\evaluation\\results\\phase35-threeway-vector-20261205\\run.json": "59dfb96a47f5ceabf39a2dd205bbce3a079e648c22d74167bdaa114be2ccf9d6",
+  "backend\\evaluation\\results\\phase35-threeway-vector-20261205-evaluation\\evaluation.json": "ad60f5267343fa871f23de90eaa994f4ce1f2b3d064e53102cb4a157bdf12e41",
+  "backend\\evaluation\\results\\phase35-threeway-and-20261205\\run.json": "11450d5c604e1dab921c78181e6184562fa170ce88183dd51a338931e359611a",
+  "backend\\evaluation\\results\\phase35-threeway-and-20261205-evaluation\\evaluation.json": "4324101d570ed2196f68ac219f1e4fd575c0c86611cfb4ef9ba8aa232c5c2c8d",
+  "backend\\evaluation\\results\\phase35-threeway-or-20261205\\run.json": "a288bd5050264244e439b7f8c7c26ebad44073050d86523d689a4cf166496ee9",
+  "backend\\evaluation\\results\\phase35-threeway-or-20261205-evaluation\\evaluation.json": "8fafeee8cbeed1cfb8f65510147acffe5df0c12ff687929c5e9d3fca3b9cc71a",
+  "backend\\evaluation\\results\\phase35-development-vector-20261204-evaluation\\evaluation.json": "0ec8e21de3096fca5b3466181cc2282d6fa9e4eb7a54cec728e75344765cdca8",
+  "backend\\evaluation\\results\\phase35-development-hybrid-20261204-evaluation\\evaluation.json": "8bad9c95de0734bf1f365b7dcc2d221ae51db5b66588a2aaf05d99ef08ee1469",
+  "backend\\evaluation\\results\\phase35-annotation-audit-20261205\\threeway_metrics.json": "ecf9be7707387dc2784cabe88e23444d9387adcca6dc56df2f6e21bfade637dc"
+}

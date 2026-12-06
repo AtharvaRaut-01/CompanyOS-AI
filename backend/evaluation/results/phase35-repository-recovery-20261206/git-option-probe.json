@@ -1,0 +1,19 @@
+[
+  {
+    "options": [],
+    "exit_code": 0,
+    "stdout_bytes": 64447,
+    "stdout_sha256": "a7def5a0c9174664007095dab062907012de148c134c3bfb2e114a9d605b0bd6",
+    "stderr": "warning: in the working copy of 'backend/app/services/benchmark_reporting.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'backend/evaluation/evaluate_benchmark.py', LF will be replaced by CRLF the next time Git touches it\n"
+  },
+  {
+    "options": [
+      "-c",
+      "core.safecrlf=false"
+    ],
+    "exit_code": 0,
+    "stdout_bytes": 64447,
+    "stdout_sha256": "a7def5a0c9174664007095dab062907012de148c134c3bfb2e114a9d605b0bd6",
+    "stderr": ""
+  }
+]

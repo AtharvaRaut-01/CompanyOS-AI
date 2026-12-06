@@ -1,0 +1,2 @@
+status_exit=0
+whitespace_exit=0

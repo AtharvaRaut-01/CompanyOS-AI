@@ -8,14 +8,16 @@ from time import perf_counter_ns
 from typing import Literal
 from uuid import UUID
 
-from sqlalchemy import select
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.models import Document, DocumentChunk, DocumentVersion, User
-from app.services.document_access import readable_document_predicate
+from app.models import User
+from app.services.hybrid_retrieval_strategy import HybridRetrievalStrategy
+from app.services.retrieval_revalidation import (
+    RetrievalAuthorizationError as BenchmarkAuthorizationError,
+    current_retrieval_user, revalidate_sources,
+)
 from app.services.document_retrieval import DEFAULT_TOP_K, RetrievalSource
-from app.services.embedding_service import EMBEDDING_DIMENSIONS
 from app.services.grounded_vector_evidence import (
     INSUFFICIENT_EVIDENCE_RESPONSE,
     cited_vector_evidence,
@@ -25,10 +27,6 @@ from app.services.grounded_vector_evidence import (
 from app.services.llm_service import GroundedEvidence, GroundedGeneration, generate_grounded_response
 from app.services.retrieval_contracts import RetrievalRequest, RetrievalStrategy, RetrievedEvidence
 from app.services.vector_retrieval_strategy import VectorRetrievalStrategy
-
-
-class BenchmarkAuthorizationError(Exception):
-    """Identity or source access changed; no benchmark evidence may be released."""
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -77,62 +75,22 @@ class BenchmarkExecutor:
         self, session: Session, user_id: UUID,
         candidates: tuple[RetrievedEvidence, ...],
     ) -> None:
-        # Refresh rather than trusting a User retained across a model call.
+        model = None
+        if isinstance(self.retrieval_strategy, VectorRetrievalStrategy):
+            for candidate in candidates:
+                vector_source(candidate)
+            service = self.retrieval_strategy.retrieval_service
+            model = (
+                service.embedding_model if service is not None
+                else self.retrieval_strategy.embedding_model
+                or getattr(getattr(self.retrieval_strategy.embedding_service, "settings", None), "GEMINI_EMBEDDING_MODEL", None)
+                or get_settings().GEMINI_EMBEDDING_MODEL
+            )
+        elif isinstance(self.retrieval_strategy, HybridRetrievalStrategy):
+            model = self.retrieval_strategy.embedding_model
         with session.no_autoflush:
-            current_user = session.scalar(
-                select(User).options(selectinload(User.role))
-                .where(User.id == user_id, User.is_active.is_(True), User.is_verified.is_(True))
-                .with_for_update().execution_options(populate_existing=True)
-            )
-            if current_user is None or current_user.must_change_password:
-                raise BenchmarkAuthorizationError("Benchmark user access changed")
-
-            sources = tuple(
-                passage.source
-                for candidate in candidates
-                for passage in candidate.passages
-            )
-            if isinstance(self.retrieval_strategy, VectorRetrievalStrategy):
-                for candidate in candidates:
-                    vector_source(candidate)
-            if not sources:
-                return
-
-            expected = {
-                (source.document_id, source.document_version_id, source.chunk_id)
-                for source in sources
-            }
-            conditions = [
-                DocumentChunk.id.in_({source.chunk_id for source in sources}),
-                Document.deleted_at.is_(None),
-                Document.active_version_id == DocumentVersion.id,
-                DocumentVersion.extraction_status == "complete",
-                DocumentVersion.embedding_status == "complete",
-                readable_document_predicate(current_user),
-            ]
-            if isinstance(self.retrieval_strategy, VectorRetrievalStrategy):
-                service = self.retrieval_strategy.retrieval_service
-                model = (
-                    service.embedding_model if service is not None
-                    else self.retrieval_strategy.embedding_model
-                    or getattr(getattr(self.retrieval_strategy.embedding_service, "settings", None), "GEMINI_EMBEDDING_MODEL", None)
-                    or get_settings().GEMINI_EMBEDDING_MODEL
-                )
-                conditions.append(DocumentVersion.embedding_model == model)
-                conditions.extend((
-                    DocumentVersion.embedding_dimensions == EMBEDDING_DIMENSIONS,
-                    DocumentChunk.embedding.is_not(None),
-                ))
-            actual = set(session.execute(
-                select(Document.id, DocumentVersion.id, DocumentChunk.id)
-                .join(DocumentVersion, DocumentVersion.document_id == Document.id)
-                .join(DocumentChunk, DocumentChunk.document_version_id == DocumentVersion.id)
-                .where(*conditions)
-                .order_by(Document.id)
-                .with_for_update(of=Document)
-            ).all())
-            if not expected.issubset(actual):
-                raise BenchmarkAuthorizationError("Benchmark source access changed")
+            user = current_retrieval_user(session, user_id)
+            revalidate_sources(session, user, candidates, embedding_model=model)
 
     def execute(
         self, session: Session, *, request: BenchmarkExecutionRequest,

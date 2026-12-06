@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "database": "companyos_test",
+  "pgvector": "0.8.7",
+  "residual_test_schemas": 0,
+  "preserved_files": 40,
+  "all_original_artifacts_snapshot_dataset_cache_unchanged": true,
+  "runtime_implementation_unchanged_during_experiment": true
+}

@@ -1,0 +1,174 @@
+[
+  {
+    "pair_review_id": "P-196da892dba810d57f7d",
+    "question_id": "veyra-q061",
+    "source_id": "architecture-s01",
+    "original_grade": 2,
+    "model_grade": 2,
+    "coverage": {
+      "vector": {
+        "status": "complete",
+        "first_complete_rank": 5,
+        "complete_candidate_ranks": [
+          5
+        ]
+      },
+      "and": {
+        "status": "complete",
+        "first_complete_rank": 5,
+        "complete_candidate_ranks": [
+          5
+        ]
+      },
+      "or": {
+        "status": "none",
+        "first_complete_rank": null,
+        "complete_candidate_ranks": []
+      }
+    },
+    "review_reason": "architecture_s01_regression_verification"
+  },
+  {
+    "pair_review_id": "P-93f220f1da4da35474f3",
+    "question_id": "veyra-q064",
+    "source_id": "catalog-s05",
+    "original_grade": 3,
+    "model_grade": 3,
+    "coverage": {
+      "vector": {
+        "status": "complete",
+        "first_complete_rank": 3,
+        "complete_candidate_ranks": [
+          3
+        ]
+      },
+      "and": {
+        "status": "complete",
+        "first_complete_rank": 3,
+        "complete_candidate_ranks": [
+          3
+        ]
+      },
+      "or": {
+        "status": "complete",
+        "first_complete_rank": 2,
+        "complete_candidate_ranks": [
+          2
+        ]
+      }
+    },
+    "review_reason": "catalog_s05_gain_verification"
+  },
+  {
+    "pair_review_id": "P-7fc21217af37344348b5",
+    "question_id": "veyra-q064",
+    "source_id": "architecture-s01",
+    "original_grade": null,
+    "model_grade": 3,
+    "coverage": {
+      "vector": {
+        "status": "complete",
+        "first_complete_rank": 2,
+        "complete_candidate_ranks": [
+          2
+        ]
+      },
+      "and": {
+        "status": "complete",
+        "first_complete_rank": 2,
+        "complete_candidate_ranks": [
+          2
+        ]
+      },
+      "or": {
+        "status": "complete",
+        "first_complete_rank": 3,
+        "complete_candidate_ranks": [
+          3
+        ]
+      }
+    },
+    "review_reason": "architecture_s01_regression_verification"
+  },
+  {
+    "pair_review_id": "P-8a292fc9f62a3fadb733",
+    "question_id": "veyra-q132",
+    "source_id": "catalog-s05",
+    "original_grade": 3,
+    "model_grade": 3,
+    "coverage": {
+      "vector": {
+        "status": "none",
+        "first_complete_rank": null,
+        "complete_candidate_ranks": []
+      },
+      "and": {
+        "status": "none",
+        "first_complete_rank": null,
+        "complete_candidate_ranks": []
+      },
+      "or": {
+        "status": "complete",
+        "first_complete_rank": 4,
+        "complete_candidate_ranks": [
+          4
+        ]
+      }
+    },
+    "review_reason": "catalog_s05_gain_verification"
+  },
+  {
+    "pair_review_id": "P-e93b3da5ced46b861e1c",
+    "question_id": "veyra-q191",
+    "source_id": "catalog-s05",
+    "original_grade": 3,
+    "model_grade": 3,
+    "coverage": {
+      "vector": {
+        "status": "none",
+        "first_complete_rank": null,
+        "complete_candidate_ranks": []
+      },
+      "and": {
+        "status": "none",
+        "first_complete_rank": null,
+        "complete_candidate_ranks": []
+      },
+      "or": {
+        "status": "complete",
+        "first_complete_rank": 2,
+        "complete_candidate_ranks": [
+          2
+        ]
+      }
+    },
+    "review_reason": "catalog_s05_gain_verification"
+  },
+  {
+    "pair_review_id": "P-ea485630346a2890db32",
+    "question_id": "veyra-q192",
+    "source_id": "catalog-s05",
+    "original_grade": 3,
+    "model_grade": 3,
+    "coverage": {
+      "vector": {
+        "status": "none",
+        "first_complete_rank": null,
+        "complete_candidate_ranks": []
+      },
+      "and": {
+        "status": "none",
+        "first_complete_rank": null,
+        "complete_candidate_ranks": []
+      },
+      "or": {
+        "status": "complete",
+        "first_complete_rank": 2,
+        "complete_candidate_ranks": [
+          2
+        ]
+      }
+    },
+    "review_reason": "catalog_s05_gain_verification"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "phase": "3.5.4",
+  "client_date": "2026-12-06",
+  "report": "docs\\rag-benchmark\\FINAL_COMPARATIVE_BENCHMARK_REPORT.md",
+  "report_sha256": "c54d0d7a9c0bec4c7d3f1d19e6eca7a7cfb55aa4bb61875672ae8b6df0963edd",
+  "sections_completed": 14,
+  "numeric_verification": {
+    "status": "PASS",
+    "aggregate_checks": 18,
+    "question_count": 140,
+    "primary_n": 113,
+    "recall_wins": 4,
+    "ties": 107,
+    "losses": 2,
+    "report_sha256": "c54d0d7a9c0bec4c7d3f1d19e6eca7a7cfb55aa4bb61875672ae8b6df0963edd",
+    "preserved_files": 321
+  },
+  "preservation": {
+    "status": "PASS",
+    "files": 321,
+    "before_sha256": "83ec2e90f21a25142258cdb7d98fb5623e8fd1451caac0f6215092f4d02a5eb0",
+    "after_sha256": "83ec2e90f21a25142258cdb7d98fb5623e8fd1451caac0f6215092f4d02a5eb0"
+  },
+  "git_whitespace": {
+    "tracked_exit": 0,
+    "report_no_index_exit": 1,
+    "report_diagnostics_empty": true,
+    "note": "No-index exit 1 indicates new-file content difference; empty --check diagnostics confirm no whitespace errors. Tracked stderr retains informational LF-to-CRLF warnings."
+  },
+  "commands": [
+    "& backend/.venv/Scripts/python.exe backend/evaluation/results/phase354-final-report-20261206/build_report.py",
+    "git diff --check",
+    "git diff --no-index --check -- NUL docs/rag-benchmark/FINAL_COMPARATIVE_BENCHMARK_REPORT.md"
+  ],
+  "build_exit": 0,
+  "additional_retrieval": 0,
+  "additional_scoring": 0,
+  "external_calls": 0,
+  "runtime_changes": false,
+  "production_activation": false,
+  "full_regression_executed": false,
+  "readiness": "Ready for separately scoped Phase 3.6 full regression; do not trigger held-out reruns or live API calls.",
+  "recommendations": {
+    "production_default": "exact_pgvector_cosine",
+    "experimental_candidate": "hybrid_vector_lexical_or_rrf_v1",
+    "historical_comparator": "hybrid_vector_lexical_rrf"
+  },
+  "stop_boundary": "Documentation and verification complete; no commits, pushes, tuning or production activation.",
+  "verified_at_utc": "2026-12-06T13:45:33.496253+00:00"
+}

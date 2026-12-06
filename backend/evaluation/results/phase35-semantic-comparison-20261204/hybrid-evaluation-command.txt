@@ -1,0 +1,1 @@
+.venv/Scripts/python.exe -m evaluation.evaluate_benchmark --run evaluation/results/phase35-semantic-hybrid-20261204/run.json --dataset evaluation/datasets/enterprise_v1/evaluation_manifest.json --output evaluation/results/phase35-semantic-hybrid-20261204-evaluation

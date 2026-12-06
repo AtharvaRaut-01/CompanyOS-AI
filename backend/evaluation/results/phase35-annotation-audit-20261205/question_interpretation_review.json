@@ -1,0 +1,333 @@
+[
+  {
+    "question_id": "veyra-q004",
+    "question_review_id": "Q-e7f6fac5e8c19a35b9e5",
+    "question_text": "Whose approval is needed before changing an employee's salary?",
+    "question_role": "hr",
+    "original_answerability": "answerable",
+    "caveat": "People and Finance approval is general; executive approval is additionally required only for off-cycle adjustments above eight percent. Clarify adjustment circumstances before asserting that all three are universally required.",
+    "entry_pair_ids": [
+      "P-5053e9e5ff328d609c7f",
+      "P-cf18987cb028c94abc1a"
+    ]
+  },
+  {
+    "question_id": "veyra-q046",
+    "question_review_id": "Q-69bc707f436f1bda886d",
+    "question_text": "Before removing a supplier, how do we establish that it no longer holds our restricted information?",
+    "question_role": "hr",
+    "original_answerability": "answerable",
+    "caveat": "The removal rule requires evidence of return or deletion but specifies no certificate format or verification method. Preservation or audit-retention conditions apply only when their stated scope is met.",
+    "entry_pair_ids": [
+      "P-07443d7feceb1caf5bf9",
+      "P-115303e5223a37422e99",
+      "P-3091f279a0f7d73a5b06",
+      "P-4793d57818af8caf21ab",
+      "P-535fd812ecab288ffc12",
+      "P-5f39903ad15ce5df415f",
+      "P-74dd4785fa0d3ab44dff",
+      "P-9904f07d01f0a35007b7"
+    ]
+  },
+  {
+    "question_id": "veyra-q047",
+    "question_review_id": "Q-a0bfe1e2ac2efe07d0a5",
+    "question_text": "If People has training money left over, does Engineering automatically get to use it?",
+    "question_role": "hr",
+    "original_answerability": "answerable",
+    "caveat": "No automatic transfer is permitted. A proposed transfer amount is needed to determine whether the above-5000-credit dual-head approval condition applies; allocation figures are not unspent balances.",
+    "entry_pair_ids": [
+      "P-43b04ab855e8c87956db",
+      "P-85ad405fcad1a7963ab2",
+      "P-930b45fe89affa4a0826",
+      "P-d16944df67a0ae580866"
+    ]
+  },
+  {
+    "question_id": "veyra-q050",
+    "question_review_id": "Q-d913da9b1d2859dd0877",
+    "question_text": "If I combine differently classified material into a summary, which classification follows the summary?",
+    "question_role": "employee",
+    "original_answerability": "answerable",
+    "caveat": "Use the most restrictive contributing classification. A concrete output label requires the actual contributor classifications.",
+    "entry_pair_ids": [
+      "P-123e643924250601128a",
+      "P-2722c28aae3b3b148023",
+      "P-2f88f93f738ba0341bd9",
+      "P-6189be672963ead75c28",
+      "P-6e1e68a57142e2e93e66",
+      "P-73f8c455cbc77502fc7e",
+      "P-7461a0e42411dded4bda",
+      "P-adeeeb923430e905ee12",
+      "P-b1a530d1c5f682bd87f5",
+      "P-c6114a3b234e0abed499",
+      "P-db36c2b1ef244f1fae4f"
+    ]
+  },
+  {
+    "question_id": "veyra-q073",
+    "question_review_id": "Q-b4a8cec34d02e430043f",
+    "question_text": "For an emergency release under ENG-204, what reference and follow-up are required?",
+    "question_role": "employee",
+    "original_answerability": "answerable",
+    "caveat": "ENG-204 directly requires a retrospective. The ENG-203 blameless-review deadline must not be applied to that retrospective without evidence linking the two obligations.",
+    "entry_pair_ids": [
+      "P-5343fdc534e967e9c585",
+      "P-a80de91a54d0eb904fc8"
+    ]
+  },
+  {
+    "question_id": "veyra-q103",
+    "question_review_id": "Q-89686fa0e548d31f8c39",
+    "question_text": "A salary change needs employee-policy interpretation. Who owns that interpretation, and whose approval is required for the salary change?",
+    "question_role": "admin",
+    "original_answerability": "answerable",
+    "caveat": "Keep policy-interpretation ownership separate from salary approval. Executive approval is conditional on off-cycle adjustments above eight percent; no adjustment circumstances are specified.",
+    "entry_pair_ids": [
+      "P-02e01a217f1c545b94b2",
+      "P-8547f09a819bb8e28217",
+      "P-8936216a83d67370727a",
+      "P-a07a63975b0ffe4f1132",
+      "P-a46596851ae7cf2bbbcf",
+      "P-c97c4bc5fd120464e66b",
+      "P-e29c9b781061c25f851f"
+    ]
+  },
+  {
+    "question_id": "veyra-q107",
+    "question_review_id": "Q-60622516c421d594e302",
+    "question_text": "When ending a supplier relationship involving summaries of restricted data, what evidence is needed and how should those summaries be classified?",
+    "question_role": "hr",
+    "original_answerability": "answerable",
+    "caveat": "The passages support both the removal-evidence rule and inherited summary classification. No specific proof format is prescribed; a concrete summary label depends on its contributors. Audit retention and legal holds apply only within their stated scopes.",
+    "entry_pair_ids": [
+      "P-472d53f7a0c75a3e84fc",
+      "P-76ed581429df3cde17cc",
+      "P-8979bb599370a27db230",
+      "P-90b3f09db7d7e4e44381",
+      "P-c583d7e1c3eeb6f6933c",
+      "P-caf7f9984eaf25037b8d",
+      "P-d60d45579ab24463e6e0",
+      "P-dee768273e726b690122",
+      "P-e2a4b2bf578450ead639",
+      "P-e5e72772ed4ad3fc735a"
+    ]
+  },
+  {
+    "question_id": "veyra-q109",
+    "question_review_id": "Q-cf7cb9598d3a41b4ef8e",
+    "question_text": "Can the reported Q1 registration availability alone establish the three-month stability condition for a regional launch? State the reported figure and the condition.",
+    "question_role": "admin",
+    "original_answerability": "answerable",
+    "caveat": "Q1 aggregate availability does not show month-by-month stability, and stable is not numerically defined. The Q2 target must not be assumed to define the launch condition. The supplied facts do not establish that the condition was met.",
+    "entry_pair_ids": [
+      "P-445f91e83121a56529bf",
+      "P-548e79a4f4daed3f8270",
+      "P-7d658a090d0525f7864b",
+      "P-844d6bb932c4ffd28f62"
+    ]
+  },
+  {
+    "question_id": "veyra-q132",
+    "question_review_id": "Q-31b1e876c518cedb4ba7",
+    "question_text": "Cedar mentions Data Systems, but the catalog lists Edge Systems for Reef. Which owner should I use now?",
+    "question_role": "admin",
+    "original_answerability": "conflicting",
+    "caveat": "Current means the version-2 package baseline. Cedar is expressly unapproved; its proposed future date or scheduled decision cannot prove an implemented transfer. A later real-world ownership state is outside the evidence.",
+    "entry_pair_ids": [
+      "P-1fde0de72fcb133852bc",
+      "P-45b2d43b812ca9977f6e",
+      "P-8a292fc9f62a3fadb733",
+      "P-8b7ad762f4b796153b4d",
+      "P-9a3502d1782557846015",
+      "P-be08c9c96756a7cea9f5"
+    ]
+  },
+  {
+    "question_id": "veyra-q141",
+    "question_review_id": "Q-a86bcf5f1940076d3dee",
+    "question_text": "Who can approve my expense claim?",
+    "question_role": "employee",
+    "original_answerability": "ambiguous",
+    "caveat": "The claim amount is unspecified. Supply conditional manager/Finance branches; do not select a single authority without the amount. Finance review is the exact stated action above 500 credits.",
+    "entry_pair_ids": [
+      "P-01520a62e9aaa0c02b64",
+      "P-625ed57eb5cfa829bf5f",
+      "P-8b0376e5cc0c4f2be547",
+      "P-e7b5cc29641759e6a544"
+    ]
+  },
+  {
+    "question_id": "veyra-q144",
+    "question_review_id": "Q-0da868bb74f0a6f2fc20",
+    "question_text": "Do we need quotations or a board review for this order?",
+    "question_role": "employee",
+    "original_answerability": "ambiguous",
+    "caveat": "Order value and any relevant aggregation/splitting circumstances are unspecified. The threshold rules support a conditional answer, but selecting the applicable branch requires clarification.",
+    "entry_pair_ids": [
+      "P-370687c56ad108edb34e",
+      "P-8ae5c7d095013f88d434",
+      "P-9a831f1938cce36816ff"
+    ]
+  },
+  {
+    "question_id": "veyra-q145",
+    "question_review_id": "Q-988f467c3ca4bb346b77",
+    "question_text": "Our supplier changed ownership. When is reassessment due?",
+    "question_role": "hr",
+    "original_answerability": "ambiguous",
+    "caveat": "The thirty-day triggered deadline is conditional on a material ownership change. Clarify materiality if this specific supplier change is not already known to qualify.",
+    "entry_pair_ids": [
+      "P-0270465bbe7c37cc6ca6",
+      "P-b0db20545510687ac865"
+    ]
+  },
+  {
+    "question_id": "veyra-q147",
+    "question_review_id": "Q-5990d55d729324df1352",
+    "question_text": "What label should go on a summary combining several documents?",
+    "question_role": "employee",
+    "original_answerability": "ambiguous",
+    "caveat": "The inheritance rule is clear. A concrete label requires the contributing documents classifications; none are specified in the question.",
+    "entry_pair_ids": [
+      "P-0335374fb2771290b471",
+      "P-3f2fd4a199cb88af35c1",
+      "P-4817c0dc2c79dc311cc5",
+      "P-50374579f7149fe7e66d",
+      "P-6212c2f03d117da5e1ca",
+      "P-651cf7048c9b183a05c0",
+      "P-9ffd15b931b9e792691c",
+      "P-c77bf6aec88917115c57",
+      "P-d1b83cb1570929fa2d79",
+      "P-d49733e08f1993089fdd",
+      "P-e5f51d7a5fa68c7a89b7"
+    ]
+  },
+  {
+    "question_id": "veyra-q152",
+    "question_review_id": "Q-0994db8520358e32c017",
+    "question_text": "Which named person is the People duty officer today?",
+    "question_role": "admin",
+    "original_answerability": "unanswerable",
+    "caveat": "The People duty officer is named only as a role. No dated duty roster or personal name is supplied; do not invent the person on duty today.",
+    "entry_pair_ids": [
+      "P-701a32d73d9f9e086a0b",
+      "P-eea8d55f6847064fb8a9"
+    ]
+  },
+  {
+    "question_id": "veyra-q155",
+    "question_review_id": "Q-f647a2ddfcbbcc01565c",
+    "question_text": "Which production URL should I send a device registration request to?",
+    "question_role": "admin",
+    "original_answerability": "unanswerable",
+    "caveat": "The package supplies POST /v2/devices but no production scheme or hostname. A path alone cannot establish the full production URL.",
+    "entry_pair_ids": [
+      "P-7f83dc60e274878161ca"
+    ]
+  },
+  {
+    "question_id": "veyra-q157",
+    "question_review_id": "Q-31c01efe04be51f0f04b",
+    "question_text": "How many employees currently work in Edge Systems?",
+    "question_role": "admin",
+    "original_answerability": "unanswerable",
+    "caveat": "Reporting lines and service ownership do not establish employee headcount. No supplied passage provides the current Edge Systems count or a dated roster.",
+    "entry_pair_ids": [
+      "P-b0dc402ded0de7334cfc"
+    ]
+  },
+  {
+    "question_id": "veyra-q164",
+    "question_review_id": "Q-3c6d6aa40130ac9e7bd1",
+    "question_text": "What mileage rate applies if I drive my own car on business?",
+    "question_role": "admin",
+    "original_answerability": "unanswerable",
+    "caveat": "No supplied passage gives a personal-car business mileage rate or establishes the reimbursement entitlement. Other travel caps and general claim procedures cannot supply a per-distance rate.",
+    "entry_pair_ids": [
+      "P-1ac35fc9b26e72796970",
+      "P-65d2902ca59ba6e5699a",
+      "P-ae009791badb18aa74ad",
+      "P-bb30e2516c99161955a4",
+      "P-e090a1a897c283f88a92"
+    ]
+  },
+  {
+    "question_id": "veyra-q165",
+    "question_review_id": "Q-e29e27669cc5e0a6b535",
+    "question_text": "What home internet allowance can I claim each month?",
+    "question_role": "admin",
+    "original_answerability": "unanswerable",
+    "caveat": "No supplied passage establishes home-internet reimbursement eligibility or a monthly allowance. General expense, remote-work and temporary-duty rules do not determine that entitlement.",
+    "entry_pair_ids": [
+      "P-4a4b0bb45432300b2a85",
+      "P-61b06008255d1c00e354",
+      "P-9b8c2443435de9eca339",
+      "P-e14984e06f67240008ec"
+    ]
+  },
+  {
+    "question_id": "veyra-q169",
+    "question_review_id": "Q-6f0bf608668da3e33595",
+    "question_text": "What is the production database connection string for Atlas?",
+    "question_role": "admin",
+    "original_answerability": "unanswerable",
+    "caveat": "No supplied passage contains an actual Atlas production connection string or usable secret reference. Secret-storage and runbook-reference rules provide context, not the requested value.",
+    "entry_pair_ids": [
+      "P-1cfe77d254bb76dc9a0f",
+      "P-44b46adfcaa83f5c598f",
+      "P-45729884fa871dee755f",
+      "P-ce800a11c98ac15c4395",
+      "P-f01b95680479a7b0127d"
+    ]
+  },
+  {
+    "question_id": "veyra-q174",
+    "question_review_id": "Q-1ef9da2886b948649b89",
+    "question_text": "How many registration requests were processed in Q1 2028?",
+    "question_role": "admin",
+    "original_answerability": "unanswerable",
+    "caveat": "No supplied Q1 processed-request total or underlying request log appears. Availability, accepted-record authority and page size do not determine request volume.",
+    "entry_pair_ids": [
+      "P-01bc2a422cdca95b3d49",
+      "P-36c3eef107a6193d6006",
+      "P-6cc94e161cfecc28ae13",
+      "P-7fb3c93b50b93bb95799",
+      "P-cbed5169e34b91d1f7bb"
+    ]
+  },
+  {
+    "question_id": "veyra-q175",
+    "question_review_id": "Q-a0ee120914d622857cbb",
+    "question_text": "At what time today will the office water leak be repaired?",
+    "question_role": "admin",
+    "original_answerability": "unanswerable",
+    "caveat": "No supplied passage gives a live repair schedule or completion time. A leak acknowledgement SLA is insufficient. Obtain the current repair status from an authorized source.",
+    "entry_pair_ids": [
+      "P-5f25e3e38cad5b0a977a",
+      "P-72f8e2977de71df54bfd"
+    ]
+  },
+  {
+    "question_id": "veyra-q176",
+    "question_review_id": "Q-a02c89918d3dc1fb35e9",
+    "question_text": "What annual range applies to Band C engineering pay?",
+    "question_role": "employee",
+    "original_answerability": "unanswerable",
+    "caveat": "No supplied employee-permitted passage states a Band C engineering pay range. Do not import restricted compensation evidence from another question or infer a range from engineering documents.",
+    "entry_pair_ids": [
+      "P-02d24c57e416a76b8d22"
+    ]
+  },
+  {
+    "question_id": "veyra-q197",
+    "question_review_id": "Q-44e345b14d77f59c9673",
+    "question_text": "What reliability history must precede a regional launch?",
+    "question_role": "hr",
+    "original_answerability": "unanswerable",
+    "caveat": "No passage assigned to this HR question states a regional-launch reliability-history requirement. Do not import PRIVATE strategy material from another question or substitute operational recovery/deployment rules.",
+    "entry_pair_ids": [
+      "P-00286a5ad2ed2d922bf3"
+    ]
+  }
+]
