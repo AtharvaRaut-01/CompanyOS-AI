@@ -18,3 +18,24 @@ __pycache__/
 /backend/.tmp-phase23-final-subsets/
 /backend/.tmp-phase23-focused-verified/
 /backend/.tmp-phase23-full-verified/
+
+# Generated RAG evaluation and test artifacts (existing Phase 3 runs only)
+/.phase351-report/pytest-*/
+/.phase351-report/git-binary*.diff
+/backend/evaluation/results/phase35-heldout-readiness-20261206/tests-focused*/
+/backend/evaluation/results/phase35-heldout-readiness-20261206/tests-host-*/
+/backend/evaluation/results/phase35-repository-recovery-20261206/tests-recovery-final/
+/backend/evaluation/results/phase35-snapshot-storage-replay-20261204/pytest-*/
+/backend/evaluation/results/phase35-snapshot-storage-replay-20261204/git-binary*.diff
+/backend/evaluation/results/phase35-snapshot-storage-replay-20261204/tests-final.exit
+/backend/evaluation/results/phase35-snapshot-storage-replay-20261204/tests-final.log
+/backend/evaluation/results/phase36-final-regression-20261206/pytest-temp/
+/backend/evaluation/results/phase36-final-regression-20261206/final-run/pytest-temp/
+/backend/evaluation/results/phase36-final-regression-20261206/git-staged-*.bin
+
+# Local Git integration records (retained on disk)
+/backend/evaluation/results/phase3-git-integration-20261206/
+
+# Finalized reproducibility snapshots remain visible despite generic SQLite rules
+!/backend/evaluation/results/phase35-semantic-development-20261204/vectors.sqlite3
+!/backend/evaluation/results/phase35-semantic-heldout-v1/vectors.sqlite3
