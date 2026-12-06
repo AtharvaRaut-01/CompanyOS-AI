@@ -1,0 +1,15 @@
+.env*
+!.env.example
+!.env.docker.example
+.venv/
+backend/.venv/
+backend/private_document_storage/
+*.db
+*.sqlite
+*.sqlite3
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/

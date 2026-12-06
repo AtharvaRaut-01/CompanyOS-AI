@@ -1,0 +1,15 @@
+branch=feature/rag-benchmark-platform
+head=3299e83efbf784a63721ab645462890ec370d0cf
+branch_exit=0
+head_exit=0
+status_exit=0
+binary_diff_exit=0
+whitespace_exit=0
+staged_list_exit=0
+status_lines=1856
+staged_lines=0
+final_status_exit=0
+final_binary_diff_exit=0
+final_whitespace_exit=0
+final_status_lines=565
+final_deleted=0

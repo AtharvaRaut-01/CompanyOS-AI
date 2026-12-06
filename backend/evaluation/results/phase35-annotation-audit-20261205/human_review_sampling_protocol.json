@@ -1,0 +1,22 @@
+{
+  "protocol_version": "companyos-phase35-annotation-audit-sampling-v1",
+  "status": "preregistered before sample selection or sample correctness inspection",
+  "scope": "Only the frozen 2008 development question/source annotations",
+  "sampling_seed": "companyos-phase35-annotation-audit-v1-20261205",
+  "targeted_inclusion": [
+    "Every disagreement among the original 76 graded development pairs",
+    "Any authorization or forbidden-source violation; also nonzero annotations on permission_sensitive questions for authorization-boundary verification",
+    "Every question_issue, once per question, with all its nonzero source judgments; if none, include the lexicographically smallest pair as an entry point and all assigned passages as question context",
+    "Every annotation whose omission from the provisional overlay changes a between-strategy question-level difference on a reported metric, at tolerance 1e-12; this measures actual score contribution, not all hypothetical false-negative upgrades",
+    "Every newly identified relevant pair and every original relevant pair downgraded below threshold, to verify the changed recall denominator",
+    "Catalog-s05 and architecture-s01 cases with different complete/partial/absent coverage or first complete candidate rank across strategies, retaining the known gain/regression explanations"
+  ],
+  "deduplication": "Union all targeted reasons by exact pair_review_id before sampling; one adjudication record per selected pair, with all reasons retained. Question caveats are also listed once per question.",
+  "remaining_population": "Frozen annotations not already included by any targeted requirement",
+  "strata": ["model relevance grade 0/1/2/3", "original question role employee/hr/admin"],
+  "allocation": "Select min(5, remaining population size) independently in each nonempty grade-by-role stratum; no replacement, no substitutions after correctness review. Maximum 60 sampled pairs.",
+  "selection": "Sort each stratum by the hexadecimal SHA-256 of UTF-8(sampling_seed + U+0000 + exact pair_review_id), then exact pair_review_id as a tie breaker; take the first five.",
+  "reporting": "Save stratum population sizes, inclusion probabilities, pair IDs and selection digests. This is a stratified audit sample, not a prevalence estimate without weights. No annotation is accepted or revised by selection.",
+  "workload_assumption": "Planning only: 1-3 minutes per unique queued source pair, plus 2-5 minutes per unique question for familiarization/interpretation, plus 30-60 minutes for recording adjudication and protocol decisions. This is not measured human review time.",
+  "human_approval": "All queue items and both judgment sets remain pending human adjudication. No automatic resolution in favor of either set."
+}

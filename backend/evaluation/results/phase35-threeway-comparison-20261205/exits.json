@@ -1,0 +1,17 @@
+{
+  "vector": {
+    "exit_code": 0,
+    "wall_seconds": 49.251965800001926,
+    "evaluation_exit": 0
+  },
+  "and": {
+    "exit_code": 0,
+    "wall_seconds": 51.34279100000276,
+    "evaluation_exit": 0
+  },
+  "or": {
+    "exit_code": 0,
+    "wall_seconds": 52.09994440000446,
+    "evaluation_exit": 0
+  }
+}

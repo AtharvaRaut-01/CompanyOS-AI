@@ -1,0 +1,20 @@
+[
+  {
+    "strategy": "vector",
+    "exit_code": 0,
+    "elapsed_seconds": 59.782692099994165,
+    "output": "backend\\evaluation\\results\\phase35-final-vector-v1"
+  },
+  {
+    "strategy": "and",
+    "exit_code": 0,
+    "elapsed_seconds": 63.42097369999101,
+    "output": "backend\\evaluation\\results\\phase35-final-and-v1"
+  },
+  {
+    "strategy": "or",
+    "exit_code": 0,
+    "elapsed_seconds": 65.6481991000037,
+    "output": "backend\\evaluation\\results\\phase35-final-or-v1"
+  }
+]

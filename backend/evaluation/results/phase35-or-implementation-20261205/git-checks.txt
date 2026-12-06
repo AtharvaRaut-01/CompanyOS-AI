@@ -1,0 +1,5 @@
+status_exit=0
+binary_diff_exit=0
+whitespace_exit=0
+staged_list_exit=0
+staged_paths=0

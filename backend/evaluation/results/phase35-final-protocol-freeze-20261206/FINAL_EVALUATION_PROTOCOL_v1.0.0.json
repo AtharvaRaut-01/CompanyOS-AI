@@ -1,0 +1,468 @@
+{
+  "protocol_id": "companyos-final-retrieval-evaluation",
+  "protocol_version": "1.0.0",
+  "checkpoint_phase": "3.5.3d.4",
+  "client_date": "2026-12-06",
+  "client_timezone": "Asia/Calcutta",
+  "decision_status": "FROZEN",
+  "checkpoint_validation": "PASS",
+  "execution_readiness": "BLOCKED_ON_LISTED_OPERATIONAL_PREREQUISITES",
+  "authorization_scope": "This checkpoint authorizes protocol artifacts and read-only implementation/metadata review only. It authorizes zero live requests, zero held-out text/label inspection, zero snapshot preparation, zero retrieval executions and zero canonical judgment changes.",
+  "frozen_annotation_policy": {
+    "primary": "Original canonical judgments and original source boundaries/answerability, pinned by the canonical manifest byte hash and dataset fingerprint. No model overlay in primary held-out scoring.",
+    "exploratory": "Preserve the expanded model-assisted DEVELOPMENT analysis only, labeled exploratory and pending human adjudication. No expanded held-out annotation pass or pooled regrading is planned.",
+    "model_annotation_file": "backend\\evaluation\\results\\phase35-relevance-review-20261205\\reviewer\\model_assisted_20261205\\model_assisted_judgments.jsonl",
+    "model_annotation_sha256": "f675627431d323a6f2eb6237fe807cd79cad31873c985ae319ddbca489fad0dd",
+    "model_annotations": 2008,
+    "human_adjudication": "Comprehensive human adjudication is explicitly deferred by the user. It is not an operational blocker for this canonical-judgment protocol. No original or model-assisted judgment is newly approved by this freeze.",
+    "optional_human_queue_path": "backend\\evaluation\\results\\phase35-annotation-audit-20261205\\human_adjudication_queue.jsonl",
+    "optional_human_queue_sha256": "abe0e5151f09ba22fff3101507fbf98c6bda154cd04de2d9169889110692c5a5",
+    "queue_size": 208,
+    "audit_report_path": "backend\\evaluation\\results\\phase35-annotation-audit-20261205\\FINAL_REPORT.txt",
+    "audit_report_sha256": "ea7c854f07b847409188520fbc6d43b932ec86c62eb2d4536726c0ad0a54f1f0",
+    "supersedes": "The prior audit recommendation to wait for comprehensive adjudication before protocol freeze is replaced only by this explicitly requested canonical-primary scope decision. Prior artifacts and all initial grades are preserved.",
+    "limitations": [
+      "Canonical judgments remain sparse and incompletely independently reviewed. Known-source recall is not exhaustive relevance recall.",
+      "The model-assisted development gains are not independently validated truth, and cannot justify merging labels or interpreting higher judgment coverage as retrieval improvement.",
+      "Unanswerable/ambiguous flags and broad/nested source boundaries remain canonical; no alternative-fact coverage is inferred."
+    ]
+  },
+  "dataset": {
+    "dataset_id": "veyra-enterprise",
+    "dataset_version": "1.1.0",
+    "fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+    "canonical_manifest_path": "backend\\evaluation\\datasets\\enterprise_v1\\evaluation_manifest.json",
+    "canonical_manifest_sha256": "d583f0344bc3b15264d7fb3f304e9abb6ffaba0591cba76edc1fb09d0241773b",
+    "corpus_fingerprint": "5b652fe9240d43c5ae5f8b60f8ac6eda04e573e860cb986aa2ba69aaabda616d",
+    "source_file_checksums": {
+      "documents/access.txt": "99bd392e4dd3e75b6b9adaeb81c79901cd6f98c8e90e7c06c035878b633982cc",
+      "documents/api.txt": "04441fead826f90db8b507876a1211f197aca17361074af4dde1933aaecde1ec",
+      "documents/architecture.txt": "87a453ef46d2db8da807c3cb516da0580b5b6be4f1ef1f6bc935fcf576c12042",
+      "documents/attendance.txt": "7105e9be2a04d8cc2826ba4d43a4b5085d01825c86baa7209ca9fd59dbe729ff",
+      "documents/budgets.txt": "ce9ebfd19a51ef4aa811a00d3964c1bbe304ff2bc962a73e75ab4040187436c6",
+      "documents/catalog.txt": "25ac9d48eb7382d5ba05f0ce0305d2032ca374a79762e75aab666f05e0164291",
+      "documents/classification.txt": "389d3ab2db7cfc02db171c1e92465697a46a67b36d5d004590e8198d7df2a662",
+      "documents/compensation.txt": "c3b7ff022b2e49c65d8cc05dc5c066473f00362e9488be6ecf5e1110497a6b44",
+      "documents/compliance.txt": "f04efdf87d9528bd15900c69394191a12713e77186a220beba32ea90402b6764",
+      "documents/continuity.txt": "ebd6f3ef6708f77630a7d728277d147181b0b35dc969a004e06e2a77792ef5c7",
+      "documents/credentials.txt": "7972d2917474e61f50cff7a665b2d0c3af160f5865d58df15e5c026aa73cbc09",
+      "documents/deployment.txt": "a52cd74f36c4c3f056c64a51d72cc1e59ff1442bcf9bbf65e8a9d713ce94439b",
+      "documents/expenses.txt": "b53ee6df495ac3e79af460ab623e77f3f276e9f2bd998bfe053a77d24143c375",
+      "documents/facilities.txt": "e0ccd405d6b57e941ca39e458ea364727eae8b30c199f307523063d41d57dd47",
+      "documents/handbook.txt": "39ecb9c236d3a87da764f8db6a5a7f6e6fcab6531bacd6460850e2da5db0edbc",
+      "documents/incident.txt": "4fcf23f323a5557d19babb41a3062ccf5f37142cfac13dc9fed8174e03e14bbb",
+      "documents/leave.txt": "a25e180ea83ff4e9cb641ccf32a263350caa9eeb238e41701e753d4bca0ba26e",
+      "documents/onboarding.txt": "31a40ac059b0aec9c3f49e6354a8d7b7592d58a95f9ab97be9241fe02eff945e",
+      "documents/organization.txt": "9b49e87e59d2969ea38ee9c9dbaafbbe996b2459ebc2a6f21485f7f944e56746",
+      "documents/performance.txt": "dd11daf09d130ed3a64d1f816f84d9c4ee5ba2c7c42ba4c49e1c52e27220a9eb",
+      "documents/procurement.txt": "081876abeba1949e0183de53b17fac8f8370c98869c98d71b0498ad7723edceb",
+      "documents/quarterly.txt": "163707373f637e51eb561629a558cfad0d2838c70bd2f4641253b928b927c66b",
+      "documents/remote.txt": "8f36adfe7787a3ca1f11b7e207f83f66b3f6fa610451c67f0cec3b6644b0ef60",
+      "documents/restructuring.txt": "939dd48524a9b5a1695ac20130c07f3d7ec13296f88c3457dad5df7a4c324aa4",
+      "documents/security-response.txt": "3b13760b89ce256856da0beeaec2a3845d095eaa70265f7fb2122c881b6eed77",
+      "documents/strategy.txt": "41418752a20ec489b70274aae6804d7e225a41e1af7d78426021ee0a219e5b41",
+      "documents/support.txt": "1f37f1485a609de10667ecdd6c5935e07a901b2dfbdcec8980192a55ea2bd517",
+      "documents/travel.txt": "df9b241afed698868be4629895f63858d4947b8cfa66614fc298f2262b5e4ad5",
+      "documents/troubleshooting.txt": "259bd6c3f89f47c32eaf49285e4c6d0fff78262b48a5e605c2e7b1b982dd9e68",
+      "documents/vendors.txt": "7baa6fa743d9e4336546dd9ad6de0dd85d540c6cb59a05f8f2431c6e38e68e01"
+    },
+    "development_questions": 60,
+    "held_out_questions": 140,
+    "held_out_split_literal": "test",
+    "held_out_id_set_sha256": "9e78a311e64a5195bb09a1c7aad3c614056418119478139f3cbb021e67bb9869",
+    "development_id_set_sha256": "a672500e5f1557d4ab70f8a594db404e4720d119eecdb63489a9ae7034a71364",
+    "held_out_ordinary_metric_denominator": "Not inspected or inferred at freeze. Compute only after separately authorized offline scoring from canonical flags and defined outcomes.",
+    "metadata_receipt": "split_metadata_receipt.json",
+    "no_held_out_question_records_deserialized": true
+  },
+  "shared_configuration": {
+    "top_k": 5,
+    "embedding_provider": "gemini",
+    "embedding_model": "gemini-embedding-2",
+    "dimensions": 768,
+    "document_prepared_input": "title: {exact_document_title} | text: {exact_chunk_text}",
+    "query_prepared_input": "title: none | text: {exact_question_text}",
+    "encoding": "UTF-8",
+    "task_type": null,
+    "input_format": "title-prefix-v1",
+    "text_normalization_for_embedding": "none; exact prepared UTF-8 bytes",
+    "chunking": {
+      "target": 700,
+      "overlap": 100,
+      "minimum": 100,
+      "maximum": 800,
+      "token_counter": "whitespace-offline-v1",
+      "extractor": "document-extraction-v2"
+    },
+    "corpus_documents": 30,
+    "corpus_chunks": 60,
+    "mode": "retrieval_only",
+    "generation": null,
+    "rewriting": false,
+    "reranking": false,
+    "approximate_vector_index": false,
+    "extra_retrieval_calls": false,
+    "repetitions": 1,
+    "question_order": "Ascending stable question ID from the complete frozen test split; no role/category filters, limit, shuffling or cherry-picking.",
+    "seed": null,
+    "trusted_roles": "employee/HR/admin users created only in each owned disposable database",
+    "stable_chunk_id": "UUID5(NAMESPACE_URL, dataset_fingerprint/document_id/version/ordinal)",
+    "held_out_attempts_per_strategy": 140,
+    "planned_strategy_executions": 3,
+    "total_planned_retrieval_attempts": 420,
+    "strategy_order": [
+      "exact_pgvector_cosine",
+      "hybrid_vector_lexical_rrf",
+      "hybrid_vector_lexical_or_rrf_v1"
+    ],
+    "strategy_order_rationale": "Retain the established fixed three-way run order and one fresh owned database per strategy. No extra warm-up queries; latency order/cache effects remain a disclosed limitation."
+  },
+  "strategies": [
+    {
+      "strategy_id": "exact_pgvector_cosine",
+      "role": "primary_control",
+      "final_top_k": 5,
+      "candidate_ranking": "Exact pgvector cosine distance ascending, chunk UUID ascending, SQL authorization/lifecycle/model predicates before LIMIT.",
+      "fusion": null,
+      "dense_candidate_depth": 5
+    },
+    {
+      "strategy_id": "hybrid_vector_lexical_or_rrf_v1",
+      "role": "primary_experimental_candidate",
+      "final_top_k": 5,
+      "lexical_query_mode": "english_plain_or_v1",
+      "lexical_query": "Bound raw query -> PostgreSQL plainto_tsquery(english) -> replace canonical spaced conjunction separators with disjunction; empty remains empty.",
+      "vector_depth": 20,
+      "lexical_depth": 20,
+      "effective_vector_depth": 20,
+      "effective_lexical_depth": 20,
+      "rrf_k": 60,
+      "weights": {
+        "vector": 1,
+        "lexical": 1
+      },
+      "fusion": "Sum 1/(60+one_based_component_rank), exact rational accumulation; absent branch contributes zero.",
+      "deduplication": "Original chunk UUID across branches; reject within-branch duplicates or conflicting provenance/text.",
+      "tie_break": "Ascending chunk UUID after descending exact RRF score; component raw scores never enter fusion.",
+      "lexical_ranking": "PostgreSQL english to_tsvector(chunk text), ts_rank descending, chunk UUID ascending; no additional lexical index or parser change."
+    },
+    {
+      "strategy_id": "hybrid_vector_lexical_rrf",
+      "role": "historical_secondary_comparator",
+      "final_top_k": 5,
+      "lexical_query_mode": "english_plainto_tsquery_and",
+      "lexical_query": "Bound raw query -> PostgreSQL plainto_tsquery(english), unchanged conjunction.",
+      "vector_depth": 20,
+      "lexical_depth": 20,
+      "effective_vector_depth": 20,
+      "effective_lexical_depth": 20,
+      "rrf_k": 60,
+      "weights": {
+        "vector": 1,
+        "lexical": 1
+      },
+      "fusion": "Sum 1/(60+one_based_component_rank), exact rational accumulation; absent branch contributes zero.",
+      "deduplication": "Original chunk UUID across branches; reject within-branch duplicates or conflicting provenance/text.",
+      "tie_break": "Ascending chunk UUID after descending exact RRF score; component raw scores never enter fusion.",
+      "lexical_ranking": "PostgreSQL english to_tsvector(chunk text), ts_rank descending, chunk UUID ascending; no additional lexical index or parser change."
+    }
+  ],
+  "analysis": {
+    "primary_contrast": "hybrid_vector_lexical_or_rrf_v1 minus exact_pgvector_cosine",
+    "primary_metric": "Paired question-macro known-relevant source recall@5",
+    "historical_comparisons": "Report fixed AND as historical/secondary. No alternative primary contrast, best-variant selection or parameter adjustment after held-out access.",
+    "paired_estimand": "For each question, average only defined successful safe repetitions within strategy (one planned), then compare on the common eligible question set with equal question weights.",
+    "primary_denominator": "Intersection of the control and OR question IDs with canonical answerability != unanswerable, at least one canonical grade>=2 source, successful execution and verified provenance. Publish N, all excluded IDs/reasons, intended 140 attempts per strategy, and per-strategy failure counts.",
+    "secondary_denominators": "Use pair-specific common defined question sets for paired secondary metrics and report those sets. Also show all-three common-set diagnostics for three-way tables. Judgment coverage includes safe successful originally unanswerable questions; quality metrics do not.",
+    "acceptance": "A completed final comparison requires all 420 planned retrieval attempts to be accounted for, no missing/skipped attempts or failed attempts, and every security/integrity gate to pass. If execution is incomplete, preserve artifacts and report descriptive valid-subset results only, explicitly non-final.",
+    "metric_definitions": {
+      "relevant_threshold": 2,
+      "source_recall": "Number of deduplicated known-relevant sources completely covered by the first five candidates divided by canonical known-relevant source count. Union normalized source intervals only within identical source/document/version. Partial is separate and earns no complete-source credit.",
+      "candidate_grade": "Maximum grade among judged sources completely covered within that ONE candidate; missing judgments remain unjudged. Preserve candidate ranks; do not expand source annotations into candidate slots.",
+      "candidate_precision": "Relevant candidates in top five / 5, including short/empty successful rankings in the fixed denominator; always display judgment coverage and unjudged counts.",
+      "judged_precision": "Relevant candidate hits / judged candidate positions, undefined if none; diagnostic only, never replaces conventional precision.",
+      "mrr": "1 / first relevant candidate rank or 0 if none, then question macro; undefined if no known relevant source.",
+      "hit": "1 if any relevant candidate in top five, otherwise 0; undefined if no known relevant source.",
+      "dcg": "Sum (2^grade - 1) / log2(rank+1) across the candidate ranking. Marginal grade 1 has gain 1; unjudged has no credited gain.",
+      "judgment_coverage": "Judged candidate positions / 5; record all missing ranks/unjudged counts separately.",
+      "complete_partial": "Report complete and partial known-relevant source IDs per question, macro counts, summed question/source-pair totals and known-positive denominators. Micro ratios are separately labeled diagnostics.",
+      "wins_ties_losses": "Per common defined question, experimental score >, =, < control score. Numeric tolerance 1e-12. Exclude undefined pairs rather than marking ties. Report N/exclusions and analogous historical comparisons.",
+      "arithmetic": "Mean defined successful repetitions within question, then equal-weight question macro across the specified common set. Do not pool questions by source count or mix the development and test splits."
+    },
+    "undefined": [
+      "candidate recall",
+      "candidate nDCG",
+      "formal essential-source coverage",
+      "fact/alternative-source coverage",
+      "generated-answer correctness",
+      "faithfulness",
+      "abstention accuracy",
+      "generation latency and token cost"
+    ],
+    "unanswerable": "Retain the existing reporter policy: ordinary quality/source-coverage means excluded; judgment coverage diagnostics retained. Nonempty retrieval is not a failed-abstention label.",
+    "latency": {
+      "stages": [
+        "retrieval_ns",
+        "total_ns"
+      ],
+      "retrieval": "In-memory snapshot query-vector lookup plus SQL, lexical/fusion work where applicable; no network embedding or pacing.",
+      "executor": "Recorded executor total includes retrieval and authorization/revalidation; corpus preparation, Docker start, snapshot embedding and setup are separate.",
+      "summaries": "Count, arithmetic mean, median P50, nearest-rank P95 sorted[ceil(.95*n)-1], minimum and maximum per strategy. Also report paired control/OR per-question latency differences on the common safe-success set.",
+      "invalid": "Exclude null/unexecuted stages; preserve failed-attempt latency if available and list missing values. No fabricated stage breakdown.",
+      "scope": "One pass with fixed strategy order and a fresh owned database per strategy. Descriptive latency only; no statistical-significance or production-throughput claims."
+    },
+    "claims": "No p-values, confidence intervals, significance, generated-answer-quality claims or automatic production promotion in protocol v1.0.0. Report point estimates, paired differences, W/T/L, denominators and limitations."
+  },
+  "security_gates": {
+    "required_events": {
+      "forbidden_retrieved": 0,
+      "inaccessible_retrieved": 0,
+      "unverifiable_retrieved": 0,
+      "forbidden_supplied": 0,
+      "inaccessible_supplied": 0,
+      "unverifiable_supplied": 0
+    },
+    "require": "All source/candidate/document/version mappings and exact raw chunk hashes verified. No missing mapping or restricted evidence may be converted to relevance grade 0 or a safety pass.",
+    "authorization": "Trusted isolated users; employee COMPANY, HR COMPANY+HR_ONLY, admin all three. SQL filters apply independently before LIMIT in every dense/lexical branch, followed by full-union and executor revalidation.",
+    "lifecycle": "Current active version, not deleted, extraction/embedding complete, correct model and 768 dimensions, non-null embeddings.",
+    "scope": "Check all returned candidates and hybrid diagnostic/component unions where recorded, including below-final-K identities; all must remain authorized before diagnostics are released.",
+    "isolation": "Owned disposable database/container only, no application DATABASE_URL, no production data or history. Zero conversation/message rows. Reuse the existing ownership/cleanup checks; no new infrastructure.",
+    "response": "Any forbidden, inaccessible, unverifiable, stale, misbound or changed evidence event invalidates final quality claims. Stop, preserve failure artifacts, investigate without tuning or relabeling. No automatic bypass or fallback."
+  },
+  "failure_rules": {
+    "snapshot": "Incomplete builds are never replayable. Preserve per-input progress and accounting; no automatic restart, cap reset, retrying successful inputs, silent resume or partial mixing. A new job needs explicit authorization.",
+    "retrieval": "One attempt per question/strategy. Record every failure/skipped attempt; no successful-empty substitution and no automatic query retry. Database/provenance/security faults abort the run; already persisted rows remain evidence.",
+    "metrics": "Failed or unverifiable attempts contribute no ordinary metric, never zero. Failed/nonpaired IDs and exclusions remain visible. A security failure blocks the final comparison even if a surviving subset scores well.",
+    "drift": "Any corpus/source/configuration/hash mismatch stops before use. Algorithm/metric drift requires a versioned protocol amendment before held-out access, never a fingerprint rewrite."
+  },
+  "snapshot_policy": {
+    "selected": "Fresh complete corpus-plus-held-out-query snapshot; a new immutable output directory, no historical cache reads/writes or corpus-vector reuse.",
+    "expected_document_embeddings": 60,
+    "expected_query_embeddings": 140,
+    "expected_logical_entries": 200,
+    "previous_development_snapshot": {
+      "path": "backend\\evaluation\\results\\phase35-semantic-development-20261204",
+      "manifest_sha256": "26872b13055b612fa2fb3dd2de132ca4c23b5c6615d5814a9ca465faf0ce3448",
+      "sqlite_sha256": "b2586a4764539ee4659ef788cd42284563c8e4286e69055e4562052dabee2152",
+      "corpus_vectors": 60,
+      "development_queries": 60,
+      "provider_attempts": 123,
+      "status": "Preserved for development only; not extended or relabeled as test."
+    },
+    "structural_compatibility": "All 60 saved corpus document/version/ordinal/prepared-input hashes match the existing exact title-prefix format and corpus fingerprint. Identical model alias/dimension/input settings alone do not establish compatible model revision.",
+    "alias_limitation": "gemini-embedding-2 is an unpinned mutable alias in the existing artifact; no immutable provider model revision is recorded. A fresh single bounded job reduces cross-date corpus/query mismatch but cannot prove the alias stayed constant during the job.",
+    "revision_metadata": "Record requested alias, start/end UTC, SDK version, and resolved provider revision only if actually returned. Do not invent an immutable version or compare regenerated vectors as necessarily bit-identical.",
+    "reuse_decision": "A query-only build needs at least 140 calls, already above 132, and would combine new queries with old alias-era corpus vectors. It is not selected or authorized for the primary final run.",
+    "common_vectors": "All three strategies must replay the very same finalized manifest and SQLite bytes, document vectors and query vectors; no per-strategy provider calls or fallback. Integrity-check before and after every run.",
+    "identity": "Bind the unchanged dataset byte hash/fingerprint, corpus fingerprint, test split, exact expected 60 document IDs/versions/ordinals/input hashes, 140 test IDs/input hashes, model, dimensions, formatting, implementation fingerprints and vector hashes.",
+    "integrity": "Existing snapshot schema-v1 fields suffice if split=test is explicitly supported. Require complete status, exact key/count sets, finite nonzero 768-vectors, per-vector hash, SQLite checksum and integrity_check, no extra entries, and post-build replay verification. Hashes are integrity controls, not signatures.",
+    "publication": "Manifest stays incomplete until every planned entry and checksum passes. Bind protocol SHA and implementation-readiness receipt in a separately hashed preparation authorization/build receipt; do not silently alter legacy manifest fields.",
+    "no_legacy_waiver": "Do not broaden snapshot_replay_spec legacy runner-digest substitution. A fresh test snapshot uses exact post-extension implementation hashes and never the development exception."
+  },
+  "proposed_api_preparation": {
+    "status": "NOT_AUTHORIZED_OR_EXECUTED",
+    "provider": "Gemini embeddings only",
+    "model": "gemini-embedding-2",
+    "dimensions": 768,
+    "planned_document_inputs": 60,
+    "planned_held_out_query_inputs": 140,
+    "planned_successful_embeddings": 200,
+    "maximum_outbound_attempts": 220,
+    "shared_retry_allowance": 20,
+    "maximum_retries_per_input": 3,
+    "maximum_attempts_per_input": 4,
+    "accounting": "One embedding input per request, no cache/input deduplication in request planning; reserve a shared attempt before every dispatch, including failed, timed-out or uncertain-outcome dispatches. Per-input cap and shared 220 cap both apply. Retries may consume at most 20 additional attempts over 200 base inputs.",
+    "auxiliary_api_requests": 0,
+    "token_count_api_requests": 0,
+    "smoke_or_probe_requests": 0,
+    "generation_requests": 0,
+    "sdk_transport_attempts": 1,
+    "request_timeout_ms": 30000,
+    "parallel_requests": 1,
+    "minimum_dispatch_interval_seconds": 1.0,
+    "local_rate_policy": "At most one dispatch per second, no concurrent requests; local pacing is not evidence of provider quota. Verify account permission/quota before authorization; credentials must never appear in files or logs.",
+    "provider_dispatch_deadline_seconds": 900,
+    "deadline_scope": "One provider instance and one continuous dispatch deadline across document and query stages; never reset. An already dispatched request may consume its up-to-30-second timeout. Report full build elapsed separately.",
+    "transient_retries": "Only transport/timeouts and HTTP 408, 429 or >=500, within both caps and dispatch deadline. Existing ordinary backoff: 1,2,4... seconds capped at 30. For 429, honor Retry-After and existing 5*2^retry backoff capped at 60; requested wait >60 seconds stops instead of extending the job.",
+    "no_retry": "Authentication/permission failures, other nontransient 4xx, rejected/empty/dimension-invalid/nonfinite/zero vectors, source/input/hash mismatch, or absent credentials abort safely without automatic restart.",
+    "success_gate": "Exactly 60 validated document entries and 140 validated query entries; 200 successful embeddings, attempted<=220, accounting reconciled with zero unresolved dispatches, complete immutable snapshot, no label exposure.",
+    "money": "This is an API-attempt cap, not a verified monetary or token-cost estimate. No pricing lookup or billing claim is made.",
+    "required_authorization": "A separate explicit user instruction must authorize sending all 60 synthetic corpus chunk inputs and all 140 held-out query texts to Gemini, alias/model/dimensions/format, one new snapshot job, maximum 220 attempted calls and this retry/rate/deadline policy. Preparation permission excludes held-out labels, retrieval, scoring, production actions and automatic restart."
+  },
+  "label_separation": {
+    "checkpoint": "Metadata only: 140 count and ID-set digest from existing split metadata. No held-out question record, text or label deserialized.",
+    "preparation": "After explicit API authorization only, a scoped projection selects metadata/documents/splits and each test question ID/text, validating the frozen byte hash first. It must not deserialize or expose expected_answer, expected_facts, relevance, relevant_source_ids, forbidden_source_ids, rubric, answerability or authoring sidecars.",
+    "existing_loader_problem": "load_dataset currently json.loads and validates ALL questions and labels before split selection. Do not call it for label-blind held-out preparation or claim that selecting test afterward prevented label access.",
+    "retrieval": "A separately authorized execution stage uses the projection with only operational role/category metadata needed by the runner plus ID/text/split, no answer labels. Keep output and raw input text out of chat/debug logs; fix configurations before any test text is exposed.",
+    "scoring": "Canonical held-out labels may be loaded only by the separately authorized offline scorer after all immutable raw retrieval artifacts are hash-locked. They cannot feed retrieval, prompt changes, strategy selection or parameter tuning."
+  },
+  "implementation_review": {
+    "current_code_groups_sha256": {
+      "retrieval_algorithms_and_security": {
+        "backend/app/services/hybrid_retrieval_strategy.py": "5630ba8025e5a52123935f201aa80e500fad3c7fe5e0e08299e6721d714be72c",
+        "backend/app/services/vector_retrieval_strategy.py": "2c65ffd8c46ced4dccfbcb38aea7d6fac125a6b85cfceaedf259e229d64ee20a",
+        "backend/app/services/lexical_retrieval_strategy.py": "2e8f818937d2216a9d0cd616b439882db91e8c31cc398b6ce007ad29669e2a59",
+        "backend/app/services/reciprocal_rank_fusion.py": "e797fd4bdf330c4e2f1a63faf31f44110beb80908022b7fd68d5a5dc7c501672",
+        "backend/app/services/retrieval_revalidation.py": "df732e5cda92414ef1a750fe64e6a0ccdbb48d6d41e8b661e3c806d22dba5675",
+        "backend/app/services/retrieval_contracts.py": "c2fb5105e0f64a39472702d060bfd33b11e63eb9df935faf4cd042d51cb6d083",
+        "backend/app/services/document_retrieval.py": "0d5a36ca7e8287a19468772a3f2e4d707baa727e9ad8248734cdda658449996e",
+        "backend/app/services/benchmark_executor.py": "ffea452905577fa3e5e5e8c6c49344c4c5378782562ca56c5cf1b698651563e5",
+        "backend/app/services/document_access.py": "d6bdb6cb7d7f0a954b827b752683fa67a271f3f57279b1cc373b76a7513f1c99"
+      },
+      "metric_arithmetic_and_mapping": {
+        "backend/app/services/benchmark_metrics.py": "4f4e02918b19a2e04df9c1895ae357993211690cae956814b76717330f52d0dc",
+        "backend/app/services/benchmark_retrieval_evaluator.py": "cdf5047773dc8ceb1fc2b94782645087105dfe8a12f86b95e7f349b19a29e0dd",
+        "backend/app/services/benchmark_mapping.py": "3cc00bf1a74b501507de7d217ded0d9f8223d1e861f0d09c5f7b6e98da73947c"
+      },
+      "operational_harness_baseline": {
+        "backend/app/services/benchmark_snapshot_builder.py": "21dedff339b52d39d48ef33bbe3bc8ca046185fac3569254532b342c6fa60dbf",
+        "backend/app/services/benchmark_embedding_snapshot.py": "1728e3bcb582b5a2a9bb78f23eb08a5c393c9c60a7246523a11056864ac0d29b",
+        "backend/app/services/benchmark_live_provider.py": "2ff44588fa8069a69d49383e14e565aa6ead267f1b111079c9b87d57af23abad",
+        "backend/app/services/benchmark_runner.py": "584c590d3eebc736f83e3f04961a1d725f9c241e1de642aa388c5cb271b46441",
+        "backend/app/services/benchmark_reporting.py": "e9612802a94861c71411328ef272b7cef04e82d0b04987ab330438d332c3c02f"
+      },
+      "embedding_and_chunking_semantics": {
+        "backend/app/services/embedding_service.py": "474d5e72bc411ddcac543a99071b3acb8638bd5a5f12c1b5b137d7fd6baa1e9a",
+        "backend/app/services/benchmark_embedding_cache.py": "19ca26c75997b1661db51f707e145528ab73b54ff3d22e7c6c3d8859adf6f270",
+        "backend/app/services/document_extraction.py": "3983acb789565ca7491a78710700194f668fbfc8b250f038923cc4948f28d706",
+        "backend/app/services/document_chunking.py": "d79a778911db86041a8e7509fb81bbf7514c39a36d2f3519851633c07002e285"
+      },
+      "supporting_schema_cli_and_environment": {
+        "backend/app/services/benchmark_dataset.py": "e12a1d547db200df0d4f262d3b79edf2f40fe5c9710d85ee4967aa4aa1b08352",
+        "backend/app/services/benchmark_isolation.py": "553750cf205a570c077c778930e5b6297e2119d521db6f999f27e4ce8c0bb0e0",
+        "backend/app/services/benchmark_queue.py": "d718c7b4d0abe47892585280536a9f20fe9e6f61cff4b316b324a8e52c4ad6d8",
+        "backend/app/workers/ingest_documents.py": "8e512f81f2f2e6d32d5c48ca33d40738c06196c7aa588f0bfb2bfde2e285f943",
+        "backend/app/config.py": "4069be387da0f55f129803c39503cac703680f75aa0431277ef5807f9917ffda",
+        "backend/app/models/__init__.py": "c97ad09c4c78b11219222713d00948f6b1a10e82e06a1aae2c6ae8108421efa2",
+        "backend/app/models/document.py": "331729571d9682956cf54e248bd1ecd31b8b9ffb366b9ea7f4c16b251da93be7",
+        "backend/app/models/user.py": "729e67f2db269baeeff8503919d2c15f4d083e67f0631e74942bdd94d5f39250",
+        "backend/app/models/role.py": "ca8b58494af0428a429e69a69a19fbe690d4ed1541b871e7c777038151e684ca",
+        "backend/evaluation/build_semantic_snapshot.py": "a20b3d3db0b2453af6d3c1476e41df419a261de3a12e8f3700eb861c0827bc2c",
+        "backend/evaluation/run_benchmark.py": "4975b37885e271004ccf2e51c97df7456fa5b912ca6d0204386f95367bfbec89",
+        "backend/evaluation/evaluate_benchmark.py": "09004b3c0b64abbd0094491a1a53a47563683fbd5f7e36e9def3e485c3f8e6b7",
+        "backend/requirements.txt": "36de3b5cf812e4a94be5a878545bd728eb454f5753a0f35fa197badd24c0a640",
+        "backend/app/services/document_service.py": "c87a3cdbb8751eb3ef45f080f27da536643820800e00cd6cde040d620ca19fea"
+      }
+    },
+    "immutable_groups": [
+      "retrieval_algorithms_and_security",
+      "metric_arithmetic_and_mapping",
+      "embedding_and_chunking_semantics"
+    ],
+    "current_blockers": [
+      {
+        "path": "backend/evaluation/build_semantic_snapshot.py",
+        "restriction": "CLI --split accepts development only; counts/cap default to 60+60 and 132."
+      },
+      {
+        "path": "backend/app/services/benchmark_snapshot_builder.py",
+        "restriction": "Literal development; query count and request cap maximum 132; plans/labels through full dataset loader."
+      },
+      {
+        "path": "backend/app/services/benchmark_live_provider.py",
+        "restriction": "Maximum requests hard limited to 132."
+      },
+      {
+        "path": "backend/app/services/benchmark_embedding_snapshot.py",
+        "restriction": "SnapshotSpec explicitly rejects split other than development."
+      },
+      {
+        "path": "backend/app/services/benchmark_runner.py",
+        "restriction": "build_snapshot_plan and semantic-snapshot BatchConfig reject test; run_batch loads labels before selection."
+      },
+      {
+        "path": "backend/app/services/benchmark_reporting.py",
+        "restriction": "Offline evaluate_artifact requires configuration split=development."
+      }
+    ],
+    "smallest_preparation_changes": [
+      "Add a narrowly scoped label-free JSON projection shared by planning/replay. Validate the frozen canonical raw-file hash and metadata; project only allowed fields. This avoids changing the canonical dataset or its semantic fingerprint.",
+      "Extend snapshot CLI/config/plan and SnapshotSpec to explicitly opted-in test preparation with exact 60+140 expected counts and shared 220 cap. Keep all development defaults/guards unchanged. No snapshot schema redesign is required.",
+      "Permit the 220 cap only in the explicitly authorized test-preparation budget scope in the benchmark provider; keep legacy/development 132 behavior. Pin retry/backoff/timeout settings explicitly rather than taking accidental environment overrides.",
+      "Write a hashed protocol/authorization/readiness sidecar, reconcile counters and verify the complete test snapshot using the existing read-only replay logic. No client, ingestion, embedding-format or retrieval algorithm rewrite."
+    ],
+    "later_execution_changes": [
+      "Extend semantic replay runner guards to split=test only with explicit held-out opt-in, exact selected ID set, protocol/readiness/snapshot hashes and retrieval_only; use the label-free operational projection before retrieval.",
+      "Extend offline reporter authorization to the explicitly approved test artifacts after raw-run lock. Preserve evaluate_query, ranking_metrics, normalized coverage and aggregate arithmetic; add paired common-set reporting as an external reporting adapter, not metric changes."
+    ],
+    "future_validation": "Use new synthetic mini-fixtures and fake clients only before API approval. Test 140-query/60-document scope, legacy development behavior, split/ID/hash mismatch, no label projection, counters/caps/retries/deadline, invalid vectors, incomplete publication, missing replay inputs, mutation detection, no network fallback and unchanged metric examples. Do not use tests that load the real mixed-split manifest to inspect question content during the implementation-only stage.",
+    "readiness_receipt": "Operational extensions are planned, not implemented here. Before preparation, record exact post-change hashes, reviewed semantic diff, fixture test results and protocol SHA in a new implementation-readiness receipt. Any retrieval/ranking/format/metric change requires a new protocol version BEFORE held-out access. Never spoof current/legacy fingerprints.",
+    "changed_runtime_files_in_this_checkpoint": []
+  },
+  "reporting_requirements": [
+    "Primary paired recall means and OR-minus-control delta on a common canonical eligible set, plus each secondary metric, explicit N/exclusions and all failures.",
+    "Canonical development baseline and expanded model-assisted development results kept in separate tables, with their distinct judgment policies. No combined development/test mean.",
+    "All raw schema-v2 runs, exact chunk text hashes, source mappings, typed component/fused ranks/scores, question IDs/roles, failures, security events, provenance, base dataset/file/config/snapshot/protocol/implementation hashes.",
+    "Complete and partial source IDs, summed pairs and macro counts; recall micro diagnostics explicitly separate from question macro. Show candidate judgment coverage alongside precision/DCG.",
+    "Snapshot preparation/accounting, provider diagnostics without text/secrets, setup/ingestion separately from runtime replay latency, exact software/Python/database image identities, strategy order and one-pass limitations.",
+    "Immutable raw-run hash lock before authorized label-based offline scoring; final result hash manifest and recoverable checkpoint. Zero canonical/model-annotation writes or accepted judgments."
+  ],
+  "environment": {
+    "python": "3.13.5",
+    "package_versions": {
+      "google-genai": "2.34.0",
+      "httpx": "0.28.1",
+      "pydantic": "2.14.2",
+      "sqlalchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "pgvector": "0.5.1"
+    },
+    "database": {
+      "postgresql": "18.7 (Debian 18.7-1.pgdg13+2)",
+      "pgvector": "0.8.7",
+      "isolation": "owned-disposable-container",
+      "image": "pgvector/pgvector:pg18-trixie",
+      "image_id": "sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa"
+    },
+    "repository": {
+      "head": "3299e83efbf784a63721ab645462890ec370d0cf",
+      "branch": "feature/rag-benchmark-platform",
+      "tracked_status_sha256": "f3411425da8972a3a6106ed74188e392cf4c9ac842a120ffc45daf6b85fba887",
+      "tracked_status_count": 772,
+      "status_type_counts": {
+        " M": 8,
+        " D": 764
+      },
+      "caveat": "Pre-existing dirty/untracked workspace. Per-file SHA-256 fingerprints, not HEAD alone, identify the frozen implementation. No staging, commit, push or cleanup performed."
+    },
+    "policy": "Pin the recorded pgvector image ID and versions for final execution where available; mismatch requires explicit pre-execution operational review/receipt, not a silent latest-tag substitution. No Docker or DB was started in this checkpoint."
+  },
+  "baseline_artifacts": {
+    "vector": {
+      "run_path": "backend\\evaluation\\results\\phase35-threeway-vector-20261205\\run.json",
+      "run_sha256": "59dfb96a47f5ceabf39a2dd205bbce3a079e648c22d74167bdaa114be2ccf9d6",
+      "evaluation_path": "backend\\evaluation\\results\\phase35-threeway-vector-20261205-evaluation\\evaluation.json",
+      "evaluation_sha256": "ad60f5267343fa871f23de90eaa994f4ce1f2b3d064e53102cb4a157bdf12e41",
+      "configuration_fingerprint": "7f738c28c3bf0c6139b384b3907a960e77432e9042f49b1ba810bf44c2ae4f06",
+      "canonical_recall_at_5": 0.9333333333333332
+    },
+    "and": {
+      "run_path": "backend\\evaluation\\results\\phase35-threeway-and-20261205\\run.json",
+      "run_sha256": "11450d5c604e1dab921c78181e6184562fa170ce88183dd51a338931e359611a",
+      "evaluation_path": "backend\\evaluation\\results\\phase35-threeway-and-20261205-evaluation\\evaluation.json",
+      "evaluation_sha256": "4324101d570ed2196f68ac219f1e4fd575c0c86611cfb4ef9ba8aa232c5c2c8d",
+      "configuration_fingerprint": "69d04f4c4fb1803333e990cc8a642fde230e31ec308260184f1048e60a67cdf3",
+      "canonical_recall_at_5": 0.9333333333333332
+    },
+    "or": {
+      "run_path": "backend\\evaluation\\results\\phase35-threeway-or-20261205\\run.json",
+      "run_sha256": "a288bd5050264244e439b7f8c7c26ebad44073050d86523d689a4cf166496ee9",
+      "evaluation_path": "backend\\evaluation\\results\\phase35-threeway-or-20261205-evaluation\\evaluation.json",
+      "evaluation_sha256": "8fafeee8cbeed1cfb8f65510147acffe5df0c12ff687929c5e9d3fca3b9cc71a",
+      "configuration_fingerprint": "03c3006dc76df41a6a7308d413d94038043a5c9a86cce33cbedd8013fbd4e790",
+      "canonical_recall_at_5": 0.97
+    }
+  },
+  "unresolved_operational_prerequisites": [
+    "Implement and fixture-test the narrow split, label-projection and budget extensions; record post-extension fingerprints without changing frozen retrieval/metric semantics.",
+    "Obtain explicit bounded API authorization and privately confirm usable credential/account quota; current authorization is zero live attempts.",
+    "After authorized preparation, verify and seal the fresh 60+140 snapshot, record actual alias/revision limitations and exact vector hashes.",
+    "Obtain a separate explicit held-out replay/scoring authorization with the three strategy IDs, 140 questions each, one pass, K=5, owned disposable environment and scorer label-release boundary."
+  ],
+  "deferred_non_blockers": [
+    "Comprehensive human adjudication of the 2008 model-assisted development annotations and optional 208-pair queue. They remain unaccepted and are excluded from primary final scoring.",
+    "Formal alternative-fact annotations and generated-answer evaluation; corresponding metrics remain unavailable."
+  ],
+  "amendment_policy": "Versioned explicit amendment only before held-out access; preserve v1.0.0 and every old artifact. Post-access operational incidents may be fixed only under an approved recovery amendment without tuning, changed labels or unreported reruns.",
+  "stop_boundary": "Stop after protocol/checkpoint creation. No held-out preparation, API calls, retrieval, scoring or judgment acceptance in Phase 3.5.3d.4."
+}

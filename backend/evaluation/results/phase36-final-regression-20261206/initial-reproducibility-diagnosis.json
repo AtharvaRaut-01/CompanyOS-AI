@@ -1,0 +1,10 @@
+{
+  "status": "CONFIRMED",
+  "changed_configuration_keys": [
+    "repository"
+  ],
+  "initial_diff_sha256": "a7def5a0c9174664007095dab062907012de148c134c3bfb2e114a9d605b0bd6",
+  "subsequent_diff_sha256": "40a1a4f5ea7e40ccf399fda0bbbeaa146ba39ad53e44bc96422c19f31e6aa7e9",
+  "cause": "Authorized test/documentation edits during initial suite; all other configuration fields identical.",
+  "resolution": "Complete unfiltered final rerun with tracked inputs held fixed."
+}

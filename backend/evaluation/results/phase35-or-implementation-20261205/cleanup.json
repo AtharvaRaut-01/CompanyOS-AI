@@ -1,0 +1,6 @@
+{
+  "database": "companyos_test",
+  "pgvector": "0.8.7",
+  "residual_test_schemas": 0,
+  "historical_cache_sha256": "6a62650c26efab09f95ba2b31eadd112cbeb64573d02a4cb74045e3ab5b2fc0e"
+}

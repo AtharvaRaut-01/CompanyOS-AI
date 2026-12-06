@@ -1,0 +1,115 @@
+{
+  "status": "PASS",
+  "reviewer": {
+    "reviewer_id": "companyos-reviewer-001",
+    "name": "Atharva Raut",
+    "approved_role": "admin",
+    "capacity": "Project developer and designated human adjudicator; not an independent external reviewer",
+    "authorization_basis": "Explicit user confirmation in Phase 3.5.3d.3a",
+    "scope": "All 60 development questions and permitted synthetic Veyra corpus context only"
+  },
+  "questions": 60,
+  "unique_question_source_pairs": 2008,
+  "already_judged": 76,
+  "unjudged": 1932,
+  "candidate_occurrences": 900,
+  "unique_question_chunk_pairs": 388,
+  "duplicate_chunk_reductions": 512,
+  "source_overlap_occurrences": 3674,
+  "source_pairs_from_candidate_union": 1517,
+  "duplicate_source_overlap_reductions": 2157,
+  "known_relevant_sources_added": 0,
+  "same_document_context_pairs_added": 491,
+  "zero_source_overlap_chunks": 0,
+  "role_question_counts": {
+    "hr": 13,
+    "employee": 33,
+    "admin": 14
+  },
+  "category_workload": {
+    "direct_fact": {
+      "questions": 10,
+      "source_pairs": 314,
+      "already_judged": 13,
+      "unjudged": 301,
+      "unique_chunks": 65
+    },
+    "semantic_paraphrase": {
+      "questions": 9,
+      "source_pairs": 288,
+      "already_judged": 9,
+      "unjudged": 279,
+      "unique_chunks": 56
+    },
+    "exact_identifier": {
+      "questions": 7,
+      "source_pairs": 247,
+      "already_judged": 11,
+      "unjudged": 236,
+      "unique_chunks": 46
+    },
+    "multi_source": {
+      "questions": 7,
+      "source_pairs": 204,
+      "already_judged": 17,
+      "unjudged": 187,
+      "unique_chunks": 43
+    },
+    "numerical": {
+      "questions": 7,
+      "source_pairs": 219,
+      "already_judged": 11,
+      "unjudged": 208,
+      "unique_chunks": 43
+    },
+    "conflict": {
+      "questions": 1,
+      "source_pairs": 30,
+      "already_judged": 3,
+      "unjudged": 27,
+      "unique_chunks": 6
+    },
+    "ambiguous": {
+      "questions": 4,
+      "source_pairs": 152,
+      "already_judged": 7,
+      "unjudged": 145,
+      "unique_chunks": 29
+    },
+    "unanswerable": {
+      "questions": 8,
+      "source_pairs": 296,
+      "already_judged": 0,
+      "unjudged": 296,
+      "unique_chunks": 53
+    },
+    "permission_sensitive": {
+      "questions": 7,
+      "source_pairs": 258,
+      "already_judged": 5,
+      "unjudged": 253,
+      "unique_chunks": 47
+    }
+  },
+  "source_words_with_repeats": 347025,
+  "chunk_words_with_repeats": 252631,
+  "dataset_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+  "review_pool_fingerprint": "dcd802c0587038ebe92fa673f63aaffcb2e0e16f900e5926a9bf6ed5f32972ac",
+  "artifact_sha256": {
+    "vector": "59dfb96a47f5ceabf39a2dd205bbce3a079e648c22d74167bdaa114be2ccf9d6",
+    "and": "11450d5c604e1dab921c78181e6184562fa170ce88183dd51a338931e359611a",
+    "or": "a288bd5050264244e439b7f8c7c26ebad44073050d86523d689a4cf166496ee9"
+  },
+  "missing_context_or_authorization_failures": [],
+  "planning_hours_1_to_3_minutes_per_source_pair": [
+    33.46666666666667,
+    100.4
+  ],
+  "known_positive_pairs_not_completely_covered_by_any_strategy": 1,
+  "known_positive_missed_pairs": [
+    [
+      "veyra-q147",
+      "classification-s05"
+    ]
+  ]
+}

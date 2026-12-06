@@ -1,0 +1,253 @@
+{
+  "status": "PASS",
+  "compilation": {
+    "exit_code": 0,
+    "files": 68,
+    "method": "compile(source, path, exec) in memory; no module execution"
+  },
+  "git": [
+    {
+      "arguments": [
+        "diff",
+        "--check",
+        "--",
+        "backend/app/services/benchmark_heldout.py",
+        "backend/app/services/benchmark_heldout_scoring.py",
+        "backend/app/services/benchmark_live_provider.py",
+        "backend/app/services/benchmark_snapshot_builder.py",
+        "backend/app/services/benchmark_runner.py",
+        "backend/app/services/benchmark_reporting.py",
+        "backend/evaluation/build_semantic_snapshot.py",
+        "backend/evaluation/run_benchmark.py",
+        "backend/evaluation/evaluate_benchmark.py",
+        "backend/tests/test_benchmark_heldout_readiness.py"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/app/services/benchmark_reporting.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'backend/evaluation/evaluate_benchmark.py', LF will be replaced by CRLF the next time Git touches it\n"
+    },
+    {
+      "arguments": [
+        "diff",
+        "--cached",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "3299e83efbf784a63721ab645462890ec370d0cf\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stdout": "feature/rag-benchmark-platform\n",
+      "stderr": ""
+    },
+    {
+      "arguments": [
+        "diff",
+        "--no-index",
+        "--check",
+        "NUL",
+        "backend/app/services/benchmark_heldout.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/app/services/benchmark_heldout.py', LF will be replaced by CRLF the next time Git touches it\n",
+      "interpretation": "No-index exit 1 denotes differing file content; whitespace diagnostics must remain empty. Existing Git CRLF conversion warnings are informational."
+    },
+    {
+      "arguments": [
+        "diff",
+        "--no-index",
+        "--check",
+        "NUL",
+        "backend/app/services/benchmark_heldout_scoring.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/app/services/benchmark_heldout_scoring.py', LF will be replaced by CRLF the next time Git touches it\n",
+      "interpretation": "No-index exit 1 denotes differing file content; whitespace diagnostics must remain empty. Existing Git CRLF conversion warnings are informational."
+    },
+    {
+      "arguments": [
+        "diff",
+        "--no-index",
+        "--check",
+        "NUL",
+        "backend/app/services/benchmark_live_provider.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "interpretation": "No-index exit 1 denotes differing file content; whitespace diagnostics must remain empty. Existing Git CRLF conversion warnings are informational."
+    },
+    {
+      "arguments": [
+        "diff",
+        "--no-index",
+        "--check",
+        "NUL",
+        "backend/app/services/benchmark_snapshot_builder.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/app/services/benchmark_snapshot_builder.py', LF will be replaced by CRLF the next time Git touches it\n",
+      "interpretation": "No-index exit 1 denotes differing file content; whitespace diagnostics must remain empty. Existing Git CRLF conversion warnings are informational."
+    },
+    {
+      "arguments": [
+        "diff",
+        "--no-index",
+        "--check",
+        "NUL",
+        "backend/app/services/benchmark_runner.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "interpretation": "No-index exit 1 denotes differing file content; whitespace diagnostics must remain empty. Existing Git CRLF conversion warnings are informational."
+    },
+    {
+      "arguments": [
+        "diff",
+        "--no-index",
+        "--check",
+        "NUL",
+        "backend/app/services/benchmark_reporting.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/app/services/benchmark_reporting.py', LF will be replaced by CRLF the next time Git touches it\n",
+      "interpretation": "No-index exit 1 denotes differing file content; whitespace diagnostics must remain empty. Existing Git CRLF conversion warnings are informational."
+    },
+    {
+      "arguments": [
+        "diff",
+        "--no-index",
+        "--check",
+        "NUL",
+        "backend/evaluation/build_semantic_snapshot.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/evaluation/build_semantic_snapshot.py', LF will be replaced by CRLF the next time Git touches it\n",
+      "interpretation": "No-index exit 1 denotes differing file content; whitespace diagnostics must remain empty. Existing Git CRLF conversion warnings are informational."
+    },
+    {
+      "arguments": [
+        "diff",
+        "--no-index",
+        "--check",
+        "NUL",
+        "backend/evaluation/run_benchmark.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "",
+      "interpretation": "No-index exit 1 denotes differing file content; whitespace diagnostics must remain empty. Existing Git CRLF conversion warnings are informational."
+    },
+    {
+      "arguments": [
+        "diff",
+        "--no-index",
+        "--check",
+        "NUL",
+        "backend/evaluation/evaluate_benchmark.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/evaluation/evaluate_benchmark.py', LF will be replaced by CRLF the next time Git touches it\n",
+      "interpretation": "No-index exit 1 denotes differing file content; whitespace diagnostics must remain empty. Existing Git CRLF conversion warnings are informational."
+    },
+    {
+      "arguments": [
+        "diff",
+        "--no-index",
+        "--check",
+        "NUL",
+        "backend/tests/test_benchmark_heldout_readiness.py"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'backend/tests/test_benchmark_heldout_readiness.py', LF will be replaced by CRLF the next time Git touches it\n",
+      "interpretation": "No-index exit 1 denotes differing file content; whitespace diagnostics must remain empty. Existing Git CRLF conversion warnings are informational."
+    }
+  ],
+  "changed_files": [
+    "backend/app/services/benchmark_heldout.py",
+    "backend/app/services/benchmark_heldout_scoring.py",
+    "backend/app/services/benchmark_live_provider.py",
+    "backend/app/services/benchmark_snapshot_builder.py",
+    "backend/app/services/benchmark_runner.py",
+    "backend/app/services/benchmark_reporting.py",
+    "backend/evaluation/build_semantic_snapshot.py",
+    "backend/evaluation/run_benchmark.py",
+    "backend/evaluation/evaluate_benchmark.py",
+    "backend/tests/test_benchmark_heldout_readiness.py"
+  ],
+  "authorized_frozen_file_changes": [
+    {
+      "path": "backend/app/services/benchmark_live_provider.py",
+      "before": "2ff44588fa8069a69d49383e14e565aa6ead267f1b111079c9b87d57af23abad",
+      "after": "cb06c5d651769d824c94ebbfa0f5c1102bbafe3a1ce463fd83e73fc0fb839356"
+    },
+    {
+      "path": "backend/app/services/benchmark_reporting.py",
+      "before": "e9612802a94861c71411328ef272b7cef04e82d0b04987ab330438d332c3c02f",
+      "after": "ef1aa3a849cd664d06d7fac7b513050b84200077e26f28327867760a56d66727"
+    },
+    {
+      "path": "backend/app/services/benchmark_runner.py",
+      "before": "584c590d3eebc736f83e3f04961a1d725f9c241e1de642aa388c5cb271b46441",
+      "after": "0ac849462e37a07c8be5ba937adff13aa15ce909954b3fb2ca98dc481616ac27"
+    },
+    {
+      "path": "backend/app/services/benchmark_snapshot_builder.py",
+      "before": "21dedff339b52d39d48ef33bbe3bc8ca046185fac3569254532b342c6fa60dbf",
+      "after": "2ddf610851d45d70b2727249699fd2cb84d0e96e8108a76ed1225b7f5a08d827"
+    },
+    {
+      "path": "backend/evaluation/build_semantic_snapshot.py",
+      "before": "a20b3d3db0b2453af6d3c1476e41df419a261de3a12e8f3700eb861c0827bc2c",
+      "after": "97924434e6530f18cb7b8740c599fd050ba685c5343e6cbcc4cc3568d768ea4c"
+    },
+    {
+      "path": "backend/evaluation/evaluate_benchmark.py",
+      "before": "09004b3c0b64abbd0094491a1a53a47563683fbd5f7e36e9def3e485c3f8e6b7",
+      "after": "27e14ec2f55a749dfe400fa9ba890ad3f9c564172c59e33e73a153a373ddacaf"
+    },
+    {
+      "path": "backend/evaluation/run_benchmark.py",
+      "before": "4975b37885e271004ccf2e51c97df7456fa5b912ca6d0204386f95367bfbec89",
+      "after": "a68562dc90823da3c9bee2c42b47626324ed5398c6e2deb5ac0886d5bc5028cc"
+    }
+  ],
+  "unchanged_preserved_input_count": 189,
+  "immutable_implementation_files_verified": 16,
+  "protocol_sha256": "5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d",
+  "legacy_snapshot_exception_unchanged": true,
+  "aggregate_arithmetic_unchanged": true,
+  "database_cleanup": {
+    "applicable": false,
+    "reason": "Synthetic suite starts no database/container; connection guard reports zero network/database attempts. No runtime resources were created.",
+    "connections": 0,
+    "containers_started": 0
+  },
+  "dependency_or_migration_changes": false,
+  "production_changes": false,
+  "canonical_record_inspection": false,
+  "prior_sandbox_tests": "Default and workspace pytest fixture directories were inaccessible due to Windows ACLs. Authorized host execution used fresh fixture directories and explicit network/manifest guards.",
+  "corrected_synthetic_failure": "A scoped Retry-After >60-second case failed the initial focused run (98 passed, one failed); immediate rejection fixed it. A repository-root scoring CLI help check was added; final guarded run 100 passed."
+}

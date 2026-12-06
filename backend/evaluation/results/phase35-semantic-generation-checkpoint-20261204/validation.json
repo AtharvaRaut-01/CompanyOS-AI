@@ -1,0 +1,34 @@
+{
+  "corpus_fingerprint": "5b652fe9240d43c5ae5f8b60f8ac6eda04e573e860cb986aa2ba69aaabda616d",
+  "credential_absent_from_artifacts": true,
+  "dataset_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+  "dimensions": 768,
+  "document_entries": 60,
+  "file_hashes": {
+    "manifest_sha256": "26872b13055b612fa2fb3dd2de132ca4c23b5c6615d5814a9ca465faf0ce3448",
+    "sqlite_sha256": "b2586a4764539ee4659ef788cd42284563c8e4286e69055e4562052dabee2152"
+  },
+  "historical_cache_sha256": "6a62650c26efab09f95ba2b31eadd112cbeb64573d02a4cb74045e3ab5b2fc0e",
+  "individual_vector_checksums_verified": true,
+  "model": "gemini-embedding-2",
+  "provider_token_usage": null,
+  "query_entries": 60,
+  "raw_development_query_text_absent_from_metadata": true,
+  "remaining_attempts": 9,
+  "replay_verified": true,
+  "request_accounting": {
+    "attempted": 123,
+    "embedding_inputs": 120,
+    "failed": 3,
+    "maximum_requests": 132,
+    "prevented": 0,
+    "retries": 3,
+    "successful": 120
+  },
+  "selected_question_set_fingerprint": "dbed7967292b094ba14050fac350f8bf4a5630e270bbe855e863a7b44eac5f96",
+  "snapshot_directory": "backend\\evaluation\\results\\phase35-semantic-development-20261204",
+  "split": "development",
+  "sqlite_integrity_verified": true,
+  "status": "PASS",
+  "unique_vector_keys": 117
+}

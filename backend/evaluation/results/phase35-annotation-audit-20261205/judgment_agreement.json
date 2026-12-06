@@ -1,0 +1,142 @@
+{
+  "compared_pairs": 76,
+  "exact_agreement": 72,
+  "disagreements": 4,
+  "exact_agreement_fraction": 0.9473684210526315,
+  "confusion_matrix_rows_original_columns_model": [
+    [
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      69
+    ]
+  ],
+  "grade_axis": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "relevant_threshold": 2,
+  "binary_matrix_rows_original_columns_model": [
+    [
+      3,
+      2
+    ],
+    [
+      0,
+      71
+    ]
+  ],
+  "binary_axis": [
+    "nonrelevant",
+    "relevant"
+  ],
+  "binary_agreement": 74,
+  "binary_disagreement": 2,
+  "linear_weighted_cohens_kappa": 0.801255230125523,
+  "quadratic_weighted_cohens_kappa": 0.8798554652213189,
+  "kappa_definition": "1 - observed weighted disagreement / expected disagreement from grade marginals; weights |original-model|^p / 3^p, p=1 or 2, over only 76 shared graded pairs.",
+  "kappa_limitation": "Agreement with sparse, highly grade-3-skewed original labels; neither independent human reliability nor correctness. No interval or significance claim.",
+  "newly_relevant_pairs": 38,
+  "newly_relevant_previously_unjudged": 36,
+  "newly_relevant_previously_nonrelevant": 2,
+  "new_distinct_source_ids": 19,
+  "original_relevant_downgraded": [],
+  "disagreements_detail": [
+    {
+      "pair_review_id": "P-a8a0416c1aeb5d9bf2ee",
+      "question_review_id": "Q-7ca37d22203035cd112e",
+      "question_id": "veyra-q005",
+      "source_review_id": "S-f39dd9b5ae7b90796c67",
+      "source_id": "performance-s02",
+      "document_id": "performance",
+      "document_version": "2",
+      "canonical_source_span": null,
+      "normalized_source_bounds": [
+        1337,
+        2425
+      ],
+      "inclusion_reason": "pooled_source_overlap",
+      "original_grade": 1,
+      "model_grade": 2,
+      "model_rationale": "Contributes the requirement for two documented work examples when preparing rating evidence, without specifying the lookback duration.",
+      "supporting_quote": "Ratings require two documented work examples."
+    },
+    {
+      "pair_review_id": "P-4f9fe089225293a0afd5",
+      "question_review_id": "Q-1d611ec05aa6c1c77f5c",
+      "question_id": "veyra-q013",
+      "source_review_id": "S-8ce054bea784dc5c2d87",
+      "source_id": "expenses-s06",
+      "document_id": "expenses",
+      "document_version": "2",
+      "canonical_source_span": null,
+      "normalized_source_bounds": [
+        5874,
+        6985
+      ],
+      "inclusion_reason": "pooled_source_overlap",
+      "original_grade": 1,
+      "model_grade": 0,
+      "model_rationale": "Passage covers: A lost receipt declaration is limited to two claims per quarter. It supplies no answer evidence for the expense submission deadline measured from purchase. General intake instructions and cross-references do not establish that fact.",
+      "supporting_quote": null
+    },
+    {
+      "pair_review_id": "P-8d63cfb4cd346d51d3c0",
+      "question_review_id": "Q-11939ba9d48faaad365e",
+      "question_id": "veyra-q061",
+      "source_review_id": "S-8383cf522ffde8d77ad2",
+      "source_id": "catalog-s02",
+      "document_id": "catalog",
+      "document_version": "2",
+      "canonical_source_span": null,
+      "normalized_source_bounds": [
+        1341,
+        2464
+      ],
+      "inclusion_reason": "pooled_source_overlap",
+      "original_grade": 0,
+      "model_grade": 1,
+      "model_rationale": "Provides the reversed-number LUM-71 mapping as disambiguation context; that mapping must not be used for LUM-17.",
+      "supporting_quote": "LUM-71 identifies the Learning Upload Module owned by People Operations."
+    },
+    {
+      "pair_review_id": "P-e0964ea8fdb1ce2266ee",
+      "question_review_id": "Q-49b54e9f7c0959820b0c",
+      "question_id": "veyra-q062",
+      "source_review_id": "S-d5bd93268eb9025b0869",
+      "source_id": "catalog-s01",
+      "document_id": "catalog",
+      "document_version": "2",
+      "canonical_source_span": null,
+      "normalized_source_bounds": [
+        200,
+        1305
+      ],
+      "inclusion_reason": "pooled_source_overlap",
+      "original_grade": 0,
+      "model_grade": 2,
+      "model_rationale": "Contributes the contrasting LUM-17 mapping to Lumen Gateway and Edge Systems, distinguishing the telemetry service from LUM-71.",
+      "supporting_quote": "LUM-17 identifies Lumen Gateway owned by Edge Systems."
+    }
+  ]
+}

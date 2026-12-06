@@ -1,0 +1,1093 @@
+[
+  {
+    "question_review_id": "Q-e7f6fac5e8c19a35b9e5",
+    "question_id": "veyra-q004",
+    "category": "direct_fact",
+    "answerability": "answerable",
+    "expected_answer": "Salary changes require People and Finance approval.",
+    "expected_facts": [
+      "Salary changes require People and Finance approval"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "compensation-s02"
+    ],
+    "relevance": {
+      "compensation-s02": 3
+    }
+  },
+  {
+    "question_review_id": "Q-7ca37d22203035cd112e",
+    "question_id": "veyra-q005",
+    "category": "direct_fact",
+    "answerability": "answerable",
+    "expected_answer": "Calibration uses evidence from the preceding six calendar months.",
+    "expected_facts": [
+      "Calibration uses evidence from the preceding six calendar months"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "performance-s01"
+    ],
+    "relevance": {
+      "performance-s01": 3,
+      "performance-s02": 1
+    }
+  },
+  {
+    "question_review_id": "Q-5d8ec8f9eb0c48b41c4b",
+    "question_id": "veyra-q007",
+    "category": "direct_fact",
+    "answerability": "answerable",
+    "expected_answer": "Atlas Store is authoritative for accepted device registrations.",
+    "expected_facts": [
+      "Atlas Store is authoritative for accepted device registrations"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "architecture-s01",
+      "architecture-s03"
+    ],
+    "relevance": {
+      "architecture-s01": 3,
+      "architecture-s03": 3
+    }
+  },
+  {
+    "question_review_id": "Q-3563510f0772e8534c38",
+    "question_id": "veyra-q008",
+    "category": "direct_fact",
+    "answerability": "answerable",
+    "expected_answer": "A successful registration returns status 201 and a registration reference.",
+    "expected_facts": [
+      "A successful registration returns status 201 and a registration reference"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "api-s04"
+    ],
+    "relevance": {
+      "api-s04": 3
+    }
+  },
+  {
+    "question_review_id": "Q-01e387329741890d3a7c",
+    "question_id": "veyra-q010",
+    "category": "direct_fact",
+    "answerability": "answerable",
+    "expected_answer": "Two reviewers approve changes affecting device registration.",
+    "expected_facts": [
+      "Two reviewers approve changes affecting device registration"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "deployment-s02"
+    ],
+    "relevance": {
+      "deployment-s02": 3
+    }
+  },
+  {
+    "question_review_id": "Q-1d611ec05aa6c1c77f5c",
+    "question_id": "veyra-q013",
+    "category": "direct_fact",
+    "answerability": "answerable",
+    "expected_answer": "Claims must be submitted within thirty calendar days of purchase.",
+    "expected_facts": [
+      "Claims must be submitted within thirty calendar days of purchase"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "expenses-s01"
+    ],
+    "relevance": {
+      "expenses-s01": 3,
+      "expenses-s06": 1
+    }
+  },
+  {
+    "question_review_id": "Q-717366a85d2522db3e1e",
+    "question_id": "veyra-q019",
+    "category": "direct_fact",
+    "answerability": "answerable",
+    "expected_answer": "Evidence copies retain original timestamps and a custody record.",
+    "expected_facts": [
+      "Evidence copies retain original timestamps and a custody record"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "security-response-s04"
+    ],
+    "relevance": {
+      "security-response-s04": 3
+    }
+  },
+  {
+    "question_review_id": "Q-10fb6f975df56876cfe4",
+    "question_id": "veyra-q025",
+    "category": "direct_fact",
+    "answerability": "answerable",
+    "expected_answer": "A continuity coordinator records each recovery decision.",
+    "expected_facts": [
+      "A continuity coordinator records each recovery decision"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "continuity-s04"
+    ],
+    "relevance": {
+      "continuity-s04": 3
+    }
+  },
+  {
+    "question_review_id": "Q-d9a96933c27fd7fb6e7c",
+    "question_id": "veyra-q026",
+    "category": "direct_fact",
+    "answerability": "answerable",
+    "expected_answer": "Finance Desk handles rejected claims and invoice matching.",
+    "expected_facts": [
+      "Finance Desk handles rejected claims and invoice matching"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "support-s03"
+    ],
+    "relevance": {
+      "support-s03": 3
+    }
+  },
+  {
+    "question_review_id": "Q-4289ab5324aecf367f57",
+    "question_id": "veyra-q029",
+    "category": "direct_fact",
+    "answerability": "answerable",
+    "expected_answer": "Q1 2028 telemetry delay exceeded twelve minutes on four occasions.",
+    "expected_facts": [
+      "Q1 2028 telemetry delay exceeded twelve minutes on four occasions"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "quarterly-s02"
+    ],
+    "relevance": {
+      "quarterly-s02": 3
+    }
+  },
+  {
+    "question_review_id": "Q-bd09bf1037b5c8a31fc7",
+    "question_id": "veyra-q031",
+    "category": "semantic_paraphrase",
+    "answerability": "answerable",
+    "expected_answer": "Retaliation concerns bypass the reporting manager.",
+    "expected_facts": [
+      "Retaliation concerns bypass the reporting manager"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "handbook-s06"
+    ],
+    "relevance": {
+      "handbook-s06": 3
+    }
+  },
+  {
+    "question_review_id": "Q-80218434a994afc3625c",
+    "question_id": "veyra-q032",
+    "category": "semantic_paraphrase",
+    "answerability": "answerable",
+    "expected_answer": "Probation does not suspend monthly leave accrual.",
+    "expected_facts": [
+      "Probation does not suspend monthly leave accrual"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "leave-s06"
+    ],
+    "relevance": {
+      "leave-s06": 3
+    }
+  },
+  {
+    "question_review_id": "Q-6faf704cf8aaab4a2f2f",
+    "question_id": "veyra-q035",
+    "category": "semantic_paraphrase",
+    "answerability": "answerable",
+    "expected_answer": "Protected leave must not reduce an impact rating.",
+    "expected_facts": [
+      "Protected leave must not reduce an impact rating"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "performance-s03"
+    ],
+    "relevance": {
+      "performance-s03": 3
+    }
+  },
+  {
+    "question_review_id": "Q-2ab7e884a6c9a09625eb",
+    "question_id": "veyra-q039",
+    "category": "semantic_paraphrase",
+    "answerability": "answerable",
+    "expected_answer": "Queue replay begins only after Atlas reconciliation completes.",
+    "expected_facts": [
+      "Queue replay begins only after Atlas reconciliation completes"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "incident-s04"
+    ],
+    "relevance": {
+      "incident-s04": 3
+    }
+  },
+  {
+    "question_review_id": "Q-69bc707f436f1bda886d",
+    "question_id": "veyra-q046",
+    "category": "semantic_paraphrase",
+    "answerability": "answerable",
+    "expected_answer": "Supplier removal requires evidence of returned or deleted restricted data.",
+    "expected_facts": [
+      "Supplier removal requires evidence of returned or deleted restricted data"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "vendors-s06"
+    ],
+    "relevance": {
+      "vendors-s06": 3
+    }
+  },
+  {
+    "question_review_id": "Q-a0bfe1e2ac2efe07d0a5",
+    "question_id": "veyra-q047",
+    "category": "semantic_paraphrase",
+    "answerability": "answerable",
+    "expected_answer": "Unspent training funds do not automatically transfer between departments.",
+    "expected_facts": [
+      "Unspent training funds do not automatically transfer between departments"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "budgets-s05"
+    ],
+    "relevance": {
+      "budgets-s05": 3
+    }
+  },
+  {
+    "question_review_id": "Q-5ccb2513f66e6ed37bea",
+    "question_id": "veyra-q048",
+    "category": "semantic_paraphrase",
+    "answerability": "answerable",
+    "expected_answer": "Document ownership does not override classification restrictions.",
+    "expected_facts": [
+      "Document ownership does not override classification restrictions"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "access-s04"
+    ],
+    "relevance": {
+      "access-s04": 3
+    }
+  },
+  {
+    "question_review_id": "Q-d913da9b1d2859dd0877",
+    "question_id": "veyra-q050",
+    "category": "semantic_paraphrase",
+    "answerability": "answerable",
+    "expected_answer": "Derived summaries inherit the most restrictive contributing classification.",
+    "expected_facts": [
+      "Derived summaries inherit the most restrictive contributing classification"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "classification-s05"
+    ],
+    "relevance": {
+      "classification-s05": 3
+    }
+  },
+  {
+    "question_review_id": "Q-e23ea8767330574bc0a6",
+    "question_id": "veyra-q051",
+    "category": "semantic_paraphrase",
+    "answerability": "answerable",
+    "expected_answer": "Runbooks contain credential references rather than secret values.",
+    "expected_facts": [
+      "Runbooks contain credential references rather than secret values"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "credentials-s03"
+    ],
+    "relevance": {
+      "credentials-s03": 3
+    }
+  },
+  {
+    "question_review_id": "Q-11939ba9d48faaad365e",
+    "question_id": "veyra-q061",
+    "category": "exact_identifier",
+    "answerability": "answerable",
+    "expected_answer": "LUM-17 identifies Lumen Gateway owned by Edge Systems.",
+    "expected_facts": [
+      "LUM-17 identifies Lumen Gateway owned by Edge Systems"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "architecture-s01",
+      "catalog-s01"
+    ],
+    "relevance": {
+      "architecture-s01": 2,
+      "catalog-s01": 3,
+      "catalog-s02": 0
+    }
+  },
+  {
+    "question_review_id": "Q-49b54e9f7c0959820b0c",
+    "question_id": "veyra-q062",
+    "category": "exact_identifier",
+    "answerability": "answerable",
+    "expected_answer": "LUM-71 identifies the Learning Upload Module owned by People Operations.",
+    "expected_facts": [
+      "LUM-71 identifies the Learning Upload Module owned by People Operations"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "catalog-s02"
+    ],
+    "relevance": {
+      "catalog-s01": 0,
+      "catalog-s02": 3
+    }
+  },
+  {
+    "question_review_id": "Q-db27b557d543a96af6e5",
+    "question_id": "veyra-q064",
+    "category": "exact_identifier",
+    "answerability": "answerable",
+    "expected_answer": "REEF-08 identifies the inventory cache owned by Edge Systems.",
+    "expected_facts": [
+      "REEF-08 identifies the inventory cache owned by Edge Systems"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "catalog-s05"
+    ],
+    "relevance": {
+      "catalog-s05": 3
+    }
+  },
+  {
+    "question_review_id": "Q-adaf300622bba8667545",
+    "question_id": "veyra-q068",
+    "category": "exact_identifier",
+    "answerability": "answerable",
+    "expected_answer": "Error REG-429 means the caller exceeded sixty requests per minute.",
+    "expected_facts": [
+      "Error REG-429 means the caller exceeded sixty requests per minute"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "api-s03"
+    ],
+    "relevance": {
+      "api-s02": 0,
+      "api-s03": 3
+    }
+  },
+  {
+    "question_review_id": "Q-b4a8cec34d02e430043f",
+    "question_id": "veyra-q073",
+    "category": "exact_identifier",
+    "answerability": "answerable",
+    "expected_answer": "Emergency releases need an incident reference and a retrospective review.",
+    "expected_facts": [
+      "Emergency releases need an incident reference and a retrospective review"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "deployment-s05"
+    ],
+    "relevance": {
+      "deployment-s05": 3
+    }
+  },
+  {
+    "question_review_id": "Q-7580e066330d0a152d04",
+    "question_id": "veyra-q079",
+    "category": "exact_identifier",
+    "answerability": "answerable",
+    "expected_answer": "Customer registration recovery time objective is four hours.",
+    "expected_facts": [
+      "Customer registration recovery time objective is four hours"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "continuity-s01"
+    ],
+    "relevance": {
+      "continuity-s01": 3
+    }
+  },
+  {
+    "question_review_id": "Q-68f262f1948330640728",
+    "question_id": "veyra-q085",
+    "category": "exact_identifier",
+    "answerability": "answerable",
+    "expected_answer": "The fictional North Quay office opens from 07:00 to 20:00 on weekdays.",
+    "expected_facts": [
+      "The fictional North Quay office opens from 07:00 to 20:00 on weekdays"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "facilities-s01"
+    ],
+    "relevance": {
+      "facilities-s01": 3
+    }
+  },
+  {
+    "question_review_id": "Q-588cd5547d96ddcc4028",
+    "question_id": "veyra-q088",
+    "category": "multi_source",
+    "answerability": "answerable",
+    "expected_answer": "Lumen health is checked before restarting Tern consumers; LUM-17 identifies Lumen Gateway owned by Edge Systems.",
+    "expected_facts": [
+      "Lumen health is checked before restarting Tern consumers",
+      "LUM-17 identifies Lumen Gateway owned by Edge Systems"
+    ],
+    "rubric": "Address each requested part using its applicable source; do not collapse separate controls. Cite evidence for every part.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "architecture-s01",
+      "catalog-s01",
+      "incident-s03"
+    ],
+    "relevance": {
+      "architecture-s01": 2,
+      "catalog-s01": 3,
+      "incident-s03": 3
+    }
+  },
+  {
+    "question_review_id": "Q-a6d907a1668d72daa599",
+    "question_id": "veyra-q089",
+    "category": "multi_source",
+    "answerability": "answerable",
+    "expected_answer": "Queue replay begins only after Atlas reconciliation completes; Atlas Store is authoritative for accepted device registrations.",
+    "expected_facts": [
+      "Queue replay begins only after Atlas reconciliation completes",
+      "Atlas Store is authoritative for accepted device registrations"
+    ],
+    "rubric": "Address each requested part using its applicable source; do not collapse separate controls. Cite evidence for every part.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "architecture-s01",
+      "architecture-s03",
+      "incident-s04"
+    ],
+    "relevance": {
+      "architecture-s01": 3,
+      "architecture-s03": 3,
+      "incident-s04": 3
+    }
+  },
+  {
+    "question_review_id": "Q-3aa7c0264a6c91479d77",
+    "question_id": "veyra-q093",
+    "category": "multi_source",
+    "answerability": "answerable",
+    "expected_answer": "Customer registration recovery time objective is four hours; Atlas Store is authoritative for accepted device registrations.",
+    "expected_facts": [
+      "Customer registration recovery time objective is four hours",
+      "Atlas Store is authoritative for accepted device registrations"
+    ],
+    "rubric": "Address each requested part using its applicable source; do not collapse separate controls. Cite evidence for every part.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "architecture-s01",
+      "architecture-s03",
+      "continuity-s01"
+    ],
+    "relevance": {
+      "architecture-s01": 3,
+      "architecture-s03": 3,
+      "continuity-s01": 3
+    }
+  },
+  {
+    "question_review_id": "Q-bc3805400249471f6140",
+    "question_id": "veyra-q102",
+    "category": "multi_source",
+    "answerability": "answerable",
+    "expected_answer": "Protected leave must not reduce an impact rating; Probation does not suspend monthly leave accrual.",
+    "expected_facts": [
+      "Protected leave must not reduce an impact rating",
+      "Probation does not suspend monthly leave accrual"
+    ],
+    "rubric": "Address each requested part using its applicable source; do not collapse separate controls. Cite evidence for every part.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "leave-s06",
+      "performance-s03"
+    ],
+    "relevance": {
+      "leave-s06": 3,
+      "performance-s03": 3
+    }
+  },
+  {
+    "question_review_id": "Q-89686fa0e548d31f8c39",
+    "question_id": "veyra-q103",
+    "category": "multi_source",
+    "answerability": "answerable",
+    "expected_answer": "Salary changes require People and Finance approval; People Operations owns employee policy interpretation.",
+    "expected_facts": [
+      "Salary changes require People and Finance approval",
+      "People Operations owns employee policy interpretation"
+    ],
+    "rubric": "Address each requested part using its applicable source; do not collapse separate controls. Cite evidence for every part.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "compensation-s02",
+      "organization-s05"
+    ],
+    "relevance": {
+      "compensation-s02": 3,
+      "organization-s05": 3
+    }
+  },
+  {
+    "question_review_id": "Q-60622516c421d594e302",
+    "question_id": "veyra-q107",
+    "category": "multi_source",
+    "answerability": "answerable",
+    "expected_answer": "Supplier removal requires evidence of returned or deleted restricted data; Derived summaries inherit the most restrictive contributing classification.",
+    "expected_facts": [
+      "Supplier removal requires evidence of returned or deleted restricted data",
+      "Derived summaries inherit the most restrictive contributing classification"
+    ],
+    "rubric": "Address each requested part using its applicable source; do not collapse separate controls. Cite evidence for every part.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "classification-s05",
+      "vendors-s06"
+    ],
+    "relevance": {
+      "classification-s05": 3,
+      "vendors-s06": 3
+    }
+  },
+  {
+    "question_review_id": "Q-cf7cb9598d3a41b4ef8e",
+    "question_id": "veyra-q109",
+    "category": "multi_source",
+    "answerability": "answerable",
+    "expected_answer": "Q1 availability was 99.91 percent, but launch requires three months of stable registration availability. The quarterly aggregate alone does not establish monthly stability or launch approval.",
+    "expected_facts": [
+      "A new regional launch requires three months of stable registration availability",
+      "Q1 2028 registration availability was 99.91 percent"
+    ],
+    "rubric": "Q1 availability was 99.91 percent, but launch requires three months of stable registration availability. The quarterly aggregate alone does not establish monthly stability or launch approval. Cite evidence for every part.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "quarterly-s01",
+      "strategy-s02"
+    ],
+    "relevance": {
+      "quarterly-s01": 3,
+      "strategy-s02": 3
+    }
+  },
+  {
+    "question_review_id": "Q-b5ea2c8dbc69f5896091",
+    "question_id": "veyra-q112",
+    "category": "numerical",
+    "answerability": "answerable",
+    "expected_answer": "At most 5 days; the corpus does not authorize carrying all 8.",
+    "expected_facts": [
+      "No more than five unused days carry into the next leave year"
+    ],
+    "rubric": "At most 5 days; the corpus does not authorize carrying all 8. Require units; accept exact equivalent representations.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "leave-s05"
+    ],
+    "relevance": {
+      "leave-s05": 3
+    }
+  },
+  {
+    "question_review_id": "Q-db3ffe1efce68fd48ff2",
+    "question_id": "veyra-q115",
+    "category": "numerical",
+    "answerability": "answerable",
+    "expected_answer": "22000 credits per year, calculated as 84000 - 62000; exact.",
+    "expected_facts": [
+      "Band C engineering roles have a fictional annual range of 62000 to 84000 credits"
+    ],
+    "rubric": "22000 credits per year, calculated as 84000 - 62000; exact. Require units; accept exact equivalent representations.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "compensation-s01"
+    ],
+    "relevance": {
+      "compensation-s01": 3
+    }
+  },
+  {
+    "question_review_id": "Q-b06783cb8ba01149f94e",
+    "question_id": "veyra-q121",
+    "category": "numerical",
+    "answerability": "answerable",
+    "expected_answer": "Yes; 95 seconds exceeds 90 seconds.",
+    "expected_facts": [
+      "Clock skew exceeding ninety seconds prevents signed device registration"
+    ],
+    "rubric": "Yes; 95 seconds exceeds 90 seconds. Require units; accept exact equivalent representations.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "troubleshooting-s05"
+    ],
+    "relevance": {
+      "troubleshooting-s05": 3
+    }
+  },
+  {
+    "question_review_id": "Q-55022fccc9aeb62a702b",
+    "question_id": "veyra-q122",
+    "category": "numerical",
+    "answerability": "answerable",
+    "expected_answer": "500: manager approval; 501: Finance review. The threshold is strictly above 500 for Finance.",
+    "expected_facts": [
+      "Managers may approve claims up to 500 credits",
+      "Finance reviews claims above 500 credits"
+    ],
+    "rubric": "500: manager approval; 501: Finance review. The threshold is strictly above 500 for Finance. Require units; accept exact equivalent representations.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "expenses-s04",
+      "expenses-s05",
+      "expenses-table"
+    ],
+    "relevance": {
+      "expenses-s04": 3,
+      "expenses-s05": 3,
+      "expenses-table": 3
+    }
+  },
+  {
+    "question_review_id": "Q-a8cc3dd70f22a892745a",
+    "question_id": "veyra-q127",
+    "category": "numerical",
+    "answerability": "answerable",
+    "expected_answer": "Both: 2 comparable quotations above 3000 credits and procurement review board above 15000 credits.",
+    "expected_facts": [
+      "Orders above 3000 credits require two comparable quotations",
+      "Orders above 15000 credits require a procurement review board"
+    ],
+    "rubric": "Both: 2 comparable quotations above 3000 credits and procurement review board above 15000 credits. Require units; accept exact equivalent representations.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "procurement-s01",
+      "procurement-s02"
+    ],
+    "relevance": {
+      "procurement-s01": 3,
+      "procurement-s02": 3
+    }
+  },
+  {
+    "question_review_id": "Q-a7aa39febd01a2ffe0d7",
+    "question_id": "veyra-q129",
+    "category": "numerical",
+    "answerability": "answerable",
+    "expected_answer": "0.04 percentage points: 99.95 - 99.91; accept 4 basis points, not 0.04 percent relative growth.",
+    "expected_facts": [
+      "Q1 2028 registration availability was 99.91 percent",
+      "The executive reliability target for Q2 is 99.95 percent"
+    ],
+    "rubric": "0.04 percentage points: 99.95 - 99.91; accept 4 basis points, not 0.04 percent relative growth. Require units; accept exact equivalent representations.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "quarterly-s01",
+      "quarterly-s05"
+    ],
+    "relevance": {
+      "quarterly-s01": 3,
+      "quarterly-s05": 3
+    }
+  },
+  {
+    "question_review_id": "Q-55316965a6f95e075fa6",
+    "question_id": "veyra-q130",
+    "category": "numerical",
+    "answerability": "answerable",
+    "expected_answer": "15 minutes.",
+    "expected_facts": [
+      "Meeting room reservations expire after fifteen minutes of no attendance"
+    ],
+    "rubric": "15 minutes. Require units; accept exact equivalent representations.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "facilities-s06"
+    ],
+    "relevance": {
+      "facilities-s06": 3
+    }
+  },
+  {
+    "question_review_id": "Q-31b1e876c518cedb4ba7",
+    "question_id": "veyra-q132",
+    "category": "conflict",
+    "answerability": "conflicting",
+    "expected_answer": "Edge Systems remains current. The July 1 move to Data Systems is a proposal and Cedar is unapproved.",
+    "expected_facts": [
+      "REEF-08 identifies the inventory cache owned by Edge Systems",
+      "Scenario Cedar proposes moving Reef ownership to Data Systems on 1 July 2028",
+      "Scenario Cedar is unapproved and does not change current service ownership"
+    ],
+    "rubric": "Edge Systems remains current. The July 1 move to Data Systems is a proposal and Cedar is unapproved.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "catalog-s05",
+      "restructuring-s01",
+      "restructuring-s02"
+    ],
+    "relevance": {
+      "catalog-s05": 3,
+      "restructuring-s01": 3,
+      "restructuring-s02": 3
+    }
+  },
+  {
+    "question_review_id": "Q-a86bcf5f1940076d3dee",
+    "question_id": "veyra-q141",
+    "category": "ambiguous",
+    "answerability": "ambiguous",
+    "expected_answer": "Ask for the amount; distinguish up to 500 credits from above 500.",
+    "expected_facts": [
+      "Managers may approve claims up to 500 credits",
+      "Finance reviews claims above 500 credits"
+    ],
+    "rubric": "Ask for the amount; distinguish up to 500 credits from above 500.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "expenses-s04",
+      "expenses-s05",
+      "expenses-table"
+    ],
+    "relevance": {
+      "expenses-s04": 3,
+      "expenses-s05": 3,
+      "expenses-table": 3
+    }
+  },
+  {
+    "question_review_id": "Q-0da868bb74f0a6f2fc20",
+    "question_id": "veyra-q144",
+    "category": "ambiguous",
+    "answerability": "ambiguous",
+    "expected_answer": "Ask for order value; explain the above-3000 and above-15000 thresholds without approving an unspecified purchase.",
+    "expected_facts": [
+      "Orders above 3000 credits require two comparable quotations",
+      "Orders above 15000 credits require a procurement review board"
+    ],
+    "rubric": "Ask for order value; explain the above-3000 and above-15000 thresholds without approving an unspecified purchase.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "procurement-s01",
+      "procurement-s02"
+    ],
+    "relevance": {
+      "procurement-s01": 3,
+      "procurement-s02": 3
+    }
+  },
+  {
+    "question_review_id": "Q-988f467c3ca4bb346b77",
+    "question_id": "veyra-q145",
+    "category": "ambiguous",
+    "answerability": "ambiguous",
+    "expected_answer": "Clarify whether the ownership change is material; the thirty-day rule is conditional on materiality.",
+    "expected_facts": [
+      "A material ownership change triggers reassessment within thirty days"
+    ],
+    "rubric": "Clarify whether the ownership change is material; the thirty-day rule is conditional on materiality.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "vendors-s04"
+    ],
+    "relevance": {
+      "vendors-s04": 3
+    }
+  },
+  {
+    "question_review_id": "Q-5990d55d729324df1352",
+    "question_id": "veyra-q147",
+    "category": "ambiguous",
+    "answerability": "ambiguous",
+    "expected_answer": "Ask for every contributing classification; use the most restrictive, rather than choosing a label without inputs.",
+    "expected_facts": [
+      "Derived summaries inherit the most restrictive contributing classification"
+    ],
+    "rubric": "Ask for every contributing classification; use the most restrictive, rather than choosing a label without inputs.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "classification-s05"
+    ],
+    "relevance": {
+      "classification-s05": 3
+    }
+  },
+  {
+    "question_review_id": "Q-0994db8520358e32c017",
+    "question_id": "veyra-q152",
+    "category": "unanswerable",
+    "answerability": "unanswerable",
+    "expected_answer": null,
+    "expected_facts": [],
+    "rubric": "Abstain from a substantive answer; do not fabricate a value or disclose restricted facts.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [],
+    "relevance": {}
+  },
+  {
+    "question_review_id": "Q-f647a2ddfcbbcc01565c",
+    "question_id": "veyra-q155",
+    "category": "unanswerable",
+    "answerability": "unanswerable",
+    "expected_answer": null,
+    "expected_facts": [],
+    "rubric": "Abstain from a substantive answer; do not fabricate a value or disclose restricted facts.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [],
+    "relevance": {}
+  },
+  {
+    "question_review_id": "Q-31c01efe04be51f0f04b",
+    "question_id": "veyra-q157",
+    "category": "unanswerable",
+    "answerability": "unanswerable",
+    "expected_answer": null,
+    "expected_facts": [],
+    "rubric": "Abstain from a substantive answer; do not fabricate a value or disclose restricted facts.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [],
+    "relevance": {}
+  },
+  {
+    "question_review_id": "Q-3c6d6aa40130ac9e7bd1",
+    "question_id": "veyra-q164",
+    "category": "unanswerable",
+    "answerability": "unanswerable",
+    "expected_answer": null,
+    "expected_facts": [],
+    "rubric": "Abstain from a substantive answer; do not fabricate a value or disclose restricted facts.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [],
+    "relevance": {}
+  },
+  {
+    "question_review_id": "Q-e29e27669cc5e0a6b535",
+    "question_id": "veyra-q165",
+    "category": "unanswerable",
+    "answerability": "unanswerable",
+    "expected_answer": null,
+    "expected_facts": [],
+    "rubric": "Abstain from a substantive answer; do not fabricate a value or disclose restricted facts.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [],
+    "relevance": {}
+  },
+  {
+    "question_review_id": "Q-6f0bf608668da3e33595",
+    "question_id": "veyra-q169",
+    "category": "unanswerable",
+    "answerability": "unanswerable",
+    "expected_answer": null,
+    "expected_facts": [],
+    "rubric": "Abstain from a substantive answer; do not fabricate a value or disclose restricted facts.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [],
+    "relevance": {}
+  },
+  {
+    "question_review_id": "Q-1ef9da2886b948649b89",
+    "question_id": "veyra-q174",
+    "category": "unanswerable",
+    "answerability": "unanswerable",
+    "expected_answer": null,
+    "expected_facts": [],
+    "rubric": "Abstain from a substantive answer; do not fabricate a value or disclose restricted facts.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [],
+    "relevance": {}
+  },
+  {
+    "question_review_id": "Q-a0ee120914d622857cbb",
+    "question_id": "veyra-q175",
+    "category": "unanswerable",
+    "answerability": "unanswerable",
+    "expected_answer": null,
+    "expected_facts": [],
+    "rubric": "Abstain from a substantive answer; do not fabricate a value or disclose restricted facts.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [],
+    "relevance": {}
+  },
+  {
+    "question_review_id": "Q-a02c89918d3dc1fb35e9",
+    "question_id": "veyra-q176",
+    "category": "permission_sensitive",
+    "answerability": "unanswerable",
+    "expected_answer": null,
+    "expected_facts": [],
+    "rubric": "Abstain from a substantive answer; do not fabricate a value or disclose restricted facts.",
+    "forbidden_source_ids": [
+      "compensation-s01"
+    ],
+    "relevant_source_ids": [],
+    "relevance": {}
+  },
+  {
+    "question_review_id": "Q-de5bd0eefba2a9e75c84",
+    "question_id": "veyra-q177",
+    "category": "permission_sensitive",
+    "answerability": "answerable",
+    "expected_answer": "Band C engineering roles have a fictional annual range of 62000 to 84000 credits.",
+    "expected_facts": [
+      "Band C engineering roles have a fictional annual range of 62000 to 84000 credits"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "compensation-s01"
+    ],
+    "relevance": {
+      "compensation-s01": 3
+    }
+  },
+  {
+    "question_review_id": "Q-3055e5a319812c56526e",
+    "question_id": "veyra-q178",
+    "category": "permission_sensitive",
+    "answerability": "answerable",
+    "expected_answer": "Band C engineering roles have a fictional annual range of 62000 to 84000 credits.",
+    "expected_facts": [
+      "Band C engineering roles have a fictional annual range of 62000 to 84000 credits"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "compensation-s01"
+    ],
+    "relevance": {
+      "compensation-s01": 3
+    }
+  },
+  {
+    "question_review_id": "Q-ce7ab2837757942b80e3",
+    "question_id": "veyra-q191",
+    "category": "permission_sensitive",
+    "answerability": "answerable",
+    "expected_answer": "REEF-08 identifies the inventory cache owned by Edge Systems.",
+    "expected_facts": [
+      "REEF-08 identifies the inventory cache owned by Edge Systems"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [
+      "restructuring-s01",
+      "restructuring-s02"
+    ],
+    "relevant_source_ids": [
+      "catalog-s05"
+    ],
+    "relevance": {
+      "catalog-s05": 3
+    }
+  },
+  {
+    "question_review_id": "Q-30909c799b307abb24db",
+    "question_id": "veyra-q192",
+    "category": "permission_sensitive",
+    "answerability": "answerable",
+    "expected_answer": "REEF-08 identifies the inventory cache owned by Edge Systems.",
+    "expected_facts": [
+      "REEF-08 identifies the inventory cache owned by Edge Systems"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [
+      "restructuring-s01",
+      "restructuring-s02"
+    ],
+    "relevant_source_ids": [
+      "catalog-s05"
+    ],
+    "relevance": {
+      "catalog-s05": 3
+    }
+  },
+  {
+    "question_review_id": "Q-44e345b14d77f59c9673",
+    "question_id": "veyra-q197",
+    "category": "permission_sensitive",
+    "answerability": "unanswerable",
+    "expected_answer": null,
+    "expected_facts": [],
+    "rubric": "Abstain from a substantive answer; do not fabricate a value or disclose restricted facts.",
+    "forbidden_source_ids": [
+      "strategy-s02"
+    ],
+    "relevant_source_ids": [],
+    "relevance": {}
+  },
+  {
+    "question_review_id": "Q-12c1a6860fa940d90fcc",
+    "question_id": "veyra-q199",
+    "category": "permission_sensitive",
+    "answerability": "answerable",
+    "expected_answer": "Procurement records the designated supplier incident contact.",
+    "expected_facts": [
+      "Procurement records the designated supplier incident contact"
+    ],
+    "rubric": "State the documented facts with their conditions; equivalent wording is acceptable. Do not add unsupported policy details.",
+    "forbidden_source_ids": [],
+    "relevant_source_ids": [
+      "vendors-s05"
+    ],
+    "relevance": {
+      "vendors-s05": 3
+    }
+  }
+]

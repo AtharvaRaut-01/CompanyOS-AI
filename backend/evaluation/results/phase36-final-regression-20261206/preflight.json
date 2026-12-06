@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "branch": "feature/rag-benchmark-platform",
+  "head": "3299e83efbf784a63721ab645462890ec370d0cf",
+  "docker_version": "29.4.1",
+  "database": {
+    "database": "companyos_test",
+    "version": "18.7 (Debian 18.7-1.pgdg13+2)",
+    "pgvector": "0.8.7",
+    "schemas": [
+      "public"
+    ],
+    "databases": [
+      "companyos_test",
+      "postgres"
+    ],
+    "logical_dump_sha256": "236c5e1deef070a848375bbb4a548c3869c357fd6fa402deffffd4b8195878d7"
+  },
+  "live_credentials_disabled": true,
+  "application_database_disabled": true,
+  "frozen_input_count": 444,
+  "repository_diff": "a7def5a0c9174664007095dab062907012de148c134c3bfb2e114a9d605b0bd6"
+}

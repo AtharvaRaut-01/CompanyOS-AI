@@ -1,0 +1,34 @@
+{
+  "status": "PREFLIGHT_PENDING_QUOTA_CONFIRMATION",
+  "dry_run_exit_code": 0,
+  "planned_document_entries": 60,
+  "planned_query_entries": 140,
+  "request_plan": {
+    "document_embeddings": 60,
+    "query_embeddings": 140,
+    "base_requests": 200,
+    "maximum_attempts": 220,
+    "retry_allowance": 20,
+    "expected_cache_hits": 0
+  },
+  "dataset_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+  "corpus_fingerprint": "5b652fe9240d43c5ae5f8b60f8ac6eda04e573e860cb986aa2ba69aaabda616d",
+  "question_set_fingerprint": "44c7927c5bfd1da14db236d3b38527bfbcb9b4bdaefddd2e2984d89deececf82",
+  "held_out_id_set_sha256": "9e78a311e64a5195bb09a1c7aad3c614056418119478139f3cbb021e67bb9869",
+  "model": "gemini-embedding-2",
+  "dimensions": 768,
+  "private_credential_available": true,
+  "credential_in_process_environment": false,
+  "credential_value_recorded": false,
+  "quota_confirmed": false,
+  "live_builds_launched": 0,
+  "outbound_attempts": 0,
+  "remaining_budget": 220,
+  "canonical_labels_accessed": false,
+  "retrieval_or_scoring_executed": false,
+  "historical_hashes": {
+    "backend/evaluation/results/phase35-semantic-development-20261204/manifest.json": "26872b13055b612fa2fb3dd2de132ca4c23b5c6615d5814a9ca465faf0ce3448",
+    "backend/evaluation/results/phase35-semantic-development-20261204/vectors.sqlite3": "b2586a4764539ee4659ef788cd42284563c8e4286e69055e4562052dabee2152",
+    "backend/evaluation/cache/gemini-embeddings.sqlite3": "6a62650c26efab09f95ba2b31eadd112cbeb64573d02a4cb74045e3ab5b2fc0e"
+  }
+}

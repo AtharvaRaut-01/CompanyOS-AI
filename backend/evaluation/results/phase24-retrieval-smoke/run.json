@@ -1,0 +1,108 @@
+{
+  "artifact_schema_version": 1,
+  "run_id": "d6b94c2a-933f-4abc-ab7f-8e47c361c538",
+  "status": "incomplete",
+  "started_at": "2026-12-01T10:46:47.681590+00:00",
+  "ended_at": "2026-12-01T10:46:49.149314+00:00",
+  "dataset_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+  "configuration": {
+    "expected_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+    "strategy": "exact_pgvector_cosine",
+    "provider": "sha256-offline-v1",
+    "split": "development",
+    "allow_held_out": false,
+    "question_ids": [
+      "veyra-q007",
+      "veyra-q004",
+      "veyra-q029"
+    ],
+    "categories": [],
+    "roles": [],
+    "limit": null,
+    "top_k": 5,
+    "repetitions": 1,
+    "seed": null,
+    "mode": "retrieval_only",
+    "dataset_id": "veyra-enterprise",
+    "dataset_version": "1.1.0",
+    "selected_question_ids": [
+      "veyra-q004",
+      "veyra-q007",
+      "veyra-q029"
+    ],
+    "chunking": {
+      "target": 700,
+      "overlap": 100,
+      "minimum": 100,
+      "maximum": 800
+    },
+    "token_counter": "whitespace-offline-v1",
+    "embedding_dimensions": 768,
+    "generation": null,
+    "repository": {
+      "commit": "b34b60b7bf50b2b7602d95e84be6d922043f7dea",
+      "tracked_dirty": false,
+      "tracked_status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "staged_changes": false,
+      "runner_code_checksums": {
+        "benchmark_dataset.py": "e12a1d547db200df0d4f262d3b79edf2f40fe5c9710d85ee4967aa4aa1b08352",
+        "benchmark_executor.py": "1fd83148c25ad6b7d5af1c12574eda62c311d862bafe47e8d805663847f61f84",
+        "benchmark_isolation.py": "bda4b387fa5e1d1726be9c46db256dfb79209a853b29500c0a94af2c15ee7bee",
+        "benchmark_mapping.py": "75a00e7b5248eef27458fc5c5265035c48f693f22fea9679319bdee5fb4da61a",
+        "benchmark_runner.py": "085ae31df0d7d50e5bee7e6dd1e63d827fa45935dd5a69714069103898b889de"
+      }
+    },
+    "software": {
+      "sqlalchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "pgvector": "0.5.1",
+      "pydantic": "2.14.2"
+    },
+    "python": "3.13.5"
+  },
+  "source_file_checksums": {
+    "documents/handbook.txt": "39ecb9c236d3a87da764f8db6a5a7f6e6fcab6531bacd6460850e2da5db0edbc",
+    "documents/leave.txt": "a25e180ea83ff4e9cb641ccf32a263350caa9eeb238e41701e753d4bca0ba26e",
+    "documents/attendance.txt": "7105e9be2a04d8cc2826ba4d43a4b5085d01825c86baa7209ca9fd59dbe729ff",
+    "documents/compensation.txt": "c3b7ff022b2e49c65d8cc05dc5c066473f00362e9488be6ecf5e1110497a6b44",
+    "documents/performance.txt": "dd11daf09d130ed3a64d1f816f84d9c4ee5ba2c7c42ba4c49e1c52e27220a9eb",
+    "documents/onboarding.txt": "31a40ac059b0aec9c3f49e6354a8d7b7592d58a95f9ab97be9241fe02eff945e",
+    "documents/architecture.txt": "87a453ef46d2db8da807c3cb516da0580b5b6be4f1ef1f6bc935fcf576c12042",
+    "documents/api.txt": "04441fead826f90db8b507876a1211f197aca17361074af4dde1933aaecde1ec",
+    "documents/incident.txt": "4fcf23f323a5557d19babb41a3062ccf5f37142cfac13dc9fed8174e03e14bbb",
+    "documents/deployment.txt": "a52cd74f36c4c3f056c64a51d72cc1e59ff1442bcf9bbf65e8a9d713ce94439b",
+    "documents/catalog.txt": "25ac9d48eb7382d5ba05f0ce0305d2032ca374a79762e75aab666f05e0164291",
+    "documents/troubleshooting.txt": "259bd6c3f89f47c32eaf49285e4c6d0fff78262b48a5e605c2e7b1b982dd9e68",
+    "documents/expenses.txt": "b53ee6df495ac3e79af460ab623e77f3f276e9f2bd998bfe053a77d24143c375",
+    "documents/travel.txt": "df9b241afed698868be4629895f63858d4947b8cfa66614fc298f2262b5e4ad5",
+    "documents/procurement.txt": "081876abeba1949e0183de53b17fac8f8370c98869c98d71b0498ad7723edceb",
+    "documents/vendors.txt": "7baa6fa743d9e4336546dd9ad6de0dd85d540c6cb59a05f8f2431c6e38e68e01",
+    "documents/budgets.txt": "ce9ebfd19a51ef4aa811a00d3964c1bbe304ff2bc962a73e75ab4040187436c6",
+    "documents/access.txt": "99bd392e4dd3e75b6b9adaeb81c79901cd6f98c8e90e7c06c035878b633982cc",
+    "documents/security-response.txt": "3b13760b89ce256856da0beeaec2a3845d095eaa70265f7fb2122c881b6eed77",
+    "documents/classification.txt": "389d3ab2db7cfc02db171c1e92465697a46a67b36d5d004590e8198d7df2a662",
+    "documents/credentials.txt": "7972d2917474e61f50cff7a665b2d0c3af160f5865d58df15e5c026aa73cbc09",
+    "documents/compliance.txt": "f04efdf87d9528bd15900c69394191a12713e77186a220beba32ea90402b6764",
+    "documents/facilities.txt": "e0ccd405d6b57e941ca39e458ea364727eae8b30c199f307523063d41d57dd47",
+    "documents/remote.txt": "8f36adfe7787a3ca1f11b7e207f83f66b3f6fa610451c67f0cec3b6644b0ef60",
+    "documents/continuity.txt": "ebd6f3ef6708f77630a7d728277d147181b0b35dc969a004e06e2a77792ef5c7",
+    "documents/support.txt": "1f37f1485a609de10667ecdd6c5935e07a901b2dfbdcec8980192a55ea2bd517",
+    "documents/strategy.txt": "41418752a20ec489b70274aae6804d7e225a41e1af7d78426021ee0a219e5b41",
+    "documents/organization.txt": "9b49e87e59d2969ea38ee9c9dbaafbbe996b2459ebc2a6f21485f7f944e56746",
+    "documents/quarterly.txt": "163707373f637e51eb561629a558cfad0d2838c70bd2f4641253b928b927c66b",
+    "documents/restructuring.txt": "939dd48524a9b5a1695ac20130c07f3d7ec13296f88c3457dad5df7a4c324aa4"
+  },
+  "verification_only": true,
+  "timing_boundaries": "BenchmarkExecutor: retrieval includes query embedding and SQL; total includes authorization; preparation/generation null in retrieval-only.",
+  "results": [],
+  "counts": {
+    "selected": 3,
+    "planned": 3,
+    "executed": 0,
+    "success": 0,
+    "failed": 0,
+    "skipped": 3
+  },
+  "failure_class": "run_aborted"
+}

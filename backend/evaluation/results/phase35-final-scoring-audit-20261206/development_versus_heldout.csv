@@ -1,0 +1,12 @@
+analysis,strategy,mean,contributing_questions,contributing_executions,undefined_executions,excluded_failed_executions
+Canonical semantic development,Simple RAG,0.9333333333333332,50,50,10,0
+Exploratory model-assisted development; pending human adjudication,Simple RAG,0.9443333333333334,50,50,10,0
+Final canonical semantic held-out,Simple RAG,0.9616519174041298,113,113,27,0
+Canonical semantic development,Hybrid AND,0.9333333333333332,50,50,10,0
+Exploratory model-assisted development; pending human adjudication,Hybrid AND,0.9443333333333334,50,50,10,0
+Final canonical semantic held-out,Hybrid AND,0.9616519174041298,113,113,27,0
+Canonical semantic development,Hybrid OR,0.97,50,50,10,0
+Exploratory model-assisted development; pending human adjudication,Hybrid OR,0.98,50,50,10,0
+Final canonical semantic held-out,Hybrid OR,0.9837758112094396,113,113,27,0
+SHAKE256 infrastructure only; not semantic quality evidence,Simple RAG,0.08666666666666666,50,50,10,0
+SHAKE256 infrastructure only; not semantic quality evidence,Hybrid AND,0.14666666666666667,50,50,10,0

@@ -1,0 +1,9 @@
+{
+  "manifest_sha256": "54e8bfa3dd8a017a3e08701df409758bd0785f6569437b0a169f069c32f53c74",
+  "protocol_sha256": "5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d",
+  "readiness_sha256": "67a4c7d4624c5613bbcf2b261306427a256f25627526287d6f493fa2f792818d",
+  "run_sha256": "d02c6ded769af5bda8e6f7aa0692a44966fa2a5145e6daab6f394d510b798517",
+  "sqlite_sha256": "38c5bca46fa0c3b19d8cb1644510098cfefc5ca0cf0d14104ab6722e45f4a08c",
+  "status": "locked",
+  "strategy": "hybrid_vector_lexical_or_rrf_v1"
+}

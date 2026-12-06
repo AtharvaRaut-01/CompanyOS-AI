@@ -1,0 +1,1 @@
+"D:\Career\Projects\CompanyOS AI\backend\.venv\Scripts\python.exe" -m evaluation.evaluate_benchmark --run evaluation\results\phase35-threeway-vector-20261205\run.json --dataset evaluation\datasets\enterprise_v1\evaluation_manifest.json --output evaluation\results\phase35-threeway-vector-20261205-evaluation

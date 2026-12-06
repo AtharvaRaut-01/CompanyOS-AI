@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "totals": {
+    "collected": 628,
+    "passed": 628,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "excluded": 0,
+    "deselected": 0,
+    "subtests_passed": 86,
+    "subtests_failed": 0
+  },
+  "completion_document_sha256": "6095e4d9c22c565dea9bcf9dd6d1aff7ae223c3cf0b87085d24ca40fc385e5b7",
+  "preserved_files": 444,
+  "intentional_changes": {
+    "docs\\rag-benchmark\\BATCH_RUNNER.md": {
+      "before": "ce5fdbf759608f6a07b797405e13439aec0be3c10b6381fc243c2ba4f7dd21bf",
+      "after": "8d3ef973e1679b2ada5b685b5d801f8536133c7aa3a4c2f6cb23c8dd41a7a5e9"
+    },
+    "docs\\rag-benchmark\\HYBRID_RETRIEVAL.md": {
+      "before": "6ea0b8ef858f7589d28906442d63a536ff31fa9b7cddb09f55fc167f07dd1d81",
+      "after": "dea5cfc9053ed7062e8336455f59ea8b14cdaba500b5f1302b3040bcc1746a28"
+    },
+    "docs\\rag-benchmark\\HYBRID_SECURITY_AUDIT.md": {
+      "before": "b938030bbe72049cfc5304b0220d5bb8f5687951475a2300d787fb6acf448217",
+      "after": "90f471e0dc868c11ff2f8bdc953f38456f776fe9b76a403efac64f8084355a73"
+    },
+    "docs\\rag-benchmark\\SEMANTIC_SNAPSHOT.md": {
+      "before": "62414fb567615a1f0756d623b224ed8d8c10be7837bfaf3baf8bbc3e5ecc2ad2",
+      "after": "852984b6fd5cd599e1945bb87bf5e07bbfd805809b121acd0b88f9a23716c0a9"
+    },
+    "backend\\tests\\test_benchmark_runner.py": {
+      "before": "86511e46e2f46695d80fac3427690fd4cb89be9f09979d30b0a8e1aa76f7402b",
+      "after": "b2c2b8c0f3d451eec2c9d1ed62142f6e951aff1575b40165c05817990e99c187"
+    }
+  }
+}

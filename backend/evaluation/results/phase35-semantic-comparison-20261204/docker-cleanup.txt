@@ -1,0 +1,2 @@
+docker_list_exit=0
+disposable_container_count=0

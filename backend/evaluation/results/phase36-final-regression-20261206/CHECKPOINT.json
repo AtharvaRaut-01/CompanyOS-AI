@@ -1,0 +1,162 @@
+{
+  "status": "PASS",
+  "overall_phase_3": "PASS within documented offline/synthetic scope",
+  "phase": "3.6",
+  "verified_at_utc": "2026-12-06T14:02:17.397261+00:00",
+  "regression": {
+    "status": "PASS",
+    "final": {
+      "collected": 628,
+      "passed": 628,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "excluded": 0,
+      "deselected": 0,
+      "subtests_passed": 86,
+      "subtests_failed": 0
+    },
+    "elapsed_seconds": 279.4712234999897,
+    "initial_run": {
+      "exit_code": 1,
+      "passed": 523,
+      "failed": 105,
+      "subtests_passed": 54,
+      "subtests_failed": 29,
+      "note": "Initial envelope blocked Windows asyncio loopback socketpair; one stale test expected arbitrary held-out subsets. A reproducibility test also observed tracked edits made during that initial run. All initial logs preserved. Final unfiltered run held tracked inputs fixed."
+    },
+    "runtime_corrections": 0,
+    "test_corrections": 1,
+    "envelope_corrections": 1
+  },
+  "compilation": {
+    "status": "PASS",
+    "files": 140,
+    "exit_code": 0
+  },
+  "production_compatibility": {
+    "status": "PASS",
+    "production_vector_source_unchanged": true,
+    "frozen_runtime_unchanged": true,
+    "no_actual_heldout_execution_or_scoring": true,
+    "guards": {
+      "external_connection_attempts": 0,
+      "unauthorized_database_attempts": 0,
+      "actual_heldout_execution_attempts": 0,
+      "actual_heldout_scoring_attempts": 0
+    },
+    "diagnostics": "Final evidence serialized only; below-top-k union validation covered by security/concurrency tests, no public diagnostics exposed.",
+    "production_limitations": "Caller transaction ownership, same-user contention during embedding, statement-level READ COMMITTED ranking consistency, immutable-chunk assumption and downstream reauthorization remain documented."
+  },
+  "cleanup": {
+    "status": "PASS",
+    "logical_database_dump_unchanged": true,
+    "schemas": [
+      "public"
+    ],
+    "databases": [
+      "companyos_test",
+      "postgres"
+    ],
+    "residual_test_schemas": 0,
+    "owned_benchmark_containers_remaining": 0,
+    "original_container_running": false,
+    "restored_container_running": false,
+    "application_containers_untouched": true
+  },
+  "git": {
+    "staged_unchanged": true,
+    "staged_bytes": 0,
+    "preexisting_tracked_status_lines": 11,
+    "final_tracked_status_lines": 12,
+    "new_tracked_deletions": 0,
+    "recognized_line_ending_warnings": [
+      "warning: in the working copy of 'backend/app/services/benchmark_reporting.py', LF will be replaced by CRLF the next time Git touches it",
+      "warning: in the working copy of 'backend/evaluation/evaluate_benchmark.py', LF will be replaced by CRLF the next time Git touches it"
+    ],
+    "binary_diff_sha256": "fd97903246ba17bae0e85152e3fe51b1826f1c37872387e59792f8be3f3a171c",
+    "baseline_binary_diff_sha256": "a7def5a0c9174664007095dab062907012de148c134c3bfb2e114a9d605b0bd6",
+    "note": "Diff may change for the explicitly recorded test and documentation corrections; frozen implementations remain byte-identical."
+  },
+  "whitespace": {
+    "tracked_exit": 0,
+    "completion_no_index_exit": 1
+  },
+  "preserved_input_count": 444,
+  "unchanged_input_entries": 439,
+  "intentional_test_and_documentation_changes": {
+    "docs\\rag-benchmark\\BATCH_RUNNER.md": {
+      "before": "ce5fdbf759608f6a07b797405e13439aec0be3c10b6381fc243c2ba4f7dd21bf",
+      "after": "8d3ef973e1679b2ada5b685b5d801f8536133c7aa3a4c2f6cb23c8dd41a7a5e9"
+    },
+    "docs\\rag-benchmark\\HYBRID_RETRIEVAL.md": {
+      "before": "6ea0b8ef858f7589d28906442d63a536ff31fa9b7cddb09f55fc167f07dd1d81",
+      "after": "dea5cfc9053ed7062e8336455f59ea8b14cdaba500b5f1302b3040bcc1746a28"
+    },
+    "docs\\rag-benchmark\\HYBRID_SECURITY_AUDIT.md": {
+      "before": "b938030bbe72049cfc5304b0220d5bb8f5687951475a2300d787fb6acf448217",
+      "after": "90f471e0dc868c11ff2f8bdc953f38456f776fe9b76a403efac64f8084355a73"
+    },
+    "docs\\rag-benchmark\\SEMANTIC_SNAPSHOT.md": {
+      "before": "62414fb567615a1f0756d623b224ed8d8c10be7837bfaf3baf8bbc3e5ecc2ad2",
+      "after": "852984b6fd5cd599e1945bb87bf5e07bbfd805809b121acd0b88f9a23716c0a9"
+    },
+    "backend\\tests\\test_benchmark_runner.py": {
+      "before": "86511e46e2f46695d80fac3427690fd4cb89be9f09979d30b0a8e1aa76f7402b",
+      "after": "b2c2b8c0f3d451eec2c9d1ed62142f6e951aff1575b40165c05817990e99c187"
+    }
+  },
+  "frozen_comparative_report_sha256": "c54d0d7a9c0bec4c7d3f1d19e6eca7a7cfb55aa4bb61875672ae8b6df0963edd",
+  "completion_document": "docs\\rag-benchmark\\PHASE_3_COMPLETION.md",
+  "completion_sha256": "6095e4d9c22c565dea9bcf9dd6d1aff7ae223c3cf0b87085d24ca40fc385e5b7",
+  "evidence_sha256": {
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\authorized-documentation-and-test-changes.json": "52646b94078d25d5a45f40122354d4389391f47d11b673fb8299932742798439",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\cleanup.json": "4dfd1eee2a2a016f6a477bdd409f493ad1d3a8f1a44072a3d2ecac26fc1dc6c4",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\close_phase.py": "75fa374eb7cd8d3ffbe9596cda26e16a1f9ebeb7db3bd63acefb7a9f0c5aee1f",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\closure-data.json": "510e708f9930f57e78b87a65eb88756342f1fce559709cbe78528d483d4d077d",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\compilation-final.json": "814e2ac1c5feaed131142be6b7a87faeb8aae37bc5552306b5729d5bde144e0a",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\compilation.json": "793bbf1433479c15f4ab8f6b629489c6bfda9c196dc68fbfd7fe4094b0744968",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\completion-whitespace.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\completion-whitespace.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\database-after.json": "d063b06429a9fd89b7079125ee025b79388b5d9721e7344de6dec2f38ce40572",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\database-before.json": "d063b06429a9fd89b7079125ee025b79388b5d9721e7344de6dec2f38ce40572",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\FINAL_REPORT.txt": "196af3d0794ee1ba31bd862205582c14d84f92e66694ee2aeafd69dd7793095c",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\git-staged-after.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\git-staged-before.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\git-status-verification.json": "8681248996ab524afab9819657a2152701893b1fb80acd10c129df2b8d7d39f5",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\git-tracked-after.txt": "bfba85f2415db3f6719b3a71c4ab8e2bfa4af49dbbf08452b383ac06490f6a8a",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\git-tracked-before.txt": "08b3fd738d00f00b841810c0ceca08f77edfc89640f6296f8c6dfbae16dc4f29",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\git-whitespace.json": "d7229fef88ff2a0a1e602812dd54cf7c86a0577e9e98cfcf0c3e98fec4f78416",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\git-whitespace.stderr.txt": "352d98973c1237e9d38377af58868ed461e91e7a2c72fe02ed96b2b579584bab",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\git-whitespace.stdout.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\initial-reproducibility-diagnosis.json": "d0bbd4276f6883e98697212af98f95dab4f5e5eb05008b81507e7f38acca824e",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\original-container-state.json": "94beaa98bae3c7e59504dd2e657260e824c8ab38119197e3c36a8e90ed9ec229",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\preflight.json": "cafcc2634f47d5d206a7a9fc7a91af46e33aeed0f5da64a760976f4f1468f544",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\preflight.py": "a7ef0477ca328fb86a4ca6aea833bc12e29ee4dfa2241a6d51205da73c866599",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\preserved_after.json": "ba6b24d190fb57e6e3ea56f92f829929a5899fca4b18d7409cfa8c09276be020",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\preserved_before.json": "50e7e119833de4de089618ca9833f1e13746f10368d9757cc6b1aa57eac84fcf",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\previously-excluded-tests.json": "df75a0c221066605c01a2f1ebf2aea6771f025960b71e8ff1e62d353409f3026",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\regression-summary.json": "c2b69cfd6600c0d263f3277ebe55a8cce82849614879c94ba059519fad0112c3",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\regression.log": "d10787699fb8916c6d7d95ac2af391a9d50fa2fddeaff4040ff2ca168f15a956",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\regression.xml": "ee921a2adcfb9214c4d4e442fbfb97763034601e9cd76a8ed89f195a4204738e",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\repository-recovery-after.json": "fe4019d8a567e77a9e40af3936ee368e8909e6f16b2dce82c3a2f574ac796e7d",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\repository-recovery-before.json": "620d5c585e26a799ba9666d808722fef495cfb8c811fda05780acbbd080a0a9d",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\run_final.py": "f4df8da97e025bf17e04870c9527c866f6e65a91893f0503eb98168f9ec32fab",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\run_regression.py": "e5dcf3e31213de6d462c3ac3ad00d92f398615f4a12b9c7a401783eb32cd8424",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\security-verification.json": "946e320c4879805667f9f74fcb893847e8b443b4d645b711378079f9d235181f",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\test-command.json": "d14d6faa25c0ea6b0d01681a0710e797f62898fa4adad81007e241752d9708ce",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\test-results.json": "c6d0df01ffc4b41ca043e250055ac25171ca448f4f1f5ad55b4a8521b27e5716",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\final-run\\regression.log": "d7044a69e9c5c5fe9742ab97781aa0cd74b96ed6f89edb53d769c20bde2ff1db",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\final-run\\regression.xml": "28fad747b3610939df4b267bc9e90d38e92ad696811889624a9d216d2962b071",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\final-run\\test-results.json": "a3220fc476dc1cbdca6ea1bcc6e42b6dce7b80b76fd8d0869ad2b97e2f6948ae",
+    "backend\\evaluation\\results\\phase36-final-regression-20261206\\final-run\\test-command.json": "05690ee0cd41e9cc4b9a4373e60f8a0ad2e4b71fcdb5db5c52e9ac50cb1d7eb0"
+  },
+  "phase_4_readiness": "Ready for separately authorized OKF planning/development on authorized development data; scored held-out questions/outcomes must not be used for development or tuning.",
+  "runtime_changes": false,
+  "protocol_changes": false,
+  "additional_actual_heldout_retrieval": 0,
+  "additional_actual_heldout_scoring": 0,
+  "live_calls": 0,
+  "production_hybrid_activation": false,
+  "commits_or_pushes": false
+}

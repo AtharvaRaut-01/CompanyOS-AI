@@ -1,0 +1,15 @@
+CompanyOS Phase 3.6 final regression and Phase 3 closure: PASS
+Overall Phase 3: PASS within documented scope; no production Hybrid activation.
+Final unfiltered pytest: 628 passed, 0 failed/errors/skipped/excluded/deselected; 86 subtests passed, 0 failed. Exit 0; 279.48 seconds including pytest invocation envelope.
+All three earlier focused exclusions were executed and passed. Explicit read-only mixed-manifest test access was authorized; actual held-out execution/scoring and live connections remained blocked.
+Compilation: 140 source files, exit 0, source-only compile without execution.
+Corrections: one stale test assertion updated to expect the frozen held-out rejection; artifact-only offline guard permits Windows asyncio socketpair. No runtime changes or frozen implementation fingerprint changes. Initial complete failed run and focused diagnoses preserved. Initial reproducibility mismatch was solely repository metadata changing during authorized edits; final full rerun held tracked inputs fixed.
+One non-failing warning: pytest could not assertion-rewrite already-imported anyio. No tests omitted.
+Production vector path byte-identical; Hybrid is explicit benchmark-only selection. Authorization, provenance, concurrency and separate held-out boundaries passed regression.
+Protocol, datasets/judgments, snapshots/cache, historical raw/scoring artifacts and final comparison report unchanged. Authorized differences are four historical-document status notes and one test assertion, separately hashed.
+Database logical dump identical before/after; zero residual temporary schemas, zero owned disposable benchmark containers. Original isolated database container restored to stopped. Application containers untouched.
+No new staged changes or tracked deletions. Git binary fingerprints recorded; only approved docs/test change the tracked diff. Git whitespace passed, including new completion document (no-index difference exit 1, no whitespace diagnostics).
+Phase 3 completion: docs/rag-benchmark/PHASE_3_COMPLETION.md
+Remaining limitations: sparse judgments/deferred human adjudication; small TXT corpus; single-pass replay timing; mutable model alias; undefined candidate recall/nDCG and unmeasured answer quality; production transaction/locking and READ COMMITTED ranking consistency. No significance or production throughput claim.
+Keep Simple RAG production default, Hybrid OR experimental, AND historical. Ready for separate Phase 4 OKF planning. Do not develop or tune against scored held-out questions/outcomes. No OKF implementation started.
+STOP after Phase 3.6. No commits or pushes.

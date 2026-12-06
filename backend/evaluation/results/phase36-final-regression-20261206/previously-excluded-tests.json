@@ -1,0 +1,32 @@
+{
+  "test_frozen_development_request_plan_is_60_plus_60": [
+    {
+      "nodeid": "tests/test_benchmark_snapshot_builder.py::test_frozen_development_request_plan_is_60_plus_60",
+      "when": "call",
+      "outcome": "passed",
+      "duration": 0.06762470000830945,
+      "subtest": false,
+      "detail": null
+    }
+  ],
+  "test_preparation_failure_preserves_request_counters": [
+    {
+      "nodeid": "tests/test_benchmark_live_provider.py::test_preparation_failure_preserves_request_counters",
+      "when": "call",
+      "outcome": "passed",
+      "duration": 0.07860410001012497,
+      "subtest": false,
+      "detail": null
+    }
+  ],
+  "test_synthetic_vector_and_hybrid_runs_share_settings_and_artifact_schema": [
+    {
+      "nodeid": "tests/test_benchmark_strategy_selection.py::test_synthetic_vector_and_hybrid_runs_share_settings_and_artifact_schema",
+      "when": "call",
+      "outcome": "passed",
+      "duration": 19.749815799994394,
+      "subtest": false,
+      "detail": null
+    }
+  ]
+}

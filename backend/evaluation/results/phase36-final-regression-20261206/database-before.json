@@ -1,0 +1,13 @@
+{
+  "database": "companyos_test",
+  "version": "18.7 (Debian 18.7-1.pgdg13+2)",
+  "pgvector": "0.8.7",
+  "schemas": [
+    "public"
+  ],
+  "databases": [
+    "companyos_test",
+    "postgres"
+  ],
+  "logical_dump_sha256": "236c5e1deef070a848375bbb4a548c3869c357fd6fa402deffffd4b8195878d7"
+}

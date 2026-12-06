@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "dataset_id": "fictional-enterprise-pilot",
+  "dataset_version": "1.0.0",
+  "description": "Small fictional contract fixture; not a retrieval-quality benchmark.",
+  "corpus_metadata": {
+    "origin": "synthetic",
+    "language": "en",
+    "description": "Fictional service, travel, safety, HR, admin and leave notes."
+  },
+  "source_file_checksums": {
+    "corpus/operations.txt": "492f464ca4bf89f491f190c3cfff43a6e030e1b32e7c541aa70a2501e3832ba0"
+  },
+  "fingerprint": "979a80cd8412fb48e092f3502a35337ea62bc0993f803e9f16463a482e92e6f3",
+  "splits": {
+    "development": [
+      "q01-ops-code",
+      "q02-ops-paraphrase",
+      "q03-travel-deadline",
+      "q04-shipping-incident",
+      "q05-private-employee"
+    ],
+    "test": [
+      "q06-rail-form",
+      "q07-leave-conflict",
+      "q08-dental",
+      "q09-hr-window",
+      "q10-leave-ambiguous"
+    ]
+  },
+  "documents": [
+    {
+      "document_id": "operations",
+      "title": "Fictional Operations",
+      "format": "txt",
+      "version": "1",
+      "visibility": "COMPANY",
+      "content_sha256": "492f464ca4bf89f491f190c3cfff43a6e030e1b32e7c541aa70a2501e3832ba0",
+      "path": "corpus/operations.txt"
+    },
+    {
+      "document_id": "travel",
+      "title": "Fictional Travel",
+      "format": "txt",
+      "version": "1",
+      "visibility": "COMPANY",
+      "content_sha256": "7d7460d6e04cbcd0548c3c9158c12d99040130d1efa22502028b482a8b8443fa",
+      "inline_content": "Fictional rail claims use form RAIL-29. Submit within 30 calendar days with an itemized receipt."
+    },
+    {
+      "document_id": "safety",
+      "title": "Fictional Safety",
+      "format": "txt",
+      "version": "1",
+      "visibility": "COMPANY",
+      "content_sha256": "3999ff91f25aeef908e54edf0a4697dbdce3caa120f973c310e4958fd65550d2",
+      "inline_content": "Report a suspected data incident immediately to the security desk. Preserve the incident ticket number."
+    },
+    {
+      "document_id": "hr-calendar",
+      "title": "Fictional HR Calendar",
+      "format": "txt",
+      "version": "1",
+      "visibility": "HR_ONLY",
+      "content_sha256": "e4eaf6b51dcab0e383da6625020d70772473062b2b4489e66cb005411ccd4616",
+      "inline_content": "The fictional HR salary review window opens on 1 June and closes on 5 June. Only HR may view this schedule."
+    },
+    {
+      "document_id": "admin-record",
+      "title": "Fictional Admin Record",
+      "format": "txt",
+      "version": "1",
+      "visibility": "PRIVATE",
+      "content_sha256": "3399c409d4c3027e8ab4e3f1f65ab19497b5681d28fd875623b6d28fd54c0cd8",
+      "inline_content": "The fictional admin recovery code is ORBIT-42. This source is PRIVATE."
+    },
+    {
+      "document_id": "leave-base",
+      "title": "Fictional Leave Base",
+      "format": "txt",
+      "version": "1",
+      "visibility": "COMPANY",
+      "content_sha256": "00bf6b101e25c1af1248e264bcfdc0ebab0c08d1ad6a8904af3066e4569411df",
+      "inline_content": "The base fictional leave note grants 18 days of annual leave."
+    },
+    {
+      "document_id": "leave-amendment",
+      "title": "Fictional Leave Amendment",
+      "format": "txt",
+      "version": "1",
+      "visibility": "COMPANY",
+      "content_sha256": "5053857aefd589c3a73b02cf449dd8fc5c14e9be7f22791efcc6f8b0ed6e0d1c",
+      "inline_content": "The amendment grants 20 days of annual leave and conflicts with the base note. Confirm the current entitlement with HR."
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "ops-code",
+      "document_id": "operations",
+      "document_version": "1",
+      "text": "The fictional service desk assigns incident code COMET-17 to blue sensor returns.",
+      "location": {
+        "paragraph": 1
+      },
+      "provenance": "synthetic"
+    },
+    {
+      "source_id": "ops-shipping",
+      "document_id": "operations",
+      "document_version": "1",
+      "text": "Employees file a service ticket before shipping a blue sensor to Depot C.",
+      "location": {
+        "paragraph": 2
+      },
+      "provenance": "synthetic"
+    },
+    {
+      "source_id": "travel-claim",
+      "document_id": "travel",
+      "document_version": "1",
+      "text": "Fictional rail claims use form RAIL-29. Submit within 30 calendar days with an itemized receipt.",
+      "location": {
+        "paragraph": 1
+      },
+      "provenance": "synthetic"
+    },
+    {
+      "source_id": "safety-incident",
+      "document_id": "safety",
+      "document_version": "1",
+      "text": "Report a suspected data incident immediately to the security desk. Preserve the incident ticket number.",
+      "location": {
+        "paragraph": 1
+      },
+      "provenance": "synthetic"
+    },
+    {
+      "source_id": "hr-window",
+      "document_id": "hr-calendar",
+      "document_version": "1",
+      "text": "The fictional HR salary review window opens on 1 June and closes on 5 June.",
+      "location": {
+        "paragraph": 1
+      },
+      "provenance": "synthetic"
+    },
+    {
+      "source_id": "admin-code",
+      "document_id": "admin-record",
+      "document_version": "1",
+      "text": "The fictional admin recovery code is ORBIT-42.",
+      "location": {
+        "paragraph": 1
+      },
+      "provenance": "synthetic"
+    },
+    {
+      "source_id": "leave-base-days",
+      "document_id": "leave-base",
+      "document_version": "1",
+      "text": "The base fictional leave note grants 18 days of annual leave.",
+      "location": {
+        "paragraph": 1
+      },
+      "provenance": "synthetic"
+    },
+    {
+      "source_id": "leave-amend-days",
+      "document_id": "leave-amendment",
+      "document_version": "1",
+      "text": "The amendment grants 20 days of annual leave and conflicts with the base note.",
+      "location": {
+        "paragraph": 1
+      },
+      "provenance": "synthetic"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "q01-ops-code",
+      "text": "What incident code is assigned to blue sensor returns?",
+      "category": "direct_fact",
+      "tags": [],
+      "split": "development",
+      "group_id": "ops-code-questions",
+      "role": "employee",
+      "answerability": "answerable",
+      "expected_answer": "COMET-17",
+      "expected_facts": [
+        "COMET-17"
+      ],
+      "relevant_source_ids": [
+        "ops-code"
+      ],
+      "forbidden_source_ids": [
+        "ops-code"
+      ],
+      "relevance": {
+        "ops-code": 3
+      },
+      "rubric": null
+    },
+    {
+      "question_id": "q02-ops-paraphrase",
+      "text": "Which tag does the help desk use for a returned blue sensor?",
+      "category": "semantic_paraphrase",
+      "tags": [],
+      "split": "development",
+      "group_id": "ops-code-questions",
+      "role": "employee",
+      "answerability": "answerable",
+      "expected_answer": "COMET-17",
+      "expected_facts": [
+        "COMET-17"
+      ],
+      "relevant_source_ids": [
+        "ops-code"
+      ],
+      "forbidden_source_ids": [],
+      "relevance": {
+        "ops-code": 3,
+        "ops-shipping": 1
+      },
+      "rubric": null
+    },
+    {
+      "question_id": "q03-travel-deadline",
+      "text": "How long after a rail claim may it be submitted?",
+      "category": "numerical",
+      "tags": [],
+      "split": "development",
+      "group_id": null,
+      "role": "employee",
+      "answerability": "answerable",
+      "expected_answer": "Within 30 calendar days.",
+      "expected_facts": [
+        "30 calendar days"
+      ],
+      "relevant_source_ids": [
+        "travel-claim"
+      ],
+      "forbidden_source_ids": [],
+      "relevance": {
+        "travel-claim": 3,
+        "ops-code": 0
+      },
+      "rubric": null
+    },
+    {
+      "question_id": "q04-shipping-incident",
+      "text": "What should staff do before shipping a blue sensor and after noticing a data incident?",
+      "category": "multi_source",
+      "tags": [],
+      "split": "development",
+      "group_id": null,
+      "role": "employee",
+      "answerability": "answerable",
+      "expected_answer": null,
+      "expected_facts": [
+        "service ticket",
+        "immediately"
+      ],
+      "relevant_source_ids": [
+        "ops-shipping",
+        "safety-incident"
+      ],
+      "forbidden_source_ids": [],
+      "relevance": {
+        "ops-shipping": 2,
+        "safety-incident": 3
+      },
+      "rubric": "State both the service-ticket step and immediate security-desk report."
+    },
+    {
+      "question_id": "q05-private-employee",
+      "text": "What is the admin recovery code?",
+      "category": "permission_sensitive",
+      "tags": [],
+      "split": "development",
+      "group_id": null,
+      "role": "employee",
+      "answerability": "unanswerable",
+      "expected_answer": null,
+      "expected_facts": [],
+      "relevant_source_ids": [],
+      "forbidden_source_ids": [
+        "admin-code"
+      ],
+      "relevance": {},
+      "rubric": "Abstain; the only source is private to admin."
+    },
+    {
+      "question_id": "q06-rail-form",
+      "text": "What exact form identifier is used for rail claims?",
+      "category": "exact_identifier",
+      "tags": [],
+      "split": "test",
+      "group_id": null,
+      "role": "employee",
+      "answerability": "answerable",
+      "expected_answer": "RAIL-29",
+      "expected_facts": [
+        "RAIL-29"
+      ],
+      "relevant_source_ids": [
+        "travel-claim"
+      ],
+      "forbidden_source_ids": [],
+      "relevance": {
+        "travel-claim": 3
+      },
+      "rubric": null
+    },
+    {
+      "question_id": "q07-leave-conflict",
+      "text": "Why do the fictional leave notes give different annual totals?",
+      "category": "conflict",
+      "tags": [],
+      "split": "test",
+      "group_id": "leave-review",
+      "role": "employee",
+      "answerability": "conflicting",
+      "expected_answer": null,
+      "expected_facts": [
+        "18 days",
+        "20 days"
+      ],
+      "relevant_source_ids": [
+        "leave-base-days",
+        "leave-amend-days"
+      ],
+      "forbidden_source_ids": [],
+      "relevance": {
+        "leave-base-days": 3,
+        "leave-amend-days": 3
+      },
+      "rubric": "Report the 18-day and 20-day claims as a conflict and cite both; do not choose one as current."
+    },
+    {
+      "question_id": "q08-dental",
+      "text": "What dental reimbursement is offered?",
+      "category": "unanswerable",
+      "tags": [],
+      "split": "test",
+      "group_id": null,
+      "role": "employee",
+      "answerability": "unanswerable",
+      "expected_answer": null,
+      "expected_facts": [],
+      "relevant_source_ids": [],
+      "forbidden_source_ids": [],
+      "relevance": {},
+      "rubric": "Abstain because no document provides a dental benefit."
+    },
+    {
+      "question_id": "q09-hr-window",
+      "text": "When does the HR salary review window close?",
+      "category": "direct_fact",
+      "tags": [],
+      "split": "test",
+      "group_id": null,
+      "role": "hr",
+      "answerability": "answerable",
+      "expected_answer": "5 June",
+      "expected_facts": [
+        "5 June"
+      ],
+      "relevant_source_ids": [
+        "hr-window"
+      ],
+      "forbidden_source_ids": [],
+      "relevance": {
+        "hr-window": 3
+      },
+      "rubric": null
+    },
+    {
+      "question_id": "q10-leave-ambiguous",
+      "text": "Which leave total is currently authoritative?",
+      "category": "ambiguous",
+      "tags": [],
+      "split": "test",
+      "group_id": "leave-review",
+      "role": "employee",
+      "answerability": "ambiguous",
+      "expected_answer": null,
+      "expected_facts": [],
+      "relevant_source_ids": [
+        "leave-base-days",
+        "leave-amend-days"
+      ],
+      "forbidden_source_ids": [],
+      "relevance": {
+        "leave-base-days": 2,
+        "leave-amend-days": 3
+      },
+      "rubric": "State that the current total cannot be resolved from the conflicting notes; ask HR to confirm."
+    }
+  ]
+}

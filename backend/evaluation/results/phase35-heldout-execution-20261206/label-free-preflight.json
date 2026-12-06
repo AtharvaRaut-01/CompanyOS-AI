@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "inputs": 140,
+  "documents": 60,
+  "model": "gemini-embedding-2",
+  "dimensions": 768,
+  "query_set_fingerprint": "44c7927c5bfd1da14db236d3b38527bfbcb9b4bdaefddd2e2984d89deececf82",
+  "corpus_fingerprint": "5b652fe9240d43c5ae5f8b60f8ac6eda04e573e860cb986aa2ba69aaabda616d",
+  "dataset_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+  "credentials_disabled": true,
+  "application_database_disabled": true,
+  "labels_loaded": false
+}

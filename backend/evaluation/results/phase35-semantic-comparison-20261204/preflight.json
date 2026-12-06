@@ -1,0 +1,23 @@
+{
+  "corpus_fingerprint": "5b652fe9240d43c5ae5f8b60f8ac6eda04e573e860cb986aa2ba69aaabda616d",
+  "database": "companyos_test",
+  "dataset_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+  "development_questions": 60,
+  "dimensions": 768,
+  "document_embeddings": 60,
+  "embedding_model": "gemini-embedding-2",
+  "live_gemini_credentials_disabled": true,
+  "new_output_directories": true,
+  "pgvector": "0.8.7",
+  "query_embeddings": 60,
+  "question_set_fingerprint": "dbed7967292b094ba14050fac350f8bf4a5630e270bbe855e863a7b44eac5f96",
+  "replay_compatible": true,
+  "roles": {
+    "admin": 14,
+    "employee": 33,
+    "hr": 13
+  },
+  "snapshot_manifest_sha256": "26872b13055b612fa2fb3dd2de132ca4c23b5c6615d5814a9ca465faf0ce3448",
+  "snapshot_sqlite_sha256": "b2586a4764539ee4659ef788cd42284563c8e4286e69055e4562052dabee2152",
+  "status": "PASS"
+}

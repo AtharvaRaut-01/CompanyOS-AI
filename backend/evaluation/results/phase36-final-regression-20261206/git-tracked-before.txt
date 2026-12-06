@@ -1,0 +1,11 @@
+ M .gitignore
+ M backend/app/services/benchmark_embedding_cache.py
+ M backend/app/services/benchmark_executor.py
+ M backend/app/services/benchmark_live_provider.py
+ M backend/app/services/benchmark_reporting.py
+ M backend/app/services/benchmark_runner.py
+ M backend/app/services/lexical_retrieval_strategy.py
+ M backend/evaluation/evaluate_benchmark.py
+ M backend/evaluation/run_benchmark.py
+ M backend/tests/test_lexical_retrieval_strategy_postgres.py
+ M docs/rag-benchmark/BATCH_RUNNER.md

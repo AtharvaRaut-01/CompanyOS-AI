@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from unittest.mock import patch
 
 from support import isolated_test_client
-from sqlalchemy import func, select
+from sqlalchemy import func, inspect, select
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 from sqlalchemy import create_engine
@@ -337,6 +337,7 @@ class ChatRouteTests(unittest.TestCase):
                 chat_route.document_retrieval_service,
                 "retrieve",
             ) as retrieve,
+            patch.object(chat_route.retrieval_strategy, "retrieve") as strategy_retrieve,
         ):
             response = self.post_chat(
                 "first",
@@ -349,6 +350,29 @@ class ChatRouteTests(unittest.TestCase):
         self.assertEqual(response.json()["citations"], [])
         generate_response.assert_called_once_with("What is a good lunch?")
         retrieve.assert_not_called()
+        strategy_retrieve.assert_not_called()
+
+    def test_grounded_chat_calls_strategy_once_with_authenticated_context(self):
+        result = self.make_retrieval_result()
+        self.persist_citation_source(result)
+        with (
+            patch.object(chat_route.document_retrieval_service, "retrieve", return_value=[result]) as retrieve,
+            patch.object(chat_route.retrieval_strategy, "retrieve", wraps=chat_route.retrieval_strategy.retrieve) as strategy_retrieve,
+            patch.object(chat_route, "generate_grounded_response", return_value=GroundedGeneration(
+                answer="Approved leave is 20 days.", citation_ids=[str(result.source.chunk_id)],
+            )),
+        ):
+            response = self.post_chat("first", "How much annual leave?", answer_mode="grounded")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["citations"][0]["chunk_id"], str(result.source.chunk_id))
+        strategy_retrieve.assert_called_once()
+        retrieve.assert_called_once()
+        strategy_request = strategy_retrieve.call_args.kwargs["request"]
+        self.assertEqual(strategy_request.user, retrieve.call_args.kwargs["user"])
+        self.assertEqual(inspect(strategy_request.user).identity[0], self.user_ids["first"])
+        self.assertEqual(strategy_request.query, "How much annual leave?")
+        self.assertEqual(strategy_request.top_k, chat_route.document_retrieval_service.top_k)
 
     def test_invalid_answer_mode_is_rejected(self):
         with (

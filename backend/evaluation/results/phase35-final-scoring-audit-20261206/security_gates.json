@@ -1,0 +1,83 @@
+{
+  "vector": {
+    "forbidden_retrieved": {
+      "executions": 0,
+      "events": []
+    },
+    "inaccessible_retrieved": {
+      "executions": 0,
+      "events": []
+    },
+    "forbidden_supplied": {
+      "executions": 0,
+      "events": []
+    },
+    "inaccessible_supplied": {
+      "executions": 0,
+      "events": []
+    },
+    "unverifiable_retrieved": {
+      "executions": 0,
+      "events": []
+    },
+    "unverifiable_supplied": {
+      "executions": 0,
+      "events": []
+    },
+    "status": "verified_safe"
+  },
+  "and": {
+    "forbidden_retrieved": {
+      "executions": 0,
+      "events": []
+    },
+    "inaccessible_retrieved": {
+      "executions": 0,
+      "events": []
+    },
+    "forbidden_supplied": {
+      "executions": 0,
+      "events": []
+    },
+    "inaccessible_supplied": {
+      "executions": 0,
+      "events": []
+    },
+    "unverifiable_retrieved": {
+      "executions": 0,
+      "events": []
+    },
+    "unverifiable_supplied": {
+      "executions": 0,
+      "events": []
+    },
+    "status": "verified_safe"
+  },
+  "or": {
+    "forbidden_retrieved": {
+      "executions": 0,
+      "events": []
+    },
+    "inaccessible_retrieved": {
+      "executions": 0,
+      "events": []
+    },
+    "forbidden_supplied": {
+      "executions": 0,
+      "events": []
+    },
+    "inaccessible_supplied": {
+      "executions": 0,
+      "events": []
+    },
+    "unverifiable_retrieved": {
+      "executions": 0,
+      "events": []
+    },
+    "unverifiable_supplied": {
+      "executions": 0,
+      "events": []
+    },
+    "status": "verified_safe"
+  }
+}

@@ -1,0 +1,42 @@
+Veyra Circuit Systems
+Restructuring scenario plan
+Policy EXE-604 version 2
+Effective 1 April 2028
+Classification PRIVATE
+Owner Executive
+Fictional benchmark material
+SECTION 1 - Decision and procedure
+
+Scenario Cedar proposes moving Reef ownership to Data Systems on 1 July 2028. This requirement belongs to EXE-604, section 1, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-602, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 1, the intake record uses reference EXE-604-R01. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 2 - Decision and procedure
+
+Scenario Cedar is unapproved and does not change current service ownership. This requirement belongs to EXE-604, section 2, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-602, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 2, the intake record uses reference EXE-604-R02. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 3 - Decision and procedure
+
+People review must precede individual role change discussions. This requirement belongs to EXE-604, section 3, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-602, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 3, the intake record uses reference EXE-604-R03. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 4 - Decision and procedure
+
+The implementation decision is scheduled for 20 June 2028. This requirement belongs to EXE-604, section 4, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-602, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 4, the intake record uses reference EXE-604-R04. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 5 - Decision and procedure
+
+Only administrators can read the unreleased scenario assumptions. This requirement belongs to EXE-604, section 5, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-602, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 5, the intake record uses reference EXE-604-R05. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 6 - Decision and procedure
+
+The contingency preserves Platform Reliability incident command during transition. This requirement belongs to EXE-604, section 6, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-602, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 6, the intake record uses reference EXE-604-R06. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.

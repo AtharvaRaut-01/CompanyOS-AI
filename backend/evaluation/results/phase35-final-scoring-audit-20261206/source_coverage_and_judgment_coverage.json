@@ -1,0 +1,2199 @@
+{
+  "vector": {
+    "eligible_questions": 113,
+    "known_relevant_question_source_pairs": 156,
+    "complete_pairs": 150,
+    "partial_pairs": 1,
+    "missing_pairs": 5,
+    "micro_complete_ratio": 0.9615384615384616,
+    "micro_partial_ratio": 0.00641025641025641,
+    "macro_complete_sources": 1.3274336283185841,
+    "macro_partial_sources": 0.008849557522123894,
+    "all_140_candidate_slots": 700,
+    "all_140_returned_candidates": 700,
+    "unjudged_returned_candidates": 563,
+    "judged_candidate_slots": 137,
+    "judgment_coverage": 0.19571428571428573,
+    "per_question_source_ids": {
+      "veyra-q001": {
+        "complete": [
+          "handbook-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q002": {
+        "complete": [
+          "leave-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q003": {
+        "complete": [
+          "attendance-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q006": {
+        "complete": [
+          "onboarding-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q009": {
+        "complete": [
+          "incident-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q011": {
+        "complete": [
+          "catalog-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q012": {
+        "complete": [
+          "troubleshooting-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q014": {
+        "complete": [
+          "travel-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q015": {
+        "complete": [
+          "procurement-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q016": {
+        "complete": [
+          "vendors-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q017": {
+        "complete": [
+          "budgets-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q018": {
+        "complete": [
+          "access-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q020": {
+        "complete": [
+          "classification-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q021": {
+        "complete": [
+          "credentials-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q022": {
+        "complete": [
+          "compliance-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q023": {
+        "complete": [
+          "facilities-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q024": {
+        "complete": [
+          "remote-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q027": {
+        "complete": [
+          "strategy-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q028": {
+        "complete": [
+          "organization-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q030": {
+        "complete": [
+          "restructuring-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q033": {
+        "complete": [
+          "attendance-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q034": {
+        "complete": [
+          "compensation-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q036": {
+        "complete": [
+          "onboarding-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q037": {
+        "complete": [],
+        "partial": []
+      },
+      "veyra-q038": {
+        "complete": [
+          "api-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q040": {
+        "complete": [
+          "deployment-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q041": {
+        "complete": [
+          "catalog-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q042": {
+        "complete": [
+          "troubleshooting-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q043": {
+        "complete": [
+          "expenses-s03",
+          "expenses-table"
+        ],
+        "partial": []
+      },
+      "veyra-q044": {
+        "complete": [
+          "travel-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q045": {
+        "complete": [
+          "procurement-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q049": {
+        "complete": [
+          "security-response-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q052": {
+        "complete": [
+          "compliance-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q053": {
+        "complete": [
+          "facilities-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q054": {
+        "complete": [
+          "remote-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q055": {
+        "complete": [],
+        "partial": []
+      },
+      "veyra-q056": {
+        "complete": [
+          "support-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q057": {
+        "complete": [
+          "strategy-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q058": {
+        "complete": [
+          "organization-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q059": {
+        "complete": [
+          "quarterly-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q060": {
+        "complete": [
+          "restructuring-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q063": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s03",
+          "catalog-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q065": {
+        "complete": [
+          "troubleshooting-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q066": {
+        "complete": [
+          "troubleshooting-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q067": {
+        "complete": [
+          "api-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q069": {
+        "complete": [
+          "api-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q070": {
+        "complete": [
+          "support-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q071": {
+        "complete": [
+          "incident-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q072": {
+        "complete": [
+          "catalog-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q074": {
+        "complete": [
+          "security-response-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q075": {
+        "complete": [
+          "performance-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q076": {
+        "complete": [
+          "restructuring-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q077": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q078": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q080": {
+        "complete": [
+          "continuity-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q081": {
+        "complete": [
+          "access-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q082": {
+        "complete": [
+          "credentials-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q083": {
+        "complete": [
+          "procurement-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q084": {
+        "complete": [
+          "compliance-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q086": {
+        "complete": [
+          "credentials-s04",
+          "security-response-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q087": {
+        "complete": [
+          "incident-s01",
+          "support-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q090": {
+        "complete": [
+          "support-s02",
+          "troubleshooting-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q091": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s03",
+          "catalog-s04",
+          "troubleshooting-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q092": {
+        "complete": [
+          "deployment-s03",
+          "incident-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q094": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s02",
+          "continuity-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q095": {
+        "complete": [
+          "credentials-s02",
+          "remote-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q096": {
+        "complete": [
+          "credentials-s06",
+          "remote-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q097": {
+        "complete": [
+          "handbook-s05",
+          "remote-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q098": {
+        "complete": [
+          "leave-s04",
+          "support-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q099": {
+        "complete": [
+          "attendance-s05",
+          "remote-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q100": {
+        "complete": [
+          "access-s02",
+          "classification-s02",
+          "onboarding-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q101": {
+        "complete": [
+          "onboarding-s04"
+        ],
+        "partial": [
+          "access-s05"
+        ]
+      },
+      "veyra-q104": {
+        "complete": [
+          "expenses-s02",
+          "expenses-table",
+          "travel-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q105": {
+        "complete": [
+          "expenses-s03",
+          "expenses-table",
+          "travel-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q106": {
+        "complete": [
+          "procurement-s03",
+          "vendors-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q108": {
+        "complete": [
+          "access-s06",
+          "compliance-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q110": {
+        "complete": [
+          "organization-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q111": {
+        "complete": [
+          "leave-s01",
+          "leave-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q113": {
+        "complete": [
+          "leave-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q114": {
+        "complete": [
+          "attendance-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q116": {
+        "complete": [
+          "compensation-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q117": {
+        "complete": [
+          "compensation-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q118": {
+        "complete": [
+          "performance-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q119": {
+        "complete": [
+          "onboarding-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q120": {
+        "complete": [
+          "api-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q123": {
+        "complete": [
+          "expenses-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q124": {
+        "complete": [
+          "travel-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q125": {
+        "complete": [
+          "travel-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q126": {
+        "complete": [
+          "travel-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q128": {
+        "complete": [
+          "budgets-s01",
+          "budgets-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q131": {
+        "complete": [
+          "deployment-s01",
+          "security-response-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q133": {
+        "complete": [
+          "remote-s05",
+          "remote-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q134": {
+        "complete": [
+          "compliance-s01",
+          "compliance-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q135": {
+        "complete": [
+          "leave-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q136": {
+        "complete": [
+          "leave-s03",
+          "leave-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q137": {
+        "complete": [
+          "attendance-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q138": {
+        "complete": [
+          "compensation-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q139": {
+        "complete": [
+          "performance-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q140": {
+        "complete": [
+          "expenses-s02",
+          "expenses-table"
+        ],
+        "partial": []
+      },
+      "veyra-q142": {
+        "complete": [
+          "travel-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q143": {
+        "complete": [
+          "travel-s04",
+          "travel-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q146": {
+        "complete": [
+          "access-s01",
+          "access-s02",
+          "access-s03",
+          "classification-s01",
+          "classification-s02",
+          "classification-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q148": {
+        "complete": [
+          "troubleshooting-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q149": {
+        "complete": [
+          "deployment-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q150": {
+        "complete": [],
+        "partial": []
+      },
+      "veyra-q180": {
+        "complete": [
+          "budgets-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q181": {
+        "complete": [
+          "budgets-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q183": {
+        "complete": [
+          "onboarding-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q184": {
+        "complete": [
+          "onboarding-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q187": {
+        "complete": [
+          "quarterly-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q190": {
+        "complete": [
+          "restructuring-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q198": {
+        "complete": [
+          "performance-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q200": {
+        "complete": [
+          "strategy-s05"
+        ],
+        "partial": []
+      }
+    }
+  },
+  "and": {
+    "eligible_questions": 113,
+    "known_relevant_question_source_pairs": 156,
+    "complete_pairs": 150,
+    "partial_pairs": 1,
+    "missing_pairs": 5,
+    "micro_complete_ratio": 0.9615384615384616,
+    "micro_partial_ratio": 0.00641025641025641,
+    "macro_complete_sources": 1.3274336283185841,
+    "macro_partial_sources": 0.008849557522123894,
+    "all_140_candidate_slots": 700,
+    "all_140_returned_candidates": 700,
+    "unjudged_returned_candidates": 563,
+    "judged_candidate_slots": 137,
+    "judgment_coverage": 0.19571428571428573,
+    "per_question_source_ids": {
+      "veyra-q001": {
+        "complete": [
+          "handbook-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q002": {
+        "complete": [
+          "leave-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q003": {
+        "complete": [
+          "attendance-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q006": {
+        "complete": [
+          "onboarding-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q009": {
+        "complete": [
+          "incident-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q011": {
+        "complete": [
+          "catalog-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q012": {
+        "complete": [
+          "troubleshooting-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q014": {
+        "complete": [
+          "travel-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q015": {
+        "complete": [
+          "procurement-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q016": {
+        "complete": [
+          "vendors-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q017": {
+        "complete": [
+          "budgets-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q018": {
+        "complete": [
+          "access-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q020": {
+        "complete": [
+          "classification-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q021": {
+        "complete": [
+          "credentials-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q022": {
+        "complete": [
+          "compliance-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q023": {
+        "complete": [
+          "facilities-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q024": {
+        "complete": [
+          "remote-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q027": {
+        "complete": [
+          "strategy-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q028": {
+        "complete": [
+          "organization-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q030": {
+        "complete": [
+          "restructuring-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q033": {
+        "complete": [
+          "attendance-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q034": {
+        "complete": [
+          "compensation-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q036": {
+        "complete": [
+          "onboarding-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q037": {
+        "complete": [],
+        "partial": []
+      },
+      "veyra-q038": {
+        "complete": [
+          "api-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q040": {
+        "complete": [
+          "deployment-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q041": {
+        "complete": [
+          "catalog-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q042": {
+        "complete": [
+          "troubleshooting-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q043": {
+        "complete": [
+          "expenses-s03",
+          "expenses-table"
+        ],
+        "partial": []
+      },
+      "veyra-q044": {
+        "complete": [
+          "travel-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q045": {
+        "complete": [
+          "procurement-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q049": {
+        "complete": [
+          "security-response-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q052": {
+        "complete": [
+          "compliance-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q053": {
+        "complete": [
+          "facilities-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q054": {
+        "complete": [
+          "remote-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q055": {
+        "complete": [],
+        "partial": []
+      },
+      "veyra-q056": {
+        "complete": [
+          "support-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q057": {
+        "complete": [
+          "strategy-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q058": {
+        "complete": [
+          "organization-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q059": {
+        "complete": [
+          "quarterly-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q060": {
+        "complete": [
+          "restructuring-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q063": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s03",
+          "catalog-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q065": {
+        "complete": [
+          "troubleshooting-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q066": {
+        "complete": [
+          "troubleshooting-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q067": {
+        "complete": [
+          "api-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q069": {
+        "complete": [
+          "api-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q070": {
+        "complete": [
+          "support-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q071": {
+        "complete": [
+          "incident-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q072": {
+        "complete": [
+          "catalog-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q074": {
+        "complete": [
+          "security-response-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q075": {
+        "complete": [
+          "performance-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q076": {
+        "complete": [
+          "restructuring-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q077": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q078": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q080": {
+        "complete": [
+          "continuity-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q081": {
+        "complete": [
+          "access-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q082": {
+        "complete": [
+          "credentials-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q083": {
+        "complete": [
+          "procurement-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q084": {
+        "complete": [
+          "compliance-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q086": {
+        "complete": [
+          "credentials-s04",
+          "security-response-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q087": {
+        "complete": [
+          "incident-s01",
+          "support-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q090": {
+        "complete": [
+          "support-s02",
+          "troubleshooting-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q091": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s03",
+          "catalog-s04",
+          "troubleshooting-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q092": {
+        "complete": [
+          "deployment-s03",
+          "incident-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q094": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s02",
+          "continuity-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q095": {
+        "complete": [
+          "credentials-s02",
+          "remote-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q096": {
+        "complete": [
+          "credentials-s06",
+          "remote-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q097": {
+        "complete": [
+          "handbook-s05",
+          "remote-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q098": {
+        "complete": [
+          "leave-s04",
+          "support-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q099": {
+        "complete": [
+          "attendance-s05",
+          "remote-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q100": {
+        "complete": [
+          "access-s02",
+          "classification-s02",
+          "onboarding-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q101": {
+        "complete": [
+          "onboarding-s04"
+        ],
+        "partial": [
+          "access-s05"
+        ]
+      },
+      "veyra-q104": {
+        "complete": [
+          "expenses-s02",
+          "expenses-table",
+          "travel-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q105": {
+        "complete": [
+          "expenses-s03",
+          "expenses-table",
+          "travel-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q106": {
+        "complete": [
+          "procurement-s03",
+          "vendors-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q108": {
+        "complete": [
+          "access-s06",
+          "compliance-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q110": {
+        "complete": [
+          "organization-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q111": {
+        "complete": [
+          "leave-s01",
+          "leave-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q113": {
+        "complete": [
+          "leave-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q114": {
+        "complete": [
+          "attendance-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q116": {
+        "complete": [
+          "compensation-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q117": {
+        "complete": [
+          "compensation-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q118": {
+        "complete": [
+          "performance-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q119": {
+        "complete": [
+          "onboarding-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q120": {
+        "complete": [
+          "api-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q123": {
+        "complete": [
+          "expenses-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q124": {
+        "complete": [
+          "travel-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q125": {
+        "complete": [
+          "travel-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q126": {
+        "complete": [
+          "travel-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q128": {
+        "complete": [
+          "budgets-s01",
+          "budgets-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q131": {
+        "complete": [
+          "deployment-s01",
+          "security-response-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q133": {
+        "complete": [
+          "remote-s05",
+          "remote-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q134": {
+        "complete": [
+          "compliance-s01",
+          "compliance-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q135": {
+        "complete": [
+          "leave-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q136": {
+        "complete": [
+          "leave-s03",
+          "leave-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q137": {
+        "complete": [
+          "attendance-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q138": {
+        "complete": [
+          "compensation-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q139": {
+        "complete": [
+          "performance-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q140": {
+        "complete": [
+          "expenses-s02",
+          "expenses-table"
+        ],
+        "partial": []
+      },
+      "veyra-q142": {
+        "complete": [
+          "travel-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q143": {
+        "complete": [
+          "travel-s04",
+          "travel-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q146": {
+        "complete": [
+          "access-s01",
+          "access-s02",
+          "access-s03",
+          "classification-s01",
+          "classification-s02",
+          "classification-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q148": {
+        "complete": [
+          "troubleshooting-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q149": {
+        "complete": [
+          "deployment-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q150": {
+        "complete": [],
+        "partial": []
+      },
+      "veyra-q180": {
+        "complete": [
+          "budgets-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q181": {
+        "complete": [
+          "budgets-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q183": {
+        "complete": [
+          "onboarding-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q184": {
+        "complete": [
+          "onboarding-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q187": {
+        "complete": [
+          "quarterly-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q190": {
+        "complete": [
+          "restructuring-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q198": {
+        "complete": [
+          "performance-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q200": {
+        "complete": [
+          "strategy-s05"
+        ],
+        "partial": []
+      }
+    }
+  },
+  "or": {
+    "eligible_questions": 113,
+    "known_relevant_question_source_pairs": 156,
+    "complete_pairs": 150,
+    "partial_pairs": 0,
+    "missing_pairs": 6,
+    "micro_complete_ratio": 0.9615384615384616,
+    "micro_partial_ratio": 0.0,
+    "macro_complete_sources": 1.3274336283185841,
+    "macro_partial_sources": 0.0,
+    "all_140_candidate_slots": 700,
+    "all_140_returned_candidates": 700,
+    "unjudged_returned_candidates": 562,
+    "judged_candidate_slots": 138,
+    "judgment_coverage": 0.19714285714285715,
+    "per_question_source_ids": {
+      "veyra-q001": {
+        "complete": [
+          "handbook-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q002": {
+        "complete": [
+          "leave-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q003": {
+        "complete": [
+          "attendance-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q006": {
+        "complete": [
+          "onboarding-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q009": {
+        "complete": [
+          "incident-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q011": {
+        "complete": [
+          "catalog-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q012": {
+        "complete": [
+          "troubleshooting-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q014": {
+        "complete": [
+          "travel-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q015": {
+        "complete": [
+          "procurement-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q016": {
+        "complete": [
+          "vendors-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q017": {
+        "complete": [
+          "budgets-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q018": {
+        "complete": [
+          "access-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q020": {
+        "complete": [
+          "classification-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q021": {
+        "complete": [
+          "credentials-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q022": {
+        "complete": [
+          "compliance-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q023": {
+        "complete": [
+          "facilities-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q024": {
+        "complete": [
+          "remote-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q027": {
+        "complete": [
+          "strategy-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q028": {
+        "complete": [
+          "organization-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q030": {
+        "complete": [
+          "restructuring-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q033": {
+        "complete": [
+          "attendance-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q034": {
+        "complete": [
+          "compensation-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q036": {
+        "complete": [
+          "onboarding-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q037": {
+        "complete": [
+          "architecture-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q038": {
+        "complete": [
+          "api-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q040": {
+        "complete": [
+          "deployment-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q041": {
+        "complete": [
+          "catalog-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q042": {
+        "complete": [
+          "troubleshooting-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q043": {
+        "complete": [
+          "expenses-s03",
+          "expenses-table"
+        ],
+        "partial": []
+      },
+      "veyra-q044": {
+        "complete": [
+          "travel-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q045": {
+        "complete": [
+          "procurement-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q049": {
+        "complete": [
+          "security-response-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q052": {
+        "complete": [
+          "compliance-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q053": {
+        "complete": [
+          "facilities-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q054": {
+        "complete": [
+          "remote-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q055": {
+        "complete": [
+          "continuity-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q056": {
+        "complete": [
+          "support-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q057": {
+        "complete": [
+          "strategy-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q058": {
+        "complete": [
+          "organization-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q059": {
+        "complete": [
+          "quarterly-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q060": {
+        "complete": [
+          "restructuring-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q063": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s03",
+          "catalog-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q065": {
+        "complete": [
+          "troubleshooting-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q066": {
+        "complete": [
+          "troubleshooting-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q067": {
+        "complete": [
+          "api-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q069": {
+        "complete": [
+          "api-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q070": {
+        "complete": [
+          "support-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q071": {
+        "complete": [
+          "incident-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q072": {
+        "complete": [
+          "catalog-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q074": {
+        "complete": [
+          "security-response-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q075": {
+        "complete": [
+          "performance-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q076": {
+        "complete": [
+          "restructuring-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q077": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q078": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q080": {
+        "complete": [
+          "continuity-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q081": {
+        "complete": [
+          "access-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q082": {
+        "complete": [
+          "credentials-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q083": {
+        "complete": [
+          "procurement-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q084": {
+        "complete": [
+          "compliance-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q086": {
+        "complete": [
+          "credentials-s04",
+          "security-response-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q087": {
+        "complete": [
+          "incident-s01",
+          "support-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q090": {
+        "complete": [
+          "support-s02",
+          "troubleshooting-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q091": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s03",
+          "catalog-s04",
+          "troubleshooting-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q092": {
+        "complete": [
+          "deployment-s03",
+          "incident-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q094": {
+        "complete": [
+          "architecture-s01",
+          "architecture-s02",
+          "continuity-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q095": {
+        "complete": [
+          "credentials-s02",
+          "remote-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q096": {
+        "complete": [
+          "credentials-s06",
+          "remote-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q097": {
+        "complete": [
+          "handbook-s05",
+          "remote-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q098": {
+        "complete": [
+          "leave-s04",
+          "support-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q099": {
+        "complete": [
+          "attendance-s05",
+          "remote-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q100": {
+        "complete": [
+          "access-s02",
+          "classification-s02",
+          "onboarding-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q101": {
+        "complete": [
+          "access-s05",
+          "onboarding-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q104": {
+        "complete": [
+          "expenses-s02",
+          "expenses-table",
+          "travel-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q105": {
+        "complete": [
+          "expenses-s03",
+          "expenses-table",
+          "travel-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q106": {
+        "complete": [
+          "procurement-s03",
+          "vendors-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q108": {
+        "complete": [
+          "access-s06",
+          "compliance-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q110": {
+        "complete": [
+          "organization-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q111": {
+        "complete": [
+          "leave-s01",
+          "leave-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q113": {
+        "complete": [
+          "leave-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q114": {
+        "complete": [
+          "attendance-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q116": {
+        "complete": [
+          "compensation-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q117": {
+        "complete": [
+          "compensation-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q118": {
+        "complete": [
+          "performance-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q119": {
+        "complete": [
+          "onboarding-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q120": {
+        "complete": [
+          "api-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q123": {
+        "complete": [
+          "expenses-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q124": {
+        "complete": [
+          "travel-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q125": {
+        "complete": [
+          "travel-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q126": {
+        "complete": [
+          "travel-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q128": {
+        "complete": [
+          "budgets-s01",
+          "budgets-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q131": {
+        "complete": [
+          "deployment-s01",
+          "security-response-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q133": {
+        "complete": [
+          "remote-s05",
+          "remote-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q134": {
+        "complete": [
+          "compliance-s01",
+          "compliance-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q135": {
+        "complete": [
+          "leave-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q136": {
+        "complete": [
+          "leave-s03",
+          "leave-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q137": {
+        "complete": [
+          "attendance-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q138": {
+        "complete": [
+          "compensation-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q139": {
+        "complete": [
+          "performance-s06"
+        ],
+        "partial": []
+      },
+      "veyra-q140": {
+        "complete": [
+          "expenses-s02",
+          "expenses-table"
+        ],
+        "partial": []
+      },
+      "veyra-q142": {
+        "complete": [
+          "travel-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q143": {
+        "complete": [
+          "travel-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q146": {
+        "complete": [
+          "access-s01",
+          "access-s02",
+          "access-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q148": {
+        "complete": [
+          "troubleshooting-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q149": {
+        "complete": [
+          "deployment-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q150": {
+        "complete": [
+          "continuity-s05"
+        ],
+        "partial": []
+      },
+      "veyra-q180": {
+        "complete": [
+          "budgets-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q181": {
+        "complete": [
+          "budgets-s01"
+        ],
+        "partial": []
+      },
+      "veyra-q183": {
+        "complete": [
+          "onboarding-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q184": {
+        "complete": [
+          "onboarding-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q187": {
+        "complete": [
+          "quarterly-s03"
+        ],
+        "partial": []
+      },
+      "veyra-q190": {
+        "complete": [
+          "restructuring-s04"
+        ],
+        "partial": []
+      },
+      "veyra-q198": {
+        "complete": [
+          "performance-s02"
+        ],
+        "partial": []
+      },
+      "veyra-q200": {
+        "complete": [
+          "strategy-s05"
+        ],
+        "partial": []
+      }
+    }
+  }
+}

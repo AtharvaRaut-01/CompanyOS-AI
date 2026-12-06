@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "elapsed_seconds": 29.696559400006663,
+  "connection_attempts": 0,
+  "external_requests": 0,
+  "retrieval_executions": 0,
+  "canonical_labels_released_only_through_approved_scorer": true,
+  "completed_at_utc": "2026-12-06T13:35:52.778366+00:00",
+  "input_integrity_after": "PASS"
+}

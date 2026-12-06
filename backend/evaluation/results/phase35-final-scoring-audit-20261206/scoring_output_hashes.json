@@ -1,0 +1,12 @@
+{
+  "backend\\evaluation\\results\\phase35-final-scoring-v1\\exact_pgvector_cosine\\evaluation.json": "e3af73f884a8678f0317eaf29762a82ee7519732addf4a72869c860977cb4022",
+  "backend\\evaluation\\results\\phase35-final-scoring-v1\\exact_pgvector_cosine\\per_query_metrics.csv": "f8723bb90c80ca8f9c9dbb0784563ebc16c9c2ba32595e436fa900c3a6b8ac35",
+  "backend\\evaluation\\results\\phase35-final-scoring-v1\\exact_pgvector_cosine\\summary.md": "6964b07d7208cc65ce41ba71772aa41a366371a9662b3ec7ecafe660957f89f5",
+  "backend\\evaluation\\results\\phase35-final-scoring-v1\\hybrid_vector_lexical_or_rrf_v1\\evaluation.json": "d6ac029ee4dc3061b9c6f2544a401b6256ab581cd600e14e695cea57f14e7f02",
+  "backend\\evaluation\\results\\phase35-final-scoring-v1\\hybrid_vector_lexical_or_rrf_v1\\per_query_metrics.csv": "0c1f9bd7a62b3ed463b8bcbcaaaebbbb548c1375ec21dbee5da5b7a13c3db52e",
+  "backend\\evaluation\\results\\phase35-final-scoring-v1\\hybrid_vector_lexical_or_rrf_v1\\summary.md": "b9f8042b616bb1dda4f2cbd1b156d6562a5b7323e9604ac429fb35f55c3ed188",
+  "backend\\evaluation\\results\\phase35-final-scoring-v1\\hybrid_vector_lexical_rrf\\evaluation.json": "c57159e422d8468f52a1c16bf57108c99b3f54eb1ff248fd5de7a1febf75bf60",
+  "backend\\evaluation\\results\\phase35-final-scoring-v1\\hybrid_vector_lexical_rrf\\per_query_metrics.csv": "0e3ac9c783d94e0f8f358179bebce273ea57a76b29948875a2de9b9a72556709",
+  "backend\\evaluation\\results\\phase35-final-scoring-v1\\hybrid_vector_lexical_rrf\\summary.md": "f6b10527feeef8ee858f066149f4bcd9ff028333c5a817e0481692413698888f",
+  "backend\\evaluation\\results\\phase35-final-scoring-v1\\paired_summary.json": "3dc85c22b1f97958b29c53eafac7bec019803371fbeca498ded4bec231df7b5e"
+}

@@ -1,0 +1,335 @@
+CompanyOS — Phase 3.5.3e.4 — Final canonical held-out scoring
+
+PASS. Existing offline scorer exited 0. No runtime code changes, retrieval executions, external connections, canonical writes or production activation.
+
+Exact documented scorer arguments:
+& 'backend/.venv/Scripts/python.exe' 'backend/evaluation/evaluate_benchmark.py' '--dataset' 'backend\evaluation\datasets\enterprise_v1\evaluation_manifest.json' '--protocol' 'docs/rag-benchmark/FINAL_EVALUATION_PROTOCOL_v1.0.0.json' '--expected-protocol-sha256' '5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d' '--readiness-receipt' 'backend/evaluation/results/phase35-heldout-readiness-20261206/readiness_receipt.json' '--expected-readiness-sha256' '67a4c7d4624c5613bbcf2b261306427a256f25627526287d6f493fa2f792818d' '--authorize-test-scoring' '--locked-run' 'backend\evaluation\results\phase35-final-vector-v1\run.json' '--locked-run' 'backend\evaluation\results\phase35-final-and-v1\run.json' '--locked-run' 'backend\evaluation\results\phase35-final-or-v1\run.json' '--output' 'backend\evaluation\results\phase35-final-scoring-v1'
+Executed through artifact-only runpy wrapper with identical argv and blocked socket connections.
+
+Wrapper invocation: & backend/.venv/Scripts/python.exe backend/evaluation/results/phase35-final-scoring-audit-20261206/score_authorized.py
+
+Primary paired/common-three question denominator: 113 of 140. Excluded: 27 canonical unanswerable (17 unanswerable category, 10 permission_sensitive); no execution/provenance exclusions. Exact IDs/reasons in denominators_and_exclusions.json. Judgment coverage/security/timing N=140.
+
+| Metric | Simple RAG | Hybrid AND | Hybrid OR | N |
+|---|---|---|---|---|
+| known_relevant_source_recall | 0.961652 | 0.961652 | 0.983776 | 113 |
+| candidate_precision_at_k | 0.240708 | 0.240708 | 0.244248 | 113 |
+| candidate_reciprocal_rank_at_k | 0.860177 | 0.882006 | 0.913274 | 113 |
+| candidate_hit_at_k | 0.973451 | 0.973451 | 1.000000 | 113 |
+| candidate_dcg_at_k | 7.049751 | 7.176837 | 7.409246 | 113 |
+| candidate_judged_at_k | 0.195714 | 0.195714 | 0.197143 | 140 |
+| candidate_unjudged_count | 4.021429 | 4.021429 | 4.014286 | 140 |
+| complete_relevant_sources | 1.327434 | 1.327434 | 1.327434 | 113 |
+| partial_relevant_sources | 0.008850 | 0.008850 | 0.000000 | 113 |
+
+Primary comparisons:
+| Contrast | Absolute delta | Relative delta | W / T / L | N |
+|---|---|---|---|---|
+| hybrid_vector_lexical_or_rrf_v1_minus_exact_pgvector_cosine | 0.022124 | 2.3006% | 4 / 107 / 2 | 113 |
+| hybrid_vector_lexical_rrf_minus_exact_pgvector_cosine | 0.000000 | 0.0000% | 0 / 113 / 0 | 113 |
+| hybrid_vector_lexical_or_rrf_v1_minus_hybrid_vector_lexical_rrf | 0.022124 | 2.3006% | 4 / 107 / 2 | 113 |
+
+Category recall:
+| Category | Defined / total | Simple RAG | Hybrid AND | Hybrid OR | OR W/T/L |
+|---|---|---|---|---|---|
+| ambiguous | 12 / 12 | 0.916667 | 0.916667 | 0.916667 | 1/9/2 |
+| conflict | 3 / 3 | 1.000000 | 1.000000 | 1.000000 | 0/3/0 |
+| direct_fact | 20 / 20 | 1.000000 | 1.000000 | 1.000000 | 0/20/0 |
+| exact_identifier | 18 / 18 | 1.000000 | 1.000000 | 1.000000 | 0/18/0 |
+| multi_source | 18 / 18 | 0.925926 | 0.925926 | 0.953704 | 1/17/0 |
+| numerical | 13 / 13 | 1.000000 | 1.000000 | 1.000000 | 0/13/0 |
+| permission_sensitive | 8 / 18 | 1.000000 | 1.000000 | 1.000000 | 0/8/0 |
+| semantic_paraphrase | 21 / 21 | 0.904762 | 0.904762 | 1.000000 | 2/19/0 |
+| unanswerable | 0 / 17 | undefined | undefined | undefined | 0/0/0 |
+
+All changed primary held-out examples (no selective sampling):
+[
+  {
+    "question_id": "veyra-q037",
+    "category": "semantic_paraphrase",
+    "role": "employee",
+    "direction": "improved",
+    "vector_recall": 0.0,
+    "or_recall": 1.0,
+    "delta": 1.0,
+    "known_relevant_sources": 1,
+    "vector_complete": [],
+    "or_complete": [
+      "architecture-s05"
+    ],
+    "gained_sources": [
+      "architecture-s05"
+    ],
+    "lost_sources": [],
+    "vector_partial": [],
+    "or_partial": []
+  },
+  {
+    "question_id": "veyra-q055",
+    "category": "semantic_paraphrase",
+    "role": "employee",
+    "direction": "improved",
+    "vector_recall": 0.0,
+    "or_recall": 1.0,
+    "delta": 1.0,
+    "known_relevant_sources": 1,
+    "vector_complete": [],
+    "or_complete": [
+      "continuity-s06"
+    ],
+    "gained_sources": [
+      "continuity-s06"
+    ],
+    "lost_sources": [],
+    "vector_partial": [],
+    "or_partial": []
+  },
+  {
+    "question_id": "veyra-q101",
+    "category": "multi_source",
+    "role": "hr",
+    "direction": "improved",
+    "vector_recall": 0.5,
+    "or_recall": 1.0,
+    "delta": 0.5,
+    "known_relevant_sources": 2,
+    "vector_complete": [
+      "onboarding-s04"
+    ],
+    "or_complete": [
+      "access-s05",
+      "onboarding-s04"
+    ],
+    "gained_sources": [
+      "access-s05"
+    ],
+    "lost_sources": [],
+    "vector_partial": [
+      "access-s05"
+    ],
+    "or_partial": []
+  },
+  {
+    "question_id": "veyra-q143",
+    "category": "ambiguous",
+    "role": "employee",
+    "direction": "degraded",
+    "vector_recall": 1.0,
+    "or_recall": 0.5,
+    "delta": -0.5,
+    "known_relevant_sources": 2,
+    "vector_complete": [
+      "travel-s04",
+      "travel-s05"
+    ],
+    "or_complete": [
+      "travel-s04"
+    ],
+    "gained_sources": [],
+    "lost_sources": [
+      "travel-s05"
+    ],
+    "vector_partial": [],
+    "or_partial": []
+  },
+  {
+    "question_id": "veyra-q146",
+    "category": "ambiguous",
+    "role": "employee",
+    "direction": "degraded",
+    "vector_recall": 1.0,
+    "or_recall": 0.5,
+    "delta": -0.5,
+    "known_relevant_sources": 6,
+    "vector_complete": [
+      "access-s01",
+      "access-s02",
+      "access-s03",
+      "classification-s01",
+      "classification-s02",
+      "classification-s03"
+    ],
+    "or_complete": [
+      "access-s01",
+      "access-s02",
+      "access-s03"
+    ],
+    "gained_sources": [],
+    "lost_sources": [
+      "classification-s01",
+      "classification-s02",
+      "classification-s03"
+    ],
+    "vector_partial": [],
+    "or_partial": []
+  },
+  {
+    "question_id": "veyra-q150",
+    "category": "ambiguous",
+    "role": "employee",
+    "direction": "improved",
+    "vector_recall": 0.0,
+    "or_recall": 1.0,
+    "delta": 1.0,
+    "known_relevant_sources": 1,
+    "vector_complete": [],
+    "or_complete": [
+      "continuity-s05"
+    ],
+    "gained_sources": [
+      "continuity-s05"
+    ],
+    "lost_sources": [],
+    "vector_partial": [],
+    "or_partial": []
+  }
+]
+
+Security gates: all three verified_safe; zero forbidden/inaccessible/unverifiable retrieved or supplied events. Supplied evidence is empty in retrieval-only mode. See security_gates.json.
+
+Complete/partial coverage and missing pairs:
+{
+  "vector": {
+    "eligible_questions": 113,
+    "known_relevant_question_source_pairs": 156,
+    "complete_pairs": 150,
+    "partial_pairs": 1,
+    "missing_pairs": 5,
+    "micro_complete_ratio": 0.9615384615384616,
+    "micro_partial_ratio": 0.00641025641025641,
+    "macro_complete_sources": 1.3274336283185841,
+    "macro_partial_sources": 0.008849557522123894,
+    "all_140_candidate_slots": 700,
+    "all_140_returned_candidates": 700,
+    "unjudged_returned_candidates": 563,
+    "judged_candidate_slots": 137,
+    "judgment_coverage": 0.19571428571428573
+  },
+  "and": {
+    "eligible_questions": 113,
+    "known_relevant_question_source_pairs": 156,
+    "complete_pairs": 150,
+    "partial_pairs": 1,
+    "missing_pairs": 5,
+    "micro_complete_ratio": 0.9615384615384616,
+    "micro_partial_ratio": 0.00641025641025641,
+    "macro_complete_sources": 1.3274336283185841,
+    "macro_partial_sources": 0.008849557522123894,
+    "all_140_candidate_slots": 700,
+    "all_140_returned_candidates": 700,
+    "unjudged_returned_candidates": 563,
+    "judged_candidate_slots": 137,
+    "judgment_coverage": 0.19571428571428573
+  },
+  "or": {
+    "eligible_questions": 113,
+    "known_relevant_question_source_pairs": 156,
+    "complete_pairs": 150,
+    "partial_pairs": 0,
+    "missing_pairs": 6,
+    "micro_complete_ratio": 0.9615384615384616,
+    "micro_partial_ratio": 0.0,
+    "macro_complete_sources": 1.3274336283185841,
+    "macro_partial_sources": 0.0,
+    "all_140_candidate_slots": 700,
+    "all_140_returned_candidates": 700,
+    "unjudged_returned_candidates": 562,
+    "judged_candidate_slots": 138,
+    "judgment_coverage": 0.19714285714285715
+  }
+}
+
+Latency in milliseconds (mean, median P50, nearest-rank P95, min/max; N=140):
+{
+  "vector": {
+    "retrieval_ns": {
+      "count": 140,
+      "mean": 3.445319285714286,
+      "p50": 3.4148,
+      "p95": 3.9484,
+      "minimum": 2.8885,
+      "maximum": 5.2159
+    },
+    "total_ns": {
+      "count": 140,
+      "mean": 7.8055771428571425,
+      "p50": 7.7314,
+      "p95": 8.9796,
+      "minimum": 6.5764,
+      "maximum": 11.1669
+    }
+  },
+  "and": {
+    "retrieval_ns": {
+      "count": 140,
+      "mean": 35.31243142857142,
+      "p50": 33.39385,
+      "p95": 42.0634,
+      "minimum": 30.2379,
+      "maximum": 45.11
+    },
+    "total_ns": {
+      "count": 140,
+      "mean": 39.34424357142858,
+      "p50": 37.95235,
+      "p95": 46.4807,
+      "minimum": 33.6428,
+      "maximum": 49.2374
+    }
+  },
+  "or": {
+    "retrieval_ns": {
+      "count": 140,
+      "mean": 51.930147142857145,
+      "p50": 50.78475,
+      "p95": 66.3888,
+      "minimum": 31.5577,
+      "maximum": 121.858
+    },
+    "total_ns": {
+      "count": 140,
+      "mean": 56.207103571428576,
+      "p50": 54.97445,
+      "p95": 70.458,
+      "minimum": 35.4719,
+      "maximum": 125.9556
+    }
+  }
+}
+Paired signed latency differences: paired_comparisons.json. Corpus preparation is excluded from runtime latency.
+
+Separate development versus held-out analyses:
+| Analysis | Strategy | Recall | Defined N | Undefined N |
+|---|---|---|---|---|
+| Canonical semantic development | Simple RAG | 0.933333 | 50 | 10 |
+| Exploratory model-assisted development; pending human adjudication | Simple RAG | 0.944333 | 50 | 10 |
+| Final canonical semantic held-out | Simple RAG | 0.961652 | 113 | 27 |
+| Canonical semantic development | Hybrid AND | 0.933333 | 50 | 10 |
+| Exploratory model-assisted development; pending human adjudication | Hybrid AND | 0.944333 | 50 | 10 |
+| Final canonical semantic held-out | Hybrid AND | 0.961652 | 113 | 27 |
+| Canonical semantic development | Hybrid OR | 0.970000 | 50 | 10 |
+| Exploratory model-assisted development; pending human adjudication | Hybrid OR | 0.980000 | 50 | 10 |
+| Final canonical semantic held-out | Hybrid OR | 0.983776 | 113 | 27 |
+| SHAKE256 infrastructure only; not semantic quality evidence | Simple RAG | 0.086667 | 50 | 10 |
+| SHAKE256 infrastructure only; not semantic quality evidence | Hybrid AND | 0.146667 | 50 | 10 |
+No pooled development/test mean. SHAKE256 is infrastructure-only and cannot support semantic quality claims. Exploratory development labels remain pending human adjudication.
+
+Recommendation:
+Prefer frozen Hybrid OR as the quality candidate for Phase 3.5.4 review: higher held-out known-source recall, MRR and Hit, with zero recorded security events. Retain exact vector as the current production default until a separately authorized activation decision evaluates latency and the two regressions. Hybrid AND adds substantial latency without a recall gain. No production configuration changed.
+
+Limitations:
+- Primary canonical judgments are sparse and independently reviewed incompletely; known-source recall is not exhaustive relevance recall. Unjudged evidence is not declared irrelevant.
+- Quality metrics exclude the 27 canonically unanswerable questions. All 140 contribute security, timing and judgment coverage. Nonempty unanswerable retrieval is not an abstention failure.
+- Candidate precision uses five positions; source recall uses deduplicated complete normalized source intervals across candidates. Broad/nested canonical sources and marginal grades remain unchanged.
+- All three strategies have the same complete source-pair total; OR improves question-macro recall by redistributing coverage across questions, while losing sources in two ambiguous cases.
+- Candidate recall, nDCG, formal essential/fact coverage, generated-answer correctness/faithfulness, abstention accuracy, generation latency and token cost remain undefined.
+- One pass, fixed strategy order, synthetic corpus and replayed query vectors: timings exclude network embeddings and setup, and do not establish production throughput or statistical significance.
+- Mutable gemini-embedding-2 alias lacks an immutable revision guarantee; vector checksums freeze the actual common snapshot used for all strategies.
+- All recorded final candidates passed label/provenance/role checks. Below-top-five hybrid component identities are not recorded in these raw artifacts; runtime branch/union security relies on the frozen verified implementation, not an independent post-hoc reconstruction.
+- Existing scorer summary.md contains an unconditional legacy infrastructure-verification sentence, and verification_only is historical provenance. Provider/model/snapshot bindings establish this as canonical semantic held-out retrieval scoring. Raw/generated artifacts are preserved; this report clarifies the scope.
+- Model-assisted DEVELOPMENT results remain exploratory and pending human adjudication; no model-assisted held-out annotations, label acceptance or judgment edits occurred.
+
+Integrity verification: all preflight input hashes and frozen canonical development hashes unchanged; Git diff --check exit 0 (recognized informational LF-to-CRLF warnings only). Zero network/database connection attempts under enforced socket guards; zero retrieval calls. No database/container resources created during scoring.
+
+Ready for separately scoped Phase 3.5.4 review/planning; no automatic production Hybrid activation or further held-out tuning.
+STOP after scoring. No further held-out retrieval, tuning or production changes authorized.

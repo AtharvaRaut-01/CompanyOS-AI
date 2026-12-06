@@ -1,0 +1,66 @@
+{
+  "exit_code": 1,
+  "elapsed_seconds": 1.3047756000014488,
+  "collected": 2,
+  "nodeids": [
+    "tests/test_admin_dashboard.py::AdminDashboardApiTests::test_overview_uses_database_counts_and_excludes_deleted_documents",
+    "tests/test_benchmark_runner.py::test_deterministic_selection_filters_limits_and_opt_in"
+  ],
+  "reports": [
+    {
+      "nodeid": "tests/test_admin_dashboard.py::AdminDashboardApiTests::test_overview_uses_database_counts_and_excludes_deleted_documents",
+      "when": "setup",
+      "outcome": "passed",
+      "duration": 0.00030980000155977905,
+      "subtest": false,
+      "detail": null
+    },
+    {
+      "nodeid": "tests/test_admin_dashboard.py::AdminDashboardApiTests::test_overview_uses_database_counts_and_excludes_deleted_documents",
+      "when": "call",
+      "outcome": "passed",
+      "duration": 0.08966499999223743,
+      "subtest": false,
+      "detail": null
+    },
+    {
+      "nodeid": "tests/test_admin_dashboard.py::AdminDashboardApiTests::test_overview_uses_database_counts_and_excludes_deleted_documents",
+      "when": "teardown",
+      "outcome": "passed",
+      "duration": 0.00017859999206848443,
+      "subtest": false,
+      "detail": null
+    },
+    {
+      "nodeid": "tests/test_benchmark_runner.py::test_deterministic_selection_filters_limits_and_opt_in",
+      "when": "setup",
+      "outcome": "passed",
+      "duration": 0.006863800008432008,
+      "subtest": false,
+      "detail": null
+    },
+    {
+      "nodeid": "tests/test_benchmark_runner.py::test_deterministic_selection_filters_limits_and_opt_in",
+      "when": "call",
+      "outcome": "failed",
+      "duration": 0.03216130001237616,
+      "subtest": false,
+      "detail": "tests\\test_benchmark_runner.py:49: in test_deterministic_selection_filters_limits_and_opt_in\n    heldout = runner.select_questions(data, config(tmp_path, split='test', allow_held_out=True, limit=1))\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests\\test_benchmark_runner.py:22: in config\n    return runner.BatchConfig(dataset=DATASET, output=tmp_path/'result', expected_fingerprint=FINGERPRINT, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   pydantic_core._pydantic_core.ValidationError: 1 validation error for BatchConfig\nE     Value error, explicit frozen test replay configuration required [type=value_error, input_value={'dataset': WindowsPath('..._out': True, 'limit': 1}, input_type=dict]\nE       For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    {
+      "nodeid": "tests/test_benchmark_runner.py::test_deterministic_selection_filters_limits_and_opt_in",
+      "when": "teardown",
+      "outcome": "passed",
+      "duration": 0.00025070000265259296,
+      "subtest": false,
+      "detail": null
+    }
+  ],
+  "guards": {
+    "external_connection_attempts": 0,
+    "unauthorized_database_attempts": 0,
+    "actual_heldout_execution_attempts": 0,
+    "actual_heldout_scoring_attempts": 0
+  },
+  "completed_at_utc": "2026-12-06T13:53:10.377798+00:00"
+}

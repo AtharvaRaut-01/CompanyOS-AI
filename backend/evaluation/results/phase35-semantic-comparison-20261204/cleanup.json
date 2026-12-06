@@ -1,0 +1,15 @@
+{
+  "credentials_absent_from_artifacts": true,
+  "database": "companyos_test",
+  "pgvector": "0.8.7",
+  "raw_artifact_sha256": {
+    "phase35-semantic-hybrid-20261204": "9a76a6f15f2e3b2450c4263b8425ab50f8f0cd533d75a17948b2e3a2adc5e140",
+    "phase35-semantic-vector-20261204": "a647bda333bdd21f3d9b6bd3aff4dffac194e01fde475f6e5b495adab1c8d4e5"
+  },
+  "snapshot_hashes": {
+    "manifest.json": "26872b13055b612fa2fb3dd2de132ca4c23b5c6615d5814a9ca465faf0ce3448",
+    "vectors.sqlite3": "b2586a4764539ee4659ef788cd42284563c8e4286e69055e4562052dabee2152"
+  },
+  "status": "PASS",
+  "temporary_test_schemas": 0
+}

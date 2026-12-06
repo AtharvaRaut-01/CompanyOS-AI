@@ -1,0 +1,4 @@
+question_id,repetition,status,role,category,answerability,candidate_dcg_at_k,candidate_hit_at_k,candidate_judged_at_k,candidate_judged_precision_at_k,candidate_ndcg_at_k,candidate_precision_at_k,candidate_recall_at_k,candidate_reciprocal_rank_at_k,candidate_unjudged_count,complete_relevant_sources,essential_source_coverage,fact_coverage,known_relevant_source_recall,partial_relevant_sources,supplied_complete_sources,supplied_partial_sources
+veyra-q004,1,success,hr,direct_fact,answerable,0,0,0.0,,,0.0,,0.0,0,0,,,0.0,0,,
+veyra-q007,1,success,employee,direct_fact,answerable,0,0,0.0,,,0.0,,0.0,0,0,,,0.0,0,,
+veyra-q029,1,success,admin,direct_fact,answerable,0,0,0.0,,,0.0,,0.0,2,0,,,0.0,0,,

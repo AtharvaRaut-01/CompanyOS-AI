@@ -1,0 +1,33 @@
+{
+  "corpus_fingerprint": "5b652fe9240d43c5ae5f8b60f8ac6eda04e573e860cb986aa2ba69aaabda616d",
+  "dataset_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+  "dimensions": 768,
+  "embedding_model": "gemini-embedding-2",
+  "provider_requests": {
+    "attempted": 123,
+    "embedding_inputs": 120,
+    "failed": 3,
+    "maximum_requests": 132,
+    "prevented": 0,
+    "retries": 3,
+    "successful": 120
+  },
+  "request_plan": {
+    "base_requests": 120,
+    "document_embeddings": 60,
+    "expected_cache_hits": 0,
+    "maximum_attempts": 132,
+    "query_embeddings": 60,
+    "retry_allowance": 12
+  },
+  "snapshot": {
+    "document_entries": 60,
+    "manifest_sha256": "26872b13055b612fa2fb3dd2de132ca4c23b5c6615d5814a9ca465faf0ce3448",
+    "query_entries": 60,
+    "sqlite_sha256": "b2586a4764539ee4659ef788cd42284563c8e4286e69055e4562052dabee2152"
+  },
+  "split": "development",
+  "status": "complete",
+  "validated_documents": 60,
+  "validated_queries": 60
+}

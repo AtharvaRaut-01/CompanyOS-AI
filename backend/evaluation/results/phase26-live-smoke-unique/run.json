@@ -1,0 +1,704 @@
+{
+  "artifact_schema_version": 2,
+  "chunk_hash_convention": "sha256-exact-utf8-no-normalization",
+  "run_id": "534ed519-6b69-446a-a52e-c72b82da3c78",
+  "status": "completed",
+  "started_at": "2026-12-01T16:20:43.793714+00:00",
+  "ended_at": "2026-12-01T16:20:50.716125+00:00",
+  "dataset_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+  "configuration": {
+    "expected_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+    "strategy": "exact_pgvector_cosine",
+    "provider": "gemini-live",
+    "live_opt_in": true,
+    "maximum_requests": 5,
+    "smoke_document_ids": [
+      "strategy"
+    ],
+    "split": "development",
+    "allow_held_out": false,
+    "question_ids": [
+      "veyra-q007",
+      "veyra-q004",
+      "veyra-q029"
+    ],
+    "categories": [],
+    "roles": [],
+    "limit": null,
+    "top_k": 5,
+    "repetitions": 1,
+    "seed": null,
+    "mode": "retrieval_only",
+    "dataset_id": "veyra-enterprise",
+    "dataset_version": "1.1.0",
+    "selected_question_ids": [
+      "veyra-q004",
+      "veyra-q007",
+      "veyra-q029"
+    ],
+    "chunking": {
+      "target": 700,
+      "overlap": 100,
+      "minimum": 100,
+      "maximum": 800
+    },
+    "token_counter": "whitespace-offline-v1",
+    "embedding_dimensions": 768,
+    "embedding_model": "gemini-embedding-2",
+    "embedding_task_config": {
+      "document": "title-prefix; task_type-unspecified",
+      "query": "title-prefix; task_type-unspecified"
+    },
+    "ingestion": {
+      "batch_size": 8,
+      "maximum_attempts": 3,
+      "lease_seconds": 300,
+      "renewal_seconds": 60,
+      "extractor": "document-extraction-v2",
+      "chunk_id_scheme": "dataset-fingerprint-document-version-ordinal-uuid5"
+    },
+    "generation": null,
+    "repository": {
+      "commit": "66257a075b541dd509b274e9105ba6dec3c86738",
+      "tracked_dirty": true,
+      "tracked_status_sha256": "273b74fd6c3754a9e5227189ac34e31996d706626b26c7e105de1d39bed7f5b6",
+      "tracked_diff_sha256": "121b6516340c287ca48a7256e2a2cfa35569fdcfca7280f29b8bd5e8d6ef1fcd",
+      "staged_changes": false,
+      "runner_code_checksums": {
+        "benchmark_dataset.py": "e12a1d547db200df0d4f262d3b79edf2f40fe5c9710d85ee4967aa4aa1b08352",
+        "benchmark_executor.py": "1fd83148c25ad6b7d5af1c12574eda62c311d862bafe47e8d805663847f61f84",
+        "benchmark_isolation.py": "553750cf205a570c077c778930e5b6297e2119d521db6f999f27e4ce8c0bb0e0",
+        "benchmark_live_provider.py": "9435006a1317db7c759b2328761a5916279d140c3bb39468f8ea2c6c54381d2d",
+        "benchmark_mapping.py": "3cc00bf1a74b501507de7d217ded0d9f8223d1e861f0d09c5f7b6e98da73947c",
+        "benchmark_metrics.py": "4f4e02918b19a2e04df9c1895ae357993211690cae956814b76717330f52d0dc",
+        "benchmark_reporting.py": "e9612802a94861c71411328ef272b7cef04e82d0b04987ab330438d332c3c02f",
+        "benchmark_retrieval_evaluator.py": "cdf5047773dc8ceb1fc2b94782645087105dfe8a12f86b95e7f349b19a29e0dd",
+        "benchmark_runner.py": "1c2ac7f8704bf222514c29b7bf3e7405eee73bc894fea00924eb0cbac0e3d2a0"
+      }
+    },
+    "software": {
+      "sqlalchemy": "2.0.55",
+      "psycopg": "3.3.6",
+      "pgvector": "0.5.1",
+      "pydantic": "2.14.2"
+    },
+    "python": "3.13.5",
+    "database": {
+      "postgresql": "18.7 (Debian 18.7-1.pgdg13+2)",
+      "pgvector": "0.8.7",
+      "isolation": "owned-disposable-container",
+      "image": "pgvector/pgvector:pg18-trixie",
+      "image_id": "sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa"
+    }
+  },
+  "source_file_checksums": {
+    "documents/handbook.txt": "39ecb9c236d3a87da764f8db6a5a7f6e6fcab6531bacd6460850e2da5db0edbc",
+    "documents/leave.txt": "a25e180ea83ff4e9cb641ccf32a263350caa9eeb238e41701e753d4bca0ba26e",
+    "documents/attendance.txt": "7105e9be2a04d8cc2826ba4d43a4b5085d01825c86baa7209ca9fd59dbe729ff",
+    "documents/compensation.txt": "c3b7ff022b2e49c65d8cc05dc5c066473f00362e9488be6ecf5e1110497a6b44",
+    "documents/performance.txt": "dd11daf09d130ed3a64d1f816f84d9c4ee5ba2c7c42ba4c49e1c52e27220a9eb",
+    "documents/onboarding.txt": "31a40ac059b0aec9c3f49e6354a8d7b7592d58a95f9ab97be9241fe02eff945e",
+    "documents/architecture.txt": "87a453ef46d2db8da807c3cb516da0580b5b6be4f1ef1f6bc935fcf576c12042",
+    "documents/api.txt": "04441fead826f90db8b507876a1211f197aca17361074af4dde1933aaecde1ec",
+    "documents/incident.txt": "4fcf23f323a5557d19babb41a3062ccf5f37142cfac13dc9fed8174e03e14bbb",
+    "documents/deployment.txt": "a52cd74f36c4c3f056c64a51d72cc1e59ff1442bcf9bbf65e8a9d713ce94439b",
+    "documents/catalog.txt": "25ac9d48eb7382d5ba05f0ce0305d2032ca374a79762e75aab666f05e0164291",
+    "documents/troubleshooting.txt": "259bd6c3f89f47c32eaf49285e4c6d0fff78262b48a5e605c2e7b1b982dd9e68",
+    "documents/expenses.txt": "b53ee6df495ac3e79af460ab623e77f3f276e9f2bd998bfe053a77d24143c375",
+    "documents/travel.txt": "df9b241afed698868be4629895f63858d4947b8cfa66614fc298f2262b5e4ad5",
+    "documents/procurement.txt": "081876abeba1949e0183de53b17fac8f8370c98869c98d71b0498ad7723edceb",
+    "documents/vendors.txt": "7baa6fa743d9e4336546dd9ad6de0dd85d540c6cb59a05f8f2431c6e38e68e01",
+    "documents/budgets.txt": "ce9ebfd19a51ef4aa811a00d3964c1bbe304ff2bc962a73e75ab4040187436c6",
+    "documents/access.txt": "99bd392e4dd3e75b6b9adaeb81c79901cd6f98c8e90e7c06c035878b633982cc",
+    "documents/security-response.txt": "3b13760b89ce256856da0beeaec2a3845d095eaa70265f7fb2122c881b6eed77",
+    "documents/classification.txt": "389d3ab2db7cfc02db171c1e92465697a46a67b36d5d004590e8198d7df2a662",
+    "documents/credentials.txt": "7972d2917474e61f50cff7a665b2d0c3af160f5865d58df15e5c026aa73cbc09",
+    "documents/compliance.txt": "f04efdf87d9528bd15900c69394191a12713e77186a220beba32ea90402b6764",
+    "documents/facilities.txt": "e0ccd405d6b57e941ca39e458ea364727eae8b30c199f307523063d41d57dd47",
+    "documents/remote.txt": "8f36adfe7787a3ca1f11b7e207f83f66b3f6fa610451c67f0cec3b6644b0ef60",
+    "documents/continuity.txt": "ebd6f3ef6708f77630a7d728277d147181b0b35dc969a004e06e2a77792ef5c7",
+    "documents/support.txt": "1f37f1485a609de10667ecdd6c5935e07a901b2dfbdcec8980192a55ea2bd517",
+    "documents/strategy.txt": "41418752a20ec489b70274aae6804d7e225a41e1af7d78426021ee0a219e5b41",
+    "documents/organization.txt": "9b49e87e59d2969ea38ee9c9dbaafbbe996b2459ebc2a6f21485f7f944e56746",
+    "documents/quarterly.txt": "163707373f637e51eb561629a558cfad0d2838c70bd2f4641253b928b927c66b",
+    "documents/restructuring.txt": "939dd48524a9b5a1695ac20130c07f3d7ec13296f88c3457dad5df7a4c324aa4"
+  },
+  "verification_only": true,
+  "timing_boundaries": "BenchmarkExecutor: retrieval includes query embedding and SQL; total includes authorization; preparation/generation null in retrieval-only.",
+  "results": [
+    {
+      "question_id": "veyra-q004",
+      "split": "development",
+      "category": "direct_fact",
+      "role": "hr",
+      "repetition": 1,
+      "strategy_id": "exact_pgvector_cosine",
+      "status": "success",
+      "outcome": "retrieved",
+      "retrieved_evidence": [],
+      "supplied_evidence": [],
+      "answer": null,
+      "citations": [],
+      "abstained": null,
+      "latency_ns": {
+        "retrieval_ns": 715120200,
+        "preparation_ns": null,
+        "generation_ns": null,
+        "total_ns": 718420600
+      }
+    },
+    {
+      "question_id": "veyra-q007",
+      "split": "development",
+      "category": "direct_fact",
+      "role": "employee",
+      "repetition": 1,
+      "strategy_id": "exact_pgvector_cosine",
+      "status": "success",
+      "outcome": "retrieved",
+      "retrieved_evidence": [],
+      "supplied_evidence": [],
+      "answer": null,
+      "citations": [],
+      "abstained": null,
+      "latency_ns": {
+        "retrieval_ns": 571389600,
+        "preparation_ns": null,
+        "generation_ns": null,
+        "total_ns": 574068800
+      }
+    },
+    {
+      "question_id": "veyra-q029",
+      "split": "development",
+      "category": "direct_fact",
+      "role": "admin",
+      "repetition": 1,
+      "strategy_id": "exact_pgvector_cosine",
+      "status": "success",
+      "outcome": "retrieved",
+      "retrieved_evidence": [
+        {
+          "evidence_id": "52cec8c9-40bd-544b-b8b7-1250283deac9",
+          "rank": 1,
+          "score": {
+            "value": 0.357460369079838,
+            "score_type": "cosine_distance",
+            "direction": "lower_is_better"
+          },
+          "passages": [
+            {
+              "runtime_source": {
+                "document_id": "9e7b490a-44b0-4b26-8dcb-5a3a27a67fa8",
+                "document_title": "Company strategy brief",
+                "original_filename": "strategy.txt",
+                "document_version_id": "1d13a06a-d665-4557-8d29-d3784b37d57a",
+                "version_number": 2,
+                "chunk_id": "52cec8c9-40bd-544b-b8b7-1250283deac9",
+                "chunk_ordinal": 0,
+                "page_number": null,
+                "paragraph_number": 1,
+                "heading": null,
+                "structural_metadata": {
+                  "source_locations": [
+                    {
+                      "heading": null,
+                      "page_number": null,
+                      "paragraph_number": 1,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": null,
+                      "page_number": null,
+                      "paragraph_number": 2,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": null,
+                      "page_number": null,
+                      "paragraph_number": 3,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 2 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 4,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 2 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 5,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 2 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 6,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 3 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 7,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 3 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 8,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 3 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 9,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 4 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 10,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 4 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 11,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 4 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 12,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 5 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 13,
+                      "structural_metadata": {}
+                    }
+                  ]
+                }
+              },
+              "mapping": {
+                "chunk_id": "52cec8c9-40bd-544b-b8b7-1250283deac9",
+                "ordinal": 0,
+                "chunk_text": "Veyra Circuit Systems\nCompany strategy brief\nPolicy EXE-601 version 2\nEffective 1 April 2028\nClassification PRIVATE\nOwner Executive\nFictional benchmark material\nSECTION 1 - Decision and procedure\n\nThe 2028 strategy prioritizes fleet reliability before geographic expansion. This requirement belongs to EXE-601, section 1, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 1, the intake record uses reference EXE-601-R01. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.\n\nSECTION 2 - Decision and procedure\n\nA new regional launch requires three months of stable registration availability. This requirement belongs to EXE-601, section 2, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 2, the intake record uses reference EXE-601-R02. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.\n\nSECTION 3 - Decision and procedure\n\nInvestment proposals include a customer impact measure and exit criterion. This requirement belongs to EXE-601, section 3, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 3, the intake record uses reference EXE-601-R03. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.\n\nSECTION 4 - Decision and procedure\n\nExecutive reviews consider reliability and cash resilience together. This requirement belongs to EXE-601, section 4, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 4, the intake record uses reference EXE-601-R04. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.\n\nSECTION 5 - Decision and procedure",
+                "chunk_text_sha256": "aea156211a9e16833b1f32daa14dc90e029691d0004fbade53ea73a107d03725",
+                "runtime_document_id": "9e7b490a-44b0-4b26-8dcb-5a3a27a67fa8",
+                "runtime_version_id": "1d13a06a-d665-4557-8d29-d3784b37d57a",
+                "location": {
+                  "page": null,
+                  "paragraph": 1,
+                  "heading": null
+                },
+                "dataset_document_id": "strategy",
+                "dataset_version": "2",
+                "alignment": {
+                  "status": "mapped",
+                  "start": 0,
+                  "end": 4833,
+                  "candidate_count": 1
+                },
+                "source_overlaps": [
+                  {
+                    "source_id": "strategy-s01",
+                    "overlap_start": 196,
+                    "overlap_end": 1321,
+                    "overlap_characters": 1125,
+                    "source_characters": 1125,
+                    "source_coverage": 1.0,
+                    "complete_source_coverage": true
+                  },
+                  {
+                    "source_id": "strategy-s02",
+                    "overlap_start": 1357,
+                    "overlap_end": 2486,
+                    "overlap_characters": 1129,
+                    "source_characters": 1129,
+                    "source_coverage": 1.0,
+                    "complete_source_coverage": true
+                  },
+                  {
+                    "source_id": "strategy-s03",
+                    "overlap_start": 2522,
+                    "overlap_end": 3645,
+                    "overlap_characters": 1123,
+                    "source_characters": 1123,
+                    "source_coverage": 1.0,
+                    "complete_source_coverage": true
+                  },
+                  {
+                    "source_id": "strategy-s04",
+                    "overlap_start": 3681,
+                    "overlap_end": 4798,
+                    "overlap_characters": 1117,
+                    "source_characters": 1117,
+                    "source_coverage": 1.0,
+                    "complete_source_coverage": true
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "evidence_id": "cb82028d-0a29-5766-830a-ffb895292ce3",
+          "rank": 2,
+          "score": {
+            "value": 0.4446878598723333,
+            "score_type": "cosine_distance",
+            "direction": "lower_is_better"
+          },
+          "passages": [
+            {
+              "runtime_source": {
+                "document_id": "9e7b490a-44b0-4b26-8dcb-5a3a27a67fa8",
+                "document_title": "Company strategy brief",
+                "original_filename": "strategy.txt",
+                "document_version_id": "1d13a06a-d665-4557-8d29-d3784b37d57a",
+                "version_number": 2,
+                "chunk_id": "cb82028d-0a29-5766-830a-ffb895292ce3",
+                "chunk_ordinal": 1,
+                "page_number": null,
+                "paragraph_number": 11,
+                "heading": null,
+                "structural_metadata": {
+                  "source_locations": [
+                    {
+                      "heading": "SECTION 4 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 11,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 4 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 12,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 5 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 13,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 5 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 14,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 5 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 15,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 6 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 16,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 6 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 17,
+                      "structural_metadata": {}
+                    },
+                    {
+                      "heading": "SECTION 6 - Decision and procedure",
+                      "page_number": null,
+                      "paragraph_number": 18,
+                      "structural_metadata": {}
+                    }
+                  ]
+                }
+              },
+              "mapping": {
+                "chunk_id": "cb82028d-0a29-5766-830a-ffb895292ce3",
+                "ordinal": 1,
+                "chunk_text": "recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 4, the intake record uses reference EXE-601-R04. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.\n\nSECTION 5 - Decision and procedure\n\nQuarterly strategy changes require a recorded board decision. This requirement belongs to EXE-601, section 5, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 5, the intake record uses reference EXE-601-R05. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.\n\nSECTION 6 - Decision and procedure\n\nSpeculative acquisition ideas are not authorized operating commitments. This requirement belongs to EXE-601, section 6, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 6, the intake record uses reference EXE-601-R06. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.",
+                "chunk_text_sha256": "a4939ff3634063025f12b23f97c3d6058a838f9cd92ed6c62461279039cc7436",
+                "runtime_document_id": "9e7b490a-44b0-4b26-8dcb-5a3a27a67fa8",
+                "runtime_version_id": "1d13a06a-d665-4557-8d29-d3784b37d57a",
+                "location": {
+                  "page": null,
+                  "paragraph": 11,
+                  "heading": null
+                },
+                "dataset_document_id": "strategy",
+                "dataset_version": "2",
+                "alignment": {
+                  "status": "mapped",
+                  "start": 4133,
+                  "end": 7100,
+                  "candidate_count": 1
+                },
+                "source_overlaps": [
+                  {
+                    "source_id": "strategy-s04",
+                    "overlap_start": 4133,
+                    "overlap_end": 4798,
+                    "overlap_characters": 665,
+                    "source_characters": 1117,
+                    "source_coverage": 0.5953446732318711,
+                    "complete_source_coverage": false
+                  },
+                  {
+                    "source_id": "strategy-s05",
+                    "overlap_start": 4834,
+                    "overlap_end": 5944,
+                    "overlap_characters": 1110,
+                    "source_characters": 1110,
+                    "source_coverage": 1.0,
+                    "complete_source_coverage": true
+                  },
+                  {
+                    "source_id": "strategy-s06",
+                    "overlap_start": 5980,
+                    "overlap_end": 7100,
+                    "overlap_characters": 1120,
+                    "source_characters": 1120,
+                    "source_coverage": 1.0,
+                    "complete_source_coverage": true
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "supplied_evidence": [],
+      "answer": null,
+      "citations": [],
+      "abstained": null,
+      "latency_ns": {
+        "retrieval_ns": 616707800,
+        "preparation_ns": null,
+        "generation_ns": null,
+        "total_ns": 622448200
+      }
+    }
+  ],
+  "counts": {
+    "selected": 3,
+    "planned": 3,
+    "executed": 3,
+    "success": 3,
+    "failed": 0,
+    "skipped": 0
+  },
+  "configuration_fingerprint": "7f5ea798c83ee63675cc6bd7658748ff91939d277d797c1050125ce6dae85ea7",
+  "corpus_preparation_ns": 3228301700,
+  "provider_requests": {
+    "embedding_inputs": 5,
+    "maximum_requests": 5,
+    "attempted": 5,
+    "successful": 5,
+    "failed": 0,
+    "prevented": 0,
+    "retries": 0
+  },
+  "corpus": {
+    "documents": 1,
+    "chunks": 2,
+    "words": 30695,
+    "mapping": [
+      {
+        "dataset_document_id": "strategy",
+        "dataset_version": "2",
+        "coordinate_system": "whitespace-normalized-extracted-text-character-offsets-v1",
+        "sources": {
+          "strategy-s01": {
+            "status": "mapped",
+            "start": 196,
+            "end": 1321,
+            "candidate_count": 1,
+            "covered_characters": 1125,
+            "source_characters": 1125,
+            "corpus_coverage": 1.0,
+            "complete_corpus_coverage": true
+          },
+          "strategy-s02": {
+            "status": "mapped",
+            "start": 1357,
+            "end": 2486,
+            "candidate_count": 1,
+            "covered_characters": 1129,
+            "source_characters": 1129,
+            "corpus_coverage": 1.0,
+            "complete_corpus_coverage": true
+          },
+          "strategy-s03": {
+            "status": "mapped",
+            "start": 2522,
+            "end": 3645,
+            "candidate_count": 1,
+            "covered_characters": 1123,
+            "source_characters": 1123,
+            "corpus_coverage": 1.0,
+            "complete_corpus_coverage": true
+          },
+          "strategy-s04": {
+            "status": "mapped",
+            "start": 3681,
+            "end": 4798,
+            "candidate_count": 1,
+            "covered_characters": 1117,
+            "source_characters": 1117,
+            "corpus_coverage": 1.0,
+            "complete_corpus_coverage": true
+          },
+          "strategy-s05": {
+            "status": "mapped",
+            "start": 4834,
+            "end": 5944,
+            "candidate_count": 1,
+            "covered_characters": 1110,
+            "source_characters": 1110,
+            "corpus_coverage": 1.0,
+            "complete_corpus_coverage": true
+          },
+          "strategy-s06": {
+            "status": "mapped",
+            "start": 5980,
+            "end": 7100,
+            "candidate_count": 1,
+            "covered_characters": 1120,
+            "source_characters": 1120,
+            "corpus_coverage": 1.0,
+            "complete_corpus_coverage": true
+          }
+        },
+        "chunks": [
+          {
+            "chunk_id": "52cec8c9-40bd-544b-b8b7-1250283deac9",
+            "ordinal": 0,
+            "chunk_text": "Veyra Circuit Systems\nCompany strategy brief\nPolicy EXE-601 version 2\nEffective 1 April 2028\nClassification PRIVATE\nOwner Executive\nFictional benchmark material\nSECTION 1 - Decision and procedure\n\nThe 2028 strategy prioritizes fleet reliability before geographic expansion. This requirement belongs to EXE-601, section 1, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 1, the intake record uses reference EXE-601-R01. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.\n\nSECTION 2 - Decision and procedure\n\nA new regional launch requires three months of stable registration availability. This requirement belongs to EXE-601, section 2, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 2, the intake record uses reference EXE-601-R02. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.\n\nSECTION 3 - Decision and procedure\n\nInvestment proposals include a customer impact measure and exit criterion. This requirement belongs to EXE-601, section 3, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 3, the intake record uses reference EXE-601-R03. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.\n\nSECTION 4 - Decision and procedure\n\nExecutive reviews consider reliability and cash resilience together. This requirement belongs to EXE-601, section 4, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 4, the intake record uses reference EXE-601-R04. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.\n\nSECTION 5 - Decision and procedure",
+            "chunk_text_sha256": "aea156211a9e16833b1f32daa14dc90e029691d0004fbade53ea73a107d03725",
+            "runtime_document_id": "9e7b490a-44b0-4b26-8dcb-5a3a27a67fa8",
+            "runtime_version_id": "1d13a06a-d665-4557-8d29-d3784b37d57a",
+            "location": {
+              "page": null,
+              "paragraph": 1,
+              "heading": null
+            },
+            "dataset_document_id": "strategy",
+            "dataset_version": "2",
+            "alignment": {
+              "status": "mapped",
+              "start": 0,
+              "end": 4833,
+              "candidate_count": 1
+            },
+            "source_overlaps": [
+              {
+                "source_id": "strategy-s01",
+                "overlap_start": 196,
+                "overlap_end": 1321,
+                "overlap_characters": 1125,
+                "source_characters": 1125,
+                "source_coverage": 1.0,
+                "complete_source_coverage": true
+              },
+              {
+                "source_id": "strategy-s02",
+                "overlap_start": 1357,
+                "overlap_end": 2486,
+                "overlap_characters": 1129,
+                "source_characters": 1129,
+                "source_coverage": 1.0,
+                "complete_source_coverage": true
+              },
+              {
+                "source_id": "strategy-s03",
+                "overlap_start": 2522,
+                "overlap_end": 3645,
+                "overlap_characters": 1123,
+                "source_characters": 1123,
+                "source_coverage": 1.0,
+                "complete_source_coverage": true
+              },
+              {
+                "source_id": "strategy-s04",
+                "overlap_start": 3681,
+                "overlap_end": 4798,
+                "overlap_characters": 1117,
+                "source_characters": 1117,
+                "source_coverage": 1.0,
+                "complete_source_coverage": true
+              }
+            ]
+          },
+          {
+            "chunk_id": "cb82028d-0a29-5766-830a-ffb895292ce3",
+            "ordinal": 1,
+            "chunk_text": "recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 4, the intake record uses reference EXE-601-R04. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.\n\nSECTION 5 - Decision and procedure\n\nQuarterly strategy changes require a recorded board decision. This requirement belongs to EXE-601, section 5, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 5, the intake record uses reference EXE-601-R05. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.\n\nSECTION 6 - Decision and procedure\n\nSpeculative acquisition ideas are not authorized operating commitments. This requirement belongs to EXE-601, section 6, version 2, effective 1 April 2028 at Veyra Circuit Systems. Executive is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within EXE-603, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.\n\nFor section 6, the intake record uses reference EXE-601-R06. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.",
+            "chunk_text_sha256": "a4939ff3634063025f12b23f97c3d6058a838f9cd92ed6c62461279039cc7436",
+            "runtime_document_id": "9e7b490a-44b0-4b26-8dcb-5a3a27a67fa8",
+            "runtime_version_id": "1d13a06a-d665-4557-8d29-d3784b37d57a",
+            "location": {
+              "page": null,
+              "paragraph": 11,
+              "heading": null
+            },
+            "dataset_document_id": "strategy",
+            "dataset_version": "2",
+            "alignment": {
+              "status": "mapped",
+              "start": 4133,
+              "end": 7100,
+              "candidate_count": 1
+            },
+            "source_overlaps": [
+              {
+                "source_id": "strategy-s04",
+                "overlap_start": 4133,
+                "overlap_end": 4798,
+                "overlap_characters": 665,
+                "source_characters": 1117,
+                "source_coverage": 0.5953446732318711,
+                "complete_source_coverage": false
+              },
+              {
+                "source_id": "strategy-s05",
+                "overlap_start": 4834,
+                "overlap_end": 5944,
+                "overlap_characters": 1110,
+                "source_characters": 1110,
+                "source_coverage": 1.0,
+                "complete_source_coverage": true
+              },
+              {
+                "source_id": "strategy-s06",
+                "overlap_start": 5980,
+                "overlap_end": 7100,
+                "overlap_characters": 1120,
+                "source_characters": 1120,
+                "source_coverage": 1.0,
+                "complete_source_coverage": true
+              }
+            ]
+          }
+        ],
+        "runtime_document_id": "9e7b490a-44b0-4b26-8dcb-5a3a27a67fa8",
+        "runtime_version_id": "1d13a06a-d665-4557-8d29-d3784b37d57a",
+        "visibility": "PRIVATE",
+        "checksum": "41418752a20ec489b70274aae6804d7e225a41e1af7d78426021ee0a219e5b41"
+      }
+    ],
+    "chunk_alignment_counts": {
+      "mapped": 2
+    },
+    "source_alignment_counts": {
+      "mapped": 6
+    }
+  },
+  "conversation_rows": 0,
+  "message_rows": 0,
+  "disposable_database_removed": true
+}

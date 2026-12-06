@@ -1,0 +1,2 @@
+disposable_containers=0
+docker_exit=0

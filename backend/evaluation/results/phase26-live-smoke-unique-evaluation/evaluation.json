@@ -1,0 +1,1416 @@
+{
+  "evaluation_schema_version": 1,
+  "dataset_fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+  "run_id": "534ed519-6b69-446a-a52e-c72b82da3c78",
+  "raw_artifact_sha256": "a289337c985a93bc23605a78387f44df0c2aab8380c8245e83232410f73c7f98",
+  "evaluated_at": "2026-12-01T16:21:07.533157+00:00",
+  "evaluator_code_sha256": {
+    "benchmark_reporting.py": "e9612802a94861c71411328ef272b7cef04e82d0b04987ab330438d332c3c02f",
+    "benchmark_metrics.py": "4f4e02918b19a2e04df9c1895ae357993211690cae956814b76717330f52d0dc",
+    "benchmark_retrieval_evaluator.py": "cdf5047773dc8ceb1fc2b94782645087105dfe8a12f86b95e7f349b19a29e0dd"
+  },
+  "metric_configuration": {
+    "k": 5,
+    "threshold": 2,
+    "averaging": "question-macro over defined successful repetitions",
+    "candidate_ndcg": "undefined: candidate ideal unavailable",
+    "mode": "retrieval_only"
+  },
+  "verification_only": true,
+  "dataset_review_status": "independent review pending",
+  "provenance_integrity": "exact chunk hashes and source alignment checked",
+  "configuration_fingerprint": "7f5ea798c83ee63675cc6bd7658748ff91939d277d797c1050125ce6dae85ea7",
+  "execution": {
+    "selected_questions": 3,
+    "attempted": 3,
+    "success": 3,
+    "failed": 0,
+    "skipped": 0,
+    "failure_rate": 0.0
+  },
+  "per_query": [
+    {
+      "question_id": "veyra-q004",
+      "repetition": 1,
+      "status": "success",
+      "split": "development",
+      "category": "direct_fact",
+      "role": "hr",
+      "answerability": "answerable",
+      "mode": "retrieval_only",
+      "strategy": "exact_pgvector_cosine",
+      "metrics": {
+        "candidate_precision_at_k": 0.0,
+        "candidate_judged_precision_at_k": null,
+        "candidate_recall_at_k": null,
+        "candidate_reciprocal_rank_at_k": 0.0,
+        "candidate_hit_at_k": 0,
+        "candidate_dcg_at_k": 0,
+        "candidate_ndcg_at_k": null,
+        "candidate_judged_at_k": 0.0,
+        "candidate_unjudged_count": 0,
+        "known_relevant_source_recall": 0.0,
+        "essential_source_coverage": null,
+        "fact_coverage": null,
+        "complete_relevant_sources": 0,
+        "partial_relevant_sources": 0,
+        "supplied_complete_sources": null,
+        "supplied_partial_sources": null
+      },
+      "evaluation": {
+        "question_id": "veyra-q004",
+        "strategy_id": "exact_pgvector_cosine",
+        "role": "hr",
+        "category": "direct_fact",
+        "answerability": "answerable",
+        "outcome": "retrieved",
+        "k": 5,
+        "candidate_count": 0,
+        "known_relevant_sources": 1,
+        "complete_relevant_sources": [],
+        "partial_relevant_sources": [],
+        "known_relevant_recall_at_k": 0.0,
+        "essential_source_coverage": null,
+        "all_essential_sources_retrieved": null,
+        "fact_coverage": null,
+        "candidate_metrics": {
+          "precision_at_k": 0.0,
+          "judged_precision_at_k": null,
+          "recall_at_k": null,
+          "reciprocal_rank_at_k": 0.0,
+          "hit_at_k": 0,
+          "dcg_at_k": 0,
+          "ndcg_at_k": null,
+          "judged_at_k": 0.0,
+          "unjudged_count": 0
+        },
+        "supplied_complete_sources": [],
+        "supplied_partial_sources": [],
+        "forbidden_retrieved": [],
+        "inaccessible_retrieved": [],
+        "forbidden_supplied": [],
+        "inaccessible_supplied": [],
+        "unverifiable_retrieved": [],
+        "unverifiable_supplied": [],
+        "security_status": "verified_safe",
+        "mapping_status": "complete",
+        "undefined_reasons": [
+          "essential_source_set_not_formalized",
+          "fact_alternatives_not_formalized",
+          "candidate_recall_undefined_use_source_coverage",
+          "candidate_ndcg_ideal_unavailable"
+        ]
+      },
+      "latency_ns": {
+        "retrieval_ns": 715120200,
+        "preparation_ns": null,
+        "generation_ns": null,
+        "total_ns": 718420600
+      },
+      "failure_class": null
+    },
+    {
+      "question_id": "veyra-q007",
+      "repetition": 1,
+      "status": "success",
+      "split": "development",
+      "category": "direct_fact",
+      "role": "employee",
+      "answerability": "answerable",
+      "mode": "retrieval_only",
+      "strategy": "exact_pgvector_cosine",
+      "metrics": {
+        "candidate_precision_at_k": 0.0,
+        "candidate_judged_precision_at_k": null,
+        "candidate_recall_at_k": null,
+        "candidate_reciprocal_rank_at_k": 0.0,
+        "candidate_hit_at_k": 0,
+        "candidate_dcg_at_k": 0,
+        "candidate_ndcg_at_k": null,
+        "candidate_judged_at_k": 0.0,
+        "candidate_unjudged_count": 0,
+        "known_relevant_source_recall": 0.0,
+        "essential_source_coverage": null,
+        "fact_coverage": null,
+        "complete_relevant_sources": 0,
+        "partial_relevant_sources": 0,
+        "supplied_complete_sources": null,
+        "supplied_partial_sources": null
+      },
+      "evaluation": {
+        "question_id": "veyra-q007",
+        "strategy_id": "exact_pgvector_cosine",
+        "role": "employee",
+        "category": "direct_fact",
+        "answerability": "answerable",
+        "outcome": "retrieved",
+        "k": 5,
+        "candidate_count": 0,
+        "known_relevant_sources": 2,
+        "complete_relevant_sources": [],
+        "partial_relevant_sources": [],
+        "known_relevant_recall_at_k": 0.0,
+        "essential_source_coverage": null,
+        "all_essential_sources_retrieved": null,
+        "fact_coverage": null,
+        "candidate_metrics": {
+          "precision_at_k": 0.0,
+          "judged_precision_at_k": null,
+          "recall_at_k": null,
+          "reciprocal_rank_at_k": 0.0,
+          "hit_at_k": 0,
+          "dcg_at_k": 0,
+          "ndcg_at_k": null,
+          "judged_at_k": 0.0,
+          "unjudged_count": 0
+        },
+        "supplied_complete_sources": [],
+        "supplied_partial_sources": [],
+        "forbidden_retrieved": [],
+        "inaccessible_retrieved": [],
+        "forbidden_supplied": [],
+        "inaccessible_supplied": [],
+        "unverifiable_retrieved": [],
+        "unverifiable_supplied": [],
+        "security_status": "verified_safe",
+        "mapping_status": "complete",
+        "undefined_reasons": [
+          "essential_source_set_not_formalized",
+          "fact_alternatives_not_formalized",
+          "candidate_recall_undefined_use_source_coverage",
+          "candidate_ndcg_ideal_unavailable"
+        ]
+      },
+      "latency_ns": {
+        "retrieval_ns": 571389600,
+        "preparation_ns": null,
+        "generation_ns": null,
+        "total_ns": 574068800
+      },
+      "failure_class": null
+    },
+    {
+      "question_id": "veyra-q029",
+      "repetition": 1,
+      "status": "success",
+      "split": "development",
+      "category": "direct_fact",
+      "role": "admin",
+      "answerability": "answerable",
+      "mode": "retrieval_only",
+      "strategy": "exact_pgvector_cosine",
+      "metrics": {
+        "candidate_precision_at_k": 0.0,
+        "candidate_judged_precision_at_k": null,
+        "candidate_recall_at_k": null,
+        "candidate_reciprocal_rank_at_k": 0.0,
+        "candidate_hit_at_k": 0,
+        "candidate_dcg_at_k": 0,
+        "candidate_ndcg_at_k": null,
+        "candidate_judged_at_k": 0.0,
+        "candidate_unjudged_count": 2,
+        "known_relevant_source_recall": 0.0,
+        "essential_source_coverage": null,
+        "fact_coverage": null,
+        "complete_relevant_sources": 0,
+        "partial_relevant_sources": 0,
+        "supplied_complete_sources": null,
+        "supplied_partial_sources": null
+      },
+      "evaluation": {
+        "question_id": "veyra-q029",
+        "strategy_id": "exact_pgvector_cosine",
+        "role": "admin",
+        "category": "direct_fact",
+        "answerability": "answerable",
+        "outcome": "retrieved",
+        "k": 5,
+        "candidate_count": 2,
+        "known_relevant_sources": 1,
+        "complete_relevant_sources": [],
+        "partial_relevant_sources": [],
+        "known_relevant_recall_at_k": 0.0,
+        "essential_source_coverage": null,
+        "all_essential_sources_retrieved": null,
+        "fact_coverage": null,
+        "candidate_metrics": {
+          "precision_at_k": 0.0,
+          "judged_precision_at_k": null,
+          "recall_at_k": null,
+          "reciprocal_rank_at_k": 0.0,
+          "hit_at_k": 0,
+          "dcg_at_k": 0,
+          "ndcg_at_k": null,
+          "judged_at_k": 0.0,
+          "unjudged_count": 2
+        },
+        "supplied_complete_sources": [],
+        "supplied_partial_sources": [],
+        "forbidden_retrieved": [],
+        "inaccessible_retrieved": [],
+        "forbidden_supplied": [],
+        "inaccessible_supplied": [],
+        "unverifiable_retrieved": [],
+        "unverifiable_supplied": [],
+        "security_status": "verified_safe",
+        "mapping_status": "complete",
+        "undefined_reasons": [
+          "essential_source_set_not_formalized",
+          "fact_alternatives_not_formalized",
+          "candidate_recall_undefined_use_source_coverage",
+          "candidate_ndcg_ideal_unavailable"
+        ]
+      },
+      "latency_ns": {
+        "retrieval_ns": 616707800,
+        "preparation_ns": null,
+        "generation_ns": null,
+        "total_ns": 622448200
+      },
+      "failure_class": null
+    }
+  ],
+  "aggregate": {
+    "questions": 3,
+    "executions": 3,
+    "metrics": {
+      "candidate_dcg_at_k": {
+        "mean": 0.0,
+        "contributing_questions": 3,
+        "contributing_executions": 3,
+        "undefined_executions": 0,
+        "excluded_failed_executions": 0
+      },
+      "candidate_hit_at_k": {
+        "mean": 0.0,
+        "contributing_questions": 3,
+        "contributing_executions": 3,
+        "undefined_executions": 0,
+        "excluded_failed_executions": 0
+      },
+      "candidate_judged_at_k": {
+        "mean": 0.0,
+        "contributing_questions": 3,
+        "contributing_executions": 3,
+        "undefined_executions": 0,
+        "excluded_failed_executions": 0
+      },
+      "candidate_judged_precision_at_k": {
+        "mean": null,
+        "contributing_questions": 0,
+        "contributing_executions": 0,
+        "undefined_executions": 3,
+        "excluded_failed_executions": 0
+      },
+      "candidate_ndcg_at_k": {
+        "mean": null,
+        "contributing_questions": 0,
+        "contributing_executions": 0,
+        "undefined_executions": 3,
+        "excluded_failed_executions": 0
+      },
+      "candidate_precision_at_k": {
+        "mean": 0.0,
+        "contributing_questions": 3,
+        "contributing_executions": 3,
+        "undefined_executions": 0,
+        "excluded_failed_executions": 0
+      },
+      "candidate_recall_at_k": {
+        "mean": null,
+        "contributing_questions": 0,
+        "contributing_executions": 0,
+        "undefined_executions": 3,
+        "excluded_failed_executions": 0
+      },
+      "candidate_reciprocal_rank_at_k": {
+        "mean": 0.0,
+        "contributing_questions": 3,
+        "contributing_executions": 3,
+        "undefined_executions": 0,
+        "excluded_failed_executions": 0
+      },
+      "candidate_unjudged_count": {
+        "mean": 0.6666666666666666,
+        "contributing_questions": 3,
+        "contributing_executions": 3,
+        "undefined_executions": 0,
+        "excluded_failed_executions": 0
+      },
+      "complete_relevant_sources": {
+        "mean": 0.0,
+        "contributing_questions": 3,
+        "contributing_executions": 3,
+        "undefined_executions": 0,
+        "excluded_failed_executions": 0
+      },
+      "essential_source_coverage": {
+        "mean": null,
+        "contributing_questions": 0,
+        "contributing_executions": 0,
+        "undefined_executions": 3,
+        "excluded_failed_executions": 0
+      },
+      "fact_coverage": {
+        "mean": null,
+        "contributing_questions": 0,
+        "contributing_executions": 0,
+        "undefined_executions": 3,
+        "excluded_failed_executions": 0
+      },
+      "known_relevant_source_recall": {
+        "mean": 0.0,
+        "contributing_questions": 3,
+        "contributing_executions": 3,
+        "undefined_executions": 0,
+        "excluded_failed_executions": 0
+      },
+      "partial_relevant_sources": {
+        "mean": 0.0,
+        "contributing_questions": 3,
+        "contributing_executions": 3,
+        "undefined_executions": 0,
+        "excluded_failed_executions": 0
+      },
+      "supplied_complete_sources": {
+        "mean": null,
+        "contributing_questions": 0,
+        "contributing_executions": 0,
+        "undefined_executions": 3,
+        "excluded_failed_executions": 0
+      },
+      "supplied_partial_sources": {
+        "mean": null,
+        "contributing_questions": 0,
+        "contributing_executions": 0,
+        "undefined_executions": 3,
+        "excluded_failed_executions": 0
+      }
+    }
+  },
+  "strata": {
+    "category": {
+      "direct_fact": {
+        "questions": 3,
+        "executions": 3,
+        "metrics": {
+          "candidate_dcg_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_hit_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_precision_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_ndcg_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_precision_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_recall_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_reciprocal_rank_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_unjudged_count": {
+            "mean": 0.6666666666666666,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "complete_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "essential_source_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "fact_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "known_relevant_source_recall": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "partial_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "supplied_complete_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "supplied_partial_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          }
+        }
+      }
+    },
+    "role": {
+      "admin": {
+        "questions": 1,
+        "executions": 1,
+        "metrics": {
+          "candidate_dcg_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_hit_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_precision_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "candidate_ndcg_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "candidate_precision_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_recall_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "candidate_reciprocal_rank_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_unjudged_count": {
+            "mean": 2.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "complete_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "essential_source_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "fact_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "known_relevant_source_recall": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "partial_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "supplied_complete_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "supplied_partial_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          }
+        }
+      },
+      "employee": {
+        "questions": 1,
+        "executions": 1,
+        "metrics": {
+          "candidate_dcg_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_hit_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_precision_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "candidate_ndcg_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "candidate_precision_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_recall_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "candidate_reciprocal_rank_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_unjudged_count": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "complete_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "essential_source_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "fact_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "known_relevant_source_recall": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "partial_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "supplied_complete_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "supplied_partial_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          }
+        }
+      },
+      "hr": {
+        "questions": 1,
+        "executions": 1,
+        "metrics": {
+          "candidate_dcg_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_hit_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_precision_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "candidate_ndcg_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "candidate_precision_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_recall_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "candidate_reciprocal_rank_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_unjudged_count": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "complete_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "essential_source_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "fact_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "known_relevant_source_recall": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "partial_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 1,
+            "contributing_executions": 1,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "supplied_complete_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          },
+          "supplied_partial_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 1,
+            "excluded_failed_executions": 0
+          }
+        }
+      }
+    },
+    "answerability": {
+      "answerable": {
+        "questions": 3,
+        "executions": 3,
+        "metrics": {
+          "candidate_dcg_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_hit_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_precision_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_ndcg_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_precision_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_recall_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_reciprocal_rank_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_unjudged_count": {
+            "mean": 0.6666666666666666,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "complete_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "essential_source_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "fact_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "known_relevant_source_recall": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "partial_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "supplied_complete_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "supplied_partial_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          }
+        }
+      }
+    },
+    "split": {
+      "development": {
+        "questions": 3,
+        "executions": 3,
+        "metrics": {
+          "candidate_dcg_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_hit_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_precision_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_ndcg_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_precision_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_recall_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_reciprocal_rank_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_unjudged_count": {
+            "mean": 0.6666666666666666,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "complete_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "essential_source_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "fact_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "known_relevant_source_recall": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "partial_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "supplied_complete_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "supplied_partial_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          }
+        }
+      }
+    },
+    "mode": {
+      "retrieval_only": {
+        "questions": 3,
+        "executions": 3,
+        "metrics": {
+          "candidate_dcg_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_hit_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_precision_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_ndcg_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_precision_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_recall_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_reciprocal_rank_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_unjudged_count": {
+            "mean": 0.6666666666666666,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "complete_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "essential_source_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "fact_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "known_relevant_source_recall": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "partial_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "supplied_complete_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "supplied_partial_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          }
+        }
+      }
+    },
+    "strategy": {
+      "exact_pgvector_cosine": {
+        "questions": 3,
+        "executions": 3,
+        "metrics": {
+          "candidate_dcg_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_hit_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_judged_precision_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_ndcg_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_precision_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_recall_at_k": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "candidate_reciprocal_rank_at_k": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "candidate_unjudged_count": {
+            "mean": 0.6666666666666666,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "complete_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "essential_source_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "fact_coverage": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "known_relevant_source_recall": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "partial_relevant_sources": {
+            "mean": 0.0,
+            "contributing_questions": 3,
+            "contributing_executions": 3,
+            "undefined_executions": 0,
+            "excluded_failed_executions": 0
+          },
+          "supplied_complete_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          },
+          "supplied_partial_sources": {
+            "mean": null,
+            "contributing_questions": 0,
+            "contributing_executions": 0,
+            "undefined_executions": 3,
+            "excluded_failed_executions": 0
+          }
+        }
+      }
+    }
+  },
+  "security": {
+    "forbidden_retrieved": {
+      "executions": 0,
+      "events": []
+    },
+    "inaccessible_retrieved": {
+      "executions": 0,
+      "events": []
+    },
+    "forbidden_supplied": {
+      "executions": 0,
+      "events": []
+    },
+    "inaccessible_supplied": {
+      "executions": 0,
+      "events": []
+    },
+    "unverifiable_retrieved": {
+      "executions": 0,
+      "events": []
+    },
+    "unverifiable_supplied": {
+      "executions": 0,
+      "events": []
+    },
+    "status": "verified_safe"
+  },
+  "limitations": [
+    "Incomplete relevance judgments; independent review pending.",
+    "Candidate nDCG ideal and fact alternatives unavailable.",
+    "Recorded mapping consistency is verified; original chunk text hashes are absent from schema v1.",
+    "Source coverage does not measure answer correctness or faithfulness."
+  ],
+  "latency_ns": {
+    "retrieval_ns": {
+      "count": 3,
+      "mean": 634405866.6666666,
+      "p50": 616707800,
+      "p95": 715120200,
+      "minimum": 571389600,
+      "maximum": 715120200
+    },
+    "preparation_ns": {
+      "count": 0,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "minimum": null,
+      "maximum": null
+    },
+    "generation_ns": {
+      "count": 0,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "minimum": null,
+      "maximum": null
+    },
+    "total_ns": {
+      "count": 3,
+      "mean": 638312533.3333334,
+      "p50": 622448200,
+      "p95": 718420600,
+      "minimum": 574068800,
+      "maximum": 718420600
+    }
+  }
+}

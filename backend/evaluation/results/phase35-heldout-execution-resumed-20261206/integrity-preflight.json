@@ -1,0 +1,6 @@
+{
+  "docs/rag-benchmark/FINAL_EVALUATION_PROTOCOL_v1.0.0.json": "5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d",
+  "backend/evaluation/results/phase35-heldout-readiness-20261206/readiness_receipt.json": "67a4c7d4624c5613bbcf2b261306427a256f25627526287d6f493fa2f792818d",
+  "backend/evaluation/results/phase35-semantic-heldout-v1/manifest.json": "54e8bfa3dd8a017a3e08701df409758bd0785f6569437b0a169f069c32f53c74",
+  "backend/evaluation/results/phase35-semantic-heldout-v1/vectors.sqlite3": "38c5bca46fa0c3b19d8cb1644510098cfefc5ca0cf0d14104ab6722e45f4a08c"
+}

@@ -1,0 +1,33 @@
+{
+  "unique_pairs": 208,
+  "targeted_pairs": 171,
+  "random_sample_pairs": 37,
+  "unique_questions": 55,
+  "reason_counts": {
+    "question_interpretation_caveat": 101,
+    "new_relevant_denominator": 38,
+    "deterministic_stratified_random_sample": 37,
+    "original_model_disagreement": 4,
+    "actual_between_strategy_metric_influence": 49,
+    "architecture_s01_regression_verification": 2,
+    "catalog_s05_gain_verification": 4,
+    "unanswerable_positive_overlay_schema_concern": 3,
+    "authorization_sensitive_verification": 26
+  },
+  "actual_authorization_violations": 0,
+  "authorization_sensitive_queue_is_precautionary": true,
+  "question_caveats": 23,
+  "comparative_influence_pairs": 49,
+  "named_case_pairs": 6,
+  "estimated_hours_low": 5.8,
+  "estimated_hours_high": 15.983333333333333,
+  "workload_basis": "Planning only: 1-3 minutes per unique queued source pair, plus 2-5 minutes per unique question for familiarization/interpretation, plus 30-60 minutes for recording adjudication and protocol decisions. This is not measured human review time.",
+  "human_approved": 0,
+  "random_sampling_protocol_sha256": "1fb648a270147691d1516f04c071bce0fef083241b6743ea1f90652d2624ecad",
+  "priority_tier_counts": {
+    "2": 114,
+    "3": 37,
+    "1": 57
+  },
+  "sampled_grade_boundary_checks": 11
+}

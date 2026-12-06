@@ -26,17 +26,27 @@ from app.schemas.chat import (
     MessageResponse,
 )
 from app.services.llm_service import (
-    GroundedEvidence,
     LLMConfigurationError,
     LLMProviderError,
     LLMRateLimitError,
     generate_grounded_response,
     generate_response,
 )
-from app.services.document_retrieval import (
-    DocumentRetrievalService,
-    RetrievalResult,
+from app.services.document_retrieval import DocumentRetrievalService
+from app.services.grounded_vector_evidence import (
+    INSUFFICIENT_EVIDENCE_RESPONSE,
+    cited_vector_evidence,
+    prepare_vector_evidence,
+    vector_citation_payload,
+    vector_source,
 )
+from app.services.retrieval_contracts import (
+    RetrievalRequest,
+    RetrievalStrategy,
+    RetrievedEvidence,
+    StrategyRetrievalResult,
+)
+from app.services.vector_retrieval_strategy import VectorRetrievalStrategy
 from app.services.document_access import readable_document_predicate
 from app.services.embedding_service import EmbeddingServiceError
 from app.services.embedding_service import GeminiEmbeddingService
@@ -50,11 +60,10 @@ from app.services.conversation_memory import (
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["chat"])
 document_retrieval_service = DocumentRetrievalService()
-history_token_counter = GeminiEmbeddingService()
-INSUFFICIENT_EVIDENCE_RESPONSE = (
-    "I couldn't find relevant information in documents you are authorized "
-    "to access, so I can't answer this from company documents."
+retrieval_strategy: RetrievalStrategy = VectorRetrievalStrategy(
+    retrieval_service=document_retrieval_service,
 )
+history_token_counter = GeminiEmbeddingService()
 REDACTED_HISTORY_RESPONSE = (
     "This grounded response is no longer available because one or more source "
     "documents are not accessible to you."
@@ -96,19 +105,6 @@ def _get_owned_conversation(
 def _conversation_title(message: str) -> str:
     normalized = " ".join(message.split())
     return normalized if len(normalized) <= 255 else f"{normalized[:252].rstrip()}..."
-
-
-def _citation_payload(result: RetrievalResult) -> dict[str, object]:
-    source = result.source
-    return {
-        "document_id": str(source.document_id),
-        "document_version_id": str(source.document_version_id),
-        "chunk_id": str(source.chunk_id),
-        "document_title": source.document_title,
-        "page_number": source.page_number,
-        "paragraph_number": source.paragraph_number,
-        "heading": source.heading,
-    }
 
 
 def _redact_inaccessible_history(
@@ -372,18 +368,21 @@ def chat(
     request_id = uuid.uuid4().hex
     answer_mode = request.answer_mode
     citations: list[dict[str, object]] = []
-    retrieved_results: list[RetrievalResult] = []
-    usable_results: list[RetrievalResult] = []
+    retrieved_results: tuple[RetrievedEvidence, ...] = ()
+    usable_results: list[RetrievedEvidence] = []
     supplied_chunk_ids: set[uuid.UUID] = set()
     if answer_mode == "grounded":
         try:
             started = perf_counter()
-            retrieval_results = document_retrieval_service.retrieve(
+            retrieval_results: StrategyRetrievalResult = retrieval_strategy.retrieve(
                 session,
-                query=build_contextual_retrieval_query(history, request.message),
-                user=user,
+                request=RetrievalRequest(
+                    query=build_contextual_retrieval_query(history, request.message),
+                    user=user,
+                    top_k=document_retrieval_service.top_k,
+                ),
             )
-            retrieved_results = retrieval_results
+            retrieved_results = retrieval_results.evidence
             logger.info("rag_retrieval request=%s chunks=%d ms=%.1f", request_id, len(retrieved_results), (perf_counter()-started)*1000)
         except EmbeddingServiceError as error:
             logger.error("Gemini query embedding failed: %s", error.code)
@@ -398,28 +397,15 @@ def chat(
         except SQLAlchemyError as error:
             raise _database_unavailable(error) from error
 
-        usable_results = [
-            result
-            for result in retrieval_results
-            if result.text.strip()
-        ]
+        supplied_results, prompt_evidence = prepare_vector_evidence(retrieved_results)
+        usable_results = list(supplied_results)
         if not usable_results:
             answer_mode = "insufficient_evidence"
             ai_response = INSUFFICIENT_EVIDENCE_RESPONSE
         else:
-            evidence = [
-                GroundedEvidence(
-                    source_id=str(result.source.chunk_id),
-                    document_title=result.source.document_title,
-                    text=result.text,
-                    page_number=result.source.page_number,
-                    paragraph_number=result.source.paragraph_number,
-                    heading=result.source.heading,
-                )
-                for result in usable_results
-            ]
+            evidence = list(prompt_evidence)
             supplied_chunk_ids = {
-                result.source.chunk_id for result in usable_results
+                vector_source(result).chunk_id for result in usable_results
             }
 
     # History and retrieval results are fully materialized. Release their read
@@ -448,15 +434,12 @@ def chat(
                     request.message,
                     evidence,
                 )
-            sources_by_id = {
-                str(result.source.chunk_id): result
-                for result in usable_results
-            }
-            valid_ids = set(grounded_generation.citation_ids).issubset(sources_by_id)
+            cited_results = cited_vector_evidence(
+                usable_results, grounded_generation.citation_ids,
+            )
             citations = [
-                _citation_payload(sources_by_id[source_id])
-                for source_id in dict.fromkeys(grounded_generation.citation_ids)
-            ] if valid_ids else []
+                vector_citation_payload(result) for result in cited_results
+            ]
             if citations:
                 ai_response = grounded_generation.answer
             else:
@@ -489,7 +472,7 @@ def chat(
         } if answer_mode != "insufficient_evidence" else set()
         if answer_mode == "grounded":
             final_dependencies.update(
-                (result.source.document_id, result.source.document_version_id)
+                (vector_source(result).document_id, vector_source(result).document_version_id)
                 for result in usable_results
             )
         user = _revalidate_before_commit(
@@ -539,13 +522,14 @@ def chat(
             }
             provenance_by_chunk: dict[uuid.UUID, dict[str, object]] = {}
             for result in retrieved_results:
-                provenance_by_chunk[result.source.chunk_id] = {
-                    "document_id": result.source.document_id,
-                    "document_version_id": result.source.document_version_id,
+                source = vector_source(result)
+                provenance_by_chunk[source.chunk_id] = {
+                    "document_id": source.document_id,
+                    "document_version_id": source.document_version_id,
                     "was_retrieved": True,
-                    "was_supplied": result.source.chunk_id in supplied_chunk_ids,
-                    "was_cited": result.source.chunk_id in cited_chunk_ids
-                    and result.source.chunk_id in supplied_chunk_ids,
+                    "was_supplied": source.chunk_id in supplied_chunk_ids,
+                    "was_cited": source.chunk_id in cited_chunk_ids
+                    and source.chunk_id in supplied_chunk_ids,
                 }
         else:
             provenance_by_chunk = {}

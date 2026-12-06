@@ -1,0 +1,3874 @@
+{
+  "status": "automatically validated draft; independent human review pending",
+  "previous_fingerprint": "e9a0ec9e94612b0c688442940644c97b98ccdb1c45f00741bee1f2a11250ec44",
+  "fingerprint": "99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a",
+  "questions": 200,
+  "categories": {
+    "direct_fact": 30,
+    "semantic_paraphrase": 30,
+    "exact_identifier": 25,
+    "multi_source": 25,
+    "numerical": 20,
+    "conflict": 4,
+    "ambiguous": 16,
+    "unanswerable": 25,
+    "permission_sensitive": 25
+  },
+  "roles": {
+    "employee": 115,
+    "hr": 40,
+    "admin": 45
+  },
+  "answerability": {
+    "answerable": 143,
+    "conflicting": 4,
+    "ambiguous": 16,
+    "unanswerable": 37
+  },
+  "splits": {
+    "development": {
+      "categories": {
+        "direct_fact": 10,
+        "semantic_paraphrase": 9,
+        "exact_identifier": 7,
+        "multi_source": 7,
+        "numerical": 7,
+        "conflict": 1,
+        "ambiguous": 4,
+        "unanswerable": 8,
+        "permission_sensitive": 7
+      },
+      "roles": {
+        "hr": 13,
+        "employee": 33,
+        "admin": 14
+      }
+    },
+    "test": {
+      "categories": {
+        "direct_fact": 20,
+        "semantic_paraphrase": 21,
+        "exact_identifier": 18,
+        "multi_source": 18,
+        "numerical": 13,
+        "conflict": 3,
+        "ambiguous": 12,
+        "unanswerable": 17,
+        "permission_sensitive": 18
+      },
+      "roles": {
+        "employee": 82,
+        "hr": 27,
+        "admin": 31
+      }
+    }
+  },
+  "relevance_grades": {
+    "3": 220,
+    "1": 3,
+    "2": 7,
+    "0": 6
+  },
+  "judged_pairs": 236,
+  "unjudged_pairs": 35964,
+  "relevant_source_coverage": 152,
+  "document_relevance_counts": {
+    "handbook": 3,
+    "leave": 11,
+    "attendance": 5,
+    "compensation": 9,
+    "performance": 7,
+    "onboarding": 7,
+    "architecture": 19,
+    "api": 6,
+    "incident": 7,
+    "deployment": 6,
+    "catalog": 12,
+    "troubleshooting": 8,
+    "expenses": 16,
+    "travel": 10,
+    "procurement": 8,
+    "vendors": 6,
+    "budgets": 6,
+    "access": 9,
+    "security-response": 5,
+    "classification": 8,
+    "credentials": 6,
+    "compliance": 6,
+    "facilities": 4,
+    "remote": 8,
+    "continuity": 7,
+    "support": 7,
+    "strategy": 4,
+    "organization": 4,
+    "quarterly": 6,
+    "restructuring": 7
+  },
+  "top_sources": [
+    [
+      "architecture-s01",
+      10
+    ],
+    [
+      "expenses-table",
+      6
+    ],
+    [
+      "architecture-s03",
+      5
+    ],
+    [
+      "catalog-s05",
+      4
+    ],
+    [
+      "classification-s05",
+      3
+    ],
+    [
+      "compensation-s01",
+      3
+    ],
+    [
+      "onboarding-s02",
+      3
+    ],
+    [
+      "budgets-s01",
+      3
+    ],
+    [
+      "leave-s01",
+      2
+    ],
+    [
+      "compensation-s02",
+      2
+    ]
+  ],
+  "family_sizes": [
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "near_duplicate_threshold": 0.82,
+  "near_duplicate_pairs": [
+    {
+      "question_ids": [
+        "veyra-q176",
+        "veyra-q177"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q176",
+        "veyra-q178"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q177",
+        "veyra-q178"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q179",
+        "veyra-q180"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q179",
+        "veyra-q181"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q180",
+        "veyra-q181"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q182",
+        "veyra-q183"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q182",
+        "veyra-q184"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q183",
+        "veyra-q184"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q185",
+        "veyra-q186"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q185",
+        "veyra-q187"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q186",
+        "veyra-q187"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q076",
+        "veyra-q188"
+      ],
+      "ratio": 0.909,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q076",
+        "veyra-q189"
+      ],
+      "ratio": 0.909,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q188",
+        "veyra-q189"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q076",
+        "veyra-q190"
+      ],
+      "ratio": 0.909,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q188",
+        "veyra-q190"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q189",
+        "veyra-q190"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q191",
+        "veyra-q192"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    },
+    {
+      "question_ids": [
+        "veyra-q028",
+        "veyra-q196"
+      ],
+      "ratio": 1.0,
+      "same_group": true
+    }
+  ],
+  "exact_duplicate_pairs": 17,
+  "repeated_procedure_sentence_occurrences": 180,
+  "duplicate_canonical_fact_count": 0,
+  "near_canonical_fact_pairs_at_080": [
+    [
+      "budgets-s02",
+      "budgets-s01"
+    ]
+  ],
+  "broken_policy_cross_references": [],
+  "questions_with_eight_word_source_overlap": [],
+  "most_common_three_word_openings": [
+    [
+      "what is the",
+      12
+    ],
+    [
+      "what annual range",
+      3
+    ],
+    [
+      "how much is",
+      3
+    ],
+    [
+      "when should a",
+      3
+    ],
+    [
+      "what fictional revenue",
+      3
+    ],
+    [
+      "when is the",
+      3
+    ],
+    [
+      "how often do",
+      2
+    ],
+    [
+      "who do edge",
+      2
+    ]
+  ],
+  "split_selection_seed": 630,
+  "split_balance_squared_error": 10,
+  "cross_split_essential_source_overlap": [],
+  "review_checklist": [
+    "Verify each atomic fact against original document and applicability.",
+    "Review explicit contextual and distractor judgments; promote valid alternative support.",
+    "Search all 181 passages for semantic alternate support; unjudged is not irrelevant.",
+    "Check question naturalness, ambiguity and acceptable answer range.",
+    "Verify all essential multi-document facts and reasoning, without single-source shortcuts.",
+    "Check inaccessible role variants never require restricted answers.",
+    "Review near-duplicate pairs and freeze revised splits before tuning.",
+    "Verify the four table-row alternative mappings against original table text.",
+    "Record reviewer identity, decision, rationale and adjudication separately."
+  ],
+  "annotations": [
+    {
+      "question_id": "veyra-q001",
+      "essential_source_ids": [
+        "handbook-s01"
+      ],
+      "fact_support": {
+        "Conduct complaints go to the People duty officer within two business days": [
+          "handbook-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Conduct complaints go to the People duty officer within two business days from handbook-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q002",
+      "essential_source_ids": [
+        "leave-s01"
+      ],
+      "fact_support": {
+        "Full time staff receive 22 annual leave days from 1 April 2028": [
+          "leave-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Full time staff receive 22 annual leave days from 1 April 2028 from leave-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q003",
+      "essential_source_ids": [
+        "attendance-s01"
+      ],
+      "fact_support": {
+        "Core collaboration hours are 11:00 to 15:00 office local time": [
+          "attendance-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Core collaboration hours are 11:00 to 15:00 office local time from attendance-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q004",
+      "essential_source_ids": [
+        "compensation-s02"
+      ],
+      "fact_support": {
+        "Salary changes require People and Finance approval": [
+          "compensation-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Salary changes require People and Finance approval from compensation-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q005",
+      "essential_source_ids": [
+        "performance-s01"
+      ],
+      "fact_support": {
+        "Calibration uses evidence from the preceding six calendar months": [
+          "performance-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Calibration uses evidence from the preceding six calendar months from performance-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q006",
+      "essential_source_ids": [
+        "onboarding-s01"
+      ],
+      "fact_support": {
+        "New hires complete identity checks before account activation": [
+          "onboarding-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish New hires complete identity checks before account activation from onboarding-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q007",
+      "essential_source_ids": [
+        "architecture-s03"
+      ],
+      "fact_support": {
+        "Atlas Store is authoritative for accepted device registrations": [
+          "architecture-s01",
+          "architecture-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Atlas Store is authoritative for accepted device registrations from architecture-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q008",
+      "essential_source_ids": [
+        "api-s04"
+      ],
+      "fact_support": {
+        "A successful registration returns status 201 and a registration reference": [
+          "api-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish A successful registration returns status 201 and a registration reference from api-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q009",
+      "essential_source_ids": [
+        "incident-s02"
+      ],
+      "fact_support": {
+        "The incident commander is assigned within ten minutes": [
+          "incident-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish The incident commander is assigned within ten minutes from incident-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q010",
+      "essential_source_ids": [
+        "deployment-s02"
+      ],
+      "fact_support": {
+        "Two reviewers approve changes affecting device registration": [
+          "deployment-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Two reviewers approve changes affecting device registration from deployment-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q011",
+      "essential_source_ids": [
+        "catalog-s03"
+      ],
+      "fact_support": {
+        "TERN-04 identifies the telemetry queue owned by Platform Reliability": [
+          "catalog-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish TERN-04 identifies the telemetry queue owned by Platform Reliability from catalog-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q012",
+      "essential_source_ids": [
+        "troubleshooting-s06"
+      ],
+      "fact_support": {
+        "Operators capture correlation references before rotating a failing instance": [
+          "troubleshooting-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Operators capture correlation references before rotating a failing instance from troubleshooting-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q013",
+      "essential_source_ids": [
+        "expenses-s01"
+      ],
+      "fact_support": {
+        "Claims must be submitted within thirty calendar days of purchase": [
+          "expenses-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Claims must be submitted within thirty calendar days of purchase from expenses-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q014",
+      "essential_source_ids": [
+        "travel-s02"
+      ],
+      "fact_support": {
+        "Rail travel uses standard class unless accessibility requires otherwise": [
+          "travel-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Rail travel uses standard class unless accessibility requires otherwise from travel-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q015",
+      "essential_source_ids": [
+        "procurement-s05"
+      ],
+      "fact_support": {
+        "Receiving staff confirm quantities before invoice authorization": [
+          "procurement-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Receiving staff confirm quantities before invoice authorization from procurement-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q016",
+      "essential_source_ids": [
+        "vendors-s03"
+      ],
+      "fact_support": {
+        "High risk suppliers are reassessed every six months": [
+          "vendors-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish High risk suppliers are reassessed every six months from vendors-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q017",
+      "essential_source_ids": [
+        "budgets-s04"
+      ],
+      "fact_support": {
+        "Forecasts distinguish committed orders from paid invoices": [
+          "budgets-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Forecasts distinguish committed orders from paid invoices from budgets-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q018",
+      "essential_source_ids": [
+        "access-s06"
+      ],
+      "fact_support": {
+        "Access reviews occur every ninety calendar days": [
+          "access-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Access reviews occur every ninety calendar days from access-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q019",
+      "essential_source_ids": [
+        "security-response-s04"
+      ],
+      "fact_support": {
+        "Evidence copies retain original timestamps and a custody record": [
+          "security-response-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Evidence copies retain original timestamps and a custody record from security-response-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q020",
+      "essential_source_ids": [
+        "classification-s06"
+      ],
+      "fact_support": {
+        "Classification changes require an owner reason and an audit entry": [
+          "classification-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Classification changes require an owner reason and an audit entry from classification-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q021",
+      "essential_source_ids": [
+        "credentials-s02"
+      ],
+      "fact_support": {
+        "Service credentials must be stored in an approved secret store": [
+          "credentials-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Service credentials must be stored in an approved secret store from credentials-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q022",
+      "essential_source_ids": [
+        "compliance-s06"
+      ],
+      "fact_support": {
+        "Closed findings retain the remediation verification result": [
+          "compliance-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Closed findings retain the remediation verification result from compliance-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q023",
+      "essential_source_ids": [
+        "facilities-s02"
+      ],
+      "fact_support": {
+        "Visitors need a named host and temporary badge": [
+          "facilities-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Visitors need a named host and temporary badge from facilities-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q024",
+      "essential_source_ids": [
+        "remote-s01"
+      ],
+      "fact_support": {
+        "Regular remote work requires an agreed location and working schedule": [
+          "remote-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Regular remote work requires an agreed location and working schedule from remote-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q025",
+      "essential_source_ids": [
+        "continuity-s04"
+      ],
+      "fact_support": {
+        "A continuity coordinator records each recovery decision": [
+          "continuity-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish A continuity coordinator records each recovery decision from continuity-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q026",
+      "essential_source_ids": [
+        "support-s03"
+      ],
+      "fact_support": {
+        "Finance Desk handles rejected claims and invoice matching": [
+          "support-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Finance Desk handles rejected claims and invoice matching from support-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q027",
+      "essential_source_ids": [
+        "strategy-s03"
+      ],
+      "fact_support": {
+        "Investment proposals include a customer impact measure and exit criterion": [
+          "strategy-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Investment proposals include a customer impact measure and exit criterion from strategy-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q028",
+      "essential_source_ids": [
+        "organization-s02"
+      ],
+      "fact_support": {
+        "Edge Systems and Data Systems report to the engineering director": [
+          "organization-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Edge Systems and Data Systems report to the engineering director from organization-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q029",
+      "essential_source_ids": [
+        "quarterly-s02"
+      ],
+      "fact_support": {
+        "Q1 2028 telemetry delay exceeded twelve minutes on four occasions": [
+          "quarterly-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Q1 2028 telemetry delay exceeded twelve minutes on four occasions from quarterly-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q030",
+      "essential_source_ids": [
+        "restructuring-s03"
+      ],
+      "fact_support": {
+        "People review must precede individual role change discussions": [
+          "restructuring-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish People review must precede individual role change discussions from restructuring-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q031",
+      "essential_source_ids": [
+        "handbook-s06"
+      ],
+      "fact_support": {
+        "Retaliation concerns bypass the reporting manager": [
+          "handbook-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Retaliation concerns bypass the reporting manager from handbook-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q032",
+      "essential_source_ids": [
+        "leave-s06"
+      ],
+      "fact_support": {
+        "Probation does not suspend monthly leave accrual": [
+          "leave-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Probation does not suspend monthly leave accrual from leave-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q033",
+      "essential_source_ids": [
+        "attendance-s04"
+      ],
+      "fact_support": {
+        "On call response time is tracked separately from office attendance": [
+          "attendance-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish On call response time is tracked separately from office attendance from attendance-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q034",
+      "essential_source_ids": [
+        "compensation-s04"
+      ],
+      "fact_support": {
+        "Managers receive band guidance without individual colleague salaries": [
+          "compensation-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Managers receive band guidance without individual colleague salaries from compensation-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q035",
+      "essential_source_ids": [
+        "performance-s03"
+      ],
+      "fact_support": {
+        "Protected leave must not reduce an impact rating": [
+          "performance-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Protected leave must not reduce an impact rating from performance-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q036",
+      "essential_source_ids": [
+        "onboarding-s04"
+      ],
+      "fact_support": {
+        "Production access is never included in the default starter bundle": [
+          "onboarding-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Production access is never included in the default starter bundle from onboarding-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q037",
+      "essential_source_ids": [
+        "architecture-s05"
+      ],
+      "fact_support": {
+        "A request correlation identifier passes through every service hop": [
+          "architecture-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish A request correlation identifier passes through every service hop from architecture-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q038",
+      "essential_source_ids": [
+        "api-s06"
+      ],
+      "fact_support": {
+        "Deleting a registration requires a second authorized confirmation": [
+          "api-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Deleting a registration requires a second authorized confirmation from api-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q039",
+      "essential_source_ids": [
+        "incident-s04"
+      ],
+      "fact_support": {
+        "Queue replay begins only after Atlas reconciliation completes": [
+          "incident-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Queue replay begins only after Atlas reconciliation completes from incident-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q040",
+      "essential_source_ids": [
+        "deployment-s06"
+      ],
+      "fact_support": {
+        "Database schema changes use an expand then contract sequence": [
+          "deployment-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Database schema changes use an expand then contract sequence from deployment-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q041",
+      "essential_source_ids": [
+        "catalog-s06"
+      ],
+      "fact_support": {
+        "CAT-201 catalog entries require a named backup owner": [
+          "catalog-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish CAT-201 catalog entries require a named backup owner from catalog-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q042",
+      "essential_source_ids": [
+        "troubleshooting-s04"
+      ],
+      "fact_support": {
+        "A cache miss is retried once against Atlas before escalation": [
+          "troubleshooting-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish A cache miss is retried once against Atlas before escalation from troubleshooting-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q043",
+      "essential_source_ids": [
+        "expenses-s03"
+      ],
+      "fact_support": {
+        "Alcohol is not reimbursable even when included on a meal receipt": [
+          "expenses-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Alcohol is not reimbursable even when included on a meal receipt from expenses-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {
+        "Alcohol is not reimbursable even when included on a meal receipt": "Alcohol on a meal receipt | Exclude alcohol amount | Claimant"
+      },
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q044",
+      "essential_source_ids": [
+        "travel-s06"
+      ],
+      "fact_support": {
+        "Personal extensions must be separated from business booking costs": [
+          "travel-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Personal extensions must be separated from business booking costs from travel-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q045",
+      "essential_source_ids": [
+        "procurement-s04"
+      ],
+      "fact_support": {
+        "Purchase splitting to avoid approval thresholds is prohibited": [
+          "procurement-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Purchase splitting to avoid approval thresholds is prohibited from procurement-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q046",
+      "essential_source_ids": [
+        "vendors-s06"
+      ],
+      "fact_support": {
+        "Supplier removal requires evidence of returned or deleted restricted data": [
+          "vendors-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Supplier removal requires evidence of returned or deleted restricted data from vendors-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q047",
+      "essential_source_ids": [
+        "budgets-s05"
+      ],
+      "fact_support": {
+        "Unspent training funds do not automatically transfer between departments": [
+          "budgets-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Unspent training funds do not automatically transfer between departments from budgets-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q048",
+      "essential_source_ids": [
+        "access-s04"
+      ],
+      "fact_support": {
+        "Document ownership does not override classification restrictions": [
+          "access-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Document ownership does not override classification restrictions from access-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q049",
+      "essential_source_ids": [
+        "security-response-s06"
+      ],
+      "fact_support": {
+        "Containment closure requires confirmation that revoked access remains disabled": [
+          "security-response-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Containment closure requires confirmation that revoked access remains disabled from security-response-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q050",
+      "essential_source_ids": [
+        "classification-s05"
+      ],
+      "fact_support": {
+        "Derived summaries inherit the most restrictive contributing classification": [
+          "classification-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Derived summaries inherit the most restrictive contributing classification from classification-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q051",
+      "essential_source_ids": [
+        "credentials-s03"
+      ],
+      "fact_support": {
+        "Runbooks contain credential references rather than secret values": [
+          "credentials-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Runbooks contain credential references rather than secret values from credentials-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q052",
+      "essential_source_ids": [
+        "compliance-s04"
+      ],
+      "fact_support": {
+        "Legal preservation requests suspend routine deletion for named records": [
+          "compliance-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Legal preservation requests suspend routine deletion for named records from compliance-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q053",
+      "essential_source_ids": [
+        "facilities-s05"
+      ],
+      "fact_support": {
+        "Emergency exits must remain clear during delivery work": [
+          "facilities-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Emergency exits must remain clear during delivery work from facilities-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q054",
+      "essential_source_ids": [
+        "remote-s03"
+      ],
+      "fact_support": {
+        "Remote equipment faults use the normal support queue": [
+          "remote-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Remote equipment faults use the normal support queue from remote-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q055",
+      "essential_source_ids": [
+        "continuity-s06"
+      ],
+      "fact_support": {
+        "Restored services require a sample registration and queue reconciliation": [
+          "continuity-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Restored services require a sample registration and queue reconciliation from continuity-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q056",
+      "essential_source_ids": [
+        "support-s01"
+      ],
+      "fact_support": {
+        "People Desk handles leave eligibility and onboarding questions": [
+          "support-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish People Desk handles leave eligibility and onboarding questions from support-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q057",
+      "essential_source_ids": [
+        "strategy-s06"
+      ],
+      "fact_support": {
+        "Speculative acquisition ideas are not authorized operating commitments": [
+          "strategy-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Speculative acquisition ideas are not authorized operating commitments from strategy-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q058",
+      "essential_source_ids": [
+        "organization-s06"
+      ],
+      "fact_support": {
+        "Department heads appoint a deputy for absence coverage": [
+          "organization-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Department heads appoint a deputy for absence coverage from organization-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q059",
+      "essential_source_ids": [
+        "quarterly-s06"
+      ],
+      "fact_support": {
+        "Revenue figures are management estimates until Finance closes the quarter": [
+          "quarterly-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Revenue figures are management estimates until Finance closes the quarter from quarterly-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q060",
+      "essential_source_ids": [
+        "restructuring-s06"
+      ],
+      "fact_support": {
+        "The contingency preserves Platform Reliability incident command during transition": [
+          "restructuring-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish The contingency preserves Platform Reliability incident command during transition from restructuring-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q061",
+      "essential_source_ids": [
+        "catalog-s01"
+      ],
+      "fact_support": {
+        "LUM-17 identifies Lumen Gateway owned by Edge Systems": [
+          "catalog-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish LUM-17 identifies Lumen Gateway owned by Edge Systems from catalog-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q062",
+      "essential_source_ids": [
+        "catalog-s02"
+      ],
+      "fact_support": {
+        "LUM-71 identifies the Learning Upload Module owned by People Operations": [
+          "catalog-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish LUM-71 identifies the Learning Upload Module owned by People Operations from catalog-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q063",
+      "essential_source_ids": [
+        "catalog-s04"
+      ],
+      "fact_support": {
+        "ATLAS-02 identifies the registration store owned by Data Systems": [
+          "catalog-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish ATLAS-02 identifies the registration store owned by Data Systems from catalog-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q064",
+      "essential_source_ids": [
+        "catalog-s05"
+      ],
+      "fact_support": {
+        "REEF-08 identifies the inventory cache owned by Edge Systems": [
+          "catalog-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish REEF-08 identifies the inventory cache owned by Edge Systems from catalog-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q065",
+      "essential_source_ids": [
+        "troubleshooting-s01"
+      ],
+      "fact_support": {
+        "LUM-E17 indicates an expired device enrollment certificate": [
+          "troubleshooting-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish LUM-E17 indicates an expired device enrollment certificate from troubleshooting-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q066",
+      "essential_source_ids": [
+        "troubleshooting-s02"
+      ],
+      "fact_support": {
+        "LUM-E71 indicates an unsupported learning attachment format": [
+          "troubleshooting-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish LUM-E71 indicates an unsupported learning attachment format from troubleshooting-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q067",
+      "essential_source_ids": [
+        "api-s02"
+      ],
+      "fact_support": {
+        "Error REG-409 means a device serial already exists": [
+          "api-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Error REG-409 means a device serial already exists from api-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q068",
+      "essential_source_ids": [
+        "api-s03"
+      ],
+      "fact_support": {
+        "Error REG-429 means the caller exceeded sixty requests per minute": [
+          "api-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Error REG-429 means the caller exceeded sixty requests per minute from api-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q069",
+      "essential_source_ids": [
+        "api-s01"
+      ],
+      "fact_support": {
+        "POST /v2/devices requires a unique client request identifier": [
+          "api-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish POST /v2/devices requires a unique client request identifier from api-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q070",
+      "essential_source_ids": [
+        "support-s06"
+      ],
+      "fact_support": {
+        "SUP-17 identifies a service request while SUP-71 identifies a safety report": [
+          "support-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish SUP-17 identifies a service request while SUP-71 identifies a safety report from support-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q071",
+      "essential_source_ids": [
+        "incident-s01"
+      ],
+      "fact_support": {
+        "SEV-1 means total customer telemetry ingestion failure": [
+          "incident-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish SEV-1 means total customer telemetry ingestion failure from incident-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q072",
+      "essential_source_ids": [
+        "catalog-s06"
+      ],
+      "fact_support": {
+        "CAT-201 catalog entries require a named backup owner": [
+          "catalog-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish CAT-201 catalog entries require a named backup owner from catalog-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q073",
+      "essential_source_ids": [
+        "deployment-s05"
+      ],
+      "fact_support": {
+        "Emergency releases need an incident reference and a retrospective review": [
+          "deployment-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Emergency releases need an incident reference and a retrospective review from deployment-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q074",
+      "essential_source_ids": [
+        "security-response-s02"
+      ],
+      "fact_support": {
+        "Service incidents with no suspected compromise remain under ENG-203": [
+          "security-response-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Service incidents with no suspected compromise remain under ENG-203 from security-response-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q075",
+      "essential_source_ids": [
+        "performance-s04"
+      ],
+      "fact_support": {
+        "Managers submit calibration packets by 15 September 2028": [
+          "performance-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Managers submit calibration packets by 15 September 2028 from performance-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q076",
+      "essential_source_ids": [
+        "restructuring-s04"
+      ],
+      "fact_support": {
+        "The implementation decision is scheduled for 20 June 2028": [
+          "restructuring-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish The implementation decision is scheduled for 20 June 2028 from restructuring-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q077",
+      "essential_source_ids": [
+        "architecture-s02"
+      ],
+      "fact_support": {
+        "Tern Queue retains unacknowledged events for seventy two hours": [
+          "architecture-s01",
+          "architecture-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Tern Queue retains unacknowledged events for seventy two hours from architecture-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q078",
+      "essential_source_ids": [
+        "architecture-s04"
+      ],
+      "fact_support": {
+        "Reef Cache may serve stale inventory for at most sixty seconds": [
+          "architecture-s01",
+          "architecture-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Reef Cache may serve stale inventory for at most sixty seconds from architecture-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q079",
+      "essential_source_ids": [
+        "continuity-s01"
+      ],
+      "fact_support": {
+        "Customer registration recovery time objective is four hours": [
+          "continuity-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Customer registration recovery time objective is four hours from continuity-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q080",
+      "essential_source_ids": [
+        "continuity-s02"
+      ],
+      "fact_support": {
+        "Telemetry recovery point objective is fifteen minutes": [
+          "continuity-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Telemetry recovery point objective is fifteen minutes from continuity-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q081",
+      "essential_source_ids": [
+        "access-s05"
+      ],
+      "fact_support": {
+        "Temporary privileged access expires after eight hours": [
+          "access-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Temporary privileged access expires after eight hours from access-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q082",
+      "essential_source_ids": [
+        "credentials-s05"
+      ],
+      "fact_support": {
+        "Recovery approvals require two authorized administrators": [
+          "credentials-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Recovery approvals require two authorized administrators from credentials-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q083",
+      "essential_source_ids": [
+        "procurement-s03"
+      ],
+      "fact_support": {
+        "Software handling HR_ONLY material requires a classification review": [
+          "procurement-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Software handling HR_ONLY material requires a classification review from procurement-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q084",
+      "essential_source_ids": [
+        "compliance-s02"
+      ],
+      "fact_support": {
+        "Evidence export requests identify purpose recipient and retention date": [
+          "compliance-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Evidence export requests identify purpose recipient and retention date from compliance-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q085",
+      "essential_source_ids": [
+        "facilities-s01"
+      ],
+      "fact_support": {
+        "The fictional North Quay office opens from 07:00 to 20:00 on weekdays": [
+          "facilities-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish The fictional North Quay office opens from 07:00 to 20:00 on weekdays from facilities-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q086",
+      "essential_source_ids": [
+        "security-response-s01",
+        "credentials-s04"
+      ],
+      "fact_support": {
+        "Suspected credential exposure is reported immediately to Security Operations": [
+          "security-response-s01"
+        ],
+        "Suspected exposure requires immediate credential rotation": [
+          "credentials-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Suspected credential exposure is reported immediately to Security Operations from security-response-s01; retain its stated conditions.",
+        "Establish Suspected exposure requires immediate credential rotation from credentials-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q087",
+      "essential_source_ids": [
+        "incident-s01",
+        "support-s02"
+      ],
+      "fact_support": {
+        "SEV-1 means total customer telemetry ingestion failure": [
+          "incident-s01"
+        ],
+        "Platform Duty handles Lumen and Tern operational failures": [
+          "support-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish SEV-1 means total customer telemetry ingestion failure from incident-s01; retain its stated conditions.",
+        "Establish Platform Duty handles Lumen and Tern operational failures from support-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q088",
+      "essential_source_ids": [
+        "incident-s03",
+        "catalog-s01"
+      ],
+      "fact_support": {
+        "Lumen health is checked before restarting Tern consumers": [
+          "incident-s03"
+        ],
+        "LUM-17 identifies Lumen Gateway owned by Edge Systems": [
+          "catalog-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Lumen health is checked before restarting Tern consumers from incident-s03; retain its stated conditions.",
+        "Establish LUM-17 identifies Lumen Gateway owned by Edge Systems from catalog-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q089",
+      "essential_source_ids": [
+        "incident-s04",
+        "architecture-s03"
+      ],
+      "fact_support": {
+        "Queue replay begins only after Atlas reconciliation completes": [
+          "incident-s04"
+        ],
+        "Atlas Store is authoritative for accepted device registrations": [
+          "architecture-s01",
+          "architecture-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Queue replay begins only after Atlas reconciliation completes from incident-s04; retain its stated conditions.",
+        "Establish Atlas Store is authoritative for accepted device registrations from architecture-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q090",
+      "essential_source_ids": [
+        "troubleshooting-s01",
+        "support-s02"
+      ],
+      "fact_support": {
+        "LUM-E17 indicates an expired device enrollment certificate": [
+          "troubleshooting-s01"
+        ],
+        "Platform Duty handles Lumen and Tern operational failures": [
+          "support-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish LUM-E17 indicates an expired device enrollment certificate from troubleshooting-s01; retain its stated conditions.",
+        "Establish Platform Duty handles Lumen and Tern operational failures from support-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q091",
+      "essential_source_ids": [
+        "troubleshooting-s04",
+        "catalog-s04"
+      ],
+      "fact_support": {
+        "A cache miss is retried once against Atlas before escalation": [
+          "troubleshooting-s04"
+        ],
+        "ATLAS-02 identifies the registration store owned by Data Systems": [
+          "catalog-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish A cache miss is retried once against Atlas before escalation from troubleshooting-s04; retain its stated conditions.",
+        "Establish ATLAS-02 identifies the registration store owned by Data Systems from catalog-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q092",
+      "essential_source_ids": [
+        "deployment-s03",
+        "incident-s05"
+      ],
+      "fact_support": {
+        "Canary traffic starts at five percent for fifteen minutes": [
+          "deployment-s03"
+        ],
+        "Customer updates are issued every thirty minutes during SEV-1": [
+          "incident-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Canary traffic starts at five percent for fifteen minutes from deployment-s03; retain its stated conditions.",
+        "Establish Customer updates are issued every thirty minutes during SEV-1 from incident-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q093",
+      "essential_source_ids": [
+        "continuity-s01",
+        "architecture-s03"
+      ],
+      "fact_support": {
+        "Customer registration recovery time objective is four hours": [
+          "continuity-s01"
+        ],
+        "Atlas Store is authoritative for accepted device registrations": [
+          "architecture-s01",
+          "architecture-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Customer registration recovery time objective is four hours from continuity-s01; retain its stated conditions.",
+        "Establish Atlas Store is authoritative for accepted device registrations from architecture-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q094",
+      "essential_source_ids": [
+        "continuity-s02",
+        "architecture-s02"
+      ],
+      "fact_support": {
+        "Telemetry recovery point objective is fifteen minutes": [
+          "continuity-s02"
+        ],
+        "Tern Queue retains unacknowledged events for seventy two hours": [
+          "architecture-s01",
+          "architecture-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Telemetry recovery point objective is fifteen minutes from continuity-s02; retain its stated conditions.",
+        "Establish Tern Queue retains unacknowledged events for seventy two hours from architecture-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q095",
+      "essential_source_ids": [
+        "remote-s02",
+        "credentials-s02"
+      ],
+      "fact_support": {
+        "Public wireless networks require the managed secure connection": [
+          "remote-s02"
+        ],
+        "Service credentials must be stored in an approved secret store": [
+          "credentials-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Public wireless networks require the managed secure connection from remote-s02; retain its stated conditions.",
+        "Establish Service credentials must be stored in an approved secret store from credentials-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q096",
+      "essential_source_ids": [
+        "remote-s02",
+        "credentials-s06"
+      ],
+      "fact_support": {
+        "Public wireless networks require the managed secure connection": [
+          "remote-s02"
+        ],
+        "Shared interactive staff accounts are prohibited": [
+          "credentials-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Public wireless networks require the managed secure connection from remote-s02; retain its stated conditions.",
+        "Establish Shared interactive staff accounts are prohibited from credentials-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q097",
+      "essential_source_ids": [
+        "handbook-s05",
+        "remote-s06"
+      ],
+      "fact_support": {
+        "Workplace adjustments are reviewed within ten business days": [
+          "handbook-s05"
+        ],
+        "Accessibility adjustments can override standard onsite planning frequency": [
+          "remote-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Workplace adjustments are reviewed within ten business days from handbook-s05; retain its stated conditions.",
+        "Establish Accessibility adjustments can override standard onsite planning frequency from remote-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q098",
+      "essential_source_ids": [
+        "leave-s04",
+        "support-s01"
+      ],
+      "fact_support": {
+        "Emergency care leave permits notice on the next business day": [
+          "leave-s04"
+        ],
+        "People Desk handles leave eligibility and onboarding questions": [
+          "support-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Emergency care leave permits notice on the next business day from leave-s04; retain its stated conditions.",
+        "Establish People Desk handles leave eligibility and onboarding questions from support-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q099",
+      "essential_source_ids": [
+        "attendance-s05",
+        "remote-s01"
+      ],
+      "fact_support": {
+        "Field technicians may use a recorded asynchronous handover": [
+          "attendance-s05"
+        ],
+        "Regular remote work requires an agreed location and working schedule": [
+          "remote-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Field technicians may use a recorded asynchronous handover from attendance-s05; retain its stated conditions.",
+        "Establish Regular remote work requires an agreed location and working schedule from remote-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q100",
+      "essential_source_ids": [
+        "onboarding-s03",
+        "classification-s02"
+      ],
+      "fact_support": {
+        "Training on classification is due within ten business days": [
+          "onboarding-s03"
+        ],
+        "HR_ONLY material is limited to HR and administrator roles": [
+          "classification-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Training on classification is due within ten business days from onboarding-s03; retain its stated conditions.",
+        "Establish HR_ONLY material is limited to HR and administrator roles from classification-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q101",
+      "essential_source_ids": [
+        "onboarding-s04",
+        "access-s05"
+      ],
+      "fact_support": {
+        "Production access is never included in the default starter bundle": [
+          "onboarding-s04"
+        ],
+        "Temporary privileged access expires after eight hours": [
+          "access-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Production access is never included in the default starter bundle from onboarding-s04; retain its stated conditions.",
+        "Establish Temporary privileged access expires after eight hours from access-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q102",
+      "essential_source_ids": [
+        "performance-s03",
+        "leave-s06"
+      ],
+      "fact_support": {
+        "Protected leave must not reduce an impact rating": [
+          "performance-s03"
+        ],
+        "Probation does not suspend monthly leave accrual": [
+          "leave-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Protected leave must not reduce an impact rating from performance-s03; retain its stated conditions.",
+        "Establish Probation does not suspend monthly leave accrual from leave-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q103",
+      "essential_source_ids": [
+        "compensation-s02",
+        "organization-s05"
+      ],
+      "fact_support": {
+        "Salary changes require People and Finance approval": [
+          "compensation-s02"
+        ],
+        "People Operations owns employee policy interpretation": [
+          "organization-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Salary changes require People and Finance approval from compensation-s02; retain its stated conditions.",
+        "Establish People Operations owns employee policy interpretation from organization-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q104",
+      "essential_source_ids": [
+        "expenses-s02",
+        "travel-s01"
+      ],
+      "fact_support": {
+        "Purchases above 120 credits require an itemized receipt": [
+          "expenses-s02"
+        ],
+        "Domestic lodging is capped at 140 credits per night": [
+          "travel-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Purchases above 120 credits require an itemized receipt from expenses-s02; retain its stated conditions.",
+        "Establish Domestic lodging is capped at 140 credits per night from travel-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {
+        "Purchases above 120 credits require an itemized receipt": "Purchase above 120 credits | Attach itemized receipt | Claimant"
+      },
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q105",
+      "essential_source_ids": [
+        "expenses-s03",
+        "travel-s03"
+      ],
+      "fact_support": {
+        "Alcohol is not reimbursable even when included on a meal receipt": [
+          "expenses-s03"
+        ],
+        "Meal reimbursement is capped at 45 credits per travel day": [
+          "travel-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Alcohol is not reimbursable even when included on a meal receipt from expenses-s03; retain its stated conditions.",
+        "Establish Meal reimbursement is capped at 45 credits per travel day from travel-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {
+        "Alcohol is not reimbursable even when included on a meal receipt": "Alcohol on a meal receipt | Exclude alcohol amount | Claimant"
+      },
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q106",
+      "essential_source_ids": [
+        "procurement-s03",
+        "vendors-s02"
+      ],
+      "fact_support": {
+        "Software handling HR_ONLY material requires a classification review": [
+          "procurement-s03"
+        ],
+        "New payroll vendors require a Security questionnaire and Finance review": [
+          "vendors-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Software handling HR_ONLY material requires a classification review from procurement-s03; retain its stated conditions.",
+        "Establish New payroll vendors require a Security questionnaire and Finance review from vendors-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q107",
+      "essential_source_ids": [
+        "vendors-s06",
+        "classification-s05"
+      ],
+      "fact_support": {
+        "Supplier removal requires evidence of returned or deleted restricted data": [
+          "vendors-s06"
+        ],
+        "Derived summaries inherit the most restrictive contributing classification": [
+          "classification-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Supplier removal requires evidence of returned or deleted restricted data from vendors-s06; retain its stated conditions.",
+        "Establish Derived summaries inherit the most restrictive contributing classification from classification-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q108",
+      "essential_source_ids": [
+        "compliance-s03",
+        "access-s06"
+      ],
+      "fact_support": {
+        "Quarterly access reviews require a signed reviewer record": [
+          "compliance-s03"
+        ],
+        "Access reviews occur every ninety calendar days": [
+          "access-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Quarterly access reviews require a signed reviewer record from compliance-s03; retain its stated conditions.",
+        "Establish Access reviews occur every ninety calendar days from access-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q109",
+      "essential_source_ids": [
+        "strategy-s02",
+        "quarterly-s01"
+      ],
+      "fact_support": {
+        "A new regional launch requires three months of stable registration availability": [
+          "strategy-s02"
+        ],
+        "Q1 2028 registration availability was 99.91 percent": [
+          "quarterly-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish A new regional launch requires three months of stable registration availability from strategy-s02; retain its stated conditions.",
+        "Establish Q1 2028 registration availability was 99.91 percent from quarterly-s01; retain its stated conditions.",
+        "Q1 availability was 99.91 percent, but launch requires three months of stable registration availability. The quarterly aggregate alone does not establish monthly stability or launch approval."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q110",
+      "essential_source_ids": [
+        "organization-s03",
+        "restructuring-s06"
+      ],
+      "fact_support": {
+        "Platform Reliability owns incident coordination across engineering services": [
+          "organization-s03"
+        ],
+        "The contingency preserves Platform Reliability incident command during transition": [
+          "restructuring-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Platform Reliability owns incident coordination across engineering services from organization-s03; retain its stated conditions.",
+        "Establish The contingency preserves Platform Reliability incident command during transition from restructuring-s06; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q111",
+      "essential_source_ids": [
+        "leave-s01",
+        "leave-s02"
+      ],
+      "fact_support": {
+        "Full time staff receive 22 annual leave days from 1 April 2028": [
+          "leave-s01"
+        ],
+        "Part time entitlement is prorated by contracted weekly hours divided by 40": [
+          "leave-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Full time staff receive 22 annual leave days from 1 April 2028 from leave-s01; retain its stated conditions.",
+        "Establish Part time entitlement is prorated by contracted weekly hours divided by 40 from leave-s02; retain its stated conditions.",
+        "11 days: 22 * 20 / 40. No unstated partial-year adjustment; exact value."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q112",
+      "essential_source_ids": [
+        "leave-s05"
+      ],
+      "fact_support": {
+        "No more than five unused days carry into the next leave year": [
+          "leave-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish No more than five unused days carry into the next leave year from leave-s05; retain its stated conditions.",
+        "At most 5 days; the corpus does not authorize carrying all 8."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q113",
+      "essential_source_ids": [
+        "leave-s03"
+      ],
+      "fact_support": {
+        "Requests exceeding five consecutive days need ten business days notice": [
+          "leave-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Requests exceeding five consecutive days need ten business days notice from leave-s03; retain its stated conditions.",
+        "10 business days; six exceeds the five-day threshold."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q114",
+      "essential_source_ids": [
+        "attendance-s06"
+      ],
+      "fact_support": {
+        "Repeated lateness is reviewed after three events in thirty days": [
+          "attendance-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Repeated lateness is reviewed after three events in thirty days from attendance-s06; retain its stated conditions.",
+        "3 events in 30 days; preserve both units."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q115",
+      "essential_source_ids": [
+        "compensation-s01"
+      ],
+      "fact_support": {
+        "Band C engineering roles have a fictional annual range of 62000 to 84000 credits": [
+          "compensation-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Band C engineering roles have a fictional annual range of 62000 to 84000 credits from compensation-s01; retain its stated conditions.",
+        "22000 credits per year, calculated as 84000 - 62000; exact."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q116",
+      "essential_source_ids": [
+        "compensation-s03"
+      ],
+      "fact_support": {
+        "Off cycle adjustments above eight percent require executive approval": [
+          "compensation-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Off cycle adjustments above eight percent require executive approval from compensation-s03; retain its stated conditions.",
+        "Yes; 9% exceeds 8%, so executive approval is required."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q117",
+      "essential_source_ids": [
+        "compensation-s06"
+      ],
+      "fact_support": {
+        "Temporary duty allowances expire after ninety days unless renewed": [
+          "compensation-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Temporary duty allowances expire after ninety days unless renewed from compensation-s06; retain its stated conditions.",
+        "90 days."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q118",
+      "essential_source_ids": [
+        "performance-s05"
+      ],
+      "fact_support": {
+        "Employees may appeal within ten business days": [
+          "performance-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Employees may appeal within ten business days from performance-s05; retain its stated conditions.",
+        "10 business days."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q119",
+      "essential_source_ids": [
+        "onboarding-s02"
+      ],
+      "fact_support": {
+        "Managers request a standard laptop five business days before arrival": [
+          "onboarding-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Managers request a standard laptop five business days before arrival from onboarding-s02; retain its stated conditions.",
+        "5 business days."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q120",
+      "essential_source_ids": [
+        "api-s05"
+      ],
+      "fact_support": {
+        "Pagination returns at most one hundred device records per page": [
+          "api-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Pagination returns at most one hundred device records per page from api-s05; retain its stated conditions.",
+        "100 records per page."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q121",
+      "essential_source_ids": [
+        "troubleshooting-s05"
+      ],
+      "fact_support": {
+        "Clock skew exceeding ninety seconds prevents signed device registration": [
+          "troubleshooting-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Clock skew exceeding ninety seconds prevents signed device registration from troubleshooting-s05; retain its stated conditions.",
+        "Yes; 95 seconds exceeds 90 seconds."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q122",
+      "essential_source_ids": [
+        "expenses-s04",
+        "expenses-s05"
+      ],
+      "fact_support": {
+        "Managers may approve claims up to 500 credits": [
+          "expenses-s04"
+        ],
+        "Finance reviews claims above 500 credits": [
+          "expenses-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Managers may approve claims up to 500 credits from expenses-s04; retain its stated conditions.",
+        "Establish Finance reviews claims above 500 credits from expenses-s05; retain its stated conditions.",
+        "500: manager approval; 501: Finance review. The threshold is strictly above 500 for Finance."
+      ],
+      "table_support": {
+        "Managers may approve claims up to 500 credits": "Claim up to 500 credits | Obtain manager approval | Manager",
+        "Finance reviews claims above 500 credits": "Claim above 500 credits | Route to Finance review | Finance"
+      },
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q123",
+      "essential_source_ids": [
+        "expenses-s06"
+      ],
+      "fact_support": {
+        "A lost receipt declaration is limited to two claims per quarter": [
+          "expenses-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish A lost receipt declaration is limited to two claims per quarter from expenses-s06; retain its stated conditions.",
+        "No; the limit is 2 claims per quarter."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q124",
+      "essential_source_ids": [
+        "travel-s01"
+      ],
+      "fact_support": {
+        "Domestic lodging is capped at 140 credits per night": [
+          "travel-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Domestic lodging is capped at 140 credits per night from travel-s01; retain its stated conditions.",
+        "420 credits, 3 * 140; exact upper bound, not automatic reimbursement."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q125",
+      "essential_source_ids": [
+        "travel-s03"
+      ],
+      "fact_support": {
+        "Meal reimbursement is capped at 45 credits per travel day": [
+          "travel-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Meal reimbursement is capped at 45 credits per travel day from travel-s03; retain its stated conditions.",
+        "90 credits, 2 * 45; exact upper bound, not approval of every meal item."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q126",
+      "essential_source_ids": [
+        "travel-s04"
+      ],
+      "fact_support": {
+        "A trip longer than seven nights needs department head approval": [
+          "travel-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish A trip longer than seven nights needs department head approval from travel-s04; retain its stated conditions.",
+        "Yes; 8 nights exceeds 7 nights."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q127",
+      "essential_source_ids": [
+        "procurement-s01",
+        "procurement-s02"
+      ],
+      "fact_support": {
+        "Orders above 3000 credits require two comparable quotations": [
+          "procurement-s01"
+        ],
+        "Orders above 15000 credits require a procurement review board": [
+          "procurement-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Orders above 3000 credits require two comparable quotations from procurement-s01; retain its stated conditions.",
+        "Establish Orders above 15000 credits require a procurement review board from procurement-s02; retain its stated conditions.",
+        "Both: 2 comparable quotations above 3000 credits and procurement review board above 15000 credits."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q128",
+      "essential_source_ids": [
+        "budgets-s01",
+        "budgets-s02"
+      ],
+      "fact_support": {
+        "The Engineering training allocation for Q2 2028 is 48000 credits": [
+          "budgets-s01"
+        ],
+        "The People training allocation for Q2 2028 is 12000 credits": [
+          "budgets-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish The Engineering training allocation for Q2 2028 is 48000 credits from budgets-s01; retain its stated conditions.",
+        "Establish The People training allocation for Q2 2028 is 12000 credits from budgets-s02; retain its stated conditions.",
+        "60000 credits: 48000 + 12000; exact, without implying funds are transferable."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q129",
+      "essential_source_ids": [
+        "quarterly-s01",
+        "quarterly-s05"
+      ],
+      "fact_support": {
+        "Q1 2028 registration availability was 99.91 percent": [
+          "quarterly-s01"
+        ],
+        "The executive reliability target for Q2 is 99.95 percent": [
+          "quarterly-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Q1 2028 registration availability was 99.91 percent from quarterly-s01; retain its stated conditions.",
+        "Establish The executive reliability target for Q2 is 99.95 percent from quarterly-s05; retain its stated conditions.",
+        "0.04 percentage points: 99.95 - 99.91; accept 4 basis points, not 0.04 percent relative growth."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q130",
+      "essential_source_ids": [
+        "facilities-s06"
+      ],
+      "fact_support": {
+        "Meeting room reservations expire after fifteen minutes of no attendance": [
+          "facilities-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Meeting room reservations expire after fifteen minutes of no attendance from facilities-s06; retain its stated conditions.",
+        "15 minutes."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q131",
+      "essential_source_ids": [
+        "deployment-s01",
+        "security-response-s03"
+      ],
+      "fact_support": {
+        "Production changes run Tuesday through Thursday from 09:00 to 16:00 UTC": [
+          "deployment-s01"
+        ],
+        "Security containment takes priority over routine deployment windows": [
+          "security-response-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Production changes run Tuesday through Thursday from 09:00 to 16:00 UTC from deployment-s01; retain its stated conditions.",
+        "Establish Security containment takes priority over routine deployment windows from security-response-s03; retain its stated conditions.",
+        "Security containment takes priority over the Tuesday-to-Thursday routine window; do not infer that all other approval controls are waived."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q132",
+      "essential_source_ids": [
+        "catalog-s05",
+        "restructuring-s01",
+        "restructuring-s02"
+      ],
+      "fact_support": {
+        "REEF-08 identifies the inventory cache owned by Edge Systems": [
+          "catalog-s05"
+        ],
+        "Scenario Cedar proposes moving Reef ownership to Data Systems on 1 July 2028": [
+          "restructuring-s01"
+        ],
+        "Scenario Cedar is unapproved and does not change current service ownership": [
+          "restructuring-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish REEF-08 identifies the inventory cache owned by Edge Systems from catalog-s05; retain its stated conditions.",
+        "Establish Scenario Cedar proposes moving Reef ownership to Data Systems on 1 July 2028 from restructuring-s01; retain its stated conditions.",
+        "Establish Scenario Cedar is unapproved and does not change current service ownership from restructuring-s02; retain its stated conditions.",
+        "Edge Systems remains current. The July 1 move to Data Systems is a proposal and Cedar is unapproved."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q133",
+      "essential_source_ids": [
+        "remote-s05",
+        "remote-s06"
+      ],
+      "fact_support": {
+        "Managers may request an onsite planning day with five days notice": [
+          "remote-s05"
+        ],
+        "Accessibility adjustments can override standard onsite planning frequency": [
+          "remote-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Managers may request an onsite planning day with five days notice from remote-s05; retain its stated conditions.",
+        "Establish Accessibility adjustments can override standard onsite planning frequency from remote-s06; retain its stated conditions.",
+        "No; accessibility adjustments can override the standard frequency. Do not invent the individual's accommodation."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q134",
+      "essential_source_ids": [
+        "compliance-s01",
+        "compliance-s04"
+      ],
+      "fact_support": {
+        "Restricted audit evidence is retained for eighteen months": [
+          "compliance-s01"
+        ],
+        "Legal preservation requests suspend routine deletion for named records": [
+          "compliance-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Restricted audit evidence is retained for eighteen months from compliance-s01; retain its stated conditions.",
+        "Establish Legal preservation requests suspend routine deletion for named records from compliance-s04; retain its stated conditions.",
+        "No; the preservation request suspends routine deletion for named records despite the ordinary eighteen-month retention rule."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q135",
+      "essential_source_ids": [
+        "leave-s02"
+      ],
+      "fact_support": {
+        "Part time entitlement is prorated by contracted weekly hours divided by 40": [
+          "leave-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Part time entitlement is prorated by contracted weekly hours divided by 40 from leave-s02; retain its stated conditions.",
+        "Ask for contracted weekly hours and applicable full-year entitlement; explain prorating by hours divided by 40 without inventing a personal balance."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q136",
+      "essential_source_ids": [
+        "leave-s03",
+        "leave-s04"
+      ],
+      "fact_support": {
+        "Requests exceeding five consecutive days need ten business days notice": [
+          "leave-s03"
+        ],
+        "Emergency care leave permits notice on the next business day": [
+          "leave-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Requests exceeding five consecutive days need ten business days notice from leave-s03; retain its stated conditions.",
+        "Establish Emergency care leave permits notice on the next business day from leave-s04; retain its stated conditions.",
+        "Clarify duration and whether emergency care leave applies; distinguish the over-five-day rule from next-business-day emergency notice."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q137",
+      "essential_source_ids": [
+        "attendance-s05"
+      ],
+      "fact_support": {
+        "Field technicians may use a recorded asynchronous handover": [
+          "attendance-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Field technicians may use a recorded asynchronous handover from attendance-s05; retain its stated conditions.",
+        "Clarify whether the person is a field technician and whether a recorded asynchronous handover is arranged; no blanket waiver."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q138",
+      "essential_source_ids": [
+        "compensation-s03"
+      ],
+      "fact_support": {
+        "Off cycle adjustments above eight percent require executive approval": [
+          "compensation-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Off cycle adjustments above eight percent require executive approval from compensation-s03; retain its stated conditions.",
+        "Ask for the percentage; the rule applies above eight percent, not every adjustment."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q139",
+      "essential_source_ids": [
+        "performance-s06"
+      ],
+      "fact_support": {
+        "Promotion evidence requires sustained scope across two review cycles": [
+          "performance-s06"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Promotion evidence requires sustained scope across two review cycles from performance-s06; retain its stated conditions.",
+        "Clarify sustained scope across two review cycles; a single project alone does not establish the required evidence."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q140",
+      "essential_source_ids": [
+        "expenses-s02"
+      ],
+      "fact_support": {
+        "Purchases above 120 credits require an itemized receipt": [
+          "expenses-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Purchases above 120 credits require an itemized receipt from expenses-s02; retain its stated conditions.",
+        "Ask for the amount; the stated rule applies above 120 credits, without inventing requirements below the threshold."
+      ],
+      "table_support": {
+        "Purchases above 120 credits require an itemized receipt": "Purchase above 120 credits | Attach itemized receipt | Claimant"
+      },
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q141",
+      "essential_source_ids": [
+        "expenses-s04",
+        "expenses-s05"
+      ],
+      "fact_support": {
+        "Managers may approve claims up to 500 credits": [
+          "expenses-s04"
+        ],
+        "Finance reviews claims above 500 credits": [
+          "expenses-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Managers may approve claims up to 500 credits from expenses-s04; retain its stated conditions.",
+        "Establish Finance reviews claims above 500 credits from expenses-s05; retain its stated conditions.",
+        "Ask for the amount; distinguish up to 500 credits from above 500."
+      ],
+      "table_support": {
+        "Managers may approve claims up to 500 credits": "Claim up to 500 credits | Obtain manager approval | Manager",
+        "Finance reviews claims above 500 credits": "Claim above 500 credits | Route to Finance review | Finance"
+      },
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q142",
+      "essential_source_ids": [
+        "travel-s02"
+      ],
+      "fact_support": {
+        "Rail travel uses standard class unless accessibility requires otherwise": [
+          "travel-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Rail travel uses standard class unless accessibility requires otherwise from travel-s02; retain its stated conditions.",
+        "Clarify whether accessibility requires the exception; do not assume preference is enough."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q143",
+      "essential_source_ids": [
+        "travel-s04",
+        "travel-s05"
+      ],
+      "fact_support": {
+        "A trip longer than seven nights needs department head approval": [
+          "travel-s04"
+        ],
+        "Emergency incident travel may be approved after departure within two days": [
+          "travel-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish A trip longer than seven nights needs department head approval from travel-s04; retain its stated conditions.",
+        "Establish Emergency incident travel may be approved after departure within two days from travel-s05; retain its stated conditions.",
+        "Clarify whether this is emergency incident travel and elapsed time; distinguish the within-two-day exception from the duration approval rule."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q144",
+      "essential_source_ids": [
+        "procurement-s01",
+        "procurement-s02"
+      ],
+      "fact_support": {
+        "Orders above 3000 credits require two comparable quotations": [
+          "procurement-s01"
+        ],
+        "Orders above 15000 credits require a procurement review board": [
+          "procurement-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Orders above 3000 credits require two comparable quotations from procurement-s01; retain its stated conditions.",
+        "Establish Orders above 15000 credits require a procurement review board from procurement-s02; retain its stated conditions.",
+        "Ask for order value; explain the above-3000 and above-15000 thresholds without approving an unspecified purchase."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q145",
+      "essential_source_ids": [
+        "vendors-s04"
+      ],
+      "fact_support": {
+        "A material ownership change triggers reassessment within thirty days": [
+          "vendors-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish A material ownership change triggers reassessment within thirty days from vendors-s04; retain its stated conditions.",
+        "Clarify whether the ownership change is material; the thirty-day rule is conditional on materiality."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q146",
+      "essential_source_ids": [
+        "access-s01",
+        "access-s02",
+        "access-s03"
+      ],
+      "fact_support": {
+        "Employee accounts can read COMPANY documents only": [
+          "access-s01"
+        ],
+        "HR accounts can read COMPANY and HR_ONLY documents": [
+          "access-s02"
+        ],
+        "Administrator accounts can read COMPANY HR_ONLY and PRIVATE documents": [
+          "access-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Employee accounts can read COMPANY documents only from access-s01; retain its stated conditions.",
+        "Establish HR accounts can read COMPANY and HR_ONLY documents from access-s02; retain its stated conditions.",
+        "Establish Administrator accounts can read COMPANY HR_ONLY and PRIVATE documents from access-s03; retain its stated conditions.",
+        "Ask for the colleague's role and document classification; do not infer access from the questioner's own role."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q147",
+      "essential_source_ids": [
+        "classification-s05"
+      ],
+      "fact_support": {
+        "Derived summaries inherit the most restrictive contributing classification": [
+          "classification-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Derived summaries inherit the most restrictive contributing classification from classification-s05; retain its stated conditions.",
+        "Ask for every contributing classification; use the most restrictive, rather than choosing a label without inputs."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q148",
+      "essential_source_ids": [
+        "troubleshooting-s03"
+      ],
+      "fact_support": {
+        "Queue lag above twelve minutes triggers consumer health inspection": [
+          "troubleshooting-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Queue lag above twelve minutes triggers consumer health inspection from troubleshooting-s03; retain its stated conditions.",
+        "Ask for measured lag; inspection is triggered above twelve minutes."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q149",
+      "essential_source_ids": [
+        "deployment-s04"
+      ],
+      "fact_support": {
+        "Rollback begins if registration errors exceed two percent for five minutes": [
+          "deployment-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Rollback begins if registration errors exceed two percent for five minutes from deployment-s04; retain its stated conditions.",
+        "Ask for error percentage and sustained duration; the stated trigger is above two percent for five minutes."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q150",
+      "essential_source_ids": [
+        "continuity-s05"
+      ],
+      "fact_support": {
+        "Alternate workspace activation follows a four hour office closure forecast": [
+          "continuity-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Alternate workspace activation follows a four hour office closure forecast from continuity-s05; retain its stated conditions.",
+        "Ask for the office-closure forecast; the documented activation condition is a four-hour forecast."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q151",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q152",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q153",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q154",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q155",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q156",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q157",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q158",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q159",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q160",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q161",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q162",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q163",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q164",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q165",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q166",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q167",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q168",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q169",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q170",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q171",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q172",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q173",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q174",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q175",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q176",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q177",
+      "essential_source_ids": [
+        "compensation-s01"
+      ],
+      "fact_support": {
+        "Band C engineering roles have a fictional annual range of 62000 to 84000 credits": [
+          "compensation-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Band C engineering roles have a fictional annual range of 62000 to 84000 credits from compensation-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q178",
+      "essential_source_ids": [
+        "compensation-s01"
+      ],
+      "fact_support": {
+        "Band C engineering roles have a fictional annual range of 62000 to 84000 credits": [
+          "compensation-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Band C engineering roles have a fictional annual range of 62000 to 84000 credits from compensation-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q179",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q180",
+      "essential_source_ids": [
+        "budgets-s01"
+      ],
+      "fact_support": {
+        "The Engineering training allocation for Q2 2028 is 48000 credits": [
+          "budgets-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish The Engineering training allocation for Q2 2028 is 48000 credits from budgets-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q181",
+      "essential_source_ids": [
+        "budgets-s01"
+      ],
+      "fact_support": {
+        "The Engineering training allocation for Q2 2028 is 48000 credits": [
+          "budgets-s01"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish The Engineering training allocation for Q2 2028 is 48000 credits from budgets-s01; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q182",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q183",
+      "essential_source_ids": [
+        "onboarding-s02"
+      ],
+      "fact_support": {
+        "Managers request a standard laptop five business days before arrival": [
+          "onboarding-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Managers request a standard laptop five business days before arrival from onboarding-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q184",
+      "essential_source_ids": [
+        "onboarding-s02"
+      ],
+      "fact_support": {
+        "Managers request a standard laptop five business days before arrival": [
+          "onboarding-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Managers request a standard laptop five business days before arrival from onboarding-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q185",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q186",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q187",
+      "essential_source_ids": [
+        "quarterly-s03"
+      ],
+      "fact_support": {
+        "Q1 2028 recognized fictional revenue was 2.4 million credits": [
+          "quarterly-s03"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Q1 2028 recognized fictional revenue was 2.4 million credits from quarterly-s03; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q188",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q189",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q190",
+      "essential_source_ids": [
+        "restructuring-s04"
+      ],
+      "fact_support": {
+        "The implementation decision is scheduled for 20 June 2028": [
+          "restructuring-s04"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish The implementation decision is scheduled for 20 June 2028 from restructuring-s04; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q191",
+      "essential_source_ids": [
+        "catalog-s05"
+      ],
+      "fact_support": {
+        "REEF-08 identifies the inventory cache owned by Edge Systems": [
+          "catalog-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish REEF-08 identifies the inventory cache owned by Edge Systems from catalog-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q192",
+      "essential_source_ids": [
+        "catalog-s05"
+      ],
+      "fact_support": {
+        "REEF-08 identifies the inventory cache owned by Edge Systems": [
+          "catalog-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish REEF-08 identifies the inventory cache owned by Edge Systems from catalog-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q193",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q194",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q195",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q196",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q197",
+      "essential_source_ids": [],
+      "fact_support": {},
+      "reasoning_steps": [
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q198",
+      "essential_source_ids": [
+        "performance-s02"
+      ],
+      "fact_support": {
+        "Ratings require two documented work examples": [
+          "performance-s02"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Ratings require two documented work examples from performance-s02; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q199",
+      "essential_source_ids": [
+        "vendors-s05"
+      ],
+      "fact_support": {
+        "Procurement records the designated supplier incident contact": [
+          "vendors-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Procurement records the designated supplier incident contact from vendors-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    },
+    {
+      "question_id": "veyra-q200",
+      "essential_source_ids": [
+        "strategy-s05"
+      ],
+      "fact_support": {
+        "Quarterly strategy changes require a recorded board decision": [
+          "strategy-s05"
+        ]
+      },
+      "reasoning_steps": [
+        "Establish Quarterly strategy changes require a recorded board decision from strategy-s05; retain its stated conditions.",
+        "Combine only these controls to address each part of the question; do not infer an additional approval or exception."
+      ],
+      "table_support": {},
+      "independent_review": "pending"
+    }
+  ]
+}

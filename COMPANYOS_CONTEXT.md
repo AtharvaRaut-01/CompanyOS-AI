@@ -67,7 +67,6 @@ Main entities: `roles` 1:N `users`; `users` 1:N `conversations`; conversations 1
 - **Health:** `GET /health`, `GET /health/database`.
 - **Authentication:** `POST /api/auth/register` (disabled), `/login`, `/change-password`; `GET /api/auth/me`.
 - **Users/admin:** `GET/POST /api/admin/users`, `POST /api/admin/users/{user_id}/deactivate`; `GET /api/admin/overview`, `/ingestion-jobs`, `/audit-logs`.
-- **RBAC examples:** `GET /api/rbac/employee`, `/hr`, `/admin`.
 - **Chat/history:** `POST /api/chat`; `GET /api/chat/conversations`, `/api/chat/conversations/{conversation_id}`.
 - **Documents:** `POST /api/documents`; `GET /api/documents`, `/{document_id}`; source chunk `GET /api/documents/{document_id}/versions/{version_id}/chunks/{chunk_id}`; job detail `GET /api/ingestion-jobs/{job_id}`; `PATCH /api/documents/{document_id}/visibility`; `DELETE /api/documents/{document_id}`. Document detail/job access requires applicable readability/admin rules.
 

@@ -1,0 +1,38 @@
+{
+  "ingest": false,
+  "historical": [
+    {
+      "path": "archive/leave-v1.txt",
+      "document_id": "leave",
+      "version": "1",
+      "status": "superseded",
+      "active_replacement": "leave",
+      "effective_to": "2028-03-31",
+      "sha256": "6ab45b3b7f1bfa039dfa9dfe1a3de699a1c085af431d023e3774b36322179e17"
+    }
+  ],
+  "intentional_tensions": [
+    {
+      "sources": [
+        "catalog-s05",
+        "restructuring-s01",
+        "restructuring-s02"
+      ],
+      "interpretation": "Reef is currently owned by Edge Systems; Cedar proposes a future move but is unapproved."
+    },
+    {
+      "sources": [
+        "deployment-s01",
+        "security-response-s03"
+      ],
+      "interpretation": "Security containment explicitly takes priority over the normal deployment window."
+    },
+    {
+      "sources": [
+        "leave-s01"
+      ],
+      "historical_path": "archive/leave-v1.txt",
+      "interpretation": "22 days is current; 20 days is historical and excluded from active corpus."
+    }
+  ]
+}

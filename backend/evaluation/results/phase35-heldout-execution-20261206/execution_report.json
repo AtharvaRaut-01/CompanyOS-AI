@@ -1,0 +1,74 @@
+{
+  "status": "FAIL_BLOCKED_BEFORE_RETRIEVAL",
+  "blocker": "repository_state_unverifiable: existing repository_metadata rejects any Git diff stderr, including informational LF-to-CRLF warnings despite Git exit code 0.",
+  "strategies": [
+    {
+      "strategy": "vector",
+      "invocations": 1,
+      "command_exit_code": 1,
+      "successful_questions": 0,
+      "failed_questions": 0,
+      "total_question_executions": 0,
+      "status": "pre_execution_failure",
+      "retrieval_latency": null,
+      "executor_latency": null,
+      "raw_artifact": null,
+      "raw_sha256": null,
+      "raw_lock": null
+    },
+    {
+      "strategy": "and",
+      "invocations": 0,
+      "command_exit_code": null,
+      "successful_questions": 0,
+      "failed_questions": 0,
+      "total_question_executions": 0,
+      "status": "not_launched",
+      "retrieval_latency": null,
+      "executor_latency": null,
+      "raw_artifact": null,
+      "raw_sha256": null,
+      "raw_lock": null
+    },
+    {
+      "strategy": "or",
+      "invocations": 0,
+      "command_exit_code": null,
+      "successful_questions": 0,
+      "failed_questions": 0,
+      "total_question_executions": 0,
+      "status": "not_launched",
+      "retrieval_latency": null,
+      "executor_latency": null,
+      "raw_artifact": null,
+      "raw_sha256": null,
+      "raw_lock": null
+    }
+  ],
+  "total_question_executions": 0,
+  "maximum_authorized_question_executions": 420,
+  "external_embedding_requests": 0,
+  "canonical_relevance_labels_accessed": false,
+  "retrieval_retries": 0,
+  "scoring_executed": false,
+  "protocol_and_readiness_and_implementation_preflight": "PASS",
+  "label_free_input_count": 140,
+  "snapshot_integrity": "PASS before and after failed invocation",
+  "snapshot_hashes": {
+    "backend/evaluation/results/phase35-semantic-heldout-v1/manifest.json": "54e8bfa3dd8a017a3e08701df409758bd0785f6569437b0a169f069c32f53c74",
+    "backend/evaluation/results/phase35-semantic-heldout-v1/vectors.sqlite3": "38c5bca46fa0c3b19d8cb1644510098cfefc5ca0cf0d14104ab6722e45f4a08c"
+  },
+  "historical_artifacts_unchanged": true,
+  "owned_containers_remaining": 0,
+  "database_started": false,
+  "cleanup_check_exit_code": 0,
+  "git_whitespace_exit_code": 0,
+  "raw_run_lock_receipt": null,
+  "raw_run_lock_sha256": null,
+  "readiness_for_scoring": false,
+  "remaining_blockers": [
+    "Explicit recovery authorization for the repository metadata Git-warning blocker. No repair or rerun was attempted. A code change would need a traceable compatibility/readiness update; frozen protocol remains unchanged.",
+    "After approved recovery, authorize the necessary remaining one-pass retrieval invocations. Scoring remains separately unauthorized."
+  ],
+  "timestamp_utc": "2026-12-06T10:32:17.873462+00:00"
+}

@@ -1,0 +1,48 @@
+{
+  "repository_metadata": {
+    "status": "FAIL",
+    "failure_code": "repository_state_unverifiable"
+  },
+  "git_diagnostics": [
+    {
+      "arguments": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 41
+    },
+    {
+      "arguments": [
+        "status",
+        "--porcelain=v1",
+        "-uno"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 491
+    },
+    {
+      "arguments": [
+        "diff",
+        "--binary",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": "warning: in the working copy of 'backend/app/services/benchmark_reporting.py', LF will be replaced by CRLF the next time Git touches it\nwarning: in the working copy of 'backend/evaluation/evaluate_benchmark.py', LF will be replaced by CRLF the next time Git touches it\n",
+      "stdout_bytes": 64447
+    },
+    {
+      "arguments": [
+        "diff",
+        "--cached",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout_bytes": 0
+    }
+  ],
+  "retrieval_rerun": false
+}

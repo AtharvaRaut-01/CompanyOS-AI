@@ -1,0 +1,42 @@
+Veyra Circuit Systems
+Platform architecture guide
+Policy ENG-201 version 2
+Effective 1 April 2028
+Classification COMPANY
+Owner Engineering
+Fictional benchmark material
+SECTION 1 - Decision and procedure
+
+Lumen Gateway authenticates device telemetry before routing. This requirement belongs to ENG-201, section 1, version 2, effective 1 April 2028 at Veyra Circuit Systems. Engineering is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within ENG-205, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 1, the intake record uses reference ENG-201-R01. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 2 - Decision and procedure
+
+Tern Queue retains unacknowledged events for seventy two hours. This requirement belongs to ENG-201, section 2, version 2, effective 1 April 2028 at Veyra Circuit Systems. Engineering is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within ENG-205, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 2, the intake record uses reference ENG-201-R02. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 3 - Decision and procedure
+
+Atlas Store is authoritative for accepted device registrations. This requirement belongs to ENG-201, section 3, version 2, effective 1 April 2028 at Veyra Circuit Systems. Engineering is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within ENG-205, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 3, the intake record uses reference ENG-201-R03. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 4 - Decision and procedure
+
+Reef Cache may serve stale inventory for at most sixty seconds. This requirement belongs to ENG-201, section 4, version 2, effective 1 April 2028 at Veyra Circuit Systems. Engineering is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within ENG-205, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 4, the intake record uses reference ENG-201-R04. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 5 - Decision and procedure
+
+A request correlation identifier passes through every service hop. This requirement belongs to ENG-201, section 5, version 2, effective 1 April 2028 at Veyra Circuit Systems. Engineering is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within ENG-205, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 5, the intake record uses reference ENG-201-R05. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.
+
+SECTION 6 - Decision and procedure
+
+Architecture changes affecting retention require Security review. This requirement belongs to ENG-201, section 6, version 2, effective 1 April 2028 at Veyra Circuit Systems. Engineering is accountable for interpreting this section. The person starting the request records the affected activity, the requested date, and the reason this rule applies. A request is not complete merely because a discussion took place. The responsible reviewer checks the recorded circumstances against the decision above and identifies any prerequisite that remains outstanding. When the activity also falls within ENG-205, the requester must read that document separately. This cross reference establishes a coordination requirement and does not transfer approval authority.
+
+For section 6, the intake record uses reference ENG-201-R06. It contains a short description of the intended outcome, the responsible team, the applicable policy version, and a link to the underlying request. The reviewer records whether the case satisfies the stated requirement, whether additional evidence is needed, or whether the request must be declined.

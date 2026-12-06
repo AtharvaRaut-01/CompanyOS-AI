@@ -1,0 +1,29 @@
+RECOVERABLE CHECKPOINT - CompanyOS Phase 3.5.3d.4
+Protocol version: 1.0.0
+Status: PASS - experimental decisions frozen; operational execution blocked.
+Authoritative protocol: docs\rag-benchmark\FINAL_EVALUATION_PROTOCOL_v1.0.0.json
+Identical recovery copy: FINAL_EVALUATION_PROTOCOL_v1.0.0.json
+Protocol SHA-256: 5d4dd44f7962c83bd6fed81574a4febf48c381d3ae0ee54dba5dc7b7351ca10d
+Retrieval/security group digest (canonical JSON path->SHA map): f1140aa7adfd123c1cefb54c41d4d913aa78b2ad42af73d0c3ccff5099025709
+Dataset fingerprint: 99a9d5943eb3060077b6a27b554454e9adad893d96b84de1f8c57de65808a63a
+Canonical manifest SHA-256: d583f0344bc3b15264d7fb3f304e9abb6ffaba0591cba76edc1fb09d0241773b
+Corpus fingerprint: 5b652fe9240d43c5ae5f8b60f8ac6eda04e573e860cb986aa2ba69aaabda616d
+Historical snapshot manifest SHA-256: 26872b13055b612fa2fb3dd2de132ca4c23b5c6615d5814a9ca465faf0ce3448
+Historical snapshot SQLite SHA-256: b2586a4764539ee4659ef788cd42284563c8e4286e69055e4562052dabee2152
+Model annotation SHA-256: f675627431d323a6f2eb6237fe807cd79cad31873c985ae319ddbca489fad0dd
+Human queue: 208 pending; SHA-256 abe0e5151f09ba22fff3101507fbf98c6bda154cd04de2d9169889110692c5a5
+Repository HEAD: 3299e83efbf784a63721ab645462890ec370d0cf
+Branch: feature/rag-benchmark-platform
+Pre-existing tracked statuses: 772; types {' M': 8, ' D': 764}.
+Do not reset/clean/stage the pre-existing dirty workspace. Exact frozen per-file hashes are authoritative; HEAD alone does not identify this working implementation.
+
+Resume procedure:
+1. Verify PROTOCOL.sha256 and FREEZE_SHA256SUMS.txt without loading question records. Compare the docs and recovery protocol copies byte-for-byte.
+2. Read the protocol and FINAL_REPORT.txt. Run the local verify_freeze.py if resuming this unchanged checkpoint; it hashes original inputs and checks only metadata receipts and development artifacts, never calls a provider/planner/retriever.
+3. Preserve prior audit/annotation/queue/raw artifacts. No canonical or model grade is accepted by this freeze.
+4. Execute only the next explicitly authorized stage from NEXT_BOUNDED_PROMPTS.txt. The first stage is implementation-only with generated fixtures. Baseline hashes for permitted operational files will change only under its reviewed readiness receipt; all algorithm/format/metric semantics remain frozen.
+5. Before any API job, bind exact new implementation hashes to this protocol digest. Do not copy the legacy runner digest into a fresh test snapshot. Before any scoring, hash-lock all raw replay runs.
+
+Completed here: read-only implementation review, metadata-only 60/140 scope check, historical 60-document prepared-input compatibility check, fingerprint preservation, frozen protocol/report/checkpoint artifacts.
+Not performed: runtime implementation changes, held-out text/label inspection, snapshot creation, live calls, retrieval/scoring, judgment acceptance, canonical mutation, production action, dependency installation, commits or pushes.
+Next blocker: user authorization for narrow implementation-only work. A 220-attempt API plan is proposed, NOT authorized.
