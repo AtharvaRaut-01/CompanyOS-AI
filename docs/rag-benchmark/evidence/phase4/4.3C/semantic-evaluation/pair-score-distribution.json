@@ -1,0 +1,1442 @@
+[
+  {
+    "source": "restructuring",
+    "target": "organization",
+    "score": 0.8668190240859985,
+    "relevant": true
+  },
+  {
+    "source": "restructuring",
+    "target": "quarterly",
+    "score": 0.8348100682979878,
+    "relevant": false
+  },
+  {
+    "source": "restructuring",
+    "target": "security-response",
+    "score": 0.8343812823295593,
+    "relevant": false
+  },
+  {
+    "source": "restructuring",
+    "target": "classification",
+    "score": 0.8283219337463379,
+    "relevant": false
+  },
+  {
+    "source": "restructuring",
+    "target": "architecture",
+    "score": 0.8202664148966335,
+    "relevant": false
+  },
+  {
+    "source": "restructuring",
+    "target": "facilities",
+    "score": 0.8164988160133362,
+    "relevant": false
+  },
+  {
+    "source": "restructuring",
+    "target": "access",
+    "score": 0.8156524896621704,
+    "relevant": false
+  },
+  {
+    "source": "restructuring",
+    "target": "budgets",
+    "score": 0.8146634101867676,
+    "relevant": false
+  },
+  {
+    "source": "restructuring",
+    "target": "support",
+    "score": 0.811924660561224,
+    "relevant": false
+  },
+  {
+    "source": "restructuring",
+    "target": "compensation",
+    "score": 0.8105730414390564,
+    "relevant": false
+  },
+  {
+    "source": "restructuring",
+    "target": "incident",
+    "score": 0.809349536895752,
+    "relevant": false
+  },
+  {
+    "source": "restructuring",
+    "target": "performance",
+    "score": 0.805594611501374,
+    "relevant": false
+  },
+  {
+    "source": "restructuring",
+    "target": "expenses",
+    "score": 0.8053789138793945,
+    "relevant": false
+  },
+  {
+    "source": "restructuring",
+    "target": "leave",
+    "score": 0.7963622808456421,
+    "relevant": false
+  },
+  {
+    "source": "restructuring",
+    "target": "api",
+    "score": 0.7944000485897049,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "incident",
+    "score": 0.8661359548568726,
+    "relevant": true
+  },
+  {
+    "source": "security-response",
+    "target": "access",
+    "score": 0.8624075651168823,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "classification",
+    "score": 0.8587722778320312,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "organization",
+    "score": 0.8475841879844666,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "restructuring",
+    "score": 0.8343812823295593,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "support",
+    "score": 0.828364814173127,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "facilities",
+    "score": 0.8283064365386963,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "architecture",
+    "score": 0.822423030282441,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "expenses",
+    "score": 0.8195912837982178,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "api",
+    "score": 0.8122748248413324,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "leave",
+    "score": 0.8073080778121948,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "budgets",
+    "score": 0.8065937161445618,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "compensation",
+    "score": 0.7994245290756226,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "quarterly",
+    "score": 0.7965263007000878,
+    "relevant": false
+  },
+  {
+    "source": "security-response",
+    "target": "performance",
+    "score": 0.783870564929878,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "access",
+    "score": 0.9022512435913086,
+    "relevant": true
+  },
+  {
+    "source": "classification",
+    "target": "security-response",
+    "score": 0.8587722778320312,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "facilities",
+    "score": 0.8322450518608093,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "restructuring",
+    "score": 0.8283219337463379,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "organization",
+    "score": 0.8282182216644287,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "compensation",
+    "score": 0.8279312252998352,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "budgets",
+    "score": 0.8266059756278992,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "performance",
+    "score": 0.8249805465329034,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "architecture",
+    "score": 0.8200022470952434,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "support",
+    "score": 0.8197761422328995,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "leave",
+    "score": 0.8129867315292358,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "quarterly",
+    "score": 0.8115724808914963,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "expenses",
+    "score": 0.8065600395202637,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "incident",
+    "score": 0.8004153370857239,
+    "relevant": false
+  },
+  {
+    "source": "classification",
+    "target": "api",
+    "score": 0.7962020161031489,
+    "relevant": false
+  },
+  {
+    "source": "architecture",
+    "target": "api",
+    "score": 0.8579095602035584,
+    "relevant": true
+  },
+  {
+    "source": "architecture",
+    "target": "incident",
+    "score": 0.8578078662042553,
+    "relevant": false
+  },
+  {
+    "source": "architecture",
+    "target": "facilities",
+    "score": 0.8538443359043814,
+    "relevant": false
+  },
+  {
+    "source": "architecture",
+    "target": "organization",
+    "score": 0.8461394814336006,
+    "relevant": false
+  },
+  {
+    "source": "architecture",
+    "target": "quarterly",
+    "score": 0.8355688256703407,
+    "relevant": false
+  },
+  {
+    "source": "architecture",
+    "target": "support",
+    "score": 0.8233600398922006,
+    "relevant": true
+  },
+  {
+    "source": "architecture",
+    "target": "security-response",
+    "score": 0.822423030282441,
+    "relevant": false
+  },
+  {
+    "source": "architecture",
+    "target": "access",
+    "score": 0.822020102859743,
+    "relevant": false
+  },
+  {
+    "source": "architecture",
+    "target": "restructuring",
+    "score": 0.8202664148966335,
+    "relevant": false
+  },
+  {
+    "source": "architecture",
+    "target": "classification",
+    "score": 0.8200022470952434,
+    "relevant": false
+  },
+  {
+    "source": "architecture",
+    "target": "performance",
+    "score": 0.8023801806426264,
+    "relevant": false
+  },
+  {
+    "source": "architecture",
+    "target": "budgets",
+    "score": 0.8007743835910801,
+    "relevant": false
+  },
+  {
+    "source": "architecture",
+    "target": "expenses",
+    "score": 0.798693585317946,
+    "relevant": false
+  },
+  {
+    "source": "architecture",
+    "target": "leave",
+    "score": 0.7983417390788652,
+    "relevant": false
+  },
+  {
+    "source": "architecture",
+    "target": "compensation",
+    "score": 0.7972131250627725,
+    "relevant": false
+  },
+  {
+    "source": "incident",
+    "target": "security-response",
+    "score": 0.8661359548568726,
+    "relevant": true
+  },
+  {
+    "source": "incident",
+    "target": "architecture",
+    "score": 0.8578078662042553,
+    "relevant": false
+  },
+  {
+    "source": "incident",
+    "target": "organization",
+    "score": 0.8161981701850891,
+    "relevant": false
+  },
+  {
+    "source": "incident",
+    "target": "facilities",
+    "score": 0.8154525756835938,
+    "relevant": false
+  },
+  {
+    "source": "incident",
+    "target": "restructuring",
+    "score": 0.809349536895752,
+    "relevant": false
+  },
+  {
+    "source": "incident",
+    "target": "api",
+    "score": 0.8041656730076284,
+    "relevant": false
+  },
+  {
+    "source": "incident",
+    "target": "quarterly",
+    "score": 0.800824689914269,
+    "relevant": false
+  },
+  {
+    "source": "incident",
+    "target": "classification",
+    "score": 0.8004153370857239,
+    "relevant": false
+  },
+  {
+    "source": "incident",
+    "target": "support",
+    "score": 0.8001833796555815,
+    "relevant": true
+  },
+  {
+    "source": "incident",
+    "target": "access",
+    "score": 0.7978372573852539,
+    "relevant": false
+  },
+  {
+    "source": "incident",
+    "target": "expenses",
+    "score": 0.7796609997749329,
+    "relevant": false
+  },
+  {
+    "source": "incident",
+    "target": "leave",
+    "score": 0.7743731737136841,
+    "relevant": false
+  },
+  {
+    "source": "incident",
+    "target": "compensation",
+    "score": 0.7731813192367554,
+    "relevant": false
+  },
+  {
+    "source": "incident",
+    "target": "budgets",
+    "score": 0.7719897031784058,
+    "relevant": false
+  },
+  {
+    "source": "incident",
+    "target": "performance",
+    "score": 0.7690916519815728,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "classification",
+    "score": 0.9022512435913086,
+    "relevant": true
+  },
+  {
+    "source": "access",
+    "target": "security-response",
+    "score": 0.8624075651168823,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "facilities",
+    "score": 0.8523607850074768,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "compensation",
+    "score": 0.8404479026794434,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "leave",
+    "score": 0.8383301496505737,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "budgets",
+    "score": 0.8381305932998657,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "organization",
+    "score": 0.8361788988113403,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "support",
+    "score": 0.8250599153357723,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "architecture",
+    "score": 0.822020102859743,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "performance",
+    "score": 0.8198310029405967,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "expenses",
+    "score": 0.8193749189376831,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "restructuring",
+    "score": 0.8156524896621704,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "quarterly",
+    "score": 0.8081273918227802,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "incident",
+    "score": 0.7978372573852539,
+    "relevant": false
+  },
+  {
+    "source": "access",
+    "target": "api",
+    "score": 0.788855744072454,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "support",
+    "score": 0.8891725209108751,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "architecture",
+    "score": 0.8538443359043814,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "access",
+    "score": 0.8523607850074768,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "leave",
+    "score": 0.8393634557723999,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "organization",
+    "score": 0.8357832431793213,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "classification",
+    "score": 0.8322450518608093,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "security-response",
+    "score": 0.8283064365386963,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "quarterly",
+    "score": 0.8278583185588326,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "expenses",
+    "score": 0.8274646401405334,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "budgets",
+    "score": 0.8244391083717346,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "api",
+    "score": 0.818665157636098,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "performance",
+    "score": 0.8185797821628932,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "compensation",
+    "score": 0.8167926669120789,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "restructuring",
+    "score": 0.8164988160133362,
+    "relevant": false
+  },
+  {
+    "source": "facilities",
+    "target": "incident",
+    "score": 0.8154525756835938,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "architecture",
+    "score": 0.8579095602035584,
+    "relevant": true
+  },
+  {
+    "source": "api",
+    "target": "facilities",
+    "score": 0.818665157636098,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "security-response",
+    "score": 0.8122748248413324,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "organization",
+    "score": 0.8084191794145611,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "incident",
+    "score": 0.8041656730076284,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "budgets",
+    "score": 0.8032086608881571,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "quarterly",
+    "score": 0.7980123758316097,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "classification",
+    "score": 0.7962020161031489,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "restructuring",
+    "score": 0.7944000485897049,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "leave",
+    "score": 0.7890285379273585,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "access",
+    "score": 0.788855744072454,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "support",
+    "score": 0.7886467937038336,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "compensation",
+    "score": 0.7861531504301353,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "expenses",
+    "score": 0.7834729681329164,
+    "relevant": false
+  },
+  {
+    "source": "api",
+    "target": "performance",
+    "score": 0.7777911424636896,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "performance",
+    "score": 0.8691472851213556,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "budgets",
+    "score": 0.8421087170904125,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "organization",
+    "score": 0.838146736511395,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "expenses",
+    "score": 0.8355923197026458,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "architecture",
+    "score": 0.8355688256703407,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "restructuring",
+    "score": 0.8348100682979878,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "facilities",
+    "score": 0.8278583185588326,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "compensation",
+    "score": 0.8188038956406068,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "classification",
+    "score": 0.8115724808914963,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "leave",
+    "score": 0.8089340811332527,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "access",
+    "score": 0.8081273918227802,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "support",
+    "score": 0.8016848088817131,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "incident",
+    "score": 0.800824689914269,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "api",
+    "score": 0.7980123758316097,
+    "relevant": false
+  },
+  {
+    "source": "quarterly",
+    "target": "security-response",
+    "score": 0.7965263007000878,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "expenses",
+    "score": 0.8678014278411865,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "compensation",
+    "score": 0.8619797825813293,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "quarterly",
+    "score": 0.8421087170904125,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "access",
+    "score": 0.8381305932998657,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "performance",
+    "score": 0.83060460273055,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "leave",
+    "score": 0.82930988073349,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "organization",
+    "score": 0.8282808661460876,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "classification",
+    "score": 0.8266059756278992,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "facilities",
+    "score": 0.8244391083717346,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "support",
+    "score": 0.8182498460486489,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "restructuring",
+    "score": 0.8146634101867676,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "security-response",
+    "score": 0.8065937161445618,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "api",
+    "score": 0.8032086608881571,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "architecture",
+    "score": 0.8007743835910801,
+    "relevant": false
+  },
+  {
+    "source": "budgets",
+    "target": "incident",
+    "score": 0.7719897031784058,
+    "relevant": false
+  },
+  {
+    "source": "leave",
+    "target": "facilities",
+    "score": 0.8393634557723999,
+    "relevant": false
+  },
+  {
+    "source": "leave",
+    "target": "access",
+    "score": 0.8383301496505737,
+    "relevant": false
+  },
+  {
+    "source": "leave",
+    "target": "expenses",
+    "score": 0.8303734660148621,
+    "relevant": false
+  },
+  {
+    "source": "leave",
+    "target": "performance",
+    "score": 0.829624344684146,
+    "relevant": true
+  },
+  {
+    "source": "leave",
+    "target": "budgets",
+    "score": 0.82930988073349,
+    "relevant": false
+  },
+  {
+    "source": "leave",
+    "target": "compensation",
+    "score": 0.8289340734481812,
+    "relevant": false
+  },
+  {
+    "source": "leave",
+    "target": "support",
+    "score": 0.8170599584895364,
+    "relevant": true
+  },
+  {
+    "source": "leave",
+    "target": "classification",
+    "score": 0.8129867315292358,
+    "relevant": false
+  },
+  {
+    "source": "leave",
+    "target": "organization",
+    "score": 0.8117977976799011,
+    "relevant": false
+  },
+  {
+    "source": "leave",
+    "target": "quarterly",
+    "score": 0.8089340811332527,
+    "relevant": false
+  },
+  {
+    "source": "leave",
+    "target": "security-response",
+    "score": 0.8073080778121948,
+    "relevant": false
+  },
+  {
+    "source": "leave",
+    "target": "architecture",
+    "score": 0.7983417390788652,
+    "relevant": false
+  },
+  {
+    "source": "leave",
+    "target": "restructuring",
+    "score": 0.7963622808456421,
+    "relevant": false
+  },
+  {
+    "source": "leave",
+    "target": "api",
+    "score": 0.7890285379273585,
+    "relevant": false
+  },
+  {
+    "source": "leave",
+    "target": "incident",
+    "score": 0.7743731737136841,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "quarterly",
+    "score": 0.8691472851213556,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "compensation",
+    "score": 0.8636249222531883,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "budgets",
+    "score": 0.83060460273055,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "leave",
+    "score": 0.829624344684146,
+    "relevant": true
+  },
+  {
+    "source": "performance",
+    "target": "classification",
+    "score": 0.8249805465329034,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "access",
+    "score": 0.8198310029405967,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "facilities",
+    "score": 0.8185797821628932,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "expenses",
+    "score": 0.8062718395156779,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "restructuring",
+    "score": 0.805594611501374,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "architecture",
+    "score": 0.8023801806426264,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "organization",
+    "score": 0.8017455221262899,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "support",
+    "score": 0.7997924804501967,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "security-response",
+    "score": 0.783870564929878,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "api",
+    "score": 0.7777911424636896,
+    "relevant": false
+  },
+  {
+    "source": "performance",
+    "target": "incident",
+    "score": 0.7690916519815728,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "restructuring",
+    "score": 0.8668190240859985,
+    "relevant": true
+  },
+  {
+    "source": "organization",
+    "target": "support",
+    "score": 0.8616276044138556,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "security-response",
+    "score": 0.8475841879844666,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "architecture",
+    "score": 0.8461394814336006,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "quarterly",
+    "score": 0.838146736511395,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "access",
+    "score": 0.8361788988113403,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "facilities",
+    "score": 0.8357832431793213,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "compensation",
+    "score": 0.83271324634552,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "budgets",
+    "score": 0.8282808661460876,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "classification",
+    "score": 0.8282182216644287,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "incident",
+    "score": 0.8161981701850891,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "expenses",
+    "score": 0.8138258457183838,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "leave",
+    "score": 0.8117977976799011,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "api",
+    "score": 0.8084191794145611,
+    "relevant": false
+  },
+  {
+    "source": "organization",
+    "target": "performance",
+    "score": 0.8017455221262899,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "budgets",
+    "score": 0.8678014278411865,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "compensation",
+    "score": 0.8356360197067261,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "quarterly",
+    "score": 0.8355923197026458,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "leave",
+    "score": 0.8303734660148621,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "facilities",
+    "score": 0.8274646401405334,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "security-response",
+    "score": 0.8195912837982178,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "access",
+    "score": 0.8193749189376831,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "organization",
+    "score": 0.8138258457183838,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "classification",
+    "score": 0.8065600395202637,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "performance",
+    "score": 0.8062718395156779,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "restructuring",
+    "score": 0.8053789138793945,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "architecture",
+    "score": 0.798693585317946,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "support",
+    "score": 0.7951638935555192,
+    "relevant": true
+  },
+  {
+    "source": "expenses",
+    "target": "api",
+    "score": 0.7834729681329164,
+    "relevant": false
+  },
+  {
+    "source": "expenses",
+    "target": "incident",
+    "score": 0.7796609997749329,
+    "relevant": false
+  },
+  {
+    "source": "support",
+    "target": "facilities",
+    "score": 0.8891725209108751,
+    "relevant": false
+  },
+  {
+    "source": "support",
+    "target": "organization",
+    "score": 0.8616276044138556,
+    "relevant": false
+  },
+  {
+    "source": "support",
+    "target": "security-response",
+    "score": 0.828364814173127,
+    "relevant": false
+  },
+  {
+    "source": "support",
+    "target": "access",
+    "score": 0.8250599153357723,
+    "relevant": false
+  },
+  {
+    "source": "support",
+    "target": "architecture",
+    "score": 0.8233600398922006,
+    "relevant": true
+  },
+  {
+    "source": "support",
+    "target": "classification",
+    "score": 0.8197761422328995,
+    "relevant": false
+  },
+  {
+    "source": "support",
+    "target": "budgets",
+    "score": 0.8182498460486489,
+    "relevant": false
+  },
+  {
+    "source": "support",
+    "target": "leave",
+    "score": 0.8170599584895364,
+    "relevant": true
+  },
+  {
+    "source": "support",
+    "target": "restructuring",
+    "score": 0.811924660561224,
+    "relevant": false
+  },
+  {
+    "source": "support",
+    "target": "compensation",
+    "score": 0.8102900627341889,
+    "relevant": false
+  },
+  {
+    "source": "support",
+    "target": "quarterly",
+    "score": 0.8016848088817131,
+    "relevant": false
+  },
+  {
+    "source": "support",
+    "target": "incident",
+    "score": 0.8001833796555815,
+    "relevant": true
+  },
+  {
+    "source": "support",
+    "target": "performance",
+    "score": 0.7997924804501967,
+    "relevant": false
+  },
+  {
+    "source": "support",
+    "target": "expenses",
+    "score": 0.7951638935555192,
+    "relevant": true
+  },
+  {
+    "source": "support",
+    "target": "api",
+    "score": 0.7886467937038336,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "performance",
+    "score": 0.8636249222531883,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "budgets",
+    "score": 0.8619797825813293,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "access",
+    "score": 0.8404479026794434,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "expenses",
+    "score": 0.8356360197067261,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "organization",
+    "score": 0.83271324634552,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "leave",
+    "score": 0.8289340734481812,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "classification",
+    "score": 0.8279312252998352,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "quarterly",
+    "score": 0.8188038956406068,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "facilities",
+    "score": 0.8167926669120789,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "restructuring",
+    "score": 0.8105730414390564,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "support",
+    "score": 0.8102900627341889,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "security-response",
+    "score": 0.7994245290756226,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "architecture",
+    "score": 0.7972131250627725,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "api",
+    "score": 0.7861531504301353,
+    "relevant": false
+  },
+  {
+    "source": "compensation",
+    "target": "incident",
+    "score": 0.7731813192367554,
+    "relevant": false
+  }
+]

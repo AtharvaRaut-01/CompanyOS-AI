@@ -1,0 +1,60 @@
+{
+  "gold_sha256": "011ef0a3c7bfa3dd6f773aa0a51db11cab4b89fd6ad3daa14de3562f4ad7692b",
+  "declared_before_scoring": true,
+  "implementation_hashes": {
+    "backend/app/services/okf_semantic.py": "3c1dfb684c62aa7948ae785cf8a1ec08e8a4ce11a776542802b2e6d64cf24ae4",
+    "backend/app/services/okf_semantic_store.py": "76b526fbff9981972ead6643ab4ff10f9cfc33d5113bfeb17a9fcb20fca608fe",
+    "backend/app/models/okf_semantic.py": "4c969579cc0e5153f2a41d5cea7aacefefb23db9dad716f78c35b9a056a35273",
+    "backend/alembic/versions/f43c03de1901_semantic_candidates.py": "fd40023c1343b8424917f3f8d43629552ec149b34840fde32271ee1117225648"
+  },
+  "methods": [
+    "single",
+    "mean",
+    "coverage"
+  ],
+  "configurations": [
+    {
+      "depth": 10,
+      "minimum_similarity": 0.5,
+      "neighbours": 5,
+      "mutual": false,
+      "scope": "cross"
+    },
+    {
+      "depth": 10,
+      "minimum_similarity": 0.8,
+      "neighbours": 5,
+      "mutual": false,
+      "scope": "cross"
+    },
+    {
+      "depth": 10,
+      "minimum_similarity": 0.95,
+      "neighbours": 5,
+      "mutual": false,
+      "scope": "cross"
+    },
+    {
+      "depth": 10,
+      "minimum_similarity": 0.8,
+      "neighbours": 5,
+      "mutual": true,
+      "scope": "cross"
+    },
+    {
+      "depth": 5,
+      "minimum_similarity": 0.8,
+      "neighbours": 3,
+      "mutual": false,
+      "scope": "cross"
+    }
+  ],
+  "population": "16 primary policy-identifier concepts selected by source header before vector scores; full extracted-concept coverage/storage reported separately.",
+  "judgments": "Nine undirected related-evidence pairs; all other pairs in this 16-node synthetic task negative. Independent review pending.",
+  "precision": "Question/concept macro correct selected candidates divided by K; empty slots count zero, 16 anchors. Also report precision among returned candidates.",
+  "recall": "Anchor-macro recall and MRR among anchors with at least one gold positive only; zero-positive anchors excluded from these denominators.",
+  "graph": "Unique undirected topology for components/density/degrees; directional neighbour selection for quality. Isolates included.",
+  "comparisons": "CONTAINS/REFERENCES and pooled variants use identical primary-concept nodes/gold. No RAG or answer-quality experiment.",
+  "timing": "Three measured pure pool passes/method after warmup; three measured pgvector discovery passes/config after warmup; one committed publication/config. Single host under concurrent regression.",
+  "dedicated": "Proposed inputs only, not equivalent to chunk embeddings; no live requests without approval."
+}

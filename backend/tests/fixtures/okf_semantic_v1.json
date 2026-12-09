@@ -1,0 +1,22 @@
+{
+  "id":"cached-synthetic-semantic-evidence-v1",
+  "review":"Implementation-agent authored closed-world judgments; independent human adjudication pending.",
+  "meaning":"Related means useful additional original evidence about a decision or its limits; not factual equivalence, dependency or confidence.",
+  "corpus":"Original synthetic enterprise corpus only; no questions, relevance labels or held-out records.",
+  "documents":["leave","performance","compensation","architecture","api","incident","security-response","access","classification","expenses","budgets","organization","restructuring","support","facilities","quarterly"],
+  "representative_concepts":"Exactly the primary policy identifier in each document header, chosen before vector inspection. All extracted concepts are also materialized and coverage reported separately.",
+  "positive_undirected_pairs":[["leave","performance"],["architecture","api"],["incident","security-response"],["access","classification"],["organization","restructuring"],["support","leave"],["support","architecture"],["support","incident"],["support","expenses"]],
+  "negative_examples":[
+    {"pair":["access","facilities"],"reason":"Shared access terminology, different document permissions versus physical office entry."},
+    {"pair":["expenses","budgets"],"reason":"Shared finance/credits vocabulary, different reimbursement versus departmental allocation decisions."},
+    {"pair":["performance","quarterly"],"reason":"Similar performance names, employee calibration versus operational/business measurements."},
+    {"pair":["compensation","budgets"],"reason":"Finance terminology does not itself establish useful supporting evidence for salary versus training allocations."}
+  ],
+  "coverage_cases":[
+    {"pair":["access","classification"],"tag":"Paraphrased role eligibility policies."},
+    {"pair":["leave","performance"],"tag":"Different decision language: entitlement and protected-leave rating limits; verify absence of explicit identifier links."},
+    {"pair":["organization","restructuring"],"tag":"Current ownership versus unapproved proposal; negation is relevant evidence, never ownership equivalence."},
+    {"document":"support","tag":"Broad directory hub with multiple explicitly judged evidence uses; monitor excessive hub formation."}
+  ],
+  "unlisted_pairs":"Negative within this narrowly authored synthetic evidence-discovery task; subjective/incomplete judgments may change under independent review. No production generalization."
+}

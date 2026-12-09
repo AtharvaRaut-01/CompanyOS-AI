@@ -1,0 +1,258 @@
+[
+  {
+    "corpus_document": "leave",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "eb361447-8e08-57e7-9076-6ee197e5b10e",
+    "input_hash": "74b7deacc0e1061b509d333726c41b21712830614ebb43b9545e5c5025ffc4fc",
+    "vector_hash": "a9c9394cbc14c2dafd5219e4a0767bc00f0ac03d98e514463a144c1b5b3e6ce9"
+  },
+  {
+    "corpus_document": "leave",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "b02d5969-2e12-57f3-8cfa-fc8edcecd6ef",
+    "input_hash": "52cbc3c6e58c0da430fe917d7c73fa05dbad132e38e26eee8e8344abad61068d",
+    "vector_hash": "e887e92ec705c3bed7d3d04384736180e01f395eb3f806a55d722a026e5a2d31"
+  },
+  {
+    "corpus_document": "compensation",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "a7b3018e-4984-516e-ae80-619532706f0c",
+    "input_hash": "218764b291ce83683d0966b3c0f55437711f7c2a91e182e341ce5605d5b5d4f2",
+    "vector_hash": "05721f823374b80b4d6bd197512bbf83b068115c0a80cf16b586f7ac040d31c2"
+  },
+  {
+    "corpus_document": "compensation",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "7c9c018f-58fa-50a5-b2ab-9296268c5f0e",
+    "input_hash": "b3c4b8fde932bf39be2d04250895ed02e89fd515d78b70d7e9c0a72e85cdf5f8",
+    "vector_hash": "7ea74dc36c6f8f1d6a7a4839569fb5bd17072a98855926c8781a484f23c8aa15"
+  },
+  {
+    "corpus_document": "performance",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "f52cfbf8-08c0-5a34-905c-b7e182eaa3ca",
+    "input_hash": "54153a485456b16c35cd64e261d75fe7a155a9584603e3581ebd8b4f7ee5f64a",
+    "vector_hash": "188e3c99eec21020a9656cfffe2fb7c645de2f7356a1b9b9a4e6a512bcf99f1e"
+  },
+  {
+    "corpus_document": "performance",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "27e63d8d-ed43-5cd6-bec5-bcc8a44e0ac2",
+    "input_hash": "e0fb41473428b3a4b68f54dbf76f254faed4db8e7fec989a705f09c647696a80",
+    "vector_hash": "e6e80bb15fba4f3b92954e1e0c7dece3e838977a205ede0e35e155813c144399"
+  },
+  {
+    "corpus_document": "architecture",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "cad34f37-140c-5a8d-932a-dae7b5d8450d",
+    "input_hash": "55446cc1a872d680213e00e441228647f13f2eb40aae2f566d16f8f8d34c0293",
+    "vector_hash": "da342941b078f941c121b9fdb733ea535281c1166154db76c6949ed67ab5894c"
+  },
+  {
+    "corpus_document": "architecture",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "06fadf5e-6199-5282-846a-8df37491339e",
+    "input_hash": "c0d6729a9fd7b7836deb958d3c239cd73d431e31b5b3940c4187ce8f7ee7a4ef",
+    "vector_hash": "5ec75dffe6cdab2972130b1e51a0395949766757367d2352f71f32bb9a2637b9"
+  },
+  {
+    "corpus_document": "api",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "56586856-925c-5523-9138-f0ec24ae8da2",
+    "input_hash": "8e1b9fc04c75847a89ae1c601463ab9ad903f73ac577cb3e1d3f8450c5da372c",
+    "vector_hash": "a054168e7b4e6b75f41eb969e7a12e1bd35009bd6831a435cd24d44d409eeb00"
+  },
+  {
+    "corpus_document": "api",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "257e7c3f-6d70-5275-a791-4f9bfbf5d5c5",
+    "input_hash": "aa76e9c3da3a4808a4f2dc9b2c4b3c508d9f527454ea7e78b94eef73d06defb7",
+    "vector_hash": "d3ca15032994e393f745d6da0130f33f91c18d500823c6c51d044064a61ac797"
+  },
+  {
+    "corpus_document": "incident",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "af3ba702-bf7d-52ad-8b11-903927a1fed4",
+    "input_hash": "7d53650de0660831359f4886aefeff0b62ab84ebff6438abf45922a296f18f07",
+    "vector_hash": "df11ca0f277872fe74f08a06f06ff9a269abc4c280af262a2b153dfe70550632"
+  },
+  {
+    "corpus_document": "incident",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "bc9392b4-06b7-5b59-8211-ea2bb7142c7f",
+    "input_hash": "da2c3c1e667853d3ef9564744063f1aa8215788844271eb72215bba91ba67aa1",
+    "vector_hash": "58566a2f34e634ea753cec7fa1e8c7335cb43abf694c35a3bb23867dbbcf79a2"
+  },
+  {
+    "corpus_document": "expenses",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "daf3e4c6-ed1a-5d22-9ee7-3db5c7b8eaa8",
+    "input_hash": "4a6efd15b44f735460a0e6adff50a212a10993876a2fd2408d0be3d5c6971340",
+    "vector_hash": "48edfdc3c6c006bab7232f705f2d7d7b6c9595af23592de9b63899d026b9ec2c"
+  },
+  {
+    "corpus_document": "expenses",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "2ceb5215-73fc-5824-b607-e0a28e8c8018",
+    "input_hash": "28a8230859b7431814250629700c9c1f234cd8caa5cf2786f804b9373b1d145a",
+    "vector_hash": "6b54446d38e59a3359814c7f3d134a11740237c832471b71bb03e9abb8fec532"
+  },
+  {
+    "corpus_document": "budgets",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "0ae58c02-b574-5c6a-b918-61968ece0bcf",
+    "input_hash": "d1372c6ce378a3b88db82f038915d846484af502241253946e4805e99fbb6b90",
+    "vector_hash": "e9ef9cee28e9d21c33e8fa05c2aeb31119862f30e2ab7ac11cf3c0e3626d5c24"
+  },
+  {
+    "corpus_document": "budgets",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "62f612f7-5fa6-5841-95cf-70060953762e",
+    "input_hash": "8a36c4f544e95c5e4b8654c0d8805d9cbededea83c55fb3d710bc315d91f25b1",
+    "vector_hash": "06a753c4e14e381dd39a8a5fd8cc1bd5dec0bac40190d69777853d053d7b783e"
+  },
+  {
+    "corpus_document": "access",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "de79e35e-5ef2-578a-9a44-33930a10d6aa",
+    "input_hash": "a7d7dd2315385de5ef0dd2ec12d9d5b17b3625071cce409996eb49c8f7b38e9f",
+    "vector_hash": "e5294b5e296f5dfdf880c8e9dd14bcca602bf583d3e1d9e4a3cabf9a4ad1c20b"
+  },
+  {
+    "corpus_document": "access",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "0da5be6f-19de-5347-8c90-d4020ef8fc07",
+    "input_hash": "360b37509ba8e641aeb22a0e2f48f76ddb36bba1f08e8a8197d3cced2645c03e",
+    "vector_hash": "74986df79084463aa8724bb9745713e249be6ae79e59dcfd88143a94a7a975a4"
+  },
+  {
+    "corpus_document": "security-response",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "5e0fb821-af7e-5d7e-adcf-bc851ab3677a",
+    "input_hash": "0c501c6dc549eabd9d19273c753c65c95e180ba3f73b63c85bf919a33ce81d7c",
+    "vector_hash": "a0398360077113b042013868aae24df0124400c60b6ba92222c6e26da97e2e21"
+  },
+  {
+    "corpus_document": "security-response",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "dd71f58c-476b-5f3d-88f9-a59a129706df",
+    "input_hash": "f38a330fca0cb8592251a0161a84fb3f8c409416283f22f365945d351c69e1e9",
+    "vector_hash": "aa3501cb263c52dbe36c6a1de270be9457ee3193b83e736c0381364de3b4f045"
+  },
+  {
+    "corpus_document": "classification",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "183072ad-34dd-5b99-8f42-aa1b8e08bea4",
+    "input_hash": "e12c742e0d9530e3153bf8e3912228f789ccd700657cee5b8907f8aeea3975be",
+    "vector_hash": "8fefdaf5f19ba7274fa9630d314df527e2c2707986cf51db8be877cbf36f3b16"
+  },
+  {
+    "corpus_document": "classification",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "bfbd3cd0-8de6-5757-aa59-49391ae2c6ec",
+    "input_hash": "1de9c0892094896bf8c827ba1b772128e3e2cd96c68fa3687a1c8a92686cb034",
+    "vector_hash": "5a43ac5f7e280f5e4e1c466b8125237bb182e3d6e85dece9530d4a50b626ed42"
+  },
+  {
+    "corpus_document": "facilities",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "88c673e6-594e-5157-9cd2-e0eb11481f4a",
+    "input_hash": "96fec8d8663aa4c2d287383ebb4f2f50384de8a15f0ebef5b7250a2fa196b52f",
+    "vector_hash": "80c45dbd07f7fdf7f9767ff23c50c567e5809420318ca069f4b1128d14bafb4d"
+  },
+  {
+    "corpus_document": "facilities",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "8d14f3b0-78ef-578f-8e01-84c2fdac608b",
+    "input_hash": "d97916794c0d67fbab5e43b0fe0863de98e1865bd5ecefddbfa1d54f6953bb4b",
+    "vector_hash": "8ea68bfd839b157c5a77a01b347875cacc8ada7b455ba589b15cf4c1284aa0ba"
+  },
+  {
+    "corpus_document": "support",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "cbb33fa7-be5d-5046-8915-69eaecd0f3dd",
+    "input_hash": "c09acae79886757fee06c4e6d24c88294d2d2d6a4840a4f0d57af54ecb4143bc",
+    "vector_hash": "883738f67a08b6f481580ee3a5059f419776c182bdd2c01b935391e00caa8469"
+  },
+  {
+    "corpus_document": "support",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "234f2074-b732-58b2-8c79-9e489011ba8c",
+    "input_hash": "0846ade3b0241ddf614a6a08ee1fab98cfe2a2c50b9ba9f1e7717bbe45578b22",
+    "vector_hash": "d3e8cee55c1227585642cf4b6816491b25915aa812d9d77d4cb2efda8c8effe3"
+  },
+  {
+    "corpus_document": "organization",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "81806551-606e-5ee9-ad1e-c07dc3d6bfa8",
+    "input_hash": "2a9bf200f2c50a01b0ff918b6caf048d2eb251420751ae8411e1d93bcdaed005",
+    "vector_hash": "f9288cab076d36dd4a43c299290a4f16198fce65d49b78128e094f4b586a5991"
+  },
+  {
+    "corpus_document": "organization",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "7e3e6a22-1fe9-5065-a172-44e432785fde",
+    "input_hash": "067a373ef3f94c3a573f3fcfa84d3b2fd4297da41de0f063dc9784c820062dd8",
+    "vector_hash": "95ecec1a0c6c8f022bc7ca75319ffc833b63b4f73cd4ed8bbe062ed65a1e359b"
+  },
+  {
+    "corpus_document": "quarterly",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "d4291d53-291a-5c14-bb5a-dc8a7438dffa",
+    "input_hash": "0f25d3ffef3441b6c344736af616ff72788bddf3423fc63993e3d26eb1cf8fd9",
+    "vector_hash": "512f709ae89c1befe4c2ad16557ff31d0b225fe0468a63b428cd22498a8aff61"
+  },
+  {
+    "corpus_document": "quarterly",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "9d703fa6-7f5d-512d-a636-fc9ed74864ad",
+    "input_hash": "c5eefd0c9432e8bac9a8e76e991a33d0241da9647adaea987d11a9f673d39c09",
+    "vector_hash": "e3c332351e674fa211d44f6fd9efd9faf0675f028bd2dd36e251d289dbd4a9e6"
+  },
+  {
+    "corpus_document": "restructuring",
+    "version": "2",
+    "ordinal": 0,
+    "chunk_id": "764e8974-e2dc-52ea-9773-8f18901da291",
+    "input_hash": "93bebe872fe69b3c41e0ef4ff84fbc3d7c8839690baf9052cfcf4cd044399197",
+    "vector_hash": "8ba17e9b782b0264dfedb8234fae5c0cb8799df618cf304fdd843b8eda2a7c3b"
+  },
+  {
+    "corpus_document": "restructuring",
+    "version": "2",
+    "ordinal": 1,
+    "chunk_id": "8b0abedd-5b38-58ef-aa32-73cf589d13da",
+    "input_hash": "d2d9078cd7b804b87842ec20e46b206788f82ad21b1867ae1abe37c16ce8cdbb",
+    "vector_hash": "c3144bfe221602e2348e081a0bcc87e503f9c47a0efe94afe3044e3a1c903076"
+  }
+]

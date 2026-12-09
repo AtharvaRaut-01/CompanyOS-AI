@@ -63,6 +63,10 @@ class UserRoleModelTests(unittest.TestCase):
                 "okf_reference_batches",
                 "okf_references",
                 "okf_reference_issues",
+                "okf_semantic_runs",
+                "okf_semantic_vectors",
+                "okf_semantic_dependencies",
+                "okf_semantic_candidates",
             },
         )
         user_columns = {column["name"] for column in inspector.get_columns("users")}

@@ -1,0 +1,91 @@
+[
+  {
+    "phase": "4.3C",
+    "original": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/semantic-evaluation/evaluation-protocol.json",
+    "original_sha256": "b7a5ea26b242ccafaece5a0e64a80f5fa1d29ec710c64cef3e4d14b35911b182",
+    "original_bytes": 2608,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C/semantic-evaluation/evaluation-protocol.json",
+    "public_sha256": "610b98b8c307300c5320de24f20d38006ff0b18920721a6ebe31777f2d1f7b19",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.3C",
+    "original": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/semantic-evaluation/metrics.json",
+    "original_sha256": "e61a02d91df5911cdf3d0d4f57b078c2f41833e8d94ead707f12dba991927b53",
+    "original_bytes": 4091,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C/semantic-evaluation/metrics.json",
+    "public_sha256": "bace410e21bd33dc706349eb751fb10e6555f3fd620bef434f80fd25f2a988c8",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.3C",
+    "original": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/semantic-evaluation/variants.json",
+    "original_sha256": "f89d3071c0fd3f5c727b74cb99fd987e61a88fc7b479ba316b3faff8487d73af",
+    "original_bytes": 96175,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C/semantic-evaluation/variants.json",
+    "public_sha256": "ee370ed3e71cdbda70f2506b7a23d79845c47e8b17d90d7e5320d3dcdc78b33e",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.3C",
+    "original": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/semantic-evaluation/pair-score-distribution.json",
+    "original_sha256": "c8e8aec42f6508ef8136dc48789173d0966f2e1e52bafd7aca046c4356d7503a",
+    "original_bytes": 28567,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C/semantic-evaluation/pair-score-distribution.json",
+    "public_sha256": "b62ae754232550b4bfc211a702b8b3ec30df308260300930fe3bbe45afdbd014",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.3C",
+    "original": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/semantic-evaluation/source-cache-bindings.json",
+    "original_sha256": "c682e71b5b30748455165f57b5573f5c70a8aca26f18de4560b31dffcf10b859",
+    "original_bytes": 9975,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C/semantic-evaluation/source-cache-bindings.json",
+    "public_sha256": "eba2f26d82a961de23812a6e3d0997895824197524c1d00d9d44077f2fb32193",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.3C",
+    "original": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/dedicated-plan-v2/request-plan.json",
+    "original_sha256": "98dc02070821e45cb725b966ee02f3ec32e055fdad99bdcb862b18c7006469b3",
+    "original_bytes": 1532,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C/dedicated-plan-v2/request-plan.json",
+    "public_sha256": "b9786cab70b1767607060449e88c2fe628dbce7b3d423227c340fa21555fc984",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.3C",
+    "original": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/evaluation-compatibility.json",
+    "original_sha256": "bbefeb93495267f11b3744a3ab0dfe5a19fc927d43d087d41b0a52af5b43b2a9",
+    "original_bytes": 598,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C/evaluation-compatibility.json",
+    "public_sha256": "a4c39e7de0fb7a963b3bbf34cb04d0a5fe247efa77c9521bd2907cde78ac42ef",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.3C",
+    "original": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/supplemental-security.json",
+    "original_sha256": "a9bdeb397f39c2766402f19f74ac850de9675174cb8b1034c0489d5ea55e2556",
+    "original_bytes": 299,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C/supplemental-security.json",
+    "public_sha256": "a9bdeb397f39c2766402f19f74ac850de9675174cb8b1034c0489d5ea55e2556",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.3C",
+    "original": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/migration-roundtrip.json",
+    "original_sha256": "bdadc741cf19d4153ac7779a83c8de45aed8038c7ebf25e9a1b1997714f45da0",
+    "original_bytes": 428,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C/migration-roundtrip.json",
+    "public_sha256": "bdadc741cf19d4153ac7779a83c8de45aed8038c7ebf25e9a1b1997714f45da0",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.3C",
+    "original": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/dedicated-format-before.py.txt",
+    "original_sha256": "3c1dfb684c62aa7948ae785cf8a1ec08e8a4ce11a776542802b2e6d64cf24ae4",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C/dedicated-format-before.py.txt",
+    "public_sha256": "3c1dfb684c62aa7948ae785cf8a1ec08e8a4ce11a776542802b2e6d64cf24ae4",
+    "transform": "Historical formatter-only compatibility evidence; not active application source."
+  }
+]

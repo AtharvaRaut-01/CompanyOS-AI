@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "database": "new disposable companyos_benchmark in isolated loopback test container",
+  "steps": [
+    "upgrade base -> f43c03de1901",
+    "downgrade -> f43b02cd1901",
+    "upgrade -> f43c03de1901",
+    "downgrade -> base"
+  ],
+  "elapsed_seconds": 7.015118399998755,
+  "exit_code": 0,
+  "disposable_database_removed": true,
+  "application_database_access": false,
+  "provider_calls": 0
+}

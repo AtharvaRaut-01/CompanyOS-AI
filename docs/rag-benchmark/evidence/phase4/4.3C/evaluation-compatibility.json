@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "path": "backend/app/services/okf_semantic.py",
+  "before": "3c1dfb684c62aa7948ae785cf8a1ec08e8a4ce11a776542802b2e6d64cf24ae4",
+  "after": "2d207b3df6b4267c18ba41af988108f82a82202cd0d4b6987b3b5f13f80c34ef",
+  "changed_top_level_definitions": [
+    "dedicated_input"
+  ],
+  "pooling_configuration_and_search_code_unchanged": true,
+  "reason": "Non-section concepts cannot claim a verified section hierarchy. Current prepared inputs explicitly mark it unavailable.",
+  "original_evaluation_preserved": true,
+  "metrics_reused_only_for_unchanged_pooled_implementation": true
+}

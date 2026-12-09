@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "post_publication_role_downgrade": true,
+  "physical_private_dependency_cascade_noninterference": true,
+  "unrelated_public_pool_preserved": true,
+  "unauthorized_results": 0,
+  "source": "Synthetic geometry only, not semantic-quality evidence.",
+  "exit_code": 0
+}
