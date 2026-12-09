@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "phase": "4.3B",
+  "version": "1.0.0",
+  "tests": {
+    "passed": 774,
+    "failed": 0,
+    "skipped": 0,
+    "subtests_passed": 86,
+    "excluded": 0,
+    "collected": 774,
+    "exit_code": 0
+  },
+  "report": "docs/rag-benchmark/PHASE_4_3B_IMPLEMENTATION_v1.0.0.md",
+  "report_sha256": "50fe2c30f4c50ab78b14e688105dd5dbf090934dc0f0d9e11a012c3b42141dde",
+  "api_calls": 0,
+  "original_checkpoint_sha256": "3b221053b0a2106a486b26e1be3fc1f6e3f0a68726b48eab4f4628846c43d93f",
+  "historical_checkpoint": true,
+  "public_export": "Compact sanitized evidence; raw originals retained locally. No human approval implied."
+}

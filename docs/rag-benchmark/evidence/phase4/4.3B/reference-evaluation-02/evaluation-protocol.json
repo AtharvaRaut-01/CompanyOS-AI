@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "fixture_sha256": "eb8994f3ed24a0f7fc94b405f22234b901d669813605a9df2397fd88205dee86",
+  "declared_before_scoring": true,
+  "implementation_hashes": {
+    "backend/app/services/okf_references.py": "2ae317411ffc89a7889f610c85038145e98c1b312c4c9b383d68a3c595b20c6c",
+    "backend/app/services/okf_reference_store.py": "75602d730d0626c5be2e74aecd96206defdb68bf617ac0b8226c19c7e5cff33e",
+    "backend/app/models/okf_reference.py": "bc6653a642dee20c6f893cbc9b011f9a01695e23517bb1e16af2dca49dff27b7",
+    "backend/alembic/versions/f43b02cd1901_explicit_references.py": "37c33ad87413004a39e8b5fd69bdd2411f3bf0ad991bee48c3cce72ca28c949f"
+  },
+  "scope": "23 source cases plus five synthetic target documents only; agent-authored gold, independent review pending.",
+  "detection": "Occurrence micro precision/recall/F1 against explicit internal-reference intent; kinds explicit/historical count as predictions. Unsupported intended wording remains FN.",
+  "resolution": "Correct status and exact target among ALL gold reference occurrences, misses incorrect. Also report conditional accuracy for recognized gold occurrences.",
+  "relationships": "Unique source-concept/target-concept pair per source case; exact target document and normalized label; no fuzzy matching. Earliest support published.",
+  "provenance": "Published edge count with exact span/hash, real source chunk and independent source/target witnesses. Database guards and authorized inspection also run.",
+  "security": "Inspect every case as employee/hr/admin, counting any result whose source/target classification is forbidden. No unresolved records returned.",
+  "timing": "One warmup and three pure discovery repetitions/case; one fresh committed reference publication/case, then idempotent repeat checks. No API latency.",
+  "connected_components": "Undirected weak components of all synthetic concept nodes with CONTAINS edges, before/after REFERENCES; isolates included.",
+  "no_retuning": true,
+  "heldout_access": false
+}

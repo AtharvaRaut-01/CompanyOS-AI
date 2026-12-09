@@ -1,0 +1,36 @@
+{
+  "id": "okf-explicit-references-synthetic-v1",
+  "review": "Implementation-agent authored; independent human review pending. No held-out records.",
+  "targets": [
+    {"id":2,"title":"Payroll Policy","visibility":"HR_ONLY","text":"# Payroll Policy\n## 3 Approval\nUse API.\n"},
+    {"id":3,"title":"Shared Policy","visibility":"COMPANY","text":"# Shared Policy\n"},
+    {"id":4,"title":"Shared Policy","visibility":"COMPANY","text":"# Shared Policy\n"},
+    {"id":5,"title":"Duplicate Policy","visibility":"COMPANY","text":"# Duplicate Policy\n## Approval\n## Approval\n"},
+    {"id":6,"title":"Private Policy","visibility":"PRIVATE","text":"# Private Policy\n"}
+  ],
+  "cases": [
+    {"id":1,"text":"Refer to Payroll Policy.","detection":1,"status":"resolved","target":2,"concept":"Payroll Policy"},
+    {"id":2,"text":"Refer to Section 3 of the Payroll Policy.","detection":1,"status":"resolved","target":2,"concept":"3 Approval"},
+    {"id":3,"text":"Consult \"Payroll Policy\" section \"Approval\".","detection":1,"status":"resolved","target":2,"concept":"3 Approval"},
+    {"id":4,"text":"Read [payroll](/api/documents/00000000-0000-0000-0000-000000000002#section-3).","detection":1,"status":"resolved","target":2,"concept":"3 Approval"},
+    {"id":5,"text":"See document id 00000000-0000-0000-0000-000000000002 section 3.","detection":1,"status":"resolved","target":2,"concept":"3 Approval"},
+    {"id":6,"text":"Payroll Policy appears in a glossary.","detection":0,"status":"incidental"},
+    {"id":7,"text":"See Missing Policy.","detection":1,"status":"unresolved"},
+    {"id":8,"text":"See Shared Policy.","detection":1,"status":"ambiguous"},
+    {"id":9,"text":"See \"Duplicate Policy\" section \"Approval\".","detection":1,"status":"ambiguous"},
+    {"id":10,"text":"See \"Payroll Policy\" section \"Missing\".","detection":1,"status":"unresolved"},
+    {"id":11,"text":"[x](../../etc/passwd)","detection":0,"status":"unsupported"},
+    {"id":12,"text":"[Payroll](https://example.test/private)","detection":0,"status":"unsupported"},
+    {"id":13,"text":"See \"Payroll Policy\" version 1.","detection":1,"status":"historical"},
+    {"id":14,"text":"`See Payroll Policy.`","detection":0,"status":"none"},
+    {"id":15,"text":"See Section 2.\n## 2 Review\n","detection":1,"status":"resolved","target":"self","concept":"2 Review"},
+    {"id":16,"text":"See Case 16 Guide.","detection":1,"status":"unresolved"},
+    {"id":17,"text":"```\nSee Payroll Policy.\n```","detection":0,"status":"none"},
+    {"id":18,"text":"See Private Policy.","detection":1,"status":"resolved","target":6,"concept":"Private Policy"},
+    {"id":19,"text":"See \"payroll   policy\".","detection":1,"status":"resolved","target":2,"concept":"Payroll Policy"},
+    {"id":20,"text":"See Payroll Policy.\nSee Payroll Policy.","detection":2,"status":"resolved","target":2,"concept":"Payroll Policy"},
+    {"id":21,"text":"Follow Payroll Policy for approvals.","detection":1,"status":"resolved","target":2,"concept":"Payroll Policy"},
+    {"id":22,"text":"See document id 00000000-0000-0000-0000-000000009999.","detection":1,"status":"unresolved"},
+    {"id":23,"text":"See Payroll Policies.","detection":1,"status":"unresolved"}
+  ]
+}

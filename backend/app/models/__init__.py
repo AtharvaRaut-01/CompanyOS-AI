@@ -11,6 +11,7 @@ from app.models.document import (
 from app.models.role import Role
 from app.models.user import User
 from app.models.okf_graph import GraphBuild, GraphConcept, GraphSource, GraphEdge
+from app.models.okf_reference import ReferenceBatch, ReferenceEdge, ReferenceIssue
 
 __all__ = [
     "AdminAuditLog",

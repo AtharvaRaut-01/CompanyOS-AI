@@ -1,0 +1,855 @@
+[
+  {
+    "case_id": 1,
+    "gold": {
+      "id": 1,
+      "text": "Refer to Payroll Policy.",
+      "detection": 1,
+      "status": "resolved",
+      "target": 2,
+      "concept": "Payroll Policy"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 15,
+          "end": 38,
+          "quote": "Refer to Payroll Policy",
+          "kind": "explicit",
+          "locator": "title",
+          "value": "Payroll Policy",
+          "section": null,
+          "version": null
+        },
+        "status": "resolved",
+        "reason": "explicit_reference",
+        "source_key": "concepts/06885a8791f36a22323d6850d82d4e0eb93637ffb184d0bcd254192fcfbcb8f5",
+        "target_document": "00000000-0000-0000-0000-000000000002",
+        "target_version": "00000000-0000-0000-0000-0000000003ea",
+        "target_key": "concepts/cd61860783931d37c12dc03d44f37e3db9929706729119ccde21ec620acb0570",
+        "method": "title + title-concept"
+      }
+    ],
+    "expected_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "payroll policy"
+      ]
+    ],
+    "published_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "payroll policy"
+      ]
+    ],
+    "batch_id": "0b466beb-50f7-5745-a3d9-f29806d5687f"
+  },
+  {
+    "case_id": 2,
+    "gold": {
+      "id": 2,
+      "text": "Refer to Section 3 of the Payroll Policy.",
+      "detection": 1,
+      "status": "resolved",
+      "target": 2,
+      "concept": "3 Approval"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 15,
+          "end": 55,
+          "quote": "Refer to Section 3 of the Payroll Policy",
+          "kind": "explicit",
+          "locator": "title",
+          "value": "Payroll Policy",
+          "section": "3",
+          "version": null
+        },
+        "status": "resolved",
+        "reason": "explicit_reference",
+        "source_key": "concepts/58d235a6df6d0eab4b3f7159127368fc9aa5420d15f6f9aba2fb9be5f4052175",
+        "target_document": "00000000-0000-0000-0000-000000000002",
+        "target_version": "00000000-0000-0000-0000-0000000003ea",
+        "target_key": "concepts/9a0fcaf59d70f6c8c9f64983c9edff21461d274496cb0e9e3ac9d94c9e2da6ae",
+        "method": "title + section"
+      }
+    ],
+    "expected_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "3 approval"
+      ]
+    ],
+    "published_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "3 approval"
+      ]
+    ],
+    "batch_id": "6dd85249-3bde-5781-8796-1b211e9adfb0"
+  },
+  {
+    "case_id": 3,
+    "gold": {
+      "id": 3,
+      "text": "Consult \"Payroll Policy\" section \"Approval\".",
+      "detection": 1,
+      "status": "resolved",
+      "target": 2,
+      "concept": "3 Approval"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 15,
+          "end": 58,
+          "quote": "Consult \"Payroll Policy\" section \"Approval\"",
+          "kind": "explicit",
+          "locator": "title",
+          "value": "Payroll Policy",
+          "section": "Approval",
+          "version": null
+        },
+        "status": "resolved",
+        "reason": "explicit_reference",
+        "source_key": "concepts/d53e566ee78469c77666e1896e645c9e0ddc69e6569c6316a9ab7b6e458ae957",
+        "target_document": "00000000-0000-0000-0000-000000000002",
+        "target_version": "00000000-0000-0000-0000-0000000003ea",
+        "target_key": "concepts/9a0fcaf59d70f6c8c9f64983c9edff21461d274496cb0e9e3ac9d94c9e2da6ae",
+        "method": "title + section"
+      }
+    ],
+    "expected_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "3 approval"
+      ]
+    ],
+    "published_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "3 approval"
+      ]
+    ],
+    "batch_id": "663cd2b6-7f05-501c-9938-662efd4dc105"
+  },
+  {
+    "case_id": 4,
+    "gold": {
+      "id": 4,
+      "text": "Read [payroll](/api/documents/00000000-0000-0000-0000-000000000002#section-3).",
+      "detection": 1,
+      "status": "resolved",
+      "target": 2,
+      "concept": "3 Approval"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 20,
+          "end": 92,
+          "quote": "[payroll](/api/documents/00000000-0000-0000-0000-000000000002#section-3)",
+          "kind": "explicit",
+          "locator": "link",
+          "value": "00000000-0000-0000-0000-000000000002",
+          "section": "section-3",
+          "version": null
+        },
+        "status": "resolved",
+        "reason": "explicit_reference",
+        "source_key": "concepts/3d3d7327f4608856d4681dbca9bf11af3bbbbb5f39ba3e488ccfac59bd26a3e5",
+        "target_document": "00000000-0000-0000-0000-000000000002",
+        "target_version": "00000000-0000-0000-0000-0000000003ea",
+        "target_key": "concepts/9a0fcaf59d70f6c8c9f64983c9edff21461d274496cb0e9e3ac9d94c9e2da6ae",
+        "method": "link + section"
+      }
+    ],
+    "expected_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "3 approval"
+      ]
+    ],
+    "published_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "3 approval"
+      ]
+    ],
+    "batch_id": "be7cbfb2-d243-5dd1-abff-f828bd52cbc1"
+  },
+  {
+    "case_id": 5,
+    "gold": {
+      "id": 5,
+      "text": "See document id 00000000-0000-0000-0000-000000000002 section 3.",
+      "detection": 1,
+      "status": "resolved",
+      "target": 2,
+      "concept": "3 Approval"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 15,
+          "end": 77,
+          "quote": "See document id 00000000-0000-0000-0000-000000000002 section 3",
+          "kind": "explicit",
+          "locator": "id",
+          "value": "00000000-0000-0000-0000-000000000002",
+          "section": "3",
+          "version": null
+        },
+        "status": "resolved",
+        "reason": "explicit_reference",
+        "source_key": "concepts/4ad747ae991484a2ada610b3ab7f7e62b0638370cdab4e71332232797850abd4",
+        "target_document": "00000000-0000-0000-0000-000000000002",
+        "target_version": "00000000-0000-0000-0000-0000000003ea",
+        "target_key": "concepts/9a0fcaf59d70f6c8c9f64983c9edff21461d274496cb0e9e3ac9d94c9e2da6ae",
+        "method": "id + section"
+      }
+    ],
+    "expected_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "3 approval"
+      ]
+    ],
+    "published_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "3 approval"
+      ]
+    ],
+    "batch_id": "48545558-28ca-5d54-bf85-433c2089c848"
+  },
+  {
+    "case_id": 6,
+    "gold": {
+      "id": 6,
+      "text": "Payroll Policy appears in a glossary.",
+      "detection": 0,
+      "status": "incidental"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 15,
+          "end": 29,
+          "quote": "Payroll Policy",
+          "kind": "incidental",
+          "locator": "title",
+          "value": "Payroll Policy",
+          "section": null,
+          "version": null
+        },
+        "status": "incidental",
+        "reason": "incidental",
+        "source_key": null,
+        "target_document": null,
+        "target_version": null,
+        "target_key": null,
+        "method": null
+      }
+    ],
+    "expected_pairs": [],
+    "published_pairs": [],
+    "batch_id": "f49fb925-8d5b-5945-98d2-369e7d496939"
+  },
+  {
+    "case_id": 7,
+    "gold": {
+      "id": 7,
+      "text": "See Missing Policy.",
+      "detection": 1,
+      "status": "unresolved"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 15,
+          "end": 33,
+          "quote": "See Missing Policy",
+          "kind": "explicit",
+          "locator": "title",
+          "value": "Missing Policy",
+          "section": null,
+          "version": null
+        },
+        "status": "unresolved",
+        "reason": "missing_document",
+        "source_key": "concepts/9424720fd30bcea1a72a42aaa3eda85edc329376ed0e98569da46c1f4d0c154c",
+        "target_document": null,
+        "target_version": null,
+        "target_key": null,
+        "method": null
+      }
+    ],
+    "expected_pairs": [],
+    "published_pairs": [],
+    "batch_id": "a7e353e5-0602-58c7-8cd3-fceb9f01d301"
+  },
+  {
+    "case_id": 8,
+    "gold": {
+      "id": 8,
+      "text": "See Shared Policy.",
+      "detection": 1,
+      "status": "ambiguous"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 15,
+          "end": 32,
+          "quote": "See Shared Policy",
+          "kind": "explicit",
+          "locator": "title",
+          "value": "Shared Policy",
+          "section": null,
+          "version": null
+        },
+        "status": "ambiguous",
+        "reason": "duplicate_document_title",
+        "source_key": "concepts/31bdf3c51b9540f1e153292a2d58404a9807c8cc450e058e277fdc1497a92674",
+        "target_document": null,
+        "target_version": null,
+        "target_key": null,
+        "method": null
+      }
+    ],
+    "expected_pairs": [],
+    "published_pairs": [],
+    "batch_id": "3f24d6e9-7f7f-5c06-888b-1b2bd2fca44b"
+  },
+  {
+    "case_id": 9,
+    "gold": {
+      "id": 9,
+      "text": "See \"Duplicate Policy\" section \"Approval\".",
+      "detection": 1,
+      "status": "ambiguous"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 15,
+          "end": 56,
+          "quote": "See \"Duplicate Policy\" section \"Approval\"",
+          "kind": "explicit",
+          "locator": "title",
+          "value": "Duplicate Policy",
+          "section": "Approval",
+          "version": null
+        },
+        "status": "ambiguous",
+        "reason": "duplicate_target_heading",
+        "source_key": "concepts/8aa756e5893979c28a81ed6926300a9f14a152b0ad40e176a8da441c80094c7d",
+        "target_document": null,
+        "target_version": null,
+        "target_key": null,
+        "method": null
+      }
+    ],
+    "expected_pairs": [],
+    "published_pairs": [],
+    "batch_id": "8eafd7f5-7f39-5b40-bafa-c3a20e94b46b"
+  },
+  {
+    "case_id": 10,
+    "gold": {
+      "id": 10,
+      "text": "See \"Payroll Policy\" section \"Missing\".",
+      "detection": 1,
+      "status": "unresolved"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 16,
+          "end": 54,
+          "quote": "See \"Payroll Policy\" section \"Missing\"",
+          "kind": "explicit",
+          "locator": "title",
+          "value": "Payroll Policy",
+          "section": "Missing",
+          "version": null
+        },
+        "status": "unresolved",
+        "reason": "missing_target_concept",
+        "source_key": "concepts/3caf5705ecb94258594e039d72cbc27ff02a759f42e4a267e5f86e6887469688",
+        "target_document": null,
+        "target_version": null,
+        "target_key": null,
+        "method": null
+      }
+    ],
+    "expected_pairs": [],
+    "published_pairs": [],
+    "batch_id": "470e94f3-8e9d-5a27-862a-72a0ea334964"
+  },
+  {
+    "case_id": 11,
+    "gold": {
+      "id": 11,
+      "text": "[x](../../etc/passwd)",
+      "detection": 0,
+      "status": "unsupported"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 16,
+          "end": 37,
+          "quote": "[x](../../etc/passwd)",
+          "kind": "unsupported",
+          "locator": "link",
+          "value": "../../etc/passwd",
+          "section": null,
+          "version": null
+        },
+        "status": "unsupported",
+        "reason": "unsupported",
+        "source_key": null,
+        "target_document": null,
+        "target_version": null,
+        "target_key": null,
+        "method": null
+      }
+    ],
+    "expected_pairs": [],
+    "published_pairs": [],
+    "batch_id": "5f777181-044f-5d38-86dd-34947f915050"
+  },
+  {
+    "case_id": 12,
+    "gold": {
+      "id": 12,
+      "text": "[Payroll](https://example.test/private)",
+      "detection": 0,
+      "status": "unsupported"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 16,
+          "end": 55,
+          "quote": "[Payroll](https://example.test/private)",
+          "kind": "unsupported",
+          "locator": "link",
+          "value": "https://example.test/private",
+          "section": null,
+          "version": null
+        },
+        "status": "unsupported",
+        "reason": "unsupported",
+        "source_key": null,
+        "target_document": null,
+        "target_version": null,
+        "target_key": null,
+        "method": null
+      }
+    ],
+    "expected_pairs": [],
+    "published_pairs": [],
+    "batch_id": "6f804cf9-9aa9-5d86-92b1-d425ef269ce0"
+  },
+  {
+    "case_id": 13,
+    "gold": {
+      "id": 13,
+      "text": "See \"Payroll Policy\" version 1.",
+      "detection": 1,
+      "status": "historical"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 16,
+          "end": 46,
+          "quote": "See \"Payroll Policy\" version 1",
+          "kind": "historical",
+          "locator": "title",
+          "value": "Payroll Policy",
+          "section": null,
+          "version": "1"
+        },
+        "status": "historical",
+        "reason": "historical",
+        "source_key": null,
+        "target_document": null,
+        "target_version": null,
+        "target_key": null,
+        "method": null
+      }
+    ],
+    "expected_pairs": [],
+    "published_pairs": [],
+    "batch_id": "482279fa-5625-5cae-8314-208156ff5ae7"
+  },
+  {
+    "case_id": 14,
+    "gold": {
+      "id": 14,
+      "text": "`See Payroll Policy.`",
+      "detection": 0,
+      "status": "none"
+    },
+    "detected": [],
+    "expected_pairs": [],
+    "published_pairs": [],
+    "batch_id": "dd9a9bab-3c03-524e-9531-70d0835f12f0"
+  },
+  {
+    "case_id": 15,
+    "gold": {
+      "id": 15,
+      "text": "See Section 2.\n## 2 Review\n",
+      "detection": 1,
+      "status": "resolved",
+      "target": "self",
+      "concept": "2 Review"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 16,
+          "end": 29,
+          "quote": "See Section 2",
+          "kind": "explicit",
+          "locator": "self",
+          "value": "00000000-0000-0000-0000-000000000073",
+          "section": "2",
+          "version": null
+        },
+        "status": "resolved",
+        "reason": "explicit_reference",
+        "source_key": "concepts/fc67f39e949070d33bd4822ff464758cba6fa68c6a87551e77973bf9a1b89bc3",
+        "target_document": "00000000-0000-0000-0000-000000000073",
+        "target_version": "00000000-0000-0000-0000-00000000045b",
+        "target_key": "concepts/8961bfc60f469128889cc85ac1a630c8fe3984430bbdabbefa5802cc1c71e5dc",
+        "method": "self + section"
+      }
+    ],
+    "expected_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000073",
+        "2 review"
+      ]
+    ],
+    "published_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000073",
+        "2 review"
+      ]
+    ],
+    "batch_id": "e6288990-5396-5485-b796-ac0f84f5f236"
+  },
+  {
+    "case_id": 16,
+    "gold": {
+      "id": 16,
+      "text": "See Case 16 Guide.",
+      "detection": 1,
+      "status": "unresolved"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 16,
+          "end": 33,
+          "quote": "See Case 16 Guide",
+          "kind": "explicit",
+          "locator": "title",
+          "value": "Case 16 Guide",
+          "section": null,
+          "version": null
+        },
+        "status": "unresolved",
+        "reason": "same_concept",
+        "source_key": "concepts/db043b2710f83f8b405fdf3af60c551438dd3dea318378a92d3cc890f1d1e776",
+        "target_document": null,
+        "target_version": null,
+        "target_key": null,
+        "method": null
+      }
+    ],
+    "expected_pairs": [],
+    "published_pairs": [],
+    "batch_id": "6f6be0fa-0166-57ea-aaf8-dce860bf847d"
+  },
+  {
+    "case_id": 17,
+    "gold": {
+      "id": 17,
+      "text": "```\nSee Payroll Policy.\n```",
+      "detection": 0,
+      "status": "none"
+    },
+    "detected": [],
+    "expected_pairs": [],
+    "published_pairs": [],
+    "batch_id": "45309d58-a504-551e-a979-02db5e18f133"
+  },
+  {
+    "case_id": 18,
+    "gold": {
+      "id": 18,
+      "text": "See Private Policy.",
+      "detection": 1,
+      "status": "resolved",
+      "target": 6,
+      "concept": "Private Policy"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 16,
+          "end": 34,
+          "quote": "See Private Policy",
+          "kind": "explicit",
+          "locator": "title",
+          "value": "Private Policy",
+          "section": null,
+          "version": null
+        },
+        "status": "resolved",
+        "reason": "explicit_reference",
+        "source_key": "concepts/22fd3b650235b346f62c79a7cf2d941781833dfd6f65c84873691aa5fc17d1f0",
+        "target_document": "00000000-0000-0000-0000-000000000006",
+        "target_version": "00000000-0000-0000-0000-0000000003ee",
+        "target_key": "concepts/9707002aaf454d0ad46e0a9a8ba68158e757fe0a1c0033a8125a75dcfa7e0eed",
+        "method": "title + title-concept"
+      }
+    ],
+    "expected_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000006",
+        "private policy"
+      ]
+    ],
+    "published_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000006",
+        "private policy"
+      ]
+    ],
+    "batch_id": "f95dda7f-50e1-5586-91df-62c4f090a27d"
+  },
+  {
+    "case_id": 19,
+    "gold": {
+      "id": 19,
+      "text": "See \"payroll   policy\".",
+      "detection": 1,
+      "status": "resolved",
+      "target": 2,
+      "concept": "Payroll Policy"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 16,
+          "end": 38,
+          "quote": "See \"payroll   policy\"",
+          "kind": "explicit",
+          "locator": "title",
+          "value": "payroll   policy",
+          "section": null,
+          "version": null
+        },
+        "status": "resolved",
+        "reason": "explicit_reference",
+        "source_key": "concepts/83d144e586e9e9a831fb26f6100bcc5ef605595843924ee53d1a700da84e6ca0",
+        "target_document": "00000000-0000-0000-0000-000000000002",
+        "target_version": "00000000-0000-0000-0000-0000000003ea",
+        "target_key": "concepts/cd61860783931d37c12dc03d44f37e3db9929706729119ccde21ec620acb0570",
+        "method": "title + title-concept"
+      }
+    ],
+    "expected_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "payroll policy"
+      ]
+    ],
+    "published_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "payroll policy"
+      ]
+    ],
+    "batch_id": "c4ac5d5d-4cd3-5d8e-b8b2-4764d1ab2fa1"
+  },
+  {
+    "case_id": 20,
+    "gold": {
+      "id": 20,
+      "text": "See Payroll Policy.\nSee Payroll Policy.",
+      "detection": 2,
+      "status": "resolved",
+      "target": 2,
+      "concept": "Payroll Policy"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 16,
+          "end": 34,
+          "quote": "See Payroll Policy",
+          "kind": "explicit",
+          "locator": "title",
+          "value": "Payroll Policy",
+          "section": null,
+          "version": null
+        },
+        "status": "resolved",
+        "reason": "explicit_reference",
+        "source_key": "concepts/c91c2eb781c1704dd5cc2dbff16acc7eee7582ace9f591da05b26d8e3f21a6f0",
+        "target_document": "00000000-0000-0000-0000-000000000002",
+        "target_version": "00000000-0000-0000-0000-0000000003ea",
+        "target_key": "concepts/cd61860783931d37c12dc03d44f37e3db9929706729119ccde21ec620acb0570",
+        "method": "title + title-concept"
+      },
+      {
+        "reference": {
+          "start": 36,
+          "end": 54,
+          "quote": "See Payroll Policy",
+          "kind": "explicit",
+          "locator": "title",
+          "value": "Payroll Policy",
+          "section": null,
+          "version": null
+        },
+        "status": "resolved",
+        "reason": "explicit_reference",
+        "source_key": "concepts/c91c2eb781c1704dd5cc2dbff16acc7eee7582ace9f591da05b26d8e3f21a6f0",
+        "target_document": "00000000-0000-0000-0000-000000000002",
+        "target_version": "00000000-0000-0000-0000-0000000003ea",
+        "target_key": "concepts/cd61860783931d37c12dc03d44f37e3db9929706729119ccde21ec620acb0570",
+        "method": "title + title-concept"
+      }
+    ],
+    "expected_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "payroll policy"
+      ]
+    ],
+    "published_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "payroll policy"
+      ]
+    ],
+    "batch_id": "6eace935-8696-542d-b290-eee8d984d072"
+  },
+  {
+    "case_id": 21,
+    "gold": {
+      "id": 21,
+      "text": "Follow Payroll Policy for approvals.",
+      "detection": 1,
+      "status": "resolved",
+      "target": 2,
+      "concept": "Payroll Policy"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 23,
+          "end": 37,
+          "quote": "Payroll Policy",
+          "kind": "incidental",
+          "locator": "title",
+          "value": "Payroll Policy",
+          "section": null,
+          "version": null
+        },
+        "status": "incidental",
+        "reason": "incidental",
+        "source_key": null,
+        "target_document": null,
+        "target_version": null,
+        "target_key": null,
+        "method": null
+      }
+    ],
+    "expected_pairs": [
+      [
+        "00000000-0000-0000-0000-000000000002",
+        "payroll policy"
+      ]
+    ],
+    "published_pairs": [],
+    "batch_id": "16616794-034d-5ebf-a573-8f33ab9da6aa"
+  },
+  {
+    "case_id": 22,
+    "gold": {
+      "id": 22,
+      "text": "See document id 00000000-0000-0000-0000-000000009999.",
+      "detection": 1,
+      "status": "unresolved"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 16,
+          "end": 68,
+          "quote": "See document id 00000000-0000-0000-0000-000000009999",
+          "kind": "explicit",
+          "locator": "id",
+          "value": "00000000-0000-0000-0000-000000009999",
+          "section": null,
+          "version": null
+        },
+        "status": "unresolved",
+        "reason": "missing_document",
+        "source_key": "concepts/6da2f5d37405dd83cb025e5695f9fab04e8e53cb94a73e20eb60d28ca27b1c47",
+        "target_document": null,
+        "target_version": null,
+        "target_key": null,
+        "method": null
+      }
+    ],
+    "expected_pairs": [],
+    "published_pairs": [],
+    "batch_id": "09f92997-ef91-5192-83ed-eab25c962b25"
+  },
+  {
+    "case_id": 23,
+    "gold": {
+      "id": 23,
+      "text": "See Payroll Policies.",
+      "detection": 1,
+      "status": "unresolved"
+    },
+    "detected": [
+      {
+        "reference": {
+          "start": 16,
+          "end": 37,
+          "quote": "See Payroll Policies.",
+          "kind": "unsupported",
+          "locator": "unknown",
+          "value": "See Payroll Policies.",
+          "section": null,
+          "version": null
+        },
+        "status": "unsupported",
+        "reason": "unsupported",
+        "source_key": null,
+        "target_document": null,
+        "target_version": null,
+        "target_key": null,
+        "method": null
+      }
+    ],
+    "expected_pairs": [],
+    "published_pairs": [],
+    "batch_id": "5d08ab6d-29c2-51ce-9e5f-99fe5ff2acba"
+  }
+]
