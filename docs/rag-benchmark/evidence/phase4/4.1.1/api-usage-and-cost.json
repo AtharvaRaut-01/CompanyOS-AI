@@ -1,0 +1,41 @@
+{
+  "new_api_requests": 0,
+  "new_embedding_inputs": 0,
+  "new_provider_tokens": 0,
+  "incremental_cost_usd": 0,
+  "embedding_api_latency_ms": null,
+  "embedding_api_latency_observations": 0,
+  "source": "Verified existing real-Gemini development snapshot; no fresh generation claimed.",
+  "cache_lookups": {
+    "inputs": 900,
+    "hits": 900,
+    "misses": 0,
+    "document_hits": 180,
+    "query_hits": 720
+  },
+  "cache_hit_rate": 1.0,
+  "planned_identity_count": 120,
+  "unique_persistent_keys": 117,
+  "historical_snapshot_request_accounting": {
+    "attempted": 123,
+    "embedding_inputs": 120,
+    "failed": 3,
+    "maximum_requests": 132,
+    "prevented": 0,
+    "retries": 3,
+    "successful": 120
+  },
+  "historical_token_usage": null,
+  "historical_actual_billed_cost": null,
+  "fresh_generation_estimate": {
+    "successful_embeddings": 120,
+    "max_attempts": 132,
+    "estimated_tokens": 60312,
+    "rate_usd_per_million_text_tokens": 0.2,
+    "estimated_cost_usd": 0.0120623,
+    "conservative_max_usd": 0.2162688,
+    "proposed_cap_usd": 0.25,
+    "exact_preflight_token_count_known": false
+  },
+  "fresh_api_approval": "Requested; no approval inferred or live job launched. Offline cache reuse requires no charge authorization."
+}

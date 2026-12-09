@@ -1,0 +1,23 @@
+{
+  "or_minus_vector": {
+    "n": 50,
+    "delta": 0.03666666666666667,
+    "wins": 3,
+    "ties": 46,
+    "losses": 1
+  },
+  "and_minus_vector": {
+    "n": 50,
+    "delta": 0.0,
+    "wins": 0,
+    "ties": 50,
+    "losses": 0
+  },
+  "or_minus_and": {
+    "n": 50,
+    "delta": 0.03666666666666667,
+    "wins": 3,
+    "ties": 46,
+    "losses": 1
+  }
+}

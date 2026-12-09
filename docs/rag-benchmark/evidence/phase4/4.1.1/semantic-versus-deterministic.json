@@ -1,0 +1,110 @@
+[
+  {
+    "strategy": "Simple RAG",
+    "metric": "Source recall@1",
+    "deterministic": 0.02,
+    "semantic": 0.53
+  },
+  {
+    "strategy": "Simple RAG",
+    "metric": "Source recall@3",
+    "deterministic": 0.06,
+    "semantic": 0.8866666666666667
+  },
+  {
+    "strategy": "Simple RAG",
+    "metric": "Source recall@5",
+    "deterministic": 0.08666666666666666,
+    "semantic": 0.9333333333333332
+  },
+  {
+    "strategy": "Simple RAG",
+    "metric": "Precision@5",
+    "deterministic": 0.024000000000000004,
+    "semantic": 0.23600000000000004
+  },
+  {
+    "strategy": "Simple RAG",
+    "metric": "MRR@5",
+    "deterministic": 0.059000000000000004,
+    "semantic": 0.775
+  },
+  {
+    "strategy": "Simple RAG",
+    "metric": "Hit@5",
+    "deterministic": 0.12,
+    "semantic": 0.94
+  },
+  {
+    "strategy": "Hybrid AND",
+    "metric": "Source recall@1",
+    "deterministic": 0.07333333333333333,
+    "semantic": 0.53
+  },
+  {
+    "strategy": "Hybrid AND",
+    "metric": "Source recall@3",
+    "deterministic": 0.12,
+    "semantic": 0.8866666666666667
+  },
+  {
+    "strategy": "Hybrid AND",
+    "metric": "Source recall@5",
+    "deterministic": 0.14666666666666667,
+    "semantic": 0.9333333333333332
+  },
+  {
+    "strategy": "Hybrid AND",
+    "metric": "Precision@5",
+    "deterministic": 0.04,
+    "semantic": 0.23600000000000004
+  },
+  {
+    "strategy": "Hybrid AND",
+    "metric": "MRR@5",
+    "deterministic": 0.11900000000000001,
+    "semantic": 0.775
+  },
+  {
+    "strategy": "Hybrid AND",
+    "metric": "Hit@5",
+    "deterministic": 0.18,
+    "semantic": 0.94
+  },
+  {
+    "strategy": "Hybrid OR",
+    "metric": "Source recall@1",
+    "deterministic": 0.13666666666666666,
+    "semantic": 0.69
+  },
+  {
+    "strategy": "Hybrid OR",
+    "metric": "Source recall@3",
+    "deterministic": 0.3466666666666666,
+    "semantic": 0.9533333333333333
+  },
+  {
+    "strategy": "Hybrid OR",
+    "metric": "Source recall@5",
+    "deterministic": 0.5733333333333334,
+    "semantic": 0.97
+  },
+  {
+    "strategy": "Hybrid OR",
+    "metric": "Precision@5",
+    "deterministic": 0.14,
+    "semantic": 0.24400000000000005
+  },
+  {
+    "strategy": "Hybrid OR",
+    "metric": "MRR@5",
+    "deterministic": 0.317,
+    "semantic": 0.8866666666666667
+  },
+  {
+    "strategy": "Hybrid OR",
+    "metric": "Hit@5",
+    "deterministic": 0.64,
+    "semantic": 0.98
+  }
+]

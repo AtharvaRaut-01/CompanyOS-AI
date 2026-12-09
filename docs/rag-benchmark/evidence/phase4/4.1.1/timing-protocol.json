@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "frozen_before_replay": true,
+  "split": "development",
+  "strategies": [
+    "exact_pgvector_cosine",
+    "hybrid_vector_lexical_rrf",
+    "hybrid_vector_lexical_or_rrf_v1"
+  ],
+  "top_k": 5,
+  "hybrid_depths": [
+    20,
+    20
+  ],
+  "rrf_k": 60,
+  "weights": [
+    1,
+    1
+  ],
+  "repetitions": 4,
+  "warmup_repetition": 1,
+  "measured_repetitions": [
+    2,
+    3,
+    4
+  ],
+  "timing_observations_per_strategy": 180,
+  "latency_method": "Pool recorded nonnegative retrieval_ns and total_ns over measured repetitions; median and nearest-rank P95. Equal three repetitions per question. Setup/ingestion excluded; query cache lookup included. No network embedding latency in replay.",
+  "embedding_latency": "Not measured: reuse of verified prior real-Gemini cache; zero new API calls. Do not report network latency as zero.",
+  "no_parameter_tuning": true,
+  "no_heldout_retrieval_or_scoring": true
+}

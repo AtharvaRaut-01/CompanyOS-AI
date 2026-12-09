@@ -1,0 +1,21 @@
+{
+  "status": "PASS_CACHED_SEMANTIC_BASELINE",
+  "phase": "4.1.1",
+  "version": "1.0.0",
+  "tests": {
+    "passed": 628,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "subtests_passed": 86,
+    "subtests_failed": 0,
+    "deselected": 0
+  },
+  "report": "docs\\rag-benchmark\\PHASE_4_1_1_SEMANTIC_BASELINE_v1.0.0.md",
+  "report_sha256": "0953d69cc1a7125253e19194a6e89bc962750158410f64288a0f577badea6680",
+  "full_regression_passed": true,
+  "production_changes": false,
+  "original_checkpoint_sha256": "7ddd3455d751018bd09d403d5e5263894cdb46d3a0619619d68396e37ce8f29d",
+  "historical_checkpoint": true,
+  "public_export": "Compact sanitized evidence; raw originals retained locally. No human approval implied."
+}

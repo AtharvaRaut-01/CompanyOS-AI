@@ -1,0 +1,56 @@
+[
+  {
+    "phase": "4.1.1",
+    "original": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/semantic-metrics.json",
+    "original_sha256": "9a24fbd57bf2bc2867f9b48836781d135ae27fbfe23e55cd2a58733cb5b7c575",
+    "original_bytes": 181160,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.1.1/semantic-metrics.json",
+    "public_sha256": "16a09bf73a57f034cbbdaa625de62e6c82e88ca11d209a33930a5758b0c0a1ea",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.1.1",
+    "original": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/paired-comparisons.json",
+    "original_sha256": "b4dc4ee4fabab0f7f0992780f828e18ffa33baf7682d30e15c6a95d0682b3a8f",
+    "original_bytes": 374,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.1.1/paired-comparisons.json",
+    "public_sha256": "b4dc4ee4fabab0f7f0992780f828e18ffa33baf7682d30e15c6a95d0682b3a8f",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.1.1",
+    "original": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/semantic-versus-deterministic.json",
+    "original_sha256": "5e588bb1213e871dfe16fbafb76fbdf82914069ec15a00fb3b2a8984216296da",
+    "original_bytes": 2462,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.1.1/semantic-versus-deterministic.json",
+    "public_sha256": "5e588bb1213e871dfe16fbafb76fbdf82914069ec15a00fb3b2a8984216296da",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.1.1",
+    "original": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/api-usage-and-cost.json",
+    "original_sha256": "fe30496f9ed5933c4ce0953978bd125168bbcd0e256f49d34847385538fa5a19",
+    "original_bytes": 1292,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.1.1/api-usage-and-cost.json",
+    "public_sha256": "fe30496f9ed5933c4ce0953978bd125168bbcd0e256f49d34847385538fa5a19",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.1.1",
+    "original": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/cache-preflight.json",
+    "original_sha256": "61e5280a735d996c7732b28f1a9f90bbb3435b770eb18d3ec91caa3c299f6cbe",
+    "original_bytes": 1841,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.1.1/cache-preflight.json",
+    "public_sha256": "61e5280a735d996c7732b28f1a9f90bbb3435b770eb18d3ec91caa3c299f6cbe",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.1.1",
+    "original": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/timing-protocol.json",
+    "original_sha256": "959aa2d31683e200d789c8c97b732730b844359bdeeb7a25f401a9f70548f390",
+    "original_bytes": 983,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.1.1/timing-protocol.json",
+    "public_sha256": "5e1520d1f53fd08a9c383d1e4cbcb27184ce49db983324540eddb3151988a4fc",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  }
+]
