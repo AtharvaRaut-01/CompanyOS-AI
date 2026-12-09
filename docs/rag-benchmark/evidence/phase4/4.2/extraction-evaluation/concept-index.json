@@ -1,0 +1,1187 @@
+[
+  {
+    "document_id": "incident",
+    "kind": "Acronym",
+    "label": "API",
+    "concept": {
+      "concept_id": "concepts/65dd395ba030066a4e4951692720f298b4dfbf480186c8683bcc2a68ddbe5c93",
+      "kind": "Acronym",
+      "label": "API",
+      "normalized_label": "api",
+      "document_id": "incident",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "5e789fe9e4a21f074c51e056926dcd66bd893d57e5bd9801aee5fe8cfe74ac23",
+      "mentions": [
+        {
+          "start": 44,
+          "end": 47,
+          "quote": "API",
+          "context_start": 20,
+          "context_end": 83,
+          "line_number": 2,
+          "rule": "uppercase-acronym",
+          "chunk_ids": [
+            "incident-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        },
+        {
+          "start": 49,
+          "end": 52,
+          "quote": "API",
+          "context_start": 20,
+          "context_end": 83,
+          "line_number": 2,
+          "rule": "uppercase-acronym",
+          "chunk_ids": [
+            "incident-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/65dd395ba030066a4e4951692720f298b4dfbf480186c8683bcc2a68ddbe5c93.md",
+    "sha256": "6d279a824e172ac9d884c131a4c3c22c0f2ced1f48f4ce55cdd428c0d3adba94"
+  },
+  {
+    "document_id": "incident",
+    "kind": "Identifier",
+    "label": "SEC-401",
+    "concept": {
+      "concept_id": "concepts/2392225f82a4cc1cd306a4091e7df94193f4232fa6e7596c566a5f2ac82eff6c",
+      "kind": "Identifier",
+      "label": "SEC-401",
+      "normalized_label": "sec-401",
+      "document_id": "incident",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "5e789fe9e4a21f074c51e056926dcd66bd893d57e5bd9801aee5fe8cfe74ac23",
+      "mentions": [
+        {
+          "start": 24,
+          "end": 31,
+          "quote": "SEC-401",
+          "context_start": 20,
+          "context_end": 83,
+          "line_number": 2,
+          "rule": "technical-identifier",
+          "chunk_ids": [
+            "incident-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/2392225f82a4cc1cd306a4091e7df94193f4232fa6e7596c566a5f2ac82eff6c.md",
+    "sha256": "abc42c20d2f974116c1f421de057b543e677495898b250c0e3dd56cd2df8f684"
+  },
+  {
+    "document_id": "incident",
+    "kind": "Section",
+    "label": "Incident Response",
+    "concept": {
+      "concept_id": "concepts/67d671c4b0c78a21635b461fd5e41e34f365d17ba6855a70db3c9b1c14b37d44",
+      "kind": "Section",
+      "label": "Incident Response",
+      "normalized_label": "incident response",
+      "document_id": "incident",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "5e789fe9e4a21f074c51e056926dcd66bd893d57e5bd9801aee5fe8cfe74ac23",
+      "mentions": [
+        {
+          "start": 2,
+          "end": 19,
+          "quote": "Incident Response",
+          "context_start": 0,
+          "context_end": 19,
+          "line_number": 1,
+          "rule": "heading",
+          "chunk_ids": [
+            "incident-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/67d671c4b0c78a21635b461fd5e41e34f365d17ba6855a70db3c9b1c14b37d44.md",
+    "sha256": "a467b4fac88998c6db18d84ddf76727066b18260b107e944bc054a4ed313813c"
+  },
+  {
+    "document_id": "payroll",
+    "kind": "Acronym",
+    "label": "CSV",
+    "concept": {
+      "concept_id": "concepts/ac485cc383ab374cf775b9b00a2e81e29372b795916dc8abc3d6e358241837e5",
+      "kind": "Acronym",
+      "label": "CSV",
+      "normalized_label": "csv",
+      "document_id": "payroll",
+      "version_id": "synthetic-v1",
+      "visibility": "HR_ONLY",
+      "source_text_sha256": "e06803ef638dd3fa9992932ed5c505c01517afbdcf59ed14edaf0e636192a612",
+      "mentions": [
+        {
+          "start": 115,
+          "end": 118,
+          "quote": "CSV",
+          "context_start": 100,
+          "context_end": 127,
+          "line_number": 3,
+          "rule": "uppercase-acronym",
+          "chunk_ids": [
+            "payroll-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/ac485cc383ab374cf775b9b00a2e81e29372b795916dc8abc3d6e358241837e5.md",
+    "sha256": "828f27be656a4aeab172b7a6ff598833ba3b084bbc66f8d6c05d78e677a800f6"
+  },
+  {
+    "document_id": "payroll",
+    "kind": "Defined Term",
+    "label": "compensation band",
+    "concept": {
+      "concept_id": "concepts/f307ae56f01f71a41f646a8f9b292d98de7213bebff42d0dbdd5d59ccc69f370",
+      "kind": "Defined Term",
+      "label": "compensation band",
+      "normalized_label": "compensation band",
+      "document_id": "payroll",
+      "version_id": "synthetic-v1",
+      "visibility": "HR_ONLY",
+      "source_text_sha256": "e06803ef638dd3fa9992932ed5c505c01517afbdcf59ed14edaf0e636192a612",
+      "mentions": [
+        {
+          "start": 19,
+          "end": 36,
+          "quote": "compensation band",
+          "context_start": 18,
+          "context_end": 99,
+          "line_number": 2,
+          "rule": "quoted-definition",
+          "chunk_ids": [
+            "payroll-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/f307ae56f01f71a41f646a8f9b292d98de7213bebff42d0dbdd5d59ccc69f370.md",
+    "sha256": "eb232c7145aea217a2b61371fa4092a10a30e91168697dd223a279e242012008"
+  },
+  {
+    "document_id": "payroll",
+    "kind": "Identifier",
+    "label": "HR-104",
+    "concept": {
+      "concept_id": "concepts/2b9740cd4e88a98c6806353f1b014d7ec73d52ccfba1d38e40b69199ce1bc3c7",
+      "kind": "Identifier",
+      "label": "HR-104",
+      "normalized_label": "hr-104",
+      "document_id": "payroll",
+      "version_id": "synthetic-v1",
+      "visibility": "HR_ONLY",
+      "source_text_sha256": "e06803ef638dd3fa9992932ed5c505c01517afbdcf59ed14edaf0e636192a612",
+      "mentions": [
+        {
+          "start": 104,
+          "end": 110,
+          "quote": "HR-104",
+          "context_start": 100,
+          "context_end": 127,
+          "line_number": 3,
+          "rule": "technical-identifier",
+          "chunk_ids": [
+            "payroll-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/2b9740cd4e88a98c6806353f1b014d7ec73d52ccfba1d38e40b69199ce1bc3c7.md",
+    "sha256": "08b1bcd537c47a727a55329609e1aeb012cc1c14551fc642960e7263d1f2db8a"
+  },
+  {
+    "document_id": "payroll",
+    "kind": "Section",
+    "label": "Payroll Changes",
+    "concept": {
+      "concept_id": "concepts/efffa439dd56ff8d08ab0020d1fc3fa88d61b3c510b475a798a4e250d50de6ae",
+      "kind": "Section",
+      "label": "Payroll Changes",
+      "normalized_label": "payroll changes",
+      "document_id": "payroll",
+      "version_id": "synthetic-v1",
+      "visibility": "HR_ONLY",
+      "source_text_sha256": "e06803ef638dd3fa9992932ed5c505c01517afbdcf59ed14edaf0e636192a612",
+      "mentions": [
+        {
+          "start": 2,
+          "end": 17,
+          "quote": "Payroll Changes",
+          "context_start": 0,
+          "context_end": 17,
+          "line_number": 1,
+          "rule": "heading",
+          "chunk_ids": [
+            "payroll-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/efffa439dd56ff8d08ab0020d1fc3fa88d61b3c510b475a798a4e250d50de6ae.md",
+    "sha256": "8e75c643cc31977ac94768e9cb17fe1ef8a3a48ec18f4598684cd1e77e4cc2e9"
+  },
+  {
+    "document_id": "budgets",
+    "kind": "Acronym",
+    "label": "CFO",
+    "concept": {
+      "concept_id": "concepts/34c87e51296740e7fa203f55e06906c37ed94218cd20f49441c943f611c973f4",
+      "kind": "Acronym",
+      "label": "CFO",
+      "normalized_label": "cfo",
+      "document_id": "budgets",
+      "version_id": "synthetic-v1",
+      "visibility": "PRIVATE",
+      "source_text_sha256": "ced3888b988cb35f945f371012cc5177d187e82064c55a3894b74d50aca98eb9",
+      "mentions": [
+        {
+          "start": 20,
+          "end": 23,
+          "quote": "CFO",
+          "context_start": 16,
+          "context_end": 56,
+          "line_number": 2,
+          "rule": "uppercase-acronym",
+          "chunk_ids": [
+            "budgets-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/34c87e51296740e7fa203f55e06906c37ed94218cd20f49441c943f611c973f4.md",
+    "sha256": "3bcb851e3142a75b5bd3b8ce713c98fb5cf22660d6e5313a7a7794cb5a3addfa"
+  },
+  {
+    "document_id": "budgets",
+    "kind": "Identifier",
+    "label": "FIN-305",
+    "concept": {
+      "concept_id": "concepts/9f9ca734518dd82f3583651df9688a9dd81448a686183274ef178db3fb9e095b",
+      "kind": "Identifier",
+      "label": "FIN-305",
+      "normalized_label": "fin-305",
+      "document_id": "budgets",
+      "version_id": "synthetic-v1",
+      "visibility": "PRIVATE",
+      "source_text_sha256": "ced3888b988cb35f945f371012cc5177d187e82064c55a3894b74d50aca98eb9",
+      "mentions": [
+        {
+          "start": 32,
+          "end": 39,
+          "quote": "FIN-305",
+          "context_start": 16,
+          "context_end": 56,
+          "line_number": 2,
+          "rule": "technical-identifier",
+          "chunk_ids": [
+            "budgets-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/9f9ca734518dd82f3583651df9688a9dd81448a686183274ef178db3fb9e095b.md",
+    "sha256": "85b791ecd4417f8141993d19adc3756db09a2a9aeaeda3182c12199e6c7f774b"
+  },
+  {
+    "document_id": "budgets",
+    "kind": "Section",
+    "label": "Budget Review",
+    "concept": {
+      "concept_id": "concepts/99e2116b0331092a1b30d041b1600dad38c2ccc01a8e1fd01c1d391db952f7b4",
+      "kind": "Section",
+      "label": "Budget Review",
+      "normalized_label": "budget review",
+      "document_id": "budgets",
+      "version_id": "synthetic-v1",
+      "visibility": "PRIVATE",
+      "source_text_sha256": "ced3888b988cb35f945f371012cc5177d187e82064c55a3894b74d50aca98eb9",
+      "mentions": [
+        {
+          "start": 2,
+          "end": 15,
+          "quote": "Budget Review",
+          "context_start": 0,
+          "context_end": 15,
+          "line_number": 1,
+          "rule": "heading",
+          "chunk_ids": [
+            "budgets-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/99e2116b0331092a1b30d041b1600dad38c2ccc01a8e1fd01c1d391db952f7b4.md",
+    "sha256": "31694314c2f10967983f0dacbc563a57a57f0bd19ddf6b5ff3a2c691f6a61694"
+  },
+  {
+    "document_id": "registration",
+    "kind": "Acronym",
+    "label": "API",
+    "concept": {
+      "concept_id": "concepts/f7004bdee08a8dff8459d660891e487fa28951842466cbe2ba6ea90c77a51cbf",
+      "kind": "Acronym",
+      "label": "API",
+      "normalized_label": "api",
+      "document_id": "registration",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "2e021e729bbd44f4cb6bd8190854205ca53cf4592735b58be8961984bcc99e1b",
+      "mentions": [
+        {
+          "start": 96,
+          "end": 99,
+          "quote": "API",
+          "context_start": 76,
+          "context_end": 100,
+          "line_number": 3,
+          "rule": "uppercase-acronym",
+          "chunk_ids": [
+            "registration-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/f7004bdee08a8dff8459d660891e487fa28951842466cbe2ba6ea90c77a51cbf.md",
+    "sha256": "12ebe6b8c5ffe55d36226b912a3b8e4badae8f3577fde8eade5ef0c89e064c6c"
+  },
+  {
+    "document_id": "registration",
+    "kind": "Defined Term",
+    "label": "Reef gateway",
+    "concept": {
+      "concept_id": "concepts/41c8ed077ee654d0b39228143220b5c968c1e0249323687933da0eb4434bef8f",
+      "kind": "Defined Term",
+      "label": "Reef gateway",
+      "normalized_label": "reef gateway",
+      "document_id": "registration",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "2e021e729bbd44f4cb6bd8190854205ca53cf4592735b58be8961984bcc99e1b",
+      "mentions": [
+        {
+          "start": 18,
+          "end": 30,
+          "quote": "Reef gateway",
+          "context_start": 17,
+          "context_end": 75,
+          "line_number": 2,
+          "rule": "quoted-definition",
+          "chunk_ids": [
+            "registration-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/41c8ed077ee654d0b39228143220b5c968c1e0249323687933da0eb4434bef8f.md",
+    "sha256": "e36ef678d4d44a07a9f94ecc0a70f91b2ed23fa0b47563082bf6e32c84d39b4b"
+  },
+  {
+    "document_id": "registration",
+    "kind": "Identifier",
+    "label": "ENG-205",
+    "concept": {
+      "concept_id": "concepts/3d5908cb381e4bb8b57368e441e3e3246851a7c38a02053a3d74957659c8b334",
+      "kind": "Identifier",
+      "label": "ENG-205",
+      "normalized_label": "eng-205",
+      "document_id": "registration",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "2e021e729bbd44f4cb6bd8190854205ca53cf4592735b58be8961984bcc99e1b",
+      "mentions": [
+        {
+          "start": 76,
+          "end": 83,
+          "quote": "ENG-205",
+          "context_start": 76,
+          "context_end": 100,
+          "line_number": 3,
+          "rule": "technical-identifier",
+          "chunk_ids": [
+            "registration-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/3d5908cb381e4bb8b57368e441e3e3246851a7c38a02053a3d74957659c8b334.md",
+    "sha256": "e69ed5c95dcf3eef1f3857035bd8a09db90d4d0d80a5b3c6223143abb3dd3bd5"
+  },
+  {
+    "document_id": "registration",
+    "kind": "Section",
+    "label": "Registration",
+    "concept": {
+      "concept_id": "concepts/d63caf8304757a89f17171d8f19cf57f96c9f1d030dbda0e49dbe2e346fb8bb3",
+      "kind": "Section",
+      "label": "Registration",
+      "normalized_label": "registration",
+      "document_id": "registration",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "2e021e729bbd44f4cb6bd8190854205ca53cf4592735b58be8961984bcc99e1b",
+      "mentions": [
+        {
+          "start": 4,
+          "end": 16,
+          "quote": "Registration",
+          "context_start": 0,
+          "context_end": 16,
+          "line_number": 1,
+          "rule": "heading",
+          "chunk_ids": [
+            "registration-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/d63caf8304757a89f17171d8f19cf57f96c9f1d030dbda0e49dbe2e346fb8bb3.md",
+    "sha256": "a51115287d85c0c86d2cba4dc1313d32a8a7f2806c00612c9ca7e0d98aecbabb"
+  },
+  {
+    "document_id": "duplicate",
+    "kind": "Identifier",
+    "label": "HR-104",
+    "concept": {
+      "concept_id": "concepts/b97d86544bd8ef23b384faf795547abe9d4df9f8269751e6a452409040543096",
+      "kind": "Identifier",
+      "label": "HR-104",
+      "normalized_label": "hr-104",
+      "document_id": "duplicate",
+      "version_id": "synthetic-v1",
+      "visibility": "HR_ONLY",
+      "source_text_sha256": "93619a97b3520e0193ac95227fd4706cff1cbee13c59627408f70c5c569b6311",
+      "mentions": [
+        {
+          "start": 16,
+          "end": 22,
+          "quote": "HR-104",
+          "context_start": 16,
+          "context_end": 70,
+          "line_number": 2,
+          "rule": "technical-identifier",
+          "chunk_ids": [
+            "duplicate-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        },
+        {
+          "start": 32,
+          "end": 38,
+          "quote": "HR-104",
+          "context_start": 16,
+          "context_end": 70,
+          "line_number": 2,
+          "rule": "technical-identifier",
+          "chunk_ids": [
+            "duplicate-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/b97d86544bd8ef23b384faf795547abe9d4df9f8269751e6a452409040543096.md",
+    "sha256": "c903ac3da182c8b86bc13836a3c6e753f28ce538587cd1cc2ffa220f0360c724"
+  },
+  {
+    "document_id": "duplicate",
+    "kind": "Section",
+    "label": "Salary Review",
+    "concept": {
+      "concept_id": "concepts/7513c33e1ffd777ad59cec203e2fb9e2fcfd59bf2f8b08a6642a67db27337e16",
+      "kind": "Section",
+      "label": "Salary Review",
+      "normalized_label": "salary review",
+      "document_id": "duplicate",
+      "version_id": "synthetic-v1",
+      "visibility": "HR_ONLY",
+      "source_text_sha256": "93619a97b3520e0193ac95227fd4706cff1cbee13c59627408f70c5c569b6311",
+      "mentions": [
+        {
+          "start": 2,
+          "end": 15,
+          "quote": "Salary Review",
+          "context_start": 0,
+          "context_end": 15,
+          "line_number": 1,
+          "rule": "heading",
+          "chunk_ids": [
+            "duplicate-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/7513c33e1ffd777ad59cec203e2fb9e2fcfd59bf2f8b08a6642a67db27337e16.md",
+    "sha256": "4c451454dc05cf83fb8f5063f73512875df7b33f2ebcdec09f7bdb113073f1ff"
+  },
+  {
+    "document_id": "identifiers",
+    "kind": "Acronym",
+    "label": "HTTP",
+    "concept": {
+      "concept_id": "concepts/9c00c51f248848fb2a07e0bbc6d19a87d2cb0dd2e614d3ecfb1bd95572957f24",
+      "kind": "Acronym",
+      "label": "HTTP",
+      "normalized_label": "http",
+      "document_id": "identifiers",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "972add822a04724316c0b4db3d93651b10a153d4d233452f994048c1878f5893",
+      "mentions": [
+        {
+          "start": 27,
+          "end": 31,
+          "quote": "HTTP",
+          "context_start": 23,
+          "context_end": 59,
+          "line_number": 2,
+          "rule": "uppercase-acronym",
+          "chunk_ids": [
+            "identifiers-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/9c00c51f248848fb2a07e0bbc6d19a87d2cb0dd2e614d3ecfb1bd95572957f24.md",
+    "sha256": "83b60acedc0a2b4711aa57da44857d45c2fefab521fc8d165d55106a4a19de32"
+  },
+  {
+    "document_id": "identifiers",
+    "kind": "Acronym",
+    "label": "TLS",
+    "concept": {
+      "concept_id": "concepts/5d342c88e13977c5f1749b928b1b14f7ddfdba15d0706db3a42c8f4be181e6e5",
+      "kind": "Acronym",
+      "label": "TLS",
+      "normalized_label": "tls",
+      "document_id": "identifiers",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "972add822a04724316c0b4db3d93651b10a153d4d233452f994048c1878f5893",
+      "mentions": [
+        {
+          "start": 36,
+          "end": 39,
+          "quote": "TLS",
+          "context_start": 23,
+          "context_end": 59,
+          "line_number": 2,
+          "rule": "uppercase-acronym",
+          "chunk_ids": [
+            "identifiers-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/5d342c88e13977c5f1749b928b1b14f7ddfdba15d0706db3a42c8f4be181e6e5.md",
+    "sha256": "0d06bc918eb77c7ca10702b1a925bdb4417e1ce1e2539c73a933b5d7405a57da"
+  },
+  {
+    "document_id": "identifiers",
+    "kind": "Identifier",
+    "label": "LUM-71",
+    "concept": {
+      "concept_id": "concepts/1f2da5f26b2a14ade284092b819945516a3c5d17e4db9eb2383d4431ee1c162c",
+      "kind": "Identifier",
+      "label": "LUM-71",
+      "normalized_label": "lum-71",
+      "document_id": "identifiers",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "972add822a04724316c0b4db3d93651b10a153d4d233452f994048c1878f5893",
+      "mentions": [
+        {
+          "start": 15,
+          "end": 21,
+          "quote": "LUM-71",
+          "context_start": 0,
+          "context_end": 22,
+          "line_number": 1,
+          "rule": "technical-identifier",
+          "chunk_ids": [
+            "identifiers-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/1f2da5f26b2a14ade284092b819945516a3c5d17e4db9eb2383d4431ee1c162c.md",
+    "sha256": "68ded841776be27a0b4ea95036cbe47d97bddf6204277e8ce079ba4ca109e1f3"
+  },
+  {
+    "document_id": "identifiers",
+    "kind": "Identifier",
+    "label": "LUM-E17",
+    "concept": {
+      "concept_id": "concepts/c6ba195b452b023ce4be3a3f0eca269bfdcb91cc4d1b80ff8e991c01132a7525",
+      "kind": "Identifier",
+      "label": "LUM-E17",
+      "normalized_label": "lum-e17",
+      "document_id": "identifiers",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "972add822a04724316c0b4db3d93651b10a153d4d233452f994048c1878f5893",
+      "mentions": [
+        {
+          "start": 0,
+          "end": 7,
+          "quote": "LUM-E17",
+          "context_start": 0,
+          "context_end": 22,
+          "line_number": 1,
+          "rule": "technical-identifier",
+          "chunk_ids": [
+            "identifiers-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/c6ba195b452b023ce4be3a3f0eca269bfdcb91cc4d1b80ff8e991c01132a7525.md",
+    "sha256": "fe7c5ac964551de509fa38571efd0d9059729e38ac7b5d7603d9b47f28bdc882"
+  },
+  {
+    "document_id": "code",
+    "kind": "Identifier",
+    "label": "OPS-502",
+    "concept": {
+      "concept_id": "concepts/5d269fac0ee11babd21bd40f49f3cfadb2e4524b6b8271a3306fa915d8ade6d0",
+      "kind": "Identifier",
+      "label": "OPS-502",
+      "normalized_label": "ops-502",
+      "document_id": "code",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "e69930ef674269614101ee5201673a6746f0e0260104f20c47a7514111f32018",
+      "mentions": [
+        {
+          "start": 45,
+          "end": 52,
+          "quote": "OPS-502",
+          "context_start": 41,
+          "context_end": 74,
+          "line_number": 5,
+          "rule": "technical-identifier",
+          "chunk_ids": [
+            "code-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/5d269fac0ee11babd21bd40f49f3cfadb2e4524b6b8271a3306fa915d8ade6d0.md",
+    "sha256": "6e47692b508557bf788705a197d8901f8b774caccd8ba1fbcdd93f58de236dbb"
+  },
+  {
+    "document_id": "code",
+    "kind": "Section",
+    "label": "Deployment",
+    "concept": {
+      "concept_id": "concepts/78de91fb5ce89f444a7b02cf16949377c4781884402feb5b627406f6a5eca7eb",
+      "kind": "Section",
+      "label": "Deployment",
+      "normalized_label": "deployment",
+      "document_id": "code",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "e69930ef674269614101ee5201673a6746f0e0260104f20c47a7514111f32018",
+      "mentions": [
+        {
+          "start": 2,
+          "end": 12,
+          "quote": "Deployment",
+          "context_start": 0,
+          "context_end": 12,
+          "line_number": 1,
+          "rule": "heading",
+          "chunk_ids": [
+            "code-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/78de91fb5ce89f444a7b02cf16949377c4781884402feb5b627406f6a5eca7eb.md",
+    "sha256": "07f8671ffd0c95e6bcbc360e0a35154707a38926912a3fa77b3720e770559a9f"
+  },
+  {
+    "document_id": "message",
+    "kind": "Acronym",
+    "label": "HELLO",
+    "concept": {
+      "concept_id": "concepts/0a471e831c5a43260c1f344058330595762d28046c4292804c7cc53e18300ea2",
+      "kind": "Acronym",
+      "label": "HELLO",
+      "normalized_label": "hello",
+      "document_id": "message",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "f94427edb34f919d943f9e995672090359a03511c1fe47f0f520b008a6f43e4e",
+      "mentions": [
+        {
+          "start": 12,
+          "end": 17,
+          "quote": "HELLO",
+          "context_start": 12,
+          "context_end": 58,
+          "line_number": 2,
+          "rule": "uppercase-acronym",
+          "chunk_ids": [
+            "message-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/0a471e831c5a43260c1f344058330595762d28046c4292804c7cc53e18300ea2.md",
+    "sha256": "333d9b62d7c4820682b709f309357302997822350fccb84d2ca059d8a0570aa0"
+  },
+  {
+    "document_id": "message",
+    "kind": "Defined Term",
+    "label": "cutover gate",
+    "concept": {
+      "concept_id": "concepts/511d5d19291d6d5876eb0bb09952e4a1864efe804394af2a6df9328f310df84b",
+      "kind": "Defined Term",
+      "label": "cutover gate",
+      "normalized_label": "cutover gate",
+      "document_id": "message",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "f94427edb34f919d943f9e995672090359a03511c1fe47f0f520b008a6f43e4e",
+      "mentions": [
+        {
+          "start": 60,
+          "end": 72,
+          "quote": "cutover gate",
+          "context_start": 59,
+          "context_end": 107,
+          "line_number": 3,
+          "rule": "quoted-definition",
+          "chunk_ids": [
+            "message-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/511d5d19291d6d5876eb0bb09952e4a1864efe804394af2a6df9328f310df84b.md",
+    "sha256": "75465153b42aa53f141d815f4b39c31ea7504db2de0f7b2ae49f113677244d57"
+  },
+  {
+    "document_id": "message",
+    "kind": "Section",
+    "label": "Migration",
+    "concept": {
+      "concept_id": "concepts/09d97242deb196c6a03bfc293c433cd113203d7aeaa09269cb19b2050c42ad6d",
+      "kind": "Section",
+      "label": "Migration",
+      "normalized_label": "migration",
+      "document_id": "message",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "f94427edb34f919d943f9e995672090359a03511c1fe47f0f520b008a6f43e4e",
+      "mentions": [
+        {
+          "start": 2,
+          "end": 11,
+          "quote": "Migration",
+          "context_start": 0,
+          "context_end": 11,
+          "line_number": 1,
+          "rule": "heading",
+          "chunk_ids": [
+            "message-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/09d97242deb196c6a03bfc293c433cd113203d7aeaa09269cb19b2050c42ad6d.md",
+    "sha256": "5abb14ee967540b6f4f6e5215dbc564f79cb413df165278a8b904b6c8ed38633"
+  },
+  {
+    "document_id": "unicode",
+    "kind": "Defined Term",
+    "label": "résumé window",
+    "concept": {
+      "concept_id": "concepts/99e8b3ab24eb297d9ad10eb48ced3057eca9b4858350fc3c754e17aa81dcdf19",
+      "kind": "Defined Term",
+      "label": "résumé window",
+      "normalized_label": "résumé window",
+      "document_id": "unicode",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "64345d53bd11b36b5b2015d9d05fc566f83632cc6dccd7b1bf3740f8cb0056f7",
+      "mentions": [
+        {
+          "start": 17,
+          "end": 30,
+          "quote": "résumé window",
+          "context_start": 16,
+          "context_end": 74,
+          "line_number": 2,
+          "rule": "quoted-definition",
+          "chunk_ids": [
+            "unicode-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/99e8b3ab24eb297d9ad10eb48ced3057eca9b4858350fc3c754e17aa81dcdf19.md",
+    "sha256": "82af882433e9b3cda8598716d82d9ebf3d2ff7f5d2e442e4518cdc428a1aaa58"
+  },
+  {
+    "document_id": "unicode",
+    "kind": "Identifier",
+    "label": "EU-201",
+    "concept": {
+      "concept_id": "concepts/96ac618225c4387e98eae23ff16a2d271ca4c7d84ac03e78d9bbcbea03c83bfc",
+      "kind": "Identifier",
+      "label": "EU-201",
+      "normalized_label": "eu-201",
+      "document_id": "unicode",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "64345d53bd11b36b5b2015d9d05fc566f83632cc6dccd7b1bf3740f8cb0056f7",
+      "mentions": [
+        {
+          "start": 75,
+          "end": 81,
+          "quote": "EU-201",
+          "context_start": 75,
+          "context_end": 90,
+          "line_number": 3,
+          "rule": "technical-identifier",
+          "chunk_ids": [
+            "unicode-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/96ac618225c4387e98eae23ff16a2d271ca4c7d84ac03e78d9bbcbea03c83bfc.md",
+    "sha256": "0959bf20463be1b70d86ee37e09ba259617cadc21d7cbd1789bad33bf8ee5a40"
+  },
+  {
+    "document_id": "unicode",
+    "kind": "Section",
+    "label": "Résumé Policy",
+    "concept": {
+      "concept_id": "concepts/52925d47811bf89494cf00bd3e42da746b7635fc693ba1224b75c794967a82fb",
+      "kind": "Section",
+      "label": "Résumé Policy",
+      "normalized_label": "résumé policy",
+      "document_id": "unicode",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "64345d53bd11b36b5b2015d9d05fc566f83632cc6dccd7b1bf3740f8cb0056f7",
+      "mentions": [
+        {
+          "start": 2,
+          "end": 15,
+          "quote": "Résumé Policy",
+          "context_start": 0,
+          "context_end": 15,
+          "line_number": 1,
+          "rule": "heading",
+          "chunk_ids": [
+            "unicode-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/52925d47811bf89494cf00bd3e42da746b7635fc693ba1224b75c794967a82fb.md",
+    "sha256": "5fa755a3a1acc7fd2eac88021d19c76ff2b8be763ca9782b339904fa36afe457"
+  },
+  {
+    "document_id": "path",
+    "kind": "Section",
+    "label": "Route Controls",
+    "concept": {
+      "concept_id": "concepts/5d8fa6111d30c5970f389a445aabe68db5fa2722b19bdfd42fe1d3bcda6ad46a",
+      "kind": "Section",
+      "label": "Route Controls",
+      "normalized_label": "route controls",
+      "document_id": "path",
+      "version_id": "synthetic-v1",
+      "visibility": "PRIVATE",
+      "source_text_sha256": "4aca834fcbcd5f0d86b020ebfa18734f95542114d4599195f19963e026062960",
+      "mentions": [
+        {
+          "start": 2,
+          "end": 16,
+          "quote": "Route Controls",
+          "context_start": 0,
+          "context_end": 16,
+          "line_number": 1,
+          "rule": "heading",
+          "chunk_ids": [
+            "path-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/5d8fa6111d30c5970f389a445aabe68db5fa2722b19bdfd42fe1d3bcda6ad46a.md",
+    "sha256": "d8b956cf293622d741286a38a5e5b5ae7594c1a3bd359d06de5c78f6a53b6fab"
+  },
+  {
+    "document_id": "context",
+    "kind": "Defined Term",
+    "label": "recovery hold",
+    "concept": {
+      "concept_id": "concepts/53a587122d8ad6fdfa3c6696835cfcf10e985f0c0fefb76096752fba93f51d55",
+      "kind": "Defined Term",
+      "label": "recovery hold",
+      "normalized_label": "recovery hold",
+      "document_id": "context",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "0475e1cc2f7444dd13277f20d0a2133a5c75acd298ca7133cd63075ccfcd046d",
+      "mentions": [
+        {
+          "start": 22,
+          "end": 35,
+          "quote": "recovery hold",
+          "context_start": 21,
+          "context_end": 87,
+          "line_number": 2,
+          "rule": "quoted-definition",
+          "chunk_ids": [
+            "context-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/53a587122d8ad6fdfa3c6696835cfcf10e985f0c0fefb76096752fba93f51d55.md",
+    "sha256": "d3b200d09dd8f05fd7ff47f0977d26abb54692e3a41db52134468f8bbacc31fc"
+  },
+  {
+    "document_id": "context",
+    "kind": "Identifier",
+    "label": "OPS-503",
+    "concept": {
+      "concept_id": "concepts/fb6e054bf870494e3cee485cfdfddae96c91f95686bed5310159b025bbb88b22",
+      "kind": "Identifier",
+      "label": "OPS-503",
+      "normalized_label": "ops-503",
+      "document_id": "context",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "0475e1cc2f7444dd13277f20d0a2133a5c75acd298ca7133cd63075ccfcd046d",
+      "mentions": [
+        {
+          "start": 88,
+          "end": 95,
+          "quote": "OPS-503",
+          "context_start": 88,
+          "context_end": 121,
+          "line_number": 3,
+          "rule": "technical-identifier",
+          "chunk_ids": [
+            "context-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/fb6e054bf870494e3cee485cfdfddae96c91f95686bed5310159b025bbb88b22.md",
+    "sha256": "31f63765c85b15bb569f759d4c9cad6a09db3c18307b93453547d4cdaffa2c88"
+  },
+  {
+    "document_id": "context",
+    "kind": "Section",
+    "label": "Exception Handling",
+    "concept": {
+      "concept_id": "concepts/9da14957a21c30baa7449e082e642f0b1b6e5534c644c65102b1c4804ac90e36",
+      "kind": "Section",
+      "label": "Exception Handling",
+      "normalized_label": "exception handling",
+      "document_id": "context",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "0475e1cc2f7444dd13277f20d0a2133a5c75acd298ca7133cd63075ccfcd046d",
+      "mentions": [
+        {
+          "start": 2,
+          "end": 20,
+          "quote": "Exception Handling",
+          "context_start": 0,
+          "context_end": 20,
+          "line_number": 1,
+          "rule": "heading",
+          "chunk_ids": [
+            "context-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/9da14957a21c30baa7449e082e642f0b1b6e5534c644c65102b1c4804ac90e36.md",
+    "sha256": "1322aa63976e1e641792ec8216ef46d2828aa6eeb972bfe155bcbf2d80e7c6df"
+  },
+  {
+    "document_id": "unclosed",
+    "kind": "Section",
+    "label": "Change Management",
+    "concept": {
+      "concept_id": "concepts/f4acbbaaaa5509e507a0f25ce226e7191f889363b968c95b8635f500e29e808a",
+      "kind": "Section",
+      "label": "Change Management",
+      "normalized_label": "change management",
+      "document_id": "unclosed",
+      "version_id": "synthetic-v1",
+      "visibility": "COMPANY",
+      "source_text_sha256": "eb9edd8cddaeb59c0a878a15eae8cabe107aa8df3eabc5da6cbe738a3ddb8061",
+      "mentions": [
+        {
+          "start": 2,
+          "end": 19,
+          "quote": "Change Management",
+          "context_start": 0,
+          "context_end": 19,
+          "line_number": 1,
+          "rule": "heading",
+          "chunk_ids": [
+            "unclosed-chunk"
+          ],
+          "location_indices": [
+            0
+          ]
+        }
+      ],
+      "extractor_version": "1.0.0"
+    },
+    "path": "okf/concepts/f4acbbaaaa5509e507a0f25ce226e7191f889363b968c95b8635f500e29e808a.md",
+    "sha256": "4a1412776591659389ea9bd8be35be44b06fe89caabd16ac532f087772c13491"
+  }
+]

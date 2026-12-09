@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "documents": 15,
+  "gold_concepts": 37,
+  "predicted_concepts": 33,
+  "overall": {
+    "tp": 32,
+    "fp": 1,
+    "fn": 5,
+    "precision": 0.9696969696969697,
+    "recall": 0.8648648648648649,
+    "f1": 0.9142857142857143
+  },
+  "supported_type_subset": {
+    "tp": 32,
+    "fp": 1,
+    "fn": 3,
+    "precision": 0.9696969696969697,
+    "recall": 0.9142857142857143,
+    "f1": 0.9411764705882353
+  },
+  "by_type": {
+    "API Endpoint": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "Acronym": {
+      "tp": 6,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "f1": 0.9230769230769231
+    },
+    "Defined Term": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.7142857142857143,
+      "f1": 0.8333333333333334
+    },
+    "Identifier": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "Section": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9166666666666666,
+      "f1": 0.9565217391304348
+    },
+    "Team": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "provenance_and_security": {
+    "concepts": 33,
+    "mentions": 35,
+    "exact_quotes": 35,
+    "exact_contexts": 35,
+    "verified_chunk_mappings": 35,
+    "verified_location_mappings": 35,
+    "serialized_revalidated": 33,
+    "deterministic_outputs": 33,
+    "authorized_role_cases": 38,
+    "denied_role_cases": 22,
+    "denied_exports": 18
+  },
+  "network_attempts": 0,
+  "graph_edges_created": 0,
+  "database_calls": 0,
+  "provider_calls": 0,
+  "limitations": [
+    "Agent-authored small synthetic gold set; no independent human review.",
+    "This measures candidate extraction and structural grounding, not semantic truth, retrieval or answer quality.",
+    "One verified full-document synthetic chunk per input; real production chunk alignment requires trusted anchors."
+  ]
+}

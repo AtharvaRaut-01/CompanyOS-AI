@@ -1,0 +1,611 @@
+[
+  {
+    "document_id": "incident",
+    "gold": [
+      [
+        "Acronym",
+        "api"
+      ],
+      [
+        "Identifier",
+        "sec-401"
+      ],
+      [
+        "Section",
+        "incident response"
+      ]
+    ],
+    "predicted": [
+      [
+        "Acronym",
+        "api"
+      ],
+      [
+        "Identifier",
+        "sec-401"
+      ],
+      [
+        "Section",
+        "incident response"
+      ]
+    ],
+    "tp": [
+      [
+        "Acronym",
+        "api"
+      ],
+      [
+        "Identifier",
+        "sec-401"
+      ],
+      [
+        "Section",
+        "incident response"
+      ]
+    ],
+    "fp": [],
+    "fn": [],
+    "extracted_text_sha256": "5e789fe9e4a21f074c51e056926dcd66bd893d57e5bd9801aee5fe8cfe74ac23"
+  },
+  {
+    "document_id": "payroll",
+    "gold": [
+      [
+        "Acronym",
+        "csv"
+      ],
+      [
+        "Defined Term",
+        "compensation band"
+      ],
+      [
+        "Identifier",
+        "hr-104"
+      ],
+      [
+        "Section",
+        "payroll changes"
+      ]
+    ],
+    "predicted": [
+      [
+        "Acronym",
+        "csv"
+      ],
+      [
+        "Defined Term",
+        "compensation band"
+      ],
+      [
+        "Identifier",
+        "hr-104"
+      ],
+      [
+        "Section",
+        "payroll changes"
+      ]
+    ],
+    "tp": [
+      [
+        "Acronym",
+        "csv"
+      ],
+      [
+        "Defined Term",
+        "compensation band"
+      ],
+      [
+        "Identifier",
+        "hr-104"
+      ],
+      [
+        "Section",
+        "payroll changes"
+      ]
+    ],
+    "fp": [],
+    "fn": [],
+    "extracted_text_sha256": "e06803ef638dd3fa9992932ed5c505c01517afbdcf59ed14edaf0e636192a612"
+  },
+  {
+    "document_id": "budgets",
+    "gold": [
+      [
+        "Acronym",
+        "cfo"
+      ],
+      [
+        "Identifier",
+        "fin-305"
+      ],
+      [
+        "Section",
+        "budget review"
+      ]
+    ],
+    "predicted": [
+      [
+        "Acronym",
+        "cfo"
+      ],
+      [
+        "Identifier",
+        "fin-305"
+      ],
+      [
+        "Section",
+        "budget review"
+      ]
+    ],
+    "tp": [
+      [
+        "Acronym",
+        "cfo"
+      ],
+      [
+        "Identifier",
+        "fin-305"
+      ],
+      [
+        "Section",
+        "budget review"
+      ]
+    ],
+    "fp": [],
+    "fn": [],
+    "extracted_text_sha256": "ced3888b988cb35f945f371012cc5177d187e82064c55a3894b74d50aca98eb9"
+  },
+  {
+    "document_id": "registration",
+    "gold": [
+      [
+        "Acronym",
+        "api"
+      ],
+      [
+        "Defined Term",
+        "reef gateway"
+      ],
+      [
+        "Identifier",
+        "eng-205"
+      ],
+      [
+        "Section",
+        "registration"
+      ]
+    ],
+    "predicted": [
+      [
+        "Acronym",
+        "api"
+      ],
+      [
+        "Defined Term",
+        "reef gateway"
+      ],
+      [
+        "Identifier",
+        "eng-205"
+      ],
+      [
+        "Section",
+        "registration"
+      ]
+    ],
+    "tp": [
+      [
+        "Acronym",
+        "api"
+      ],
+      [
+        "Defined Term",
+        "reef gateway"
+      ],
+      [
+        "Identifier",
+        "eng-205"
+      ],
+      [
+        "Section",
+        "registration"
+      ]
+    ],
+    "fp": [],
+    "fn": [],
+    "extracted_text_sha256": "2e021e729bbd44f4cb6bd8190854205ca53cf4592735b58be8961984bcc99e1b"
+  },
+  {
+    "document_id": "duplicate",
+    "gold": [
+      [
+        "Identifier",
+        "hr-104"
+      ],
+      [
+        "Section",
+        "salary review"
+      ]
+    ],
+    "predicted": [
+      [
+        "Identifier",
+        "hr-104"
+      ],
+      [
+        "Section",
+        "salary review"
+      ]
+    ],
+    "tp": [
+      [
+        "Identifier",
+        "hr-104"
+      ],
+      [
+        "Section",
+        "salary review"
+      ]
+    ],
+    "fp": [],
+    "fn": [],
+    "extracted_text_sha256": "93619a97b3520e0193ac95227fd4706cff1cbee13c59627408f70c5c569b6311"
+  },
+  {
+    "document_id": "implicit",
+    "gold": [
+      [
+        "Defined Term",
+        "incident commander"
+      ],
+      [
+        "Defined Term",
+        "maintenance window"
+      ]
+    ],
+    "predicted": [],
+    "tp": [],
+    "fp": [],
+    "fn": [
+      [
+        "Defined Term",
+        "incident commander"
+      ],
+      [
+        "Defined Term",
+        "maintenance window"
+      ]
+    ],
+    "extracted_text_sha256": "60edb6284ec96ca2ddd463c0cef0cb5b6e463a02e080bea32e38c28021b33a42"
+  },
+  {
+    "document_id": "identifiers",
+    "gold": [
+      [
+        "Acronym",
+        "http"
+      ],
+      [
+        "Acronym",
+        "tls"
+      ],
+      [
+        "Identifier",
+        "lum-71"
+      ],
+      [
+        "Identifier",
+        "lum-e17"
+      ]
+    ],
+    "predicted": [
+      [
+        "Acronym",
+        "http"
+      ],
+      [
+        "Acronym",
+        "tls"
+      ],
+      [
+        "Identifier",
+        "lum-71"
+      ],
+      [
+        "Identifier",
+        "lum-e17"
+      ]
+    ],
+    "tp": [
+      [
+        "Acronym",
+        "http"
+      ],
+      [
+        "Acronym",
+        "tls"
+      ],
+      [
+        "Identifier",
+        "lum-71"
+      ],
+      [
+        "Identifier",
+        "lum-e17"
+      ]
+    ],
+    "fp": [],
+    "fn": [],
+    "extracted_text_sha256": "972add822a04724316c0b4db3d93651b10a153d4d233452f994048c1878f5893"
+  },
+  {
+    "document_id": "code",
+    "gold": [
+      [
+        "Identifier",
+        "ops-502"
+      ],
+      [
+        "Section",
+        "deployment"
+      ]
+    ],
+    "predicted": [
+      [
+        "Identifier",
+        "ops-502"
+      ],
+      [
+        "Section",
+        "deployment"
+      ]
+    ],
+    "tp": [
+      [
+        "Identifier",
+        "ops-502"
+      ],
+      [
+        "Section",
+        "deployment"
+      ]
+    ],
+    "fp": [],
+    "fn": [],
+    "extracted_text_sha256": "e69930ef674269614101ee5201673a6746f0e0260104f20c47a7514111f32018"
+  },
+  {
+    "document_id": "message",
+    "gold": [
+      [
+        "Defined Term",
+        "cutover gate"
+      ],
+      [
+        "Section",
+        "migration"
+      ]
+    ],
+    "predicted": [
+      [
+        "Acronym",
+        "hello"
+      ],
+      [
+        "Defined Term",
+        "cutover gate"
+      ],
+      [
+        "Section",
+        "migration"
+      ]
+    ],
+    "tp": [
+      [
+        "Defined Term",
+        "cutover gate"
+      ],
+      [
+        "Section",
+        "migration"
+      ]
+    ],
+    "fp": [
+      [
+        "Acronym",
+        "hello"
+      ]
+    ],
+    "fn": [],
+    "extracted_text_sha256": "f94427edb34f919d943f9e995672090359a03511c1fe47f0f520b008a6f43e4e"
+  },
+  {
+    "document_id": "unicode",
+    "gold": [
+      [
+        "Defined Term",
+        "résumé window"
+      ],
+      [
+        "Identifier",
+        "eu-201"
+      ],
+      [
+        "Section",
+        "résumé policy"
+      ]
+    ],
+    "predicted": [
+      [
+        "Defined Term",
+        "résumé window"
+      ],
+      [
+        "Identifier",
+        "eu-201"
+      ],
+      [
+        "Section",
+        "résumé policy"
+      ]
+    ],
+    "tp": [
+      [
+        "Defined Term",
+        "résumé window"
+      ],
+      [
+        "Identifier",
+        "eu-201"
+      ],
+      [
+        "Section",
+        "résumé policy"
+      ]
+    ],
+    "fp": [],
+    "fn": [],
+    "extracted_text_sha256": "64345d53bd11b36b5b2015d9d05fc566f83632cc6dccd7b1bf3740f8cb0056f7"
+  },
+  {
+    "document_id": "negative",
+    "gold": [],
+    "predicted": [],
+    "tp": [],
+    "fp": [],
+    "fn": [],
+    "extracted_text_sha256": "9be7d624f277d4fb35d0b3b25e9df5ca244d4b7cafbffc01024d1b32aaee7f12"
+  },
+  {
+    "document_id": "path",
+    "gold": [
+      [
+        "API Endpoint",
+        "/v1/private/items"
+      ],
+      [
+        "Section",
+        "route controls"
+      ]
+    ],
+    "predicted": [
+      [
+        "Section",
+        "route controls"
+      ]
+    ],
+    "tp": [
+      [
+        "Section",
+        "route controls"
+      ]
+    ],
+    "fp": [],
+    "fn": [
+      [
+        "API Endpoint",
+        "/v1/private/items"
+      ]
+    ],
+    "extracted_text_sha256": "4aca834fcbcd5f0d86b020ebfa18734f95542114d4599195f19963e026062960"
+  },
+  {
+    "document_id": "context",
+    "gold": [
+      [
+        "Defined Term",
+        "recovery hold"
+      ],
+      [
+        "Identifier",
+        "ops-503"
+      ],
+      [
+        "Section",
+        "exception handling"
+      ]
+    ],
+    "predicted": [
+      [
+        "Defined Term",
+        "recovery hold"
+      ],
+      [
+        "Identifier",
+        "ops-503"
+      ],
+      [
+        "Section",
+        "exception handling"
+      ]
+    ],
+    "tp": [
+      [
+        "Defined Term",
+        "recovery hold"
+      ],
+      [
+        "Identifier",
+        "ops-503"
+      ],
+      [
+        "Section",
+        "exception handling"
+      ]
+    ],
+    "fp": [],
+    "fn": [],
+    "extracted_text_sha256": "0475e1cc2f7444dd13277f20d0a2133a5c75acd298ca7133cd63075ccfcd046d"
+  },
+  {
+    "document_id": "unclosed",
+    "gold": [
+      [
+        "Section",
+        "change management"
+      ]
+    ],
+    "predicted": [
+      [
+        "Section",
+        "change management"
+      ]
+    ],
+    "tp": [
+      [
+        "Section",
+        "change management"
+      ]
+    ],
+    "fp": [],
+    "fn": [],
+    "extracted_text_sha256": "eb9edd8cddaeb59c0a878a15eae8cabe107aa8df3eabc5da6cbe738a3ddb8061"
+  },
+  {
+    "document_id": "unmarked",
+    "gold": [
+      [
+        "Section",
+        "payroll review"
+      ],
+      [
+        "Team",
+        "people operations"
+      ]
+    ],
+    "predicted": [],
+    "tp": [],
+    "fp": [],
+    "fn": [
+      [
+        "Section",
+        "payroll review"
+      ],
+      [
+        "Team",
+        "people operations"
+      ]
+    ],
+    "extracted_text_sha256": "2b5f46db3e4fbf7c70663aa3bf3ad776c69ccb770220edd12dde401816999297"
+  }
+]

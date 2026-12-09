@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/open-knowledge-format/open-knowledge-format",
+  "commit": "527e81aff55992be21507e97004286789126f88c",
+  "specification_url": "https://raw.githubusercontent.com/open-knowledge-format/open-knowledge-format/527e81aff55992be21507e97004286789126f88c/SPEC.md",
+  "specification_sha256": "a1fcc51be23fce5c1e4e198f0a71af6046a5286503959caa4009311f74fac3f1",
+  "version": "0.3",
+  "verified_date": "2026-12-08",
+  "deprecated_source": "GoogleCloudPlatform/open-knowledge-format explicitly redirects to this repository",
+  "profile": "Producer of JSON-compatible YAML 1.2 frontmatter; not a general YAML consumer."
+}

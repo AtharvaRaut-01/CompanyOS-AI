@@ -1,0 +1,23 @@
+{
+  "dataset_id": "companyos-okf-synthetic-v1",
+  "review_status": "manually authored by implementation agent; independent human review pending",
+  "scope": "Standalone synthetic documents; no benchmark questions, labels or held-out content.",
+  "metrics": "Document-scoped exact (kind, NFKC-casefold-whitespace label) precision/recall; no fuzzy matching or retuning after scoring.",
+  "documents": [
+    {"id":"incident","visibility":"COMPANY","text":"# Incident Response\nUse SEC-401 through the API. API requests retain audit context.\n","gold":[["Section","Incident Response"],["Identifier","SEC-401"],["Acronym","API"]]},
+    {"id":"payroll","visibility":"HR_ONLY","text":"# Payroll Changes\n\"compensation band\" means the approved salary range, except temporary allowances.\nUse HR-104 and CSV exports.\n","gold":[["Section","Payroll Changes"],["Defined Term","compensation band"],["Identifier","HR-104"],["Acronym","CSV"]]},
+    {"id":"budgets","visibility":"PRIVATE","text":"# Budget Review\nThe CFO reviews FIN-305 before approval.\n","gold":[["Section","Budget Review"],["Acronym","CFO"],["Identifier","FIN-305"]]},
+    {"id":"registration","visibility":"COMPANY","text":"1.2 Registration\n\"Reef gateway\" is defined as the registration entry point.\nENG-205 defines the API.\n","gold":[["Section","Registration"],["Defined Term","Reef gateway"],["Identifier","ENG-205"],["Acronym","API"]]},
+    {"id":"duplicate","visibility":"HR_ONLY","text":"# Salary Review\nHR-104 applies. HR-104 does not authorize publication.\n","gold":[["Section","Salary Review"],["Identifier","HR-104"]]},
+    {"id":"implicit","visibility":"COMPANY","text":"The incident commander approves the maintenance window.\n","gold":[["Defined Term","incident commander"],["Defined Term","maintenance window"]]},
+    {"id":"identifiers","visibility":"COMPANY","text":"LUM-E17 is not LUM-71.\nUse HTTP and TLS for the connection.\n","gold":[["Identifier","LUM-E17"],["Identifier","LUM-71"],["Acronym","HTTP"],["Acronym","TLS"]]},
+    {"id":"code","visibility":"COMPANY","text":"# Deployment\n```python\nSECRET-42 SQL\n```\nUse OPS-502 for release approval.\n","gold":[["Section","Deployment"],["Identifier","OPS-502"]]},
+    {"id":"message","visibility":"COMPANY","text":"# Migration\nHELLO appears only in the quoted test message.\n\"cutover gate\" means all approvals are complete.\n","gold":[["Section","Migration"],["Defined Term","cutover gate"]]},
+    {"id":"unicode","visibility":"COMPANY","text":"# Résumé Policy\r\n\"résumé window\" means a grace period, except during audit.\r\nEU-201 applies.\r\n","gold":[["Section","Résumé Policy"],["Defined Term","résumé window"],["Identifier","EU-201"]]},
+    {"id":"negative","visibility":"COMPANY","text":"MUST NOT SHALL SHOULD MAY AND OR TRUE FALSE NONE\nplain lowercase prose.\n","gold":[]},
+    {"id":"path","visibility":"PRIVATE","text":"# Route Controls\nThe /v1/private/items endpoint requires an access review.\n","gold":[["Section","Route Controls"],["API Endpoint","/v1/private/items"]]},
+    {"id":"context","visibility":"COMPANY","text":"# Exception Handling\n\"recovery hold\" means suspend automation unless an owner approves.\nOPS-503 MUST NOT bypass the hold.\n","gold":[["Section","Exception Handling"],["Defined Term","recovery hold"],["Identifier","OPS-503"]]},
+    {"id":"unclosed","visibility":"COMPANY","text":"# Change Management\n~~~\nHR-999 API\n","gold":[["Section","Change Management"]]},
+    {"id":"unmarked","visibility":"HR_ONLY","text":"Payroll Review\nThe People Operations team reviews the request.\n","gold":[["Section","Payroll Review"],["Team","People Operations"]]}
+  ]
+}

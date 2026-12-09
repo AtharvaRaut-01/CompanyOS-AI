@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "fixture_sha256": "439e98fc17038484cb4a79dccc7994524e42ef997e331f379ae2538da5e49b30",
+  "implementation_sha256": {
+    "backend/app/services/okf_concepts.py": "31fd8f3a8dea89275152bbf76ca7962c49c0338888d5e4497db70d1a4f570038",
+    "backend/app/services/okf_serialization.py": "48fb03d038816ec3f0a682210b49a9a8b2c2c18b2a1fb25c2ab018a3ad905917",
+    "backend/app/services/document_extraction.py": "3983acb789565ca7491a78710700194f668fbfc8b250f038923cc4948f28d706"
+  },
+  "declared_before_scoring": true,
+  "metric_unit": "Document-scoped unique (kind, NFKC-casefold-whitespace label); micro counts across documents.",
+  "primary": "Precision=TP/(TP+FP), recall=TP/(TP+FN), F1=2TP/(2TP+FP+FN). Zero denominators remain null.",
+  "secondary": "Same counts restricted to the four supported types; implicit labels of those types remain in the denominator.",
+  "supported_types": [
+    "Section",
+    "Defined Term",
+    "Identifier",
+    "Acronym"
+  ],
+  "no_fuzzy_matching": true,
+  "no_score_driven_tuning": true,
+  "input": "15 pre-existing standalone synthetic documents, through existing TXT extraction and explicit snapshot adapter.",
+  "gold_review": "Implementation-agent authored; independent human adjudication pending.",
+  "provenance": "Every mention exact source quote, line context, containing chunk and extracted location; revalidate each serialized draft.",
+  "authorization": "Every document under employee/hr/admin plus unknown role; deny before extraction and export.",
+  "reproducibility": "Fixed generation time; repeat extraction and serialization for byte equality.",
+  "heldout_access": false,
+  "database_access": false,
+  "provider_calls": false
+}

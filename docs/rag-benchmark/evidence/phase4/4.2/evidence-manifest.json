@@ -1,0 +1,320 @@
+[
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/official-specification.json",
+    "original_sha256": "b7d1e57cf2f52cfced2052507696cb29ac666abc5089bfdd617a2f558c8283bc",
+    "original_bytes": 654,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/official-specification.json",
+    "public_sha256": "b7d1e57cf2f52cfced2052507696cb29ac666abc5089bfdd617a2f558c8283bc",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/spec-recovery-verification.json",
+    "original_sha256": "92a83fc2852ae14d2d4a5bccb61c720041c71b17ab44d44da40796629ad4a23d",
+    "original_bytes": 246,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/spec-recovery-verification.json",
+    "public_sha256": "92a83fc2852ae14d2d4a5bccb61c720041c71b17ab44d44da40796629ad4a23d",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/evaluation-protocol.json",
+    "original_sha256": "7493c94aa1fbc91d5c20c0b57e25b1a1b31c5e9e1f4fdb3571a510289bf94f92",
+    "original_bytes": 1694,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/extraction-evaluation/evaluation-protocol.json",
+    "public_sha256": "370428521ed8440ecb89842238af967e66887495c76502f254fbc29bb428e5f9",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/metrics.json",
+    "original_sha256": "c97f542cb69583c82b6d424a9ce9bc8e164307148cc399d023b8594ea7689dad",
+    "original_bytes": 2118,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/extraction-evaluation/metrics.json",
+    "public_sha256": "fbd1631fa51ac32ff008ea4fc7a163744de05d9a9891b99e5d11890daf639507",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/quality-details.json",
+    "original_sha256": "04ff9bb11fcdc369ca901d683f05f96df9152b7b0f1d12f5602505dc82ec8f73",
+    "original_bytes": 9755,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/extraction-evaluation/quality-details.json",
+    "public_sha256": "94c8d670b872dde616f03320f1c4c567017c382c73966fe359f54c92aa2e8011",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/concept-index.json",
+    "original_sha256": "09f3eb5efee2e387f16bd338e94255147fb2d0825cb2d6dee4e37cf088fd4f71",
+    "original_bytes": 36649,
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/extraction-evaluation/concept-index.json",
+    "public_sha256": "44605f561d49c4d2283a07f1fd7cdfd68beff7db8dbd88d635e18d8e0ae99ba4",
+    "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/09d97242deb196c6a03bfc293c433cd113203d7aeaa09269cb19b2050c42ad6d.md",
+    "original_sha256": "5abb14ee967540b6f4f6e5215dbc564f79cb413df165278a8b904b6c8ed38633",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/09d97242deb196c6a03bfc293c433cd113203d7aeaa09269cb19b2050c42ad6d.md",
+    "public_sha256": "5abb14ee967540b6f4f6e5215dbc564f79cb413df165278a8b904b6c8ed38633",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/0a471e831c5a43260c1f344058330595762d28046c4292804c7cc53e18300ea2.md",
+    "original_sha256": "333d9b62d7c4820682b709f309357302997822350fccb84d2ca059d8a0570aa0",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/0a471e831c5a43260c1f344058330595762d28046c4292804c7cc53e18300ea2.md",
+    "public_sha256": "333d9b62d7c4820682b709f309357302997822350fccb84d2ca059d8a0570aa0",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/1f2da5f26b2a14ade284092b819945516a3c5d17e4db9eb2383d4431ee1c162c.md",
+    "original_sha256": "68ded841776be27a0b4ea95036cbe47d97bddf6204277e8ce079ba4ca109e1f3",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/1f2da5f26b2a14ade284092b819945516a3c5d17e4db9eb2383d4431ee1c162c.md",
+    "public_sha256": "68ded841776be27a0b4ea95036cbe47d97bddf6204277e8ce079ba4ca109e1f3",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/2392225f82a4cc1cd306a4091e7df94193f4232fa6e7596c566a5f2ac82eff6c.md",
+    "original_sha256": "abc42c20d2f974116c1f421de057b543e677495898b250c0e3dd56cd2df8f684",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/2392225f82a4cc1cd306a4091e7df94193f4232fa6e7596c566a5f2ac82eff6c.md",
+    "public_sha256": "abc42c20d2f974116c1f421de057b543e677495898b250c0e3dd56cd2df8f684",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/2b9740cd4e88a98c6806353f1b014d7ec73d52ccfba1d38e40b69199ce1bc3c7.md",
+    "original_sha256": "08b1bcd537c47a727a55329609e1aeb012cc1c14551fc642960e7263d1f2db8a",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/2b9740cd4e88a98c6806353f1b014d7ec73d52ccfba1d38e40b69199ce1bc3c7.md",
+    "public_sha256": "08b1bcd537c47a727a55329609e1aeb012cc1c14551fc642960e7263d1f2db8a",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/34c87e51296740e7fa203f55e06906c37ed94218cd20f49441c943f611c973f4.md",
+    "original_sha256": "3bcb851e3142a75b5bd3b8ce713c98fb5cf22660d6e5313a7a7794cb5a3addfa",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/34c87e51296740e7fa203f55e06906c37ed94218cd20f49441c943f611c973f4.md",
+    "public_sha256": "3bcb851e3142a75b5bd3b8ce713c98fb5cf22660d6e5313a7a7794cb5a3addfa",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/3d5908cb381e4bb8b57368e441e3e3246851a7c38a02053a3d74957659c8b334.md",
+    "original_sha256": "e69ed5c95dcf3eef1f3857035bd8a09db90d4d0d80a5b3c6223143abb3dd3bd5",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/3d5908cb381e4bb8b57368e441e3e3246851a7c38a02053a3d74957659c8b334.md",
+    "public_sha256": "e69ed5c95dcf3eef1f3857035bd8a09db90d4d0d80a5b3c6223143abb3dd3bd5",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/41c8ed077ee654d0b39228143220b5c968c1e0249323687933da0eb4434bef8f.md",
+    "original_sha256": "e36ef678d4d44a07a9f94ecc0a70f91b2ed23fa0b47563082bf6e32c84d39b4b",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/41c8ed077ee654d0b39228143220b5c968c1e0249323687933da0eb4434bef8f.md",
+    "public_sha256": "e36ef678d4d44a07a9f94ecc0a70f91b2ed23fa0b47563082bf6e32c84d39b4b",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/511d5d19291d6d5876eb0bb09952e4a1864efe804394af2a6df9328f310df84b.md",
+    "original_sha256": "75465153b42aa53f141d815f4b39c31ea7504db2de0f7b2ae49f113677244d57",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/511d5d19291d6d5876eb0bb09952e4a1864efe804394af2a6df9328f310df84b.md",
+    "public_sha256": "75465153b42aa53f141d815f4b39c31ea7504db2de0f7b2ae49f113677244d57",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/52925d47811bf89494cf00bd3e42da746b7635fc693ba1224b75c794967a82fb.md",
+    "original_sha256": "5fa755a3a1acc7fd2eac88021d19c76ff2b8be763ca9782b339904fa36afe457",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/52925d47811bf89494cf00bd3e42da746b7635fc693ba1224b75c794967a82fb.md",
+    "public_sha256": "5fa755a3a1acc7fd2eac88021d19c76ff2b8be763ca9782b339904fa36afe457",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/53a587122d8ad6fdfa3c6696835cfcf10e985f0c0fefb76096752fba93f51d55.md",
+    "original_sha256": "d3b200d09dd8f05fd7ff47f0977d26abb54692e3a41db52134468f8bbacc31fc",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/53a587122d8ad6fdfa3c6696835cfcf10e985f0c0fefb76096752fba93f51d55.md",
+    "public_sha256": "d3b200d09dd8f05fd7ff47f0977d26abb54692e3a41db52134468f8bbacc31fc",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/5d269fac0ee11babd21bd40f49f3cfadb2e4524b6b8271a3306fa915d8ade6d0.md",
+    "original_sha256": "6e47692b508557bf788705a197d8901f8b774caccd8ba1fbcdd93f58de236dbb",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/5d269fac0ee11babd21bd40f49f3cfadb2e4524b6b8271a3306fa915d8ade6d0.md",
+    "public_sha256": "6e47692b508557bf788705a197d8901f8b774caccd8ba1fbcdd93f58de236dbb",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/5d342c88e13977c5f1749b928b1b14f7ddfdba15d0706db3a42c8f4be181e6e5.md",
+    "original_sha256": "0d06bc918eb77c7ca10702b1a925bdb4417e1ce1e2539c73a933b5d7405a57da",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/5d342c88e13977c5f1749b928b1b14f7ddfdba15d0706db3a42c8f4be181e6e5.md",
+    "public_sha256": "0d06bc918eb77c7ca10702b1a925bdb4417e1ce1e2539c73a933b5d7405a57da",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/5d8fa6111d30c5970f389a445aabe68db5fa2722b19bdfd42fe1d3bcda6ad46a.md",
+    "original_sha256": "d8b956cf293622d741286a38a5e5b5ae7594c1a3bd359d06de5c78f6a53b6fab",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/5d8fa6111d30c5970f389a445aabe68db5fa2722b19bdfd42fe1d3bcda6ad46a.md",
+    "public_sha256": "d8b956cf293622d741286a38a5e5b5ae7594c1a3bd359d06de5c78f6a53b6fab",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/65dd395ba030066a4e4951692720f298b4dfbf480186c8683bcc2a68ddbe5c93.md",
+    "original_sha256": "6d279a824e172ac9d884c131a4c3c22c0f2ced1f48f4ce55cdd428c0d3adba94",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/65dd395ba030066a4e4951692720f298b4dfbf480186c8683bcc2a68ddbe5c93.md",
+    "public_sha256": "6d279a824e172ac9d884c131a4c3c22c0f2ced1f48f4ce55cdd428c0d3adba94",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/67d671c4b0c78a21635b461fd5e41e34f365d17ba6855a70db3c9b1c14b37d44.md",
+    "original_sha256": "a467b4fac88998c6db18d84ddf76727066b18260b107e944bc054a4ed313813c",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/67d671c4b0c78a21635b461fd5e41e34f365d17ba6855a70db3c9b1c14b37d44.md",
+    "public_sha256": "a467b4fac88998c6db18d84ddf76727066b18260b107e944bc054a4ed313813c",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/7513c33e1ffd777ad59cec203e2fb9e2fcfd59bf2f8b08a6642a67db27337e16.md",
+    "original_sha256": "4c451454dc05cf83fb8f5063f73512875df7b33f2ebcdec09f7bdb113073f1ff",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/7513c33e1ffd777ad59cec203e2fb9e2fcfd59bf2f8b08a6642a67db27337e16.md",
+    "public_sha256": "4c451454dc05cf83fb8f5063f73512875df7b33f2ebcdec09f7bdb113073f1ff",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/78de91fb5ce89f444a7b02cf16949377c4781884402feb5b627406f6a5eca7eb.md",
+    "original_sha256": "07f8671ffd0c95e6bcbc360e0a35154707a38926912a3fa77b3720e770559a9f",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/78de91fb5ce89f444a7b02cf16949377c4781884402feb5b627406f6a5eca7eb.md",
+    "public_sha256": "07f8671ffd0c95e6bcbc360e0a35154707a38926912a3fa77b3720e770559a9f",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/96ac618225c4387e98eae23ff16a2d271ca4c7d84ac03e78d9bbcbea03c83bfc.md",
+    "original_sha256": "0959bf20463be1b70d86ee37e09ba259617cadc21d7cbd1789bad33bf8ee5a40",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/96ac618225c4387e98eae23ff16a2d271ca4c7d84ac03e78d9bbcbea03c83bfc.md",
+    "public_sha256": "0959bf20463be1b70d86ee37e09ba259617cadc21d7cbd1789bad33bf8ee5a40",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/99e2116b0331092a1b30d041b1600dad38c2ccc01a8e1fd01c1d391db952f7b4.md",
+    "original_sha256": "31694314c2f10967983f0dacbc563a57a57f0bd19ddf6b5ff3a2c691f6a61694",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/99e2116b0331092a1b30d041b1600dad38c2ccc01a8e1fd01c1d391db952f7b4.md",
+    "public_sha256": "31694314c2f10967983f0dacbc563a57a57f0bd19ddf6b5ff3a2c691f6a61694",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/99e8b3ab24eb297d9ad10eb48ced3057eca9b4858350fc3c754e17aa81dcdf19.md",
+    "original_sha256": "82af882433e9b3cda8598716d82d9ebf3d2ff7f5d2e442e4518cdc428a1aaa58",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/99e8b3ab24eb297d9ad10eb48ced3057eca9b4858350fc3c754e17aa81dcdf19.md",
+    "public_sha256": "82af882433e9b3cda8598716d82d9ebf3d2ff7f5d2e442e4518cdc428a1aaa58",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/9c00c51f248848fb2a07e0bbc6d19a87d2cb0dd2e614d3ecfb1bd95572957f24.md",
+    "original_sha256": "83b60acedc0a2b4711aa57da44857d45c2fefab521fc8d165d55106a4a19de32",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/9c00c51f248848fb2a07e0bbc6d19a87d2cb0dd2e614d3ecfb1bd95572957f24.md",
+    "public_sha256": "83b60acedc0a2b4711aa57da44857d45c2fefab521fc8d165d55106a4a19de32",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/9da14957a21c30baa7449e082e642f0b1b6e5534c644c65102b1c4804ac90e36.md",
+    "original_sha256": "1322aa63976e1e641792ec8216ef46d2828aa6eeb972bfe155bcbf2d80e7c6df",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/9da14957a21c30baa7449e082e642f0b1b6e5534c644c65102b1c4804ac90e36.md",
+    "public_sha256": "1322aa63976e1e641792ec8216ef46d2828aa6eeb972bfe155bcbf2d80e7c6df",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/9f9ca734518dd82f3583651df9688a9dd81448a686183274ef178db3fb9e095b.md",
+    "original_sha256": "85b791ecd4417f8141993d19adc3756db09a2a9aeaeda3182c12199e6c7f774b",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/9f9ca734518dd82f3583651df9688a9dd81448a686183274ef178db3fb9e095b.md",
+    "public_sha256": "85b791ecd4417f8141993d19adc3756db09a2a9aeaeda3182c12199e6c7f774b",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/ac485cc383ab374cf775b9b00a2e81e29372b795916dc8abc3d6e358241837e5.md",
+    "original_sha256": "828f27be656a4aeab172b7a6ff598833ba3b084bbc66f8d6c05d78e677a800f6",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/ac485cc383ab374cf775b9b00a2e81e29372b795916dc8abc3d6e358241837e5.md",
+    "public_sha256": "828f27be656a4aeab172b7a6ff598833ba3b084bbc66f8d6c05d78e677a800f6",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/b97d86544bd8ef23b384faf795547abe9d4df9f8269751e6a452409040543096.md",
+    "original_sha256": "c903ac3da182c8b86bc13836a3c6e753f28ce538587cd1cc2ffa220f0360c724",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/b97d86544bd8ef23b384faf795547abe9d4df9f8269751e6a452409040543096.md",
+    "public_sha256": "c903ac3da182c8b86bc13836a3c6e753f28ce538587cd1cc2ffa220f0360c724",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/c6ba195b452b023ce4be3a3f0eca269bfdcb91cc4d1b80ff8e991c01132a7525.md",
+    "original_sha256": "fe7c5ac964551de509fa38571efd0d9059729e38ac7b5d7603d9b47f28bdc882",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/c6ba195b452b023ce4be3a3f0eca269bfdcb91cc4d1b80ff8e991c01132a7525.md",
+    "public_sha256": "fe7c5ac964551de509fa38571efd0d9059729e38ac7b5d7603d9b47f28bdc882",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/d63caf8304757a89f17171d8f19cf57f96c9f1d030dbda0e49dbe2e346fb8bb3.md",
+    "original_sha256": "a51115287d85c0c86d2cba4dc1313d32a8a7f2806c00612c9ca7e0d98aecbabb",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/d63caf8304757a89f17171d8f19cf57f96c9f1d030dbda0e49dbe2e346fb8bb3.md",
+    "public_sha256": "a51115287d85c0c86d2cba4dc1313d32a8a7f2806c00612c9ca7e0d98aecbabb",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/efffa439dd56ff8d08ab0020d1fc3fa88d61b3c510b475a798a4e250d50de6ae.md",
+    "original_sha256": "8e75c643cc31977ac94768e9cb17fe1ef8a3a48ec18f4598684cd1e77e4cc2e9",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/efffa439dd56ff8d08ab0020d1fc3fa88d61b3c510b475a798a4e250d50de6ae.md",
+    "public_sha256": "8e75c643cc31977ac94768e9cb17fe1ef8a3a48ec18f4598684cd1e77e4cc2e9",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/f307ae56f01f71a41f646a8f9b292d98de7213bebff42d0dbdd5d59ccc69f370.md",
+    "original_sha256": "eb232c7145aea217a2b61371fa4092a10a30e91168697dd223a279e242012008",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/f307ae56f01f71a41f646a8f9b292d98de7213bebff42d0dbdd5d59ccc69f370.md",
+    "public_sha256": "eb232c7145aea217a2b61371fa4092a10a30e91168697dd223a279e242012008",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/f4acbbaaaa5509e507a0f25ce226e7191f889363b968c95b8635f500e29e808a.md",
+    "original_sha256": "4a1412776591659389ea9bd8be35be44b06fe89caabd16ac532f087772c13491",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/f4acbbaaaa5509e507a0f25ce226e7191f889363b968c95b8635f500e29e808a.md",
+    "public_sha256": "4a1412776591659389ea9bd8be35be44b06fe89caabd16ac532f087772c13491",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/f7004bdee08a8dff8459d660891e487fa28951842466cbe2ba6ea90c77a51cbf.md",
+    "original_sha256": "12ebe6b8c5ffe55d36226b912a3b8e4badae8f3577fde8eade5ef0c89e064c6c",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/f7004bdee08a8dff8459d660891e487fa28951842466cbe2ba6ea90c77a51cbf.md",
+    "public_sha256": "12ebe6b8c5ffe55d36226b912a3b8e4badae8f3577fde8eade5ef0c89e064c6c",
+    "transform": "Unmodified synthetic OKF example."
+  },
+  {
+    "phase": "4.2",
+    "original": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/fb6e054bf870494e3cee485cfdfddae96c91f95686bed5310159b025bbb88b22.md",
+    "original_sha256": "31f63765c85b15bb569f759d4c9cad6a09db3c18307b93453547d4cdaffa2c88",
+    "public_copy": "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/fb6e054bf870494e3cee485cfdfddae96c91f95686bed5310159b025bbb88b22.md",
+    "public_sha256": "31f63765c85b15bb569f759d4c9cad6a09db3c18307b93453547d4cdaffa2c88",
+    "transform": "Unmodified synthetic OKF example."
+  }
+]
