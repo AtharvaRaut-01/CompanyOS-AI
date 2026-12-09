@@ -1,0 +1,18 @@
+{
+  "collected": 628,
+  "passed": 628,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "subtests_passed": 86,
+  "subtests_failed": 0,
+  "deselected": 0,
+  "rag_evaluation_six_tests": "6 passed",
+  "elapsed_seconds": 274.71670459999586,
+  "guards": {
+    "external_connection_attempts": 0,
+    "unauthorized_database_attempts": 0,
+    "actual_heldout_execution_attempts": 0,
+    "actual_heldout_scoring_attempts": 0
+  }
+}

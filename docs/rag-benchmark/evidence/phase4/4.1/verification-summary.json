@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "phase": "4.1",
+  "version": "1.0.0",
+  "tests": {
+    "collected": 628,
+    "passed": 628,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "subtests_passed": 86,
+    "subtests_failed": 0,
+    "deselected": 0
+  },
+  "report": "docs\\rag-benchmark\\PHASE_4_1_BASELINE_v1.0.0.md",
+  "report_sha256": "b02daee7d156c964abddf7a32288667ae6ca8b501057e6c1ca98c8b9aa91040f",
+  "paid_api_calls": 0,
+  "original_checkpoint_sha256": "6b52a0d0affaced3358309b628239f52189b41b11b6ff15a6244003405c0c4ff",
+  "historical_checkpoint": true,
+  "public_export": "Compact sanitized evidence; raw originals retained locally. No human approval implied."
+}
