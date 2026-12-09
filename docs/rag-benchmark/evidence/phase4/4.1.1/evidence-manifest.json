@@ -5,7 +5,7 @@
     "original_sha256": "9a24fbd57bf2bc2867f9b48836781d135ae27fbfe23e55cd2a58733cb5b7c575",
     "original_bytes": 181160,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.1.1/semantic-metrics.json",
-    "public_sha256": "16a09bf73a57f034cbbdaa625de62e6c82e88ca11d209a33930a5758b0c0a1ea",
+    "public_sha256": "0ac5b4435658fc2afe4ae2f191f49cb1fc4a48358bb4115e897e1f68ae1b9c9d",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -14,7 +14,7 @@
     "original_sha256": "b4dc4ee4fabab0f7f0992780f828e18ffa33baf7682d30e15c6a95d0682b3a8f",
     "original_bytes": 374,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.1.1/paired-comparisons.json",
-    "public_sha256": "b4dc4ee4fabab0f7f0992780f828e18ffa33baf7682d30e15c6a95d0682b3a8f",
+    "public_sha256": "26f86af15872d3850be49c6f0782ffc9f6b4c5f7bf5a7107bf6fc8a6ebd98283",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -23,7 +23,7 @@
     "original_sha256": "5e588bb1213e871dfe16fbafb76fbdf82914069ec15a00fb3b2a8984216296da",
     "original_bytes": 2462,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.1.1/semantic-versus-deterministic.json",
-    "public_sha256": "5e588bb1213e871dfe16fbafb76fbdf82914069ec15a00fb3b2a8984216296da",
+    "public_sha256": "56adcf7cd8bd6c6aec9724af15785eab302d4052b311eb575c26b28882ebf915",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -32,7 +32,7 @@
     "original_sha256": "fe30496f9ed5933c4ce0953978bd125168bbcd0e256f49d34847385538fa5a19",
     "original_bytes": 1292,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.1.1/api-usage-and-cost.json",
-    "public_sha256": "fe30496f9ed5933c4ce0953978bd125168bbcd0e256f49d34847385538fa5a19",
+    "public_sha256": "76aac4ac25bcbc9ac4fb524662354c1a3adccd2c647cb65362f02fa33da59c71",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -41,7 +41,7 @@
     "original_sha256": "61e5280a735d996c7732b28f1a9f90bbb3435b770eb18d3ec91caa3c299f6cbe",
     "original_bytes": 1841,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.1.1/cache-preflight.json",
-    "public_sha256": "61e5280a735d996c7732b28f1a9f90bbb3435b770eb18d3ec91caa3c299f6cbe",
+    "public_sha256": "860ed3c7ad6f63c15c7c51d843d2e7f12f7df6d05d598fe2626b4a350eab58b5",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -50,7 +50,7 @@
     "original_sha256": "959aa2d31683e200d789c8c97b732730b844359bdeeb7a25f401a9f70548f390",
     "original_bytes": 983,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.1.1/timing-protocol.json",
-    "public_sha256": "5e1520d1f53fd08a9c383d1e4cbcb27184ce49db983324540eddb3151988a4fc",
+    "public_sha256": "a5c41c53cb7f94fdb41c8540883bad6e14cb711abf66280fb339918636ab7464",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   }
 ]

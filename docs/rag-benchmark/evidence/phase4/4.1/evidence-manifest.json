@@ -5,7 +5,7 @@
     "original_sha256": "eae05fd03c146111789153c8c66731e32d4cc39ed19be4283f4d3bfeeb6a6746",
     "original_bytes": 65434,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.1/baseline-metrics.json",
-    "public_sha256": "fba8b8a19419bd5c1daf67e496da05087fabd4dc5b346d93743a5faf94b4d4b1",
+    "public_sha256": "65571f06b57776e0c4570af7c81b31043837ceddca0eb65c233c662565295604",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -14,7 +14,7 @@
     "original_sha256": "207973727fdd9bf72d3d9441704ea198037e4fbfc1d7e5e2fa6934796b88f8d1",
     "original_bytes": 439,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.1/regression-summary.json",
-    "public_sha256": "207973727fdd9bf72d3d9441704ea198037e4fbfc1d7e5e2fa6934796b88f8d1",
+    "public_sha256": "04697159ce5eb2756cdb91c3ee86388b3c53a1f8e003cacfec18d6efe16cc114",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   }
 ]

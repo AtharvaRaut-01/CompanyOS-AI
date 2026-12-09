@@ -1,0 +1,266 @@
+[
+  {
+    "phase": "4.1",
+    "commit": "ed1299af085ece9a4a0642ac891da8ea684ed947",
+    "message": "docs(evaluation): record deterministic RAG benchmark baseline",
+    "paths": [
+      "backend/evaluation/verify_phase4_checkpoint.py",
+      "docs/rag-benchmark/PHASE_4_1_BASELINE_v1.0.0.md",
+      "docs/rag-benchmark/evidence/phase4/4.1/baseline-metrics.json",
+      "docs/rag-benchmark/evidence/phase4/4.1/evidence-manifest.json",
+      "docs/rag-benchmark/evidence/phase4/4.1/regression-summary.json",
+      "docs/rag-benchmark/evidence/phase4/4.1/verification-summary.json",
+      "docs/rag-benchmark/evidence/phase4/README.md"
+    ],
+    "security": {
+      "files": 7,
+      "bytes": 88169,
+      "secret_findings": 0,
+      "private_environment_values_compared": true,
+      "heldout_content_added": false
+    },
+    "staged_diff_sha256": "ab3ab24ef08817980dde1599b133277a2ac0af6a351839a26b0f68337b6705a7",
+    "targeted_tests": {
+      "collected": 4,
+      "exit_code": 0,
+      "guards": {
+        "external_connection_attempts": 0,
+        "unauthorized_database_attempts": 0,
+        "actual_heldout_execution_attempts": 0,
+        "actual_heldout_scoring_attempts": 0
+      }
+    }
+  },
+  {
+    "phase": "4.1.1",
+    "commit": "b2fef4607ed157bfa95997ca5e107e0777103283",
+    "message": "docs(evaluation): record cached semantic retrieval baseline",
+    "paths": [
+      "docs/rag-benchmark/PHASE_4_1_1_SEMANTIC_BASELINE_v1.0.0.md",
+      "docs/rag-benchmark/evidence/phase4/4.1.1/api-usage-and-cost.json",
+      "docs/rag-benchmark/evidence/phase4/4.1.1/cache-preflight.json",
+      "docs/rag-benchmark/evidence/phase4/4.1.1/evidence-manifest.json",
+      "docs/rag-benchmark/evidence/phase4/4.1.1/paired-comparisons.json",
+      "docs/rag-benchmark/evidence/phase4/4.1.1/semantic-metrics.json",
+      "docs/rag-benchmark/evidence/phase4/4.1.1/semantic-versus-deterministic.json",
+      "docs/rag-benchmark/evidence/phase4/4.1.1/timing-protocol.json",
+      "docs/rag-benchmark/evidence/phase4/4.1.1/verification-summary.json"
+    ],
+    "security": {
+      "files": 9,
+      "bytes": 203401,
+      "secret_findings": 0,
+      "private_environment_values_compared": true,
+      "heldout_content_added": false
+    },
+    "staged_diff_sha256": "6716c5007f32eb1e63e3a5ed64275cfdf93f71d6ceabddaa44b27837fd6e9ac9",
+    "targeted_tests": "Documentation/evidence only; full staged-tree compilation and JSON/secret/size review."
+  },
+  {
+    "phase": "4.2",
+    "commit": "ac6f96169aef9f94e13f9a39b339b961664c3203",
+    "message": "feat(okf): implement deterministic extraction and OKF provenance",
+    "paths": [
+      "backend/app/services/okf_concepts.py",
+      "backend/app/services/okf_serialization.py",
+      "backend/tests/fixtures/okf_concepts_v1.json",
+      "backend/tests/test_okf_concepts.py",
+      "docs/rag-benchmark/PHASE_4_2_CHECKPOINT.md",
+      "docs/rag-benchmark/PHASE_4_2_IMPLEMENTATION_v1.0.0.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/evidence-manifest.json",
+      "docs/rag-benchmark/evidence/phase4/4.2/extraction-evaluation/concept-index.json",
+      "docs/rag-benchmark/evidence/phase4/4.2/extraction-evaluation/evaluation-protocol.json",
+      "docs/rag-benchmark/evidence/phase4/4.2/extraction-evaluation/metrics.json",
+      "docs/rag-benchmark/evidence/phase4/4.2/extraction-evaluation/quality-details.json",
+      "docs/rag-benchmark/evidence/phase4/4.2/official-specification.json",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/09d97242deb196c6a03bfc293c433cd113203d7aeaa09269cb19b2050c42ad6d.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/0a471e831c5a43260c1f344058330595762d28046c4292804c7cc53e18300ea2.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/1f2da5f26b2a14ade284092b819945516a3c5d17e4db9eb2383d4431ee1c162c.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/2392225f82a4cc1cd306a4091e7df94193f4232fa6e7596c566a5f2ac82eff6c.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/2b9740cd4e88a98c6806353f1b014d7ec73d52ccfba1d38e40b69199ce1bc3c7.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/34c87e51296740e7fa203f55e06906c37ed94218cd20f49441c943f611c973f4.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/3d5908cb381e4bb8b57368e441e3e3246851a7c38a02053a3d74957659c8b334.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/41c8ed077ee654d0b39228143220b5c968c1e0249323687933da0eb4434bef8f.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/511d5d19291d6d5876eb0bb09952e4a1864efe804394af2a6df9328f310df84b.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/52925d47811bf89494cf00bd3e42da746b7635fc693ba1224b75c794967a82fb.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/53a587122d8ad6fdfa3c6696835cfcf10e985f0c0fefb76096752fba93f51d55.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/5d269fac0ee11babd21bd40f49f3cfadb2e4524b6b8271a3306fa915d8ade6d0.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/5d342c88e13977c5f1749b928b1b14f7ddfdba15d0706db3a42c8f4be181e6e5.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/5d8fa6111d30c5970f389a445aabe68db5fa2722b19bdfd42fe1d3bcda6ad46a.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/65dd395ba030066a4e4951692720f298b4dfbf480186c8683bcc2a68ddbe5c93.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/67d671c4b0c78a21635b461fd5e41e34f365d17ba6855a70db3c9b1c14b37d44.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/7513c33e1ffd777ad59cec203e2fb9e2fcfd59bf2f8b08a6642a67db27337e16.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/78de91fb5ce89f444a7b02cf16949377c4781884402feb5b627406f6a5eca7eb.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/96ac618225c4387e98eae23ff16a2d271ca4c7d84ac03e78d9bbcbea03c83bfc.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/99e2116b0331092a1b30d041b1600dad38c2ccc01a8e1fd01c1d391db952f7b4.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/99e8b3ab24eb297d9ad10eb48ced3057eca9b4858350fc3c754e17aa81dcdf19.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/9c00c51f248848fb2a07e0bbc6d19a87d2cb0dd2e614d3ecfb1bd95572957f24.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/9da14957a21c30baa7449e082e642f0b1b6e5534c644c65102b1c4804ac90e36.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/9f9ca734518dd82f3583651df9688a9dd81448a686183274ef178db3fb9e095b.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/ac485cc383ab374cf775b9b00a2e81e29372b795916dc8abc3d6e358241837e5.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/b97d86544bd8ef23b384faf795547abe9d4df9f8269751e6a452409040543096.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/c6ba195b452b023ce4be3a3f0eca269bfdcb91cc4d1b80ff8e991c01132a7525.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/d63caf8304757a89f17171d8f19cf57f96c9f1d030dbda0e49dbe2e346fb8bb3.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/efffa439dd56ff8d08ab0020d1fc3fa88d61b3c510b475a798a4e250d50de6ae.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/f307ae56f01f71a41f646a8f9b292d98de7213bebff42d0dbdd5d59ccc69f370.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/f4acbbaaaa5509e507a0f25ce226e7191f889363b968c95b8635f500e29e808a.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/f7004bdee08a8dff8459d660891e487fa28951842466cbe2ba6ea90c77a51cbf.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/okf/concepts/fb6e054bf870494e3cee485cfdfddae96c91f95686bed5310159b025bbb88b22.md",
+      "docs/rag-benchmark/evidence/phase4/4.2/spec-recovery-verification.json",
+      "docs/rag-benchmark/evidence/phase4/4.2/verification-summary.json"
+    ],
+    "security": {
+      "files": 47,
+      "bytes": 192726,
+      "secret_findings": 0,
+      "private_environment_values_compared": true,
+      "heldout_content_added": false
+    },
+    "staged_diff_sha256": "c9e54d7bc0d2aa4602d6d1770797559596ebdc96e238da56122d4fce594f1dc7",
+    "targeted_tests": {
+      "collected": 65,
+      "exit_code": 0,
+      "guards": {
+        "external_connection_attempts": 0,
+        "unauthorized_database_attempts": 0,
+        "actual_heldout_execution_attempts": 0,
+        "actual_heldout_scoring_attempts": 0
+      }
+    }
+  },
+  {
+    "phase": "4.3A",
+    "commit": "0209e07cf622eb1c2188bc8e127c7bdcdf28d868",
+    "message": "feat(graph): add structural schema and atomic persistence",
+    "paths": [
+      "backend/alembic/versions/f43a019dc901_okf_graph_infrastructure.py",
+      "backend/app/models/__init__.py",
+      "backend/app/models/document.py",
+      "backend/app/models/okf_graph.py",
+      "backend/app/services/okf_graph.py",
+      "backend/app/services/okf_graph_store.py",
+      "backend/tests/test_models.py",
+      "backend/tests/test_okf_graph.py",
+      "backend/tests/test_okf_graph_postgres.py",
+      "docs/rag-benchmark/PHASE_4_3A_CHECKPOINT.md",
+      "docs/rag-benchmark/PHASE_4_3A_IMPLEMENTATION_v1.0.0.md",
+      "docs/rag-benchmark/evidence/phase4/4.3A/evidence-manifest.json",
+      "docs/rag-benchmark/evidence/phase4/4.3A/fixture-repair.json",
+      "docs/rag-benchmark/evidence/phase4/4.3A/graph-evaluation-final/evaluation-protocol.json",
+      "docs/rag-benchmark/evidence/phase4/4.3A/graph-evaluation-final/indexes.json",
+      "docs/rag-benchmark/evidence/phase4/4.3A/graph-evaluation-final/metrics.json",
+      "docs/rag-benchmark/evidence/phase4/4.3A/graph-evaluation-final/query-plans.json",
+      "docs/rag-benchmark/evidence/phase4/4.3A/graph-evaluation-final/representative-graphs.json",
+      "docs/rag-benchmark/evidence/phase4/4.3A/migration-roundtrip.json",
+      "docs/rag-benchmark/evidence/phase4/4.3A/verification-summary.json"
+    ],
+    "security": {
+      "files": 20,
+      "bytes": 203616,
+      "secret_findings": 0,
+      "private_environment_values_compared": true,
+      "heldout_content_added": false
+    },
+    "staged_diff_sha256": "249042c03d6d5daea4c744b4819e11ac553759dacbc43a3abd98a15e72e5841d",
+    "targeted_tests": {
+      "collected": 47,
+      "exit_code": 0,
+      "guards": {
+        "external_connection_attempts": 0,
+        "unauthorized_database_attempts": 0,
+        "actual_heldout_execution_attempts": 0,
+        "actual_heldout_scoring_attempts": 0
+      }
+    }
+  },
+  {
+    "phase": "4.3B",
+    "commit": "59591067357692c76b9c8e5d9fdbcc4caa00f881",
+    "message": "feat(graph): add evidence-backed cross-document references",
+    "paths": [
+      "backend/alembic/versions/f43b02cd1901_explicit_references.py",
+      "backend/app/models/__init__.py",
+      "backend/app/models/okf_reference.py",
+      "backend/app/services/okf_reference_store.py",
+      "backend/app/services/okf_references.py",
+      "backend/tests/fixtures/okf_references_v1.json",
+      "backend/tests/test_models.py",
+      "backend/tests/test_okf_reference_postgres.py",
+      "backend/tests/test_okf_references.py",
+      "docs/rag-benchmark/PHASE_4_3B_CHECKPOINT.md",
+      "docs/rag-benchmark/PHASE_4_3B_IMPLEMENTATION_v1.0.0.md",
+      "docs/rag-benchmark/evidence/phase4/4.3B/evidence-manifest.json",
+      "docs/rag-benchmark/evidence/phase4/4.3B/migration-roundtrip.json",
+      "docs/rag-benchmark/evidence/phase4/4.3B/reference-evaluation-02/evaluation-protocol.json",
+      "docs/rag-benchmark/evidence/phase4/4.3B/reference-evaluation-02/metrics.json",
+      "docs/rag-benchmark/evidence/phase4/4.3B/reference-evaluation-02/quality-details.json",
+      "docs/rag-benchmark/evidence/phase4/4.3B/verification-summary.json"
+    ],
+    "security": {
+      "files": 17,
+      "bytes": 131827,
+      "secret_findings": 0,
+      "private_environment_values_compared": true,
+      "heldout_content_added": false
+    },
+    "staged_diff_sha256": "def6e3be93f9e2f712578e7f4a7fbdbf0d7b8457e71edc8004388b3a47fff40f",
+    "targeted_tests": {
+      "collected": 58,
+      "exit_code": 0,
+      "guards": {
+        "external_connection_attempts": 0,
+        "unauthorized_database_attempts": 0,
+        "actual_heldout_execution_attempts": 0,
+        "actual_heldout_scoring_attempts": 0
+      }
+    }
+  },
+  {
+    "phase": "4.3C",
+    "commit": "d17915980a9b3dce73a2a7eef1ecaf76da0e8671",
+    "message": "feat(graph): add pooled pgvector semantic candidate discovery",
+    "paths": [
+      "backend/alembic/versions/f43c03de1901_semantic_candidates.py",
+      "backend/app/models/__init__.py",
+      "backend/app/models/okf_semantic.py",
+      "backend/app/services/okf_semantic.py",
+      "backend/app/services/okf_semantic_store.py",
+      "backend/tests/fixtures/okf_semantic_v1.json",
+      "backend/tests/test_models.py",
+      "backend/tests/test_okf_semantic.py",
+      "backend/tests/test_okf_semantic_postgres.py",
+      "docs/rag-benchmark/PHASE_4_3C_CHECKPOINT.md",
+      "docs/rag-benchmark/PHASE_4_3C_IMPLEMENTATION_v1.0.0.md",
+      "docs/rag-benchmark/evidence/phase4/4.3C/dedicated-format-before.py.txt",
+      "docs/rag-benchmark/evidence/phase4/4.3C/dedicated-plan-v2/request-plan.json",
+      "docs/rag-benchmark/evidence/phase4/4.3C/evaluation-compatibility.json",
+      "docs/rag-benchmark/evidence/phase4/4.3C/evidence-manifest.json",
+      "docs/rag-benchmark/evidence/phase4/4.3C/migration-roundtrip.json",
+      "docs/rag-benchmark/evidence/phase4/4.3C/semantic-evaluation/evaluation-protocol.json",
+      "docs/rag-benchmark/evidence/phase4/4.3C/semantic-evaluation/metrics.json",
+      "docs/rag-benchmark/evidence/phase4/4.3C/semantic-evaluation/pair-score-distribution.json",
+      "docs/rag-benchmark/evidence/phase4/4.3C/semantic-evaluation/source-cache-bindings.json",
+      "docs/rag-benchmark/evidence/phase4/4.3C/semantic-evaluation/variants.json",
+      "docs/rag-benchmark/evidence/phase4/4.3C/supplemental-security.json",
+      "docs/rag-benchmark/evidence/phase4/4.3C/verification-summary.json"
+    ],
+    "security": {
+      "files": 23,
+      "bytes": 258031,
+      "secret_findings": 0,
+      "private_environment_values_compared": true,
+      "heldout_content_added": false
+    },
+    "staged_diff_sha256": "d76107ae41b4d5f2e7aefa05fca14c617c12893c34a381211e57016a813bdcda",
+    "targeted_tests": {
+      "collected": 49,
+      "exit_code": 0,
+      "guards": {
+        "external_connection_attempts": 0,
+        "unauthorized_database_attempts": 0,
+        "actual_heldout_execution_attempts": 0,
+        "actual_heldout_scoring_attempts": 0
+      }
+    }
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "implementation_commit": "d17915980a9b3dce73a2a7eef1ecaf76da0e8671",
+  "collected": 815,
+  "passed": 815,
+  "subtests_passed": 86,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "excluded": 0,
+  "exit_code": 0,
+  "elapsed_seconds": 329.1663281000074,
+  "guards": {
+    "external_connection_attempts": 0,
+    "unauthorized_database_attempts": 0,
+    "actual_heldout_execution_attempts": 0,
+    "actual_heldout_scoring_attempts": 0
+  },
+  "heldout_access": {
+    "manifest_reads_inside_existing_tests": 30,
+    "outside_test_read_attempts": 0,
+    "actual_heldout_execution_attempts": 0,
+    "actual_heldout_scoring_attempts": 0,
+    "launcher_deserializes_heldout_records": false,
+    "original_envelope_sha256": "e5dcf3e31213de6d462c3ac3ad00d92f398615f4a12b9c7a401783eb32cd8424",
+    "approved_scope": "Existing regression tests only; read-only schema/deserialization/integrity. No actual test split execution or scoring."
+  },
+  "source_only_python_compilation": {
+    "backend_files": 162,
+    "archived_evaluator_files": 8,
+    "exit_code": 0
+  },
+  "cleanup": {
+    "status": "PASS",
+    "isolated_database_unchanged": true,
+    "original_container_state_restored": true,
+    "residual_test_schemas": 0,
+    "disposable_benchmark_containers": 0,
+    "application_database_access": false
+  },
+  "logs_retained_locally": true,
+  "regression_log_sha256": "71fdd92338cf4fb6716959185e0aee7ab303e078caf1a87092a6a458f7fbb1d1",
+  "regression_results_sha256": "e30d8949296e98488f5554b7ac2d443daf99404ef2e6d937e06c25ee566c5ca1",
+  "note": "Final documentation/evidence-only commits must retain byte-identical runtime, migration, test and verification sources from implementation_commit."
+}

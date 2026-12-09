@@ -795,3 +795,7 @@
 /backend/evaluation/results/phase36-final-regression-20261206/regression.xml -whitespace
 # Pytest summary separators are captured output, not conflict markers.
 /backend/evaluation/results/phase36-final-regression-20261206/final-run/regression.log -diff
+
+# Preserve exact frozen Phase 4 baseline report bytes.
+/docs/rag-benchmark/PHASE_4_1_1_SEMANTIC_BASELINE_v1.0.0.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/docs/rag-benchmark/PHASE_4_1_BASELINE_v1.0.0.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

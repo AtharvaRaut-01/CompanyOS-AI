@@ -1,0 +1,2766 @@
+{
+  "initial_disposable_files_not_committed": 12782,
+  "native_files": [
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/CHECKPOINT.json",
+      "sha256": "6b52a0d0affaced3358309b628239f52189b41b11b6ff15a6244003405c0c4ff",
+      "bytes": 10233,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/SHA256SUMS.txt",
+      "sha256": "22ae6d5c3a61715ed6da1c77d27ba0665c7fecfc28f0ddf69d5c369f42789921",
+      "bytes": 3889,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/and-command.txt",
+      "sha256": "93ff4a2369373d1622d92fd73d32512d9674621b5c2cf1212e1f1856ab3c0830",
+      "bytes": 631,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/and-execution.log",
+      "sha256": "7757ec65d2aa1630a63bb96b4fec1814cd273fba98d038a3a953f7c71b734eb5",
+      "bytes": 106,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/baseline-metrics.json",
+      "sha256": "eae05fd03c146111789153c8c66731e32d4cc39ed19be4283f4d3bfeeb6a6746",
+      "bytes": 65434,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/benchmark-execution.json",
+      "sha256": "1dca1ff1bee3d080b9674a41a269cdff33e8d713918d73104d66e530f5707cf4",
+      "bytes": 2339,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/benchmark.py",
+      "sha256": "632e415cbbc7ae51eb91ab300dccb4184c99018690a2385dbb865825675b4c32",
+      "bytes": 4549,
+      "classification": "historical_experiment_source",
+      "committed": true,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/cleanup.json",
+      "sha256": "4396c4ded68dee8e2591dd5f086bec6a2d3b2418c68a43fa09c311d3412d8164",
+      "bytes": 292,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/compilation.json",
+      "sha256": "07a25223e6493c8dee681d263aeb55ebf398fdc718eca847663ab11acb72e327",
+      "bytes": 175,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/database-after.json",
+      "sha256": "d063b06429a9fd89b7079125ee025b79388b5d9721e7344de6dec2f38ce40572",
+      "bytes": 302,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/database-before.json",
+      "sha256": "d063b06429a9fd89b7079125ee025b79388b5d9721e7344de6dec2f38ce40572",
+      "bytes": 302,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/finalize.py",
+      "sha256": "c204aac78310b63cad0ba121acf0b00d30af80718153e33ae54e62f6d2c0b54e",
+      "bytes": 5104,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/git-whitespace.json",
+      "sha256": "1ba54ad9ad80807c2aaa2eb93cfe5c9b3bbd94f8a9b67ea6a82be85f243a26b3",
+      "bytes": 419,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/or-command.txt",
+      "sha256": "a42cc4fc34d998e5d890996eb649ab7113c1632848e86e2905187ce02fc9355d",
+      "bytes": 636,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/or-execution.log",
+      "sha256": "f9842f8df63960f50ec2661a1628e9ffc01851a7423a8aaac193de43fe95560c",
+      "bytes": 105,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/original-container.json",
+      "sha256": "cf7ebfd64a46f29318501a259e515415f6952ae4e056342e0e59ee3d51b54018",
+      "bytes": 233,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/preflight.json",
+      "sha256": "bb0543fcbad6fab11092b26667bfbd9ee182d097f1b2e83e64d09dbc5520e01a",
+      "bytes": 876,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/prepare.py",
+      "sha256": "e626e31806aa2c29dcfe052cc457bd75ed0adb0a2dd04e6452f918065f727633",
+      "bytes": 4355,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/preserved-before.json",
+      "sha256": "838425cc6ca12694597b050dc680b1e039d9f76f2cbef2ed4f448f2ef0616ba1",
+      "bytes": 151478,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/regression-summary.json",
+      "sha256": "207973727fdd9bf72d3d9441704ea198037e4fbfc1d7e5e2fa6934796b88f8d1",
+      "bytes": 439,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/regression.py",
+      "sha256": "14289d136fd6400c94ea57bb17652531cd196b051ca5bb47b4d2f19f467379ea",
+      "bytes": 491,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/regression/regression.log",
+      "sha256": "05f9454e7359939f879de7e8158332b438dc6c34b91d9830ff675119e5e11633",
+      "bytes": 84959,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/regression/regression.xml",
+      "sha256": "4710540a11771276f193149cd4fb121c49fb9f988e38bbb2fc386f63e8a66ff0",
+      "bytes": 86522,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/regression/test-command.json",
+      "sha256": "22092c19866cb5ed9ff8ecf605d1c4d1ae6a1c69580864db25c29df8c019abbc",
+      "bytes": 891,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/regression/test-results.json",
+      "sha256": "0eb874dffb6a927647f7a80dc80ae7ba06626286072ce3c1af78840e203f8907",
+      "bytes": 605425,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/report-summary.json",
+      "sha256": "aed9da5a22042d4f0bdb3fce854c80e6b87a30dd2ef9a94b959dbbdd27f350ea",
+      "bytes": 65552,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/repository-after.json",
+      "sha256": "ab349d659cf933d1d35dc366b6df5aaad38d782fbaacc341a08e4573cad3d137",
+      "bytes": 306,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/repository-before.json",
+      "sha256": "2156b0c3b176dd276876a5e5a9e66196fdf3f00bd4fbcb9de3442ebf1870fb4a",
+      "bytes": 2365,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/run-and/evaluation/evaluation.json",
+      "sha256": "c5562fee40f3cb2e68170c29d063cd9ab6dd0c32dfe2598bfbc323af1866fc03",
+      "bytes": 257112,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/run-and/evaluation/per_query_metrics.csv",
+      "sha256": "147f23aeff3e3f26fec349786f0960adfa52582c035e13fcca88fbb0406c85d1",
+      "bytes": 5729,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/run-and/evaluation/summary.md",
+      "sha256": "a62dcef1fcddc3aceb612010bd642498d05c587a5297545e4b2dac28b61754e0",
+      "bytes": 1386,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/run-and/run.json",
+      "sha256": "15f7402ff4593ac635e84e4df4c2e075899b7fa45e0e448981901d2e3b6b5a33",
+      "bytes": 3404312,
+      "classification": "large_native_retrieval_artifact",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/run-or/evaluation/evaluation.json",
+      "sha256": "8bd28adf84f60081ad8cdf2133d00e088d6faf21416c57fa277cc31ac2c4f9be",
+      "bytes": 259323,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/run-or/evaluation/per_query_metrics.csv",
+      "sha256": "3b1b9948dbdc22d60c9e98a310ec615bdf761e159b9e2b39cd5fb20a33f0ace3",
+      "bytes": 6164,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/run-or/evaluation/summary.md",
+      "sha256": "c6233ea54516dc74670876cbdb65c44b260d2c4e99cacfac9a67404dc0ae1617",
+      "bytes": 1363,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/run-or/run.json",
+      "sha256": "0a1f28d1665a1aceb0ce8080c83894de4611d9bdf22495e02c7baa433fcdc5e6",
+      "bytes": 3693253,
+      "classification": "large_native_retrieval_artifact",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/run-vector/evaluation/evaluation.json",
+      "sha256": "ff27abc27c574259f8537b3f42686a08558b75c9a66e86c2413169b83ec50fd8",
+      "bytes": 256073,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/run-vector/evaluation/per_query_metrics.csv",
+      "sha256": "04e75a09df7f21f2e747c1782f068b186b1e26bf8a6d9503230264dd72fc155b",
+      "bytes": 5713,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/run-vector/evaluation/summary.md",
+      "sha256": "fb16e4c6ed370ec2cd6dd161f4d25d808b01c635503eb0bce013cba005926597",
+      "bytes": 1390,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/run-vector/run.json",
+      "sha256": "37a6bad568b006ee8fbe821cecec440b2b23824694d0d566220c80cb8f0ba1ae",
+      "bytes": 3408911,
+      "classification": "large_native_retrieval_artifact",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/summarize.py",
+      "sha256": "8bbc2e5dd3adce122a63d4c2e99be0731a14f231188ce09640e94a43d7d906a9",
+      "bytes": 22372,
+      "classification": "historical_experiment_source",
+      "committed": true,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/vector-command.txt",
+      "sha256": "277bea879c016bc7430be2d3b9b58d0e420741e2dffa730c5e85df63af9b8158",
+      "bytes": 549,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase41-baseline-20261206-v1/vector-execution.log",
+      "sha256": "0797cc0079a16166de23e0931b324322f0fa354d47150a1973319299fc95a9c5",
+      "bytes": 109,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/CHECKPOINT.json",
+      "sha256": "7ddd3455d751018bd09d403d5e5263894cdb46d3a0619619d68396e37ce8f29d",
+      "bytes": 18253,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/SHA256SUMS.txt",
+      "sha256": "b68b711797c12f98c6438042da654cff7ea88d7dca4d7712c481b504a245dc8e",
+      "bytes": 4758,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/and-command.txt",
+      "sha256": "5ec2813769813c823725222c4167ce90eb2f65d746f5d8bbb483ada78612c0ed",
+      "bytes": 804,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/and-execution.log",
+      "sha256": "d9a46dc1c90c017f2ebcd8420ce798aa236dd2b776161df491c546e9a66704d1",
+      "bytes": 116,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/api-usage-and-cost.json",
+      "sha256": "fe30496f9ed5933c4ce0953978bd125168bbcd0e256f49d34847385538fa5a19",
+      "bytes": 1292,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/benchmark-execution.json",
+      "sha256": "f663de6cb422152580a74be90ada5134064a632c8393961f32e84fb36fad12dd",
+      "bytes": 7060,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/benchmark.py",
+      "sha256": "99594ab78f091343f8623ac987f1803d0e64ae998eec4b9ad08921690de1765a",
+      "bytes": 6655,
+      "classification": "historical_experiment_source",
+      "committed": true,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/cache-preflight.json",
+      "sha256": "61e5280a735d996c7732b28f1a9f90bbb3435b770eb18d3ec91caa3c299f6cbe",
+      "bytes": 1841,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/cache_preflight.py",
+      "sha256": "55c8811605dd61a80ff145ed5fc2fee8dd47e77fa6e387ea239767e7a1c465e0",
+      "bytes": 4138,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/cleanup.json",
+      "sha256": "97da0e0666ee995fecd066ace9feb5d886541e3fc1d3135ba59d0f8957960f0a",
+      "bytes": 290,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/compilation.json",
+      "sha256": "abdf8bdeb56572680f0d57cd6c6a83be534fb3de187643d73e384544165452f3",
+      "bytes": 163,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/database-after.json",
+      "sha256": "d063b06429a9fd89b7079125ee025b79388b5d9721e7344de6dec2f38ce40572",
+      "bytes": 302,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/database-before.json",
+      "sha256": "d063b06429a9fd89b7079125ee025b79388b5d9721e7344de6dec2f38ce40572",
+      "bytes": 302,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/deterministic-baseline-preservation.json",
+      "sha256": "7bd1c9a0b3c9f1ad6f039105d43a361525bcb98fe68733dd30b283e5f8e8c73f",
+      "bytes": 6891,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/finalize.py",
+      "sha256": "fbf2f0f3cc9c36aa2e163a48ffd49fcbf703b447d8d58b67cf27b1643ebadec3",
+      "bytes": 4951,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/git-whitespace.json",
+      "sha256": "ead0209b5e8d7b96582d4c250bf8c882efd1e5be3915c1caa356ea240107ca70",
+      "bytes": 430,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/historical-semantic-reproduction.json",
+      "sha256": "0760d5ab7c197db82387ce35670724e8c466c186a0a61cdbc2dd7b5ab51e49b1",
+      "bytes": 625,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/or-command.txt",
+      "sha256": "f26577868126c02514e76ccbb7149c2b6e8f099556e47239916f764393bf1996",
+      "bytes": 809,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/or-execution.log",
+      "sha256": "87270d5b6cf5ab02d7e3cc92105c9c512111b5b28ae177439dcb36a833f1522f",
+      "bytes": 115,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/original-container.json",
+      "sha256": "cf7ebfd64a46f29318501a259e515415f6952ae4e056342e0e59ee3d51b54018",
+      "bytes": 233,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/paired-comparisons.json",
+      "sha256": "b4dc4ee4fabab0f7f0992780f828e18ffa33baf7682d30e15c6a95d0682b3a8f",
+      "bytes": 374,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/preflight.json",
+      "sha256": "bb0543fcbad6fab11092b26667bfbd9ee182d097f1b2e83e64d09dbc5520e01a",
+      "bytes": 876,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/prepare.py",
+      "sha256": "3f679bd8be743ad74597d70fa3b1fab19974243eecf889a169834c2a5fecffc2",
+      "bytes": 952,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/preserved-before.json",
+      "sha256": "838425cc6ca12694597b050dc680b1e039d9f76f2cbef2ed4f448f2ef0616ba1",
+      "bytes": 151478,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/regression-summary.json",
+      "sha256": "01064d4d09ba2ec47f832d7dc58ac268f3a8407d40ce43f03c78bcb8a2aa8129",
+      "bytes": 143,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/regression.py",
+      "sha256": "5f546cdb67091a08b709c2a8c617b6599eba6e62749a469f491c6de0e14769b1",
+      "bytes": 491,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/regression/regression.log",
+      "sha256": "7b3c6b7e08dee09eafb2e34e77ca715afb73d1eca5160f1ccc4f41621e49c061",
+      "bytes": 84969,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/regression/regression.xml",
+      "sha256": "9498c2d44687908a3b00c9a215585ef315f68cca9e568f09615e65c36ae63d28",
+      "bytes": 86523,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/regression/test-command.json",
+      "sha256": "efe0288c98146c378bf9aba9c1c71ccdfccc75be838467f33d3f8f17b3c2ee85",
+      "bytes": 911,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/regression/test-results.json",
+      "sha256": "f060abee5847c5dbfd74faf6681bed6186dbc21cb4aef1b8c47d21ad97e98bed",
+      "bytes": 605368,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/report-summary.json",
+      "sha256": "7b5d3f4952712760c083457f74e67765a3b04960a6562d7345c49f674bcb06c3",
+      "bytes": 192497,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/repository-after.json",
+      "sha256": "2f0449604e5990fd1cd1fc31e26758ba6275d2c9bfe853be01f74650fdb1b09d",
+      "bytes": 147,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/repository-before.json",
+      "sha256": "2156b0c3b176dd276876a5e5a9e66196fdf3f00bd4fbcb9de3442ebf1870fb4a",
+      "bytes": 2365,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/retrieval-failure-analysis.json",
+      "sha256": "1896da93b6edc95744f6f18647b2cc324c8cf838b3eb4638dd7c298b51fddd1b",
+      "bytes": 4995,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/run-and/evaluation/evaluation.json",
+      "sha256": "0129039b1daca5eae532aa2e9db3bf055c9365d2274ea08fb2a5264cd90d8aa3",
+      "bytes": 774662,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/run-and/evaluation/per_query_metrics.csv",
+      "sha256": "a1b9c1b7cc78d12c11b240c755cc662a341e9f73d1d28dd6cda275dcaa16c20c",
+      "bytes": 23477,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/run-and/evaluation/summary.md",
+      "sha256": "d83b8c8067cab55a36c50410227725e428de6ed14b9c75c90516b3a1183636e4",
+      "bytes": 1379,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/run-and/run.json",
+      "sha256": "bccc197cb66674ef4b81f185fa578c2b27cae6fe12233682e4f2f79c5e4e5d6c",
+      "bytes": 13790160,
+      "classification": "large_native_retrieval_artifact",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/run-or/evaluation/evaluation.json",
+      "sha256": "a7c709a6b84e3eb207b3dc38d974c827dbc6451fbf00b6160f9846636668e7db",
+      "bytes": 778297,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/run-or/evaluation/per_query_metrics.csv",
+      "sha256": "8bdebd8ac2ade668aef8872361937df867b5ad2541ed71be0d6519f0c3a1c321",
+      "bytes": 23149,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/run-or/evaluation/summary.md",
+      "sha256": "901551ef6752b1a579886cabb7091f10df1a81815fe77f5f131063c3f8830c56",
+      "bytes": 1408,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/run-or/run.json",
+      "sha256": "fbe5e04fea668afda5bb263b8158b04a92817d9648c41e52c891a852764e38eb",
+      "bytes": 13841542,
+      "classification": "large_native_retrieval_artifact",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/run-vector/evaluation/evaluation.json",
+      "sha256": "030c5aa6aa142ec69d25f3ae4c1ff9eb3787259f06804e15ea8656bb440223c2",
+      "bytes": 772273,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/run-vector/evaluation/per_query_metrics.csv",
+      "sha256": "a1b9c1b7cc78d12c11b240c755cc662a341e9f73d1d28dd6cda275dcaa16c20c",
+      "bytes": 23477,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/run-vector/evaluation/summary.md",
+      "sha256": "d83b8c8067cab55a36c50410227725e428de6ed14b9c75c90516b3a1183636e4",
+      "bytes": 1379,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/run-vector/run.json",
+      "sha256": "8d085ce59b817956dd20e7218dbcc44362854b47871f0514aa7d8bf1dc46ce40",
+      "bytes": 13801833,
+      "classification": "large_native_retrieval_artifact",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/semantic-metrics.json",
+      "sha256": "9a24fbd57bf2bc2867f9b48836781d135ae27fbfe23e55cd2a58733cb5b7c575",
+      "bytes": 181160,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/semantic-versus-deterministic.json",
+      "sha256": "5e588bb1213e871dfe16fbafb76fbdf82914069ec15a00fb3b2a8984216296da",
+      "bytes": 2462,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/summarize.py",
+      "sha256": "a734be80dc7e82a4e35fba28170a457620e57bfed94e6aa086de4a0659e6b43f",
+      "bytes": 25874,
+      "classification": "historical_experiment_source",
+      "committed": true,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/timing-protocol.json",
+      "sha256": "959aa2d31683e200d789c8c97b732730b844359bdeeb7a25f401a9f70548f390",
+      "bytes": 983,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/vector-command.txt",
+      "sha256": "bf127f8983c81dd2d1dd2938174d19c86d3a57bacc8462d1d8acc5874bbe9e00",
+      "bytes": 722,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/vector-execution.log",
+      "sha256": "a367d8194e92ffc6cd6d23049016f3ebae9b4e4b41c5b60f4e146fb11e2ee74b",
+      "bytes": 119,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/CHECKPOINT.json",
+      "sha256": "f77194dc98844102f5cc809a76b1d52b52e07ee16b3148fa14433067525f757c",
+      "bytes": 21910,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/SHA256SUMS.txt",
+      "sha256": "79bdec37a6eadaac952b7614254b59625f8d9f1f04e9efa851b8f27beeab784d",
+      "bytes": 16850,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/cleanup.json",
+      "sha256": "cbfd5b2923a449cd89457011a1f2c40f32434d9e6d1c524e8c9f0a4325259036",
+      "bytes": 299,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/compilation.json",
+      "sha256": "9a83f0c2d41c064284ef3d95136f1979f27a06bde17ebd0bdd5df06f9b82be90",
+      "bytes": 7367,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/database-after.json",
+      "sha256": "3e7ea1f46334f5eea74fce3c1f2dda63269804c6163e80d166fe65914f707acd",
+      "bytes": 289,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/evaluate_concepts.py",
+      "sha256": "cadaea6436dd8509336c01fe554247708a508a68eb45d2531c8a1e9d228d5d3f",
+      "bytes": 9204,
+      "classification": "historical_experiment_source",
+      "committed": true,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/execution-record.json",
+      "sha256": "1f81dc00f27873edf4780ffac11c087940340b05d91f7c1650f8b99eadfb2132",
+      "bytes": 1872,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/artifact-manifest.json",
+      "sha256": "1d1653c505ecdaaf861566e3721f5cad66b2e54812fa73c4c037937287c16a5c",
+      "bytes": 6995,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/concept-index.json",
+      "sha256": "09f3eb5efee2e387f16bd338e94255147fb2d0825cb2d6dee4e37cf088fd4f71",
+      "bytes": 36649,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/evaluation-protocol.json",
+      "sha256": "7493c94aa1fbc91d5c20c0b57e25b1a1b31c5e9e1f4fdb3571a510289bf94f92",
+      "bytes": 1694,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/metrics.json",
+      "sha256": "c97f542cb69583c82b6d424a9ce9bc8e164307148cc399d023b8594ea7689dad",
+      "bytes": 2118,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/09d97242deb196c6a03bfc293c433cd113203d7aeaa09269cb19b2050c42ad6d.md",
+      "sha256": "5abb14ee967540b6f4f6e5215dbc564f79cb413df165278a8b904b6c8ed38633",
+      "bytes": 1734,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/0a471e831c5a43260c1f344058330595762d28046c4292804c7cc53e18300ea2.md",
+      "sha256": "333d9b62d7c4820682b709f309357302997822350fccb84d2ca059d8a0570aa0",
+      "bytes": 1773,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/1f2da5f26b2a14ade284092b819945516a3c5d17e4db9eb2383d4431ee1c162c.md",
+      "sha256": "68ded841776be27a0b4ea95036cbe47d97bddf6204277e8ce079ba4ca109e1f3",
+      "bytes": 1771,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/2392225f82a4cc1cd306a4091e7df94193f4232fa6e7596c566a5f2ac82eff6c.md",
+      "sha256": "abc42c20d2f974116c1f421de057b543e677495898b250c0e3dd56cd2df8f684",
+      "bytes": 1803,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/2b9740cd4e88a98c6806353f1b014d7ec73d52ccfba1d38e40b69199ce1bc3c7.md",
+      "sha256": "08b1bcd537c47a727a55329609e1aeb012cc1c14551fc642960e7263d1f2db8a",
+      "bytes": 1766,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/34c87e51296740e7fa203f55e06906c37ed94218cd20f49441c943f611c973f4.md",
+      "sha256": "3bcb851e3142a75b5bd3b8ce713c98fb5cf22660d6e5313a7a7794cb5a3addfa",
+      "bytes": 1762,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/3d5908cb381e4bb8b57368e441e3e3246851a7c38a02053a3d74957659c8b334.md",
+      "sha256": "e69ed5c95dcf3eef1f3857035bd8a09db90d4d0d80a5b3c6223143abb3dd3bd5",
+      "bytes": 1782,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/41c8ed077ee654d0b39228143220b5c968c1e0249323687933da0eb4434bef8f.md",
+      "sha256": "e36ef678d4d44a07a9f94ecc0a70f91b2ed23fa0b47563082bf6e32c84d39b4b",
+      "bytes": 1824,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/511d5d19291d6d5876eb0bb09952e4a1864efe804394af2a6df9328f310df84b.md",
+      "sha256": "75465153b42aa53f141d815f4b39c31ea7504db2de0f7b2ae49f113677244d57",
+      "bytes": 1795,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/52925d47811bf89494cf00bd3e42da746b7635fc693ba1224b75c794967a82fb.md",
+      "sha256": "5fa755a3a1acc7fd2eac88021d19c76ff2b8be763ca9782b339904fa36afe457",
+      "bytes": 1751,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/53a587122d8ad6fdfa3c6696835cfcf10e985f0c0fefb76096752fba93f51d55.md",
+      "sha256": "d3b200d09dd8f05fd7ff47f0977d26abb54692e3a41db52134468f8bbacc31fc",
+      "bytes": 1814,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/5d269fac0ee11babd21bd40f49f3cfadb2e4524b6b8271a3306fa915d8ade6d0.md",
+      "sha256": "6e47692b508557bf788705a197d8901f8b774caccd8ba1fbcdd93f58de236dbb",
+      "bytes": 1757,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/5d342c88e13977c5f1749b928b1b14f7ddfdba15d0706db3a42c8f4be181e6e5.md",
+      "sha256": "0d06bc918eb77c7ca10702b1a925bdb4417e1ce1e2539c73a933b5d7405a57da",
+      "bytes": 1774,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/5d8fa6111d30c5970f389a445aabe68db5fa2722b19bdfd42fe1d3bcda6ad46a.md",
+      "sha256": "d8b956cf293622d741286a38a5e5b5ae7594c1a3bd359d06de5c78f6a53b6fab",
+      "bytes": 1736,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/65dd395ba030066a4e4951692720f298b4dfbf480186c8683bcc2a68ddbe5c93.md",
+      "sha256": "6d279a824e172ac9d884c131a4c3c22c0f2ced1f48f4ce55cdd428c0d3adba94",
+      "bytes": 2230,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/67d671c4b0c78a21635b461fd5e41e34f365d17ba6855a70db3c9b1c14b37d44.md",
+      "sha256": "a467b4fac88998c6db18d84ddf76727066b18260b107e944bc054a4ed313813c",
+      "bytes": 1761,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/7513c33e1ffd777ad59cec203e2fb9e2fcfd59bf2f8b08a6642a67db27337e16.md",
+      "sha256": "4c451454dc05cf83fb8f5063f73512875df7b33f2ebcdec09f7bdb113073f1ff",
+      "bytes": 1753,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/78de91fb5ce89f444a7b02cf16949377c4781884402feb5b627406f6a5eca7eb.md",
+      "sha256": "07f8671ffd0c95e6bcbc360e0a35154707a38926912a3fa77b3720e770559a9f",
+      "bytes": 1724,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/96ac618225c4387e98eae23ff16a2d271ca4c7d84ac03e78d9bbcbea03c83bfc.md",
+      "sha256": "0959bf20463be1b70d86ee37e09ba259617cadc21d7cbd1789bad33bf8ee5a40",
+      "bytes": 1749,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/99e2116b0331092a1b30d041b1600dad38c2ccc01a8e1fd01c1d391db952f7b4.md",
+      "sha256": "31694314c2f10967983f0dacbc563a57a57f0bd19ddf6b5ff3a2c691f6a61694",
+      "bytes": 1745,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/99e8b3ab24eb297d9ad10eb48ced3057eca9b4858350fc3c754e17aa81dcdf19.md",
+      "sha256": "82af882433e9b3cda8598716d82d9ebf3d2ff7f5d2e442e4518cdc428a1aaa58",
+      "bytes": 1811,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/9c00c51f248848fb2a07e0bbc6d19a87d2cb0dd2e614d3ecfb1bd95572957f24.md",
+      "sha256": "83b60acedc0a2b4711aa57da44857d45c2fefab521fc8d165d55106a4a19de32",
+      "bytes": 1776,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/9da14957a21c30baa7449e082e642f0b1b6e5534c644c65102b1c4804ac90e36.md",
+      "sha256": "1322aa63976e1e641792ec8216ef46d2828aa6eeb972bfe155bcbf2d80e7c6df",
+      "bytes": 1761,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/9f9ca734518dd82f3583651df9688a9dd81448a686183274ef178db3fb9e095b.md",
+      "sha256": "85b791ecd4417f8141993d19adc3756db09a2a9aeaeda3182c12199e6c7f774b",
+      "bytes": 1776,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/ac485cc383ab374cf775b9b00a2e81e29372b795916dc8abc3d6e358241837e5.md",
+      "sha256": "828f27be656a4aeab172b7a6ff598833ba3b084bbc66f8d6c05d78e677a800f6",
+      "bytes": 1754,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/b97d86544bd8ef23b384faf795547abe9d4df9f8269751e6a452409040543096.md",
+      "sha256": "c903ac3da182c8b86bc13836a3c6e753f28ce538587cd1cc2ffa220f0360c724",
+      "bytes": 2235,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/c6ba195b452b023ce4be3a3f0eca269bfdcb91cc4d1b80ff8e991c01132a7525.md",
+      "sha256": "fe7c5ac964551de509fa38571efd0d9059729e38ac7b5d7603d9b47f28bdc882",
+      "bytes": 1771,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/d63caf8304757a89f17171d8f19cf57f96c9f1d030dbda0e49dbe2e346fb8bb3.md",
+      "sha256": "a51115287d85c0c86d2cba4dc1313d32a8a7f2806c00612c9ca7e0d98aecbabb",
+      "bytes": 1765,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/efffa439dd56ff8d08ab0020d1fc3fa88d61b3c510b475a798a4e250d50de6ae.md",
+      "sha256": "8e75c643cc31977ac94768e9cb17fe1ef8a3a48ec18f4598684cd1e77e4cc2e9",
+      "bytes": 1752,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/f307ae56f01f71a41f646a8f9b292d98de7213bebff42d0dbdd5d59ccc69f370.md",
+      "sha256": "eb232c7145aea217a2b61371fa4092a10a30e91168697dd223a279e242012008",
+      "bytes": 1837,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/f4acbbaaaa5509e507a0f25ce226e7191f889363b968c95b8635f500e29e808a.md",
+      "sha256": "4a1412776591659389ea9bd8be35be44b06fe89caabd16ac532f087772c13491",
+      "bytes": 1761,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/f7004bdee08a8dff8459d660891e487fa28951842466cbe2ba6ea90c77a51cbf.md",
+      "sha256": "12ebe6b8c5ffe55d36226b912a3b8e4badae8f3577fde8eade5ef0c89e064c6c",
+      "bytes": 1768,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/okf/concepts/fb6e054bf870494e3cee485cfdfddae96c91f95686bed5310159b025bbb88b22.md",
+      "sha256": "31f63765c85b15bb569f759d4c9cad6a09db3c18307b93453547d4cdaffa2c88",
+      "bytes": 1771,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/quality-details.json",
+      "sha256": "04ff9bb11fcdc369ca901d683f05f96df9152b7b0f1d12f5602505dc82ec8f73",
+      "bytes": 9755,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/budgets.txt",
+      "sha256": "331f57d6547964426402a40b77d47d4cd5ef3fd37e6e9a28e36e18dce03cd542",
+      "bytes": 57,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/code.txt",
+      "sha256": "aeeeec3ee9ae43e27f6191df8813159d37612b370e11febe06eb14ff6bc225c1",
+      "bytes": 75,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/context.txt",
+      "sha256": "7d69b75498aea527ac40d88d31beb5b18bfd6990046df2d11aafc005a2e8d872",
+      "bytes": 122,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/duplicate.txt",
+      "sha256": "744f9c5de9f2a0e7a5b43924b5315fa0164a57051329e5e8e736050db4bb8a5d",
+      "bytes": 71,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/identifiers.txt",
+      "sha256": "f3c9d1c2764565f8a242297c61f2cf7388f46d3e225def0bc0e162c936a44e15",
+      "bytes": 60,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/implicit.txt",
+      "sha256": "a23ada16a1bb102216a25e574286d870f9f6a9c7846670478dcc9d516ee38c2c",
+      "bytes": 56,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/incident.txt",
+      "sha256": "78d7f0876618d843d3c68075e19c49c9033e9b60dbd9fd143dd55148a9b49150",
+      "bytes": 84,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/message.txt",
+      "sha256": "4a68a69de64a20992e287295e5dd30cbe10c3f8252249a7a6730f0485e277b2c",
+      "bytes": 108,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/negative.txt",
+      "sha256": "2e45f6400b8f08aab56f94acc672d5f8452715b4002af5b9774da9bc3f15b6b0",
+      "bytes": 72,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/path.txt",
+      "sha256": "b7642223cc4c062b437eb30c3cacd798a566444d2ef719aebd3eb7f118d08119",
+      "bytes": 75,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/payroll.txt",
+      "sha256": "addbd500aaab86db20bd1dab514377957ebbfc12c5905ca62d1b083a79bd4547",
+      "bytes": 128,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/registration.txt",
+      "sha256": "a2b40dabf59e5d6274a22a270da55fc5b8804b8a5b1ae439e2166c2a9c38bb02",
+      "bytes": 101,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/unclosed.txt",
+      "sha256": "b871fed3c4c23bbe7a60fa292c4b954a0faabbddcaca3acc19f985d1e581ac49",
+      "bytes": 35,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/unicode.txt",
+      "sha256": "41c6da155b45620cc0498a8b0ab30a5e7b0c44d0b8d7d19a58d2d3512c576eb9",
+      "bytes": 98,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/extraction-evaluation/synthetic-inputs/unmarked.txt",
+      "sha256": "e85fbfd9c72e12af99bd870b3dbddb8890e5d20e233e36e010f400b056c193f9",
+      "bytes": 63,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/focused.exit.txt",
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+      "bytes": 3,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/focused.log",
+      "sha256": "d4c75b42330e929f38943a22e0f93002524200673ff5b9097ea73f01f708b041",
+      "bytes": 13604,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/focused.stderr.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/focused.xml",
+      "sha256": "e7e3555925e78f68f074aff03c8d3efce498a5c4d5a676d1435ff23c12030a6c",
+      "bytes": 8138,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/git-whitespace-final.json",
+      "sha256": "a3d9ecf2ef998e8b20e714d2b617a8c36336b65320e2090705234c2868f1b0a0",
+      "bytes": 3189,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/official-specification.json",
+      "sha256": "b7d1e57cf2f52cfced2052507696cb29ac666abc5089bfdd617a2f558c8283bc",
+      "bytes": 654,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/prepare.py",
+      "sha256": "0ac06bcfd170c9b975c06a416a2759a04c721e9a3eb36cbe602a78749fc338fc",
+      "bytes": 1000,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/preserved-before.json",
+      "sha256": "c1dda22e9aa0fd5d25b315eb3fcea17383958dc8934cc0805e2c1aeb05bdff61",
+      "bytes": 167242,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/regression.py",
+      "sha256": "e756b2001b83770ec9e8adaa59bba514d4231c407774aead1fda9b09b9f31561",
+      "bytes": 4275,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/regression/heldout-access-audit.json",
+      "sha256": "4d8e105e8904a1b207db92df64dc8b8373568c3c08f06f9840ff1de69365ee15",
+      "bytes": 465,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/regression/regression.log",
+      "sha256": "8cdc7252cc7b69f8a993183393b16f081588b4c7909a7a7e545b87c6443fed5b",
+      "bytes": 91208,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/regression/regression.xml",
+      "sha256": "ab3e0802e5557ca2e2693864874699f319e202bd21d62ab67669f9fe5e848904",
+      "bytes": 94410,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/regression/test-command.json",
+      "sha256": "02832e177e5f8b306bb1cd7c5de465dd8f1bb03aeb507f9673ecfd84cc9a98df",
+      "bytes": 911,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/regression/test-results.json",
+      "sha256": "934929eda92c0f983a9e14f8607e70c0c331b164df7e9b142ef3c408c6d1ae56",
+      "bytes": 657859,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/report-consistency.json",
+      "sha256": "345fb50f7f0392a5d8bed55bbd78791cc8c4beb90c58a24c9d18eb19bafbccba",
+      "bytes": 330,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/repository-after.json",
+      "sha256": "9b54287040ca3af0ed88cf97d0593076b1a61fe79927db5615361128ac55f13f",
+      "bytes": 729,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/runtime-preflight/database-before.json",
+      "sha256": "d063b06429a9fd89b7079125ee025b79388b5d9721e7344de6dec2f38ce40572",
+      "bytes": 302,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/runtime-preflight/original-container.json",
+      "sha256": "cf7ebfd64a46f29318501a259e515415f6952ae4e056342e0e59ee3d51b54018",
+      "bytes": 233,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/runtime-preflight/preflight.json",
+      "sha256": "bb0543fcbad6fab11092b26667bfbd9ee182d097f1b2e83e64d09dbc5520e01a",
+      "bytes": 876,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/runtime-preflight/preserved-before.json",
+      "sha256": "838425cc6ca12694597b050dc680b1e039d9f76f2cbef2ed4f448f2ef0616ba1",
+      "bytes": 151478,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/runtime-preflight/repository-before.json",
+      "sha256": "2156b0c3b176dd276876a5e5a9e66196fdf3f00bd4fbcb9de3442ebf1870fb4a",
+      "bytes": 2365,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/seal.py",
+      "sha256": "ca480d5e789cc60f66cf6379bb92018d4c183f0eca292bc3e537e85f34dfd27a",
+      "bytes": 7227,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/spec-recovery-verification.json",
+      "sha256": "92a83fc2852ae14d2d4a5bccb61c720041c71b17ab44d44da40796629ad4a23d",
+      "bytes": 246,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/verification.json",
+      "sha256": "7f6d3b8593e9aef24b9a5b3ffdce24e8af1cb78ce1e932d3e27cca371c2f65fb",
+      "bytes": 1841,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase42-concept-extraction-20261208-v1/verify.py",
+      "sha256": "0e65bc3300b620fb4ff093bb9b2f895a98e6021d7a3cd630d6e3e21105774228",
+      "bytes": 7165,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/CHECKPOINT.json",
+      "sha256": "b5d81450eb7d073b2530e72e2a95ee009afd243464929d97e053a76b2b07f0d6",
+      "bytes": 16036,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/SHA256SUMS.txt",
+      "sha256": "ffc2fb433178f79a9b137a36cda8be9ac127f02a47cf4104f51668f5d2744852",
+      "bytes": 10854,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/authorized-source-changes.diff",
+      "sha256": "3176eac604372a3ab6547a34337fb468dbc1db45f2823c96fa0394dd2e984c7b",
+      "bytes": 1536,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/cleanup.json",
+      "sha256": "522566efb5af26ea5e894aee42be0c72a2fe512df585c0f09e656bb34197521c",
+      "bytes": 291,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/compatibility-receipt.json",
+      "sha256": "f9af165279fd18eb74fef4d02269c63483aefd31642b7e906f92f55c329febc2",
+      "bytes": 1115,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/compilation.json",
+      "sha256": "61cf7ffbc5afd5de65e3baf6ba8ae8cda23d55f2203b70231763fcd1beb16ebb",
+      "bytes": 7557,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/database-after.json",
+      "sha256": "3e7ea1f46334f5eea74fce3c1f2dda63269804c6163e80d166fe65914f707acd",
+      "bytes": 289,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/evaluate_graph.py",
+      "sha256": "26a3550933b54f51b129d59d5f83f2ef3a04f9db86cb98c73491d8f1a27048f3",
+      "bytes": 12298,
+      "classification": "historical_experiment_source",
+      "committed": true,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/execution-record.json",
+      "sha256": "2a83615e4b63f1decdd3d7d6d35790b91c5b47862c40d49035e9c5c466a2a7dc",
+      "bytes": 2247,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/fixture-repair.json",
+      "sha256": "dc7da5f3779abca6ef71687b775a2ab55312f07abd807f086beb8d9aa7094b23",
+      "bytes": 215,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/focused-02/heldout-access-audit.json",
+      "sha256": "aa315f75d8ef540184e74a28c51a35e5da08295980505933307acbc9f5b3762c",
+      "bytes": 464,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/focused-02/regression.log",
+      "sha256": "5bf309c82189e652a3aa665693201277bde6cfd8a9ba222e41d3dee122076155",
+      "bytes": 4479,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/focused-02/regression.xml",
+      "sha256": "9a7330f0f866a514b99ecafa43b58d6a7fdcc37b3ad3ced0f3342b9b5e53461b",
+      "bytes": 4550,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/focused-02/test-command.json",
+      "sha256": "2a39b2d50972a972b1465e28df974886b12010807cf903ff46184045250634a3",
+      "bytes": 836,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/focused-02/test-results.json",
+      "sha256": "42755d8f3434db60fc87be13115a8fad2da280577ceabf09d9538c697c32f9ce",
+      "bytes": 30247,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/focused/heldout-access-audit.json",
+      "sha256": "aa315f75d8ef540184e74a28c51a35e5da08295980505933307acbc9f5b3762c",
+      "bytes": 464,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/focused/regression.log",
+      "sha256": "7a5d77ba3ce4e157ba13b13f3f8283233e9cfb1f770ac5a508e9fb29300bf73e",
+      "bytes": 76535,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/focused/regression.xml",
+      "sha256": "d7548f038a3737b53316c78aa5e99b1649f2d0e9b19a55b7b7db9e2efbd0280d",
+      "bytes": 74464,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/focused/test-command.json",
+      "sha256": "b08a3fa7c3bf79c623eb7538a766c88b5a7812a343fca0aa953b777e5fe7e90e",
+      "bytes": 830,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/focused/test-results.json",
+      "sha256": "3bd4020bbed621a55725bd9959edadfd201cab86dfa5041102314cd82b063dd8",
+      "bytes": 88473,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/freeze_migration.py",
+      "sha256": "74db8e78af733d8e6327a4b4cc9056698e3e9b713e8520b5f711e7742d6e0620",
+      "bytes": 6188,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/git-whitespace-final.json",
+      "sha256": "e40e7c560715f278d39986e595eaf213e526c6bdca82a12dfaa7242f3b7c3c9d",
+      "bytes": 4662,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/graph-evaluation-02/evaluation-protocol.json",
+      "sha256": "b4269c433617a6724a3eab46c65ac804861376a22a79c8b5b8a0024b736fd8f3",
+      "bytes": 1754,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/graph-evaluation-02/indexes.json",
+      "sha256": "c7cfcf95c1292002dc721b21e55acaa5c51cd1a27d85e616de9f05e6a05ac375",
+      "bytes": 3985,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/graph-evaluation-02/metrics.json",
+      "sha256": "c8ae4999a1d3503603f4a6713b769fcbaf786ba30429928a7a03adfecd75c79a",
+      "bytes": 1874,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/graph-evaluation-02/query-plans.json",
+      "sha256": "4910fcc7bdad4e36fa6420658afe995c28d89af9395c985a5ee45b449a693074",
+      "bytes": 7496,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/graph-evaluation-02/representative-graphs.json",
+      "sha256": "ba310b7d58ce42bf057b4fe38a0dc1819a9437cc8d1ffe533a5bd2b802fc8a33",
+      "bytes": 72035,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/graph-evaluation-final/evaluation-protocol.json",
+      "sha256": "641e1c4fc0173e35477bbb79fc787abd4a95a1993e23eec4e575328aa8c356ce",
+      "bytes": 2371,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/graph-evaluation-final/indexes.json",
+      "sha256": "ff85b8b9e66b8b721e48302a6f9d5d556fd7112d1fb33f9b000c34e16d50638f",
+      "bytes": 3985,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/graph-evaluation-final/metrics.json",
+      "sha256": "315e018079fbb8ee258865fd7cdb2a1ed41a08da5e0a5f2822c51ec673e32352",
+      "bytes": 1962,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/graph-evaluation-final/query-plans.json",
+      "sha256": "630872cf30eabace6ac2df0c3bc3b21e7e222b72abe343ae9a5e1668b6d91c63",
+      "bytes": 7496,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/graph-evaluation-final/representative-graphs.json",
+      "sha256": "006acfb28634dac30ec1e439b583ebe0f907e7c4c2c470ff389eb4b8ed8921a1",
+      "bytes": 72035,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/graph-evaluation-final/synthetic-sources.json",
+      "sha256": "a0fff83e60cde81efa886c53f265c8c44e623539e9a5e19cc62420968da68321",
+      "bytes": 15141,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/graph-evaluation/evaluation-protocol.json",
+      "sha256": "b4269c433617a6724a3eab46c65ac804861376a22a79c8b5b8a0024b736fd8f3",
+      "bytes": 1754,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/migration-roundtrip.json",
+      "sha256": "ae65353214e6188de78dd59d66ccd4519c158761987b11752280e0fa5464ed60",
+      "bytes": 428,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/migration-roundtrip.log",
+      "sha256": "b5172b2dfc1f03f35ec273a4d7f93a8975bbeb23ae5777f0fb2f8679336db8cc",
+      "bytes": 4568,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/migration_roundtrip.py",
+      "sha256": "e5177870092f81a6999740b9a27e8963c805fe1d10762e026f0ac19040494523",
+      "bytes": 3972,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/prepare.py",
+      "sha256": "b66da2fbdbd68a8ecf57a4f6acd1027fe62bfa177581bc8a5558b40bff0cb381",
+      "bytes": 1114,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/preserved-before.json",
+      "sha256": "4a2a45ea084ce26a07d71e09bbb2bc16da18a033a82e5c9a93956f1313e5d87b",
+      "bytes": 184812,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/regression-final/heldout-access-audit.json",
+      "sha256": "4d8e105e8904a1b207db92df64dc8b8373568c3c08f06f9840ff1de69365ee15",
+      "bytes": 465,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/regression-final/regression.log",
+      "sha256": "05db1ee5074e759fa94f50142b91fe90f4f9b505888ffecf3059c890e5ba4d35",
+      "bytes": 95195,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/regression-final/regression.xml",
+      "sha256": "2932f4317dd6759d4b5895d969ec126b20d1da511a018aa080c53e3f147f2a74",
+      "bytes": 99366,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/regression-final/test-command.json",
+      "sha256": "d7b5668f18a95dedd3a4e4f323722ce0cb30c6a20a97632f915e5aa55529a569",
+      "bytes": 929,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/regression-final/test-results.json",
+      "sha256": "45a3bc28d984c88f51844eb9ff557d8a6fefa4f38ae6bccedd094f75a038e5af",
+      "bytes": 692234,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/regression/heldout-access-audit.json",
+      "sha256": "4d8e105e8904a1b207db92df64dc8b8373568c3c08f06f9840ff1de69365ee15",
+      "bytes": 465,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/regression/regression.log",
+      "sha256": "3b190675973ed0753207c235d392b4d134ef0c849f52896eee3b4c13947bccd1",
+      "bytes": 95805,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/regression/regression.xml",
+      "sha256": "f36eb0244438e1a240cba70fe8030a422a8834113d97c2b6da9f4a2d0bb12794",
+      "bytes": 99660,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/regression/test-command.json",
+      "sha256": "a948c82a36dd923837746ac9eb689e7b7e3da22cfa2ffbffdcafc91f0fb6c26b",
+      "bytes": 917,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/regression/test-results.json",
+      "sha256": "948352cdffbe34f726d22015fad37792dbed0c99b31f48f48aafbcc1c2e187f4",
+      "bytes": 691551,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/repair_test_constraint.py",
+      "sha256": "3b7ad6f6378eb661423a7f5b258c50c4227ccdb337b7083cebd9fab410a4516b",
+      "bytes": 1712,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/run_tests.py",
+      "sha256": "bbc5d8a998f599cdc4fc23d9d2d4110590079d72cf241118564c7552028f6a8e",
+      "bytes": 4621,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/runtime-preflight/database-before.json",
+      "sha256": "d063b06429a9fd89b7079125ee025b79388b5d9721e7344de6dec2f38ce40572",
+      "bytes": 302,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/runtime-preflight/original-container.json",
+      "sha256": "cf7ebfd64a46f29318501a259e515415f6952ae4e056342e0e59ee3d51b54018",
+      "bytes": 233,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/runtime-preflight/preflight.json",
+      "sha256": "bb0543fcbad6fab11092b26667bfbd9ee182d097f1b2e83e64d09dbc5520e01a",
+      "bytes": 876,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/runtime-preflight/preserved-before.json",
+      "sha256": "838425cc6ca12694597b050dc680b1e039d9f76f2cbef2ed4f448f2ef0616ba1",
+      "bytes": 151478,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/runtime-preflight/repository-before.json",
+      "sha256": "2156b0c3b176dd276876a5e5a9e66196fdf3f00bd4fbcb9de3442ebf1870fb4a",
+      "bytes": 2365,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/seal.py",
+      "sha256": "8276ac3208afcbcfb6ed2c7ca36d1f0cbc7e85764c93b6298dda58f5dd36c14f",
+      "bytes": 6577,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/verification.json",
+      "sha256": "d01eca8569f8c880e4e0f79e0962d1c2c2cb60e7cdeec6c1d0fd95ce14c2c845",
+      "bytes": 3242,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/verify.py",
+      "sha256": "996e61029366ef04934d4157692117244ba7892f9b13205a9780ae686486f89a",
+      "bytes": 6439,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/whitespace-correction.json",
+      "sha256": "48cad33356ef124ff1edc1b9873f6bfbedb020ff1ead4a5a3f7ee6d86a7b9336",
+      "bytes": 813,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/CHECKPOINT.json",
+      "sha256": "3b221053b0a2106a486b26e1be3fc1f6e3f0a68726b48eab4f4628846c43d93f",
+      "bytes": 13674,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/SHA256SUMS.txt",
+      "sha256": "71eee0c4744a0dd725dba26b279d6818cf3a1a0e19602157869c0cdeb4d6609e",
+      "bytes": 8348,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/authorized-source-changes.diff",
+      "sha256": "0a99cd1b1af59b3b694d9b58109862b828cc1ca98b28a2be3d2453e64d8042d6",
+      "bytes": 1738,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/cleanup.json",
+      "sha256": "522566efb5af26ea5e894aee42be0c72a2fe512df585c0f09e656bb34197521c",
+      "bytes": 291,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/compatibility-receipt.json",
+      "sha256": "411df14637ba9fae3d43ea6e98c5d47fbd1788879606a3c882752e0bd1c9a5c4",
+      "bytes": 832,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/compilation.json",
+      "sha256": "0fbfa4ea040cc7eaa103449aeba40d60c1fe35253d4cbc5365e21b9604e09c37",
+      "bytes": 7861,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/database-after.json",
+      "sha256": "3e7ea1f46334f5eea74fce3c1f2dda63269804c6163e80d166fe65914f707acd",
+      "bytes": 289,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/evaluate_references.py",
+      "sha256": "4bf7e63e1e2f15f49a2baf56035a12ea45859ba020676bf81fc366a7ddc92df6",
+      "bytes": 12334,
+      "classification": "historical_experiment_source",
+      "committed": true,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/execution-record.json",
+      "sha256": "384629aee64d205196cdd9fd7a87c5168a86e58f83253f096721d20ab51a8213",
+      "bytes": 1906,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/focused-01/heldout-access-audit.json",
+      "sha256": "aa315f75d8ef540184e74a28c51a35e5da08295980505933307acbc9f5b3762c",
+      "bytes": 464,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/focused-01/regression.log",
+      "sha256": "6998cfe74bcaf4e44c17a71a2e134d91782c2df831c985f28a72e6f0e8d530a3",
+      "bytes": 7360,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/focused-01/regression.xml",
+      "sha256": "62b3c83541e7df3c1d0be504b0950f9c8b10656036ed39d91ada25428b18fd38",
+      "bytes": 7356,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/focused-01/test-command.json",
+      "sha256": "c2239b739e03734995bdb0d0780a297aa48ed01fedb360c2abaa980fcf267183",
+      "bytes": 843,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/focused-01/test-results.json",
+      "sha256": "12f5261baeb26c8399089f437136f313f24393a33e8d65a03dd4b673e1ccff09",
+      "bytes": 40315,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/focused-02/heldout-access-audit.json",
+      "sha256": "aa315f75d8ef540184e74a28c51a35e5da08295980505933307acbc9f5b3762c",
+      "bytes": 464,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/focused-02/regression.log",
+      "sha256": "0a2268462b3d8d002fb12aae5ab51bc7bbc8d3e14fca0afad11671b9bbe5d9ad",
+      "bytes": 6171,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/focused-02/regression.xml",
+      "sha256": "a383339ee57f4db58efb9dd8193f444b8654704902ef7479fa17cd35fbcb9fc0",
+      "bytes": 6613,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/focused-02/test-command.json",
+      "sha256": "370deafd9b1038ff4403a5a7f62803010838d508889c39b3f47cea64d4f0bfc5",
+      "bytes": 843,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/focused-02/test-results.json",
+      "sha256": "cdfd8ba28bd358898ff17eb2d70615c1156a73b60d6390d726bcc8db44064160",
+      "bytes": 43310,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/freeze_migration.py",
+      "sha256": "177b24c45bf01d844ab5d2f27892be8dca65ab0ebb44df7eb59fe0362ef66724",
+      "bytes": 5193,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/git-whitespace-final.json",
+      "sha256": "974c72a1d19065f4b1172e02f5ac36eb9880b5ac33a02119ac5e40b75c8910b1",
+      "bytes": 4627,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/migration-roundtrip.json",
+      "sha256": "43bc8490df8af22f34023f151a1620a8c45b24c3890f401b2a763ecb3f2f1a6e",
+      "bytes": 428,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/migration-roundtrip.log",
+      "sha256": "84a1c7717dad016cae46b65dcd32a82d9e2475d5ca8d6295a9d9a4147bc24e2d",
+      "bytes": 4872,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/migration_roundtrip.py",
+      "sha256": "aec8718d7bba2b1ec6274b6ba05e9bdd9d81496e61ba48fa9a3870f62a772b2b",
+      "bytes": 3990,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/prepare.py",
+      "sha256": "fb3f7ca3be0712beccc9e0dfad109184d6c896a5a025cd0ce5ae0193178e79cf",
+      "bytes": 1166,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/preserved-before.json",
+      "sha256": "801145011e22fe2332a098c00596e8c0fd4671849bab5f4eb2814735b349c59a",
+      "bytes": 195913,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/reference-evaluation-02/evaluation-protocol.json",
+      "sha256": "1fa4d6724d7939bd83dd3ce79458aaef239cb4d59eaee31bed783758a9ca4847",
+      "bytes": 2014,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/reference-evaluation-02/metrics.json",
+      "sha256": "a50d5511156d8a51e7ae2670035e942d514692649f5bc8622c46fa3bc900f984",
+      "bytes": 1758,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/reference-evaluation-02/quality-details.json",
+      "sha256": "77361bb83a19bb2acb68c51839373c0957282750f16e4dfd4ea27982551793c4",
+      "bytes": 23207,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/reference-evaluation-02/synthetic-sources.json",
+      "sha256": "133d01bf48c8e66005cf1ec811dc3afa5b65fd6d756e953092bd6046c094f13e",
+      "bytes": 16377,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/reference-evaluation/evaluation-protocol.json",
+      "sha256": "1fa4d6724d7939bd83dd3ce79458aaef239cb4d59eaee31bed783758a9ca4847",
+      "bytes": 2014,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/regression-final/heldout-access-audit.json",
+      "sha256": "4d8e105e8904a1b207db92df64dc8b8373568c3c08f06f9840ff1de69365ee15",
+      "bytes": 465,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/regression-final/regression.log",
+      "sha256": "8e06927db813c1786e0d5cd2d54d5b4d14a19d9711e754eb4197814bf394ff93",
+      "bytes": 100663,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/regression-final/regression.xml",
+      "sha256": "c5331d7e9e67c32a7f46cc24367efb77c16830325529a1ab5bac10a02ac5cb77",
+      "bytes": 106132,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/regression-final/test-command.json",
+      "sha256": "832f1ff5ec350dd2cf6e707346b746c1bb70bc1bbf41b90f328f83758cf85796",
+      "bytes": 927,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/regression-final/test-results.json",
+      "sha256": "8aa1e7d2f22375ce9c2949687bbc02933912469c1fee30e0635ed7f559bc0ab1",
+      "bytes": 737959,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/run_tests.py",
+      "sha256": "8a915a503b8e7769642b49dda0065a69f02a5d08dfa3732e17051a90e5e610da",
+      "bytes": 4630,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/runtime-preflight/database-before.json",
+      "sha256": "d063b06429a9fd89b7079125ee025b79388b5d9721e7344de6dec2f38ce40572",
+      "bytes": 302,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/runtime-preflight/original-container.json",
+      "sha256": "cf7ebfd64a46f29318501a259e515415f6952ae4e056342e0e59ee3d51b54018",
+      "bytes": 233,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/runtime-preflight/preflight.json",
+      "sha256": "bb0543fcbad6fab11092b26667bfbd9ee182d097f1b2e83e64d09dbc5520e01a",
+      "bytes": 876,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/runtime-preflight/preserved-before.json",
+      "sha256": "02eca4c3fff7cb4008e3f616d3df698ceb39f0c74008933e645c13f46fb8b021",
+      "bytes": 151478,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/runtime-preflight/repository-before.json",
+      "sha256": "fdd79b6dd9d749551859bd320d61d971efd72eb2c0b151b903f385bb71e57a27",
+      "bytes": 2367,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/seal.py",
+      "sha256": "224735566c760c21036fa7647f7083cf6eff5d5f4175d774b8808ca4f60611f5",
+      "bytes": 6487,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/verification.json",
+      "sha256": "1fc7d9b0ce849b5c6dcb9ecb044451ae7cc9daddcbec3a2d17f64ab27d2d66a8",
+      "bytes": 3565,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43b-explicit-references-20261209-v1/verify.py",
+      "sha256": "ac57758e13f0e192821f64a3480be5578fd4d30852527b497cbdf936512e13ce",
+      "bytes": 7120,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/CHECKPOINT.json",
+      "sha256": "1477d461acd4a0a0e4b806577bd480edcb67304e0065351939a0bd717457cb86",
+      "bytes": 20145,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/SHA256SUMS.txt",
+      "sha256": "17f249791ded82352ad65b0f5ee5520fdf472d82e1aee5d09fb82b3a9e023cb6",
+      "bytes": 10878,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/authorized-source-changes.diff",
+      "sha256": "db521abb0d2ddb91cb977b1c2025f982ef7f837c67809a513548eff0a78cd793",
+      "bytes": 2011,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/cleanup.json",
+      "sha256": "522566efb5af26ea5e894aee42be0c72a2fe512df585c0f09e656bb34197521c",
+      "bytes": 291,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/compatibility-receipt.json",
+      "sha256": "24837c55fd946b817e0f4ca0da4d2345b1bd1ee8818714465e993d6a1e9575a9",
+      "bytes": 834,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/compilation.json",
+      "sha256": "810e6c6f5fa6949d3925781ff7e2c6d487aaaa65215c4782d8a21b9d5a40b310",
+      "bytes": 8158,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/database-after.json",
+      "sha256": "3e7ea1f46334f5eea74fce3c1f2dda63269804c6163e80d166fe65914f707acd",
+      "bytes": 289,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/dedicated-format-before.py.txt",
+      "sha256": "3c1dfb684c62aa7948ae785cf8a1ec08e8a4ce11a776542802b2e6d64cf24ae4",
+      "bytes": 6488,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/dedicated-plan-v2/prepared-inputs.json",
+      "sha256": "0e143447342d7aab367812447b0a0a98e01628458241940f27805bc14029de32",
+      "bytes": 78185,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/dedicated-plan-v2/request-plan.json",
+      "sha256": "98dc02070821e45cb725b966ee02f3ec32e055fdad99bdcb862b18c7006469b3",
+      "bytes": 1532,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/evaluate_semantic.py",
+      "sha256": "1d4733dbc0db7489aa985a9652521aed6da142421cadf3e38f40d7c0c60ce68f",
+      "bytes": 19841,
+      "classification": "historical_experiment_source",
+      "committed": true,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/evaluation-compatibility.json",
+      "sha256": "bbefeb93495267f11b3744a3ab0dfe5a19fc927d43d087d41b0a52af5b43b2a9",
+      "bytes": 598,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/execution-record.json",
+      "sha256": "f786577d7cd50b3bc1e472c837490466a27849adc294f735dc4948c841abb290",
+      "bytes": 2136,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/focused-01/heldout-access-audit.json",
+      "sha256": "aa315f75d8ef540184e74a28c51a35e5da08295980505933307acbc9f5b3762c",
+      "bytes": 464,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/focused-01/regression.log",
+      "sha256": "c377d9dd456af5dabf19c7101632e51d8bd48a6324e020d346c723ecc35423ae",
+      "bytes": 5046,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/focused-01/regression.xml",
+      "sha256": "160053149ede9662cc1b2b492f4179d61fd61ff6eb41cdb395fab4106f5c62e8",
+      "bytes": 4760,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/focused-01/test-command.json",
+      "sha256": "5d52aa304170b5f42c20b2f0c62404cbf0afad76e07830b19ec837fdee5bbaaf",
+      "bytes": 840,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/focused-01/test-results.json",
+      "sha256": "abc144016c24921e4c4fb2b565ebb7dabeffb1226aa028c6669861d7ea943c0c",
+      "bytes": 29867,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/focused-02/heldout-access-audit.json",
+      "sha256": "aa315f75d8ef540184e74a28c51a35e5da08295980505933307acbc9f5b3762c",
+      "bytes": 464,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/focused-02/regression.log",
+      "sha256": "47e6ce7dd05dbcde62dfab48e2625bf02b3aa0e6fdc80935e1a10ec16c8f1bad",
+      "bytes": 5055,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/focused-02/regression.xml",
+      "sha256": "f1f00d720a184dd2d416715d3ff18ba67ea76085965d062fd44a07204f94d866",
+      "bytes": 5232,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/focused-02/test-command.json",
+      "sha256": "0224c8213929dddd45ba9c922883d490a37a3d8cdd815cec71353ceaca3a25c1",
+      "bytes": 840,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/focused-02/test-results.json",
+      "sha256": "81f7ce300960e261bc8a09622d7d6d6fb98c879e132d7a3a5dbe543862999ba4",
+      "bytes": 35342,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/freeze_migration.py",
+      "sha256": "a620b952009d15fc7dc55ee05ddb755d19634fc310db2f2d597c442594df7d1c",
+      "bytes": 6416,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/git-whitespace-final.json",
+      "sha256": "2968db95a7c6a924b4befe2dd3c440695d708d266f7d580cfe84e2f1dfc39d10",
+      "bytes": 5242,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/migration-roundtrip.json",
+      "sha256": "bdadc741cf19d4153ac7779a83c8de45aed8038c7ebf25e9a1b1997714f45da0",
+      "bytes": 428,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/migration-roundtrip.log",
+      "sha256": "3e620045ce42a0943242fdffb0ce15884f6525178fcf3be3a1256059a77b921b",
+      "bytes": 5186,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/migration_roundtrip.py",
+      "sha256": "cf906b86d6debc05de8f49e67fdaa9e2d5649d112b306a7045d692cdfd2bc3ae",
+      "bytes": 3990,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/prepare.py",
+      "sha256": "822ed5c2ea37e1af591e4f653ceacd3f0f9bc263b8087b26eaee739db2b2b47d",
+      "bytes": 1165,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/preserved-before.json",
+      "sha256": "9ed706f329e8dd271cba46c4b965a6ac5b2c5e17cc27c1ac7d99b91a518e699e",
+      "bytes": 204493,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/refine_dedicated_plan.py",
+      "sha256": "1eec08edee6a01124efa71e7a08e69f40258aef09cbc28c2367c0bd63976391d",
+      "bytes": 3845,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/regression-final-02/heldout-access-audit.json",
+      "sha256": "4d8e105e8904a1b207db92df64dc8b8373568c3c08f06f9840ff1de69365ee15",
+      "bytes": 465,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/regression-final-02/regression.log",
+      "sha256": "af4a4b1e7577e2a3e148f67e78d7f98c4734deb4a39df342fde23731b8f15068",
+      "bytes": 104797,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/regression-final-02/regression.xml",
+      "sha256": "9e1ec52c8c2c5e37c5ca267b093f9a1108032ec858aca1ae0a3fe99adefd0fa5",
+      "bytes": 111247,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/regression-final-02/test-command.json",
+      "sha256": "21130c7b0446181f12f93d5a43329eac65e48a95ad173f6c39f28c4a370be004",
+      "bytes": 933,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/regression-final-02/test-results.json",
+      "sha256": "c6996256956c03f9b36d4cd9bb9890e1639b4c1f655d5a008d9ed3b7c696361a",
+      "bytes": 773808,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/regression-final/heldout-access-audit.json",
+      "sha256": "4d8e105e8904a1b207db92df64dc8b8373568c3c08f06f9840ff1de69365ee15",
+      "bytes": 465,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/regression-final/regression.log",
+      "sha256": "35649ebf20f4896a1cc57f85085dea5a8904d25a203621c1049aab07a5bc3071",
+      "bytes": 104685,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/regression-final/regression.xml",
+      "sha256": "3c4f7f72e3e328054a5b39412f5a59d50618546df6c255a0dd397254bcbb11df",
+      "bytes": 111113,
+      "classification": "runtime_output",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/regression-final/test-command.json",
+      "sha256": "d6deccf9ee3b6d6e6df72ac79dbcf7b1a72e396afe06fa6aba3d241ae669131b",
+      "bytes": 927,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/regression-final/test-results.json",
+      "sha256": "012f9c4e99872b576eb317aea08fd88d6d7a8160f3453ea9828e4eb724a6c98d",
+      "bytes": 772838,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/run_tests.py",
+      "sha256": "66d5ebf9f952b56cd130acbcd00032c754d33ba4e5f7f26f119d822ba6c0a7d5",
+      "bytes": 4627,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/runtime-preflight/database-before.json",
+      "sha256": "d063b06429a9fd89b7079125ee025b79388b5d9721e7344de6dec2f38ce40572",
+      "bytes": 302,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/runtime-preflight/original-container.json",
+      "sha256": "cf7ebfd64a46f29318501a259e515415f6952ae4e056342e0e59ee3d51b54018",
+      "bytes": 233,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/runtime-preflight/preflight.json",
+      "sha256": "bb0543fcbad6fab11092b26667bfbd9ee182d097f1b2e83e64d09dbc5520e01a",
+      "bytes": 876,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/runtime-preflight/preserved-before.json",
+      "sha256": "5b67b9109bcd1a58205abf24bbd798ba07819c7e5e47acc68d1793f923bb976e",
+      "bytes": 151478,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/runtime-preflight/repository-before.json",
+      "sha256": "dedff594fb9b3c95d33f498e97b31d4df587df78aa5bafffa72f7dda1af92477",
+      "bytes": 2367,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/seal.py",
+      "sha256": "490419f2d157ba58acb328df8e4efda1170010a08bd2f79e3a8e300a6f956850",
+      "bytes": 7253,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/semantic-evaluation/dedicated-prepared-inputs.json",
+      "sha256": "6ac7c33f0a6b38f35c684b612c8d477e4a7f6c6c9943d022fa7221103bb6c1b1",
+      "bytes": 78118,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/semantic-evaluation/dedicated-request-plan.json",
+      "sha256": "978cd1a8e1526d883433c9422b170b39b20ef436862f318452cbf26e845f9e3f",
+      "bytes": 1230,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/semantic-evaluation/evaluation-protocol.json",
+      "sha256": "b7a5ea26b242ccafaece5a0e64a80f5fa1d29ec710c64cef3e4d14b35911b182",
+      "bytes": 2608,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/semantic-evaluation/metrics.json",
+      "sha256": "e61a02d91df5911cdf3d0d4f57b078c2f41833e8d94ead707f12dba991927b53",
+      "bytes": 4091,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/semantic-evaluation/pair-score-distribution.json",
+      "sha256": "c8e8aec42f6508ef8136dc48789173d0966f2e1e52bafd7aca046c4356d7503a",
+      "bytes": 28567,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/semantic-evaluation/source-cache-bindings.json",
+      "sha256": "c682e71b5b30748455165f57b5573f5c70a8aca26f18de4560b31dffcf10b859",
+      "bytes": 9975,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/semantic-evaluation/synthetic-sources.json",
+      "sha256": "0d3de2a6ac503fea2ad05e6a0154fd1850f6cc44ab606e28ca0bf03a5d1542fb",
+      "bytes": 175773,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/semantic-evaluation/variants.json",
+      "sha256": "f89d3071c0fd3f5c727b74cb99fd987e61a88fc7b479ba316b3faff8487d73af",
+      "bytes": 96175,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/supplemental-security.json",
+      "sha256": "a9bdeb397f39c2766402f19f74ac850de9675174cb8b1034c0489d5ea55e2556",
+      "bytes": 299,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/supplemental_security.py",
+      "sha256": "c5122d57f74e3b960747f4e2159c4b3b737f544f9868a5a26917a20396daae83",
+      "bytes": 2828,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/verification.json",
+      "sha256": "c711aed1e0135e6cbe44b1a0a92233cd92f84656bd2e2e9c73dadc6beea499eb",
+      "bytes": 4084,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    },
+    {
+      "path": "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/verify.py",
+      "sha256": "218d3f19f0161b70eea89c4a8e15821a8ddd3560ae44d31f8219c5373693a5b2",
+      "bytes": 7594,
+      "classification": "native_audit_or_input_record",
+      "committed": false,
+      "local_original_preserved": true
+    }
+  ],
+  "separate_storage_policy": "Keep original local read-only archives; private versioned artifact storage proposed, not uploaded. Compact public evidence is mapped separately."
+}

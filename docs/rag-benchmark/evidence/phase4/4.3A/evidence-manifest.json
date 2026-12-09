@@ -5,7 +5,7 @@
     "original_sha256": "641e1c4fc0173e35477bbb79fc787abd4a95a1993e23eec4e575328aa8c356ce",
     "original_bytes": 2371,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.3A/graph-evaluation-final/evaluation-protocol.json",
-    "public_sha256": "5ec57a704fcd040712a628a3646da7f24d7d6259115fb90856761bb1ad7d4797",
+    "public_sha256": "641e1c4fc0173e35477bbb79fc787abd4a95a1993e23eec4e575328aa8c356ce",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -14,7 +14,7 @@
     "original_sha256": "315e018079fbb8ee258865fd7cdb2a1ed41a08da5e0a5f2822c51ec673e32352",
     "original_bytes": 1962,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.3A/graph-evaluation-final/metrics.json",
-    "public_sha256": "2624f3701e16413433740a6c796359f21140318a17cab213df82cda75ed68ad9",
+    "public_sha256": "315e018079fbb8ee258865fd7cdb2a1ed41a08da5e0a5f2822c51ec673e32352",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -23,7 +23,7 @@
     "original_sha256": "006acfb28634dac30ec1e439b583ebe0f907e7c4c2c470ff389eb4b8ed8921a1",
     "original_bytes": 72035,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.3A/graph-evaluation-final/representative-graphs.json",
-    "public_sha256": "184fd262da1a640770d314e61e49bc2f19c273875d33a52a17334fa7b5875890",
+    "public_sha256": "006acfb28634dac30ec1e439b583ebe0f907e7c4c2c470ff389eb4b8ed8921a1",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -32,7 +32,7 @@
     "original_sha256": "630872cf30eabace6ac2df0c3bc3b21e7e222b72abe343ae9a5e1668b6d91c63",
     "original_bytes": 7496,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.3A/graph-evaluation-final/query-plans.json",
-    "public_sha256": "11cf16159ff392287d2040151d1dd0da8990f87c6a3e4662e481c55db6ba28d4",
+    "public_sha256": "630872cf30eabace6ac2df0c3bc3b21e7e222b72abe343ae9a5e1668b6d91c63",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -41,7 +41,7 @@
     "original_sha256": "ff85b8b9e66b8b721e48302a6f9d5d556fd7112d1fb33f9b000c34e16d50638f",
     "original_bytes": 3985,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.3A/graph-evaluation-final/indexes.json",
-    "public_sha256": "1cb912425b5e2a37d1a15effd361c063c44605a07a4d7ed4cdcd4aca68315e50",
+    "public_sha256": "ff85b8b9e66b8b721e48302a6f9d5d556fd7112d1fb33f9b000c34e16d50638f",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -50,7 +50,7 @@
     "original_sha256": "ae65353214e6188de78dd59d66ccd4519c158761987b11752280e0fa5464ed60",
     "original_bytes": 428,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.3A/migration-roundtrip.json",
-    "public_sha256": "ae65353214e6188de78dd59d66ccd4519c158761987b11752280e0fa5464ed60",
+    "public_sha256": "e94243356a96e9e0f8ecf2141677ef3c20f6993e0d02d65091e5ee9a2333653f",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -59,7 +59,7 @@
     "original_sha256": "dc7da5f3779abca6ef71687b775a2ab55312f07abd807f086beb8d9aa7094b23",
     "original_bytes": 215,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.3A/fixture-repair.json",
-    "public_sha256": "dc7da5f3779abca6ef71687b775a2ab55312f07abd807f086beb8d9aa7094b23",
+    "public_sha256": "c9da1c74b8ccb5299ccb625c9bde60b1443030d3e092b6c50c946c5126234968",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   }
 ]

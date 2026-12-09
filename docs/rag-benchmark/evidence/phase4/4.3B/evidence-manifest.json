@@ -5,7 +5,7 @@
     "original_sha256": "1fa4d6724d7939bd83dd3ce79458aaef239cb4d59eaee31bed783758a9ca4847",
     "original_bytes": 2014,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.3B/reference-evaluation-02/evaluation-protocol.json",
-    "public_sha256": "9700f7abe4584a6cf95bf6385c89f9b65bf55bec1dd50d65dd62d9bc07fc0e29",
+    "public_sha256": "1fa4d6724d7939bd83dd3ce79458aaef239cb4d59eaee31bed783758a9ca4847",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -14,7 +14,7 @@
     "original_sha256": "a50d5511156d8a51e7ae2670035e942d514692649f5bc8622c46fa3bc900f984",
     "original_bytes": 1758,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.3B/reference-evaluation-02/metrics.json",
-    "public_sha256": "5b499633e0b746428fa49dfc052d767709c260c8140251b8046d2003ef8a5cad",
+    "public_sha256": "a50d5511156d8a51e7ae2670035e942d514692649f5bc8622c46fa3bc900f984",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -23,7 +23,7 @@
     "original_sha256": "77361bb83a19bb2acb68c51839373c0957282750f16e4dfd4ea27982551793c4",
     "original_bytes": 23207,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.3B/reference-evaluation-02/quality-details.json",
-    "public_sha256": "8b66234d8955f6f21f25f92326ecb64cf2ed08dec367ca8967963914461debcc",
+    "public_sha256": "77361bb83a19bb2acb68c51839373c0957282750f16e4dfd4ea27982551793c4",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   },
   {
@@ -32,7 +32,7 @@
     "original_sha256": "43bc8490df8af22f34023f151a1620a8c45b24c3890f401b2a763ecb3f2f1a6e",
     "original_bytes": 428,
     "public_copy": "docs/rag-benchmark/evidence/phase4/4.3B/migration-roundtrip.json",
-    "public_sha256": "43bc8490df8af22f34023f151a1620a8c45b24c3890f401b2a763ecb3f2f1a6e",
+    "public_sha256": "c669543ebf1bfa66795d9446c596756e24a1b4aa780fc5ce69f5979b86ae329c",
     "transform": "JSON formatting; workspace paths normalized; any per-question/runtime result arrays omitted."
   }
 ]
