@@ -41,5 +41,33 @@
   "logs_retained_locally": true,
   "regression_log_sha256": "71fdd92338cf4fb6716959185e0aee7ab303e078caf1a87092a6a458f7fbb1d1",
   "regression_results_sha256": "e30d8949296e98488f5554b7ac2d443daf99404ef2e6d937e06c25ee566c5ca1",
-  "note": "Final documentation/evidence-only commits must retain byte-identical runtime, migration, test and verification sources from implementation_commit."
+  "note": "Final documentation/evidence-only commits must retain byte-identical runtime, migration, test and verification sources from implementation_commit.",
+  "integrity": {
+    "protected_files_checked": 1549,
+    "protected_files_byte_identical": 1548,
+    "protected_mismatches": [],
+    "authorized_attributes_append_only": true,
+    "runtime_tests_migrations_and_verification_unchanged_since_full_suite": true,
+    "committed_worktree_byte_mismatches": [],
+    "git_whitespace_exit": 0,
+    "git_fsck_exit": 0
+  },
+  "security_inspection": {
+    "files": 133,
+    "bytes": 1411061,
+    "secret_findings": 0,
+    "private_environment_values_compared": true,
+    "heldout_content_added": false,
+    "scope": "Complete seven-commit range before final documentation commit; final report receives a separate staged and post-commit scan."
+  },
+  "native_retention": {
+    "native_files_retained_local_only": 337,
+    "native_bytes_retained_local_only": 66199061,
+    "native_classes": {
+      "native_audit_or_input_record": 289,
+      "runtime_output": 42,
+      "large_native_retrieval_artifact": 6
+    },
+    "public_evidence_exports": 68
+  }
 }

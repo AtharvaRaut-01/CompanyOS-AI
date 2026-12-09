@@ -262,5 +262,43 @@
         "actual_heldout_scoring_attempts": 0
       }
     }
+  },
+  {
+    "phase": "reproducibility",
+    "commit": "17727eb6f893f057b607ebb8cf582b77582898c4",
+    "message": "chore(evaluation): preserve byte-exact evidence and replay tools",
+    "paths": [
+      ".gitattributes",
+      "backend/evaluation/results/phase41-baseline-20261206-v1/benchmark.py",
+      "backend/evaluation/results/phase41-baseline-20261206-v1/summarize.py",
+      "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/benchmark.py",
+      "backend/evaluation/results/phase411-semantic-baseline-20261207-v1/summarize.py",
+      "backend/evaluation/results/phase42-concept-extraction-20261208-v1/evaluate_concepts.py",
+      "backend/evaluation/results/phase43a-graph-infrastructure-20261209-v1/evaluate_graph.py",
+      "backend/evaluation/results/phase43b-explicit-references-20261209-v1/evaluate_references.py",
+      "backend/evaluation/results/phase43c-semantic-candidates-20261209-v1/evaluate_semantic.py",
+      "docs/rag-benchmark/PHASE_4_1_1_SEMANTIC_BASELINE_v1.0.0.md",
+      "docs/rag-benchmark/PHASE_4_1_BASELINE_v1.0.0.md",
+      "docs/rag-benchmark/evidence/phase4/4.1.1/evidence-manifest.json",
+      "docs/rag-benchmark/evidence/phase4/4.1/evidence-manifest.json",
+      "docs/rag-benchmark/evidence/phase4/4.2/evidence-manifest.json",
+      "docs/rag-benchmark/evidence/phase4/4.3A/evidence-manifest.json",
+      "docs/rag-benchmark/evidence/phase4/4.3B/evidence-manifest.json",
+      "docs/rag-benchmark/evidence/phase4/4.3C/evidence-manifest.json",
+      "docs/rag-benchmark/evidence/phase4/REPRODUCTION_NOTES.md",
+      "docs/rag-benchmark/evidence/phase4/checkpoint-verification.json",
+      "docs/rag-benchmark/evidence/phase4/commit-files.json",
+      "docs/rag-benchmark/evidence/phase4/manifest.json",
+      "docs/rag-benchmark/evidence/phase4/native-archive-manifest.json"
+    ],
+    "security": {
+      "files": 22,
+      "bytes": 434982,
+      "secret_findings": 0,
+      "private_environment_values_compared": true,
+      "heldout_content_added": false
+    },
+    "staged_diff_sha256": "bd0a98a56ae29f38f684e3a3d05f90b34ea924a618f20c9b85d211f361fdf99a",
+    "verification": "Documentation/evidence-only follow-up; byte-identical app/tests/migrations/wrapper to full tested d179159; source-only archived-script compilation and staged checks passed."
   }
 ]
