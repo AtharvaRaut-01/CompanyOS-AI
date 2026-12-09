@@ -1,0 +1,30 @@
+{
+  "scope": "12 standalone synthetic documents; no benchmark manifest or held-out access.",
+  "implementation_hashes": {
+    "backend/app/services/okf_graph.py": "c899a9461c9b062a4294819d7e291232692d5cb53e6ef4faab1e3d05c21b1e7f",
+    "backend/app/services/okf_graph_store.py": "ac3f74e1b5a09f37553a7ed05de50ac6eb32363e334f91d9ad0612d9fa5a7d65",
+    "backend/app/models/okf_graph.py": "b4850fecbf1aae2456332e5bab1388ee388615a61f0ac1ee10e1f9c232ee1b86",
+    "backend/app/services/okf_concepts.py": "31fd8f3a8dea89275152bbf76ca7962c49c0338888d5e4497db70d1a4f570038",
+    "backend/alembic/versions/f43a019dc901_okf_graph_infrastructure.py": "082f7a94d3e864193d920ca614451477e7bcf877413bc09ae1683ffa2ad37184"
+  },
+  "fixture_hashes": [
+    "8635ac0299ba3d1fbf1d9f171e1562d538f5449937ad058a0bba67581357e811",
+    "5971cfa54e265bf02a725e8216955036c71f0094954892f0fa9fa08151ceb96e",
+    "a93b9fe4d01e59ffd299c4fead397196b2e070ca189f52cdd3c0d2ce4244ebaa",
+    "485e7f8ad716e52d2e9c6ad537e4ceaad37ce979d216163b9699f1ef0d75c1ec",
+    "577b0bd6139e340f5291190271f4131d2e68b087ecaaf585ffb97e54e0f5ee1e",
+    "72f33d638f895fb73719b255082ff7ab85a276fb8a742d208aefee424f6515cf",
+    "d40f64116caffa7f09c8f9351c1680e903396574b28660413cd3a73924f7ed52",
+    "fa3ddbf97b3a5703e616d21afcdd6d4460641826ec57b42cff6c973978216269",
+    "340404716d7d22ec789ec92e1ebcb1ec419f831993c12200147fda5f42205eb0",
+    "a3a519cb1656ee795ef5bca7c9d33608881d4b0d397ff48b4c3e0393ee5925ad",
+    "9429fb2d4edaf662a66e52f0283f9b629e9398f19c6c8dae9287a8715516fbd2",
+    "ef4005e49842c3008900d39fca119080f499238cc614285696f93a1cb8a54d8d"
+  ],
+  "construction": "One unmeasured warmup per document; ten timed repetitions per document.",
+  "persistence": "One fresh transaction/build per document, wall time includes commit and builder revalidation; separate five idempotent transactions per document.",
+  "adjacency": "One warmup then five repetitions of incoming/outgoing on ten unambiguous roots; full internal authorization/provenance checks included.",
+  "quantiles": "Linear interpolation over sorted timings at (n-1)*q; single local host, no throughput claim.",
+  "storage": "pg_total_relation_size for four graph tables including TOAST/indexes; compare empty vs populated disposable schema.",
+  "query_plans": "Natural planner EXPLAIN ANALYZE BUFFERS FORMAT JSON, after ANALYZE; no forced index settings."
+}

@@ -217,6 +217,7 @@ class DocumentVersion(Base):
 class DocumentChunk(Base):
     __tablename__ = "document_chunks"
     __table_args__ = (
+        UniqueConstraint("document_version_id", "id", name="uq_document_chunks_version_id"),
         UniqueConstraint(
             "document_version_id",
             "ordinal",

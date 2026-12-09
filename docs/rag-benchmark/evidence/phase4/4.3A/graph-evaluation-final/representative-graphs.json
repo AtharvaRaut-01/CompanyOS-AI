@@ -1,0 +1,2896 @@
+[
+  {
+    "document_id": "ec7928b7-9076-412d-84c4-50d250aa30e5",
+    "fingerprint": "801004cde7b3bdac08a63f2cc31b69ff68e28b1172b1b1b9642538bd81c54dbd",
+    "nodes": 42,
+    "edges": 40,
+    "relationships": [
+      {
+        "source": "Topic 3",
+        "relationship": "CONTAINS",
+        "target": "Review 3",
+        "parent_start": 140,
+        "child_start": 166
+      },
+      {
+        "source": "Topic 5",
+        "relationship": "CONTAINS",
+        "target": "Review 5",
+        "parent_start": 216,
+        "child_start": 242
+      },
+      {
+        "source": "Topic 13",
+        "relationship": "CONTAINS",
+        "target": "Review 13",
+        "parent_start": 526,
+        "child_start": 553
+      },
+      {
+        "source": "Topic 7",
+        "relationship": "CONTAINS",
+        "target": "Review 7",
+        "parent_start": 292,
+        "child_start": 318
+      },
+      {
+        "source": "Topic 1",
+        "relationship": "CONTAINS",
+        "target": "Review 1",
+        "parent_start": 64,
+        "child_start": 90
+      },
+      {
+        "source": "Topic 8",
+        "relationship": "CONTAINS",
+        "target": "Review 8",
+        "parent_start": 330,
+        "child_start": 356
+      },
+      {
+        "source": "Topic 18",
+        "relationship": "CONTAINS",
+        "target": "Review 18",
+        "parent_start": 726,
+        "child_start": 753
+      },
+      {
+        "source": "Topic 10",
+        "relationship": "CONTAINS",
+        "target": "Review 10",
+        "parent_start": 406,
+        "child_start": 433
+      },
+      {
+        "source": "Topic 0",
+        "relationship": "CONTAINS",
+        "target": "Review 0",
+        "parent_start": 26,
+        "child_start": 52
+      },
+      {
+        "source": "Topic 17",
+        "relationship": "CONTAINS",
+        "target": "Review 17",
+        "parent_start": 686,
+        "child_start": 713
+      },
+      {
+        "source": "Topic 19",
+        "relationship": "CONTAINS",
+        "target": "Review 19",
+        "parent_start": 766,
+        "child_start": 793
+      },
+      {
+        "source": "Topic 12",
+        "relationship": "CONTAINS",
+        "target": "Review 12",
+        "parent_start": 486,
+        "child_start": 513
+      },
+      {
+        "source": "Topic 4",
+        "relationship": "CONTAINS",
+        "target": "Review 4",
+        "parent_start": 178,
+        "child_start": 204
+      },
+      {
+        "source": "Topic 14",
+        "relationship": "CONTAINS",
+        "target": "Review 14",
+        "parent_start": 566,
+        "child_start": 593
+      },
+      {
+        "source": "Topic 9",
+        "relationship": "CONTAINS",
+        "target": "Review 9",
+        "parent_start": 368,
+        "child_start": 394
+      },
+      {
+        "source": "Topic 16",
+        "relationship": "CONTAINS",
+        "target": "Review 16",
+        "parent_start": 646,
+        "child_start": 673
+      },
+      {
+        "source": "Topic 6",
+        "relationship": "CONTAINS",
+        "target": "Review 6",
+        "parent_start": 254,
+        "child_start": 280
+      },
+      {
+        "source": "Topic 11",
+        "relationship": "CONTAINS",
+        "target": "Review 11",
+        "parent_start": 446,
+        "child_start": 473
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 3",
+        "parent_start": 2,
+        "child_start": 140
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 5",
+        "parent_start": 2,
+        "child_start": 216
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 13",
+        "parent_start": 2,
+        "child_start": 526
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 7",
+        "parent_start": 2,
+        "child_start": 292
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 1",
+        "parent_start": 2,
+        "child_start": 64
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 8",
+        "parent_start": 2,
+        "child_start": 330
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 18",
+        "parent_start": 2,
+        "child_start": 726
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 10",
+        "parent_start": 2,
+        "child_start": 406
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 0",
+        "parent_start": 2,
+        "child_start": 26
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 17",
+        "parent_start": 2,
+        "child_start": 686
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 19",
+        "parent_start": 2,
+        "child_start": 766
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 12",
+        "parent_start": 2,
+        "child_start": 486
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 4",
+        "parent_start": 2,
+        "child_start": 178
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 14",
+        "parent_start": 2,
+        "child_start": 566
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 9",
+        "parent_start": 2,
+        "child_start": 368
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 16",
+        "parent_start": 2,
+        "child_start": 646
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 6",
+        "parent_start": 2,
+        "child_start": 254
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 11",
+        "parent_start": 2,
+        "child_start": 446
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 2",
+        "parent_start": 2,
+        "child_start": 102
+      },
+      {
+        "source": "Synthetic Handbook 0",
+        "relationship": "CONTAINS",
+        "target": "Topic 15",
+        "parent_start": 2,
+        "child_start": 606
+      },
+      {
+        "source": "Topic 2",
+        "relationship": "CONTAINS",
+        "target": "Review 2",
+        "parent_start": 102,
+        "child_start": 128
+      },
+      {
+        "source": "Topic 15",
+        "relationship": "CONTAINS",
+        "target": "Review 15",
+        "parent_start": 606,
+        "child_start": 633
+      }
+    ]
+  },
+  {
+    "document_id": "a508be67-d8de-47c1-be91-f456589e91ed",
+    "fingerprint": "a46d7cb562f821cf6ef0501201f45179a3e012b1cbf3aced155d3b4554582f70",
+    "nodes": 42,
+    "edges": 40,
+    "relationships": [
+      {
+        "source": "Topic 19",
+        "relationship": "CONTAINS",
+        "target": "Review 19",
+        "parent_start": 766,
+        "child_start": 793
+      },
+      {
+        "source": "Topic 7",
+        "relationship": "CONTAINS",
+        "target": "Review 7",
+        "parent_start": 292,
+        "child_start": 318
+      },
+      {
+        "source": "Topic 5",
+        "relationship": "CONTAINS",
+        "target": "Review 5",
+        "parent_start": 216,
+        "child_start": 242
+      },
+      {
+        "source": "Topic 9",
+        "relationship": "CONTAINS",
+        "target": "Review 9",
+        "parent_start": 368,
+        "child_start": 394
+      },
+      {
+        "source": "Topic 15",
+        "relationship": "CONTAINS",
+        "target": "Review 15",
+        "parent_start": 606,
+        "child_start": 633
+      },
+      {
+        "source": "Topic 0",
+        "relationship": "CONTAINS",
+        "target": "Review 0",
+        "parent_start": 26,
+        "child_start": 52
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 19",
+        "parent_start": 2,
+        "child_start": 766
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 7",
+        "parent_start": 2,
+        "child_start": 292
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 5",
+        "parent_start": 2,
+        "child_start": 216
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 9",
+        "parent_start": 2,
+        "child_start": 368
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 15",
+        "parent_start": 2,
+        "child_start": 606
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 0",
+        "parent_start": 2,
+        "child_start": 26
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 3",
+        "parent_start": 2,
+        "child_start": 140
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 11",
+        "parent_start": 2,
+        "child_start": 446
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 18",
+        "parent_start": 2,
+        "child_start": 726
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 13",
+        "parent_start": 2,
+        "child_start": 526
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 17",
+        "parent_start": 2,
+        "child_start": 686
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 1",
+        "parent_start": 2,
+        "child_start": 64
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 2",
+        "parent_start": 2,
+        "child_start": 102
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 12",
+        "parent_start": 2,
+        "child_start": 486
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 4",
+        "parent_start": 2,
+        "child_start": 178
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 14",
+        "parent_start": 2,
+        "child_start": 566
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 16",
+        "parent_start": 2,
+        "child_start": 646
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 8",
+        "parent_start": 2,
+        "child_start": 330
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 10",
+        "parent_start": 2,
+        "child_start": 406
+      },
+      {
+        "source": "Synthetic Handbook 1",
+        "relationship": "CONTAINS",
+        "target": "Topic 6",
+        "parent_start": 2,
+        "child_start": 254
+      },
+      {
+        "source": "Topic 3",
+        "relationship": "CONTAINS",
+        "target": "Review 3",
+        "parent_start": 140,
+        "child_start": 166
+      },
+      {
+        "source": "Topic 11",
+        "relationship": "CONTAINS",
+        "target": "Review 11",
+        "parent_start": 446,
+        "child_start": 473
+      },
+      {
+        "source": "Topic 18",
+        "relationship": "CONTAINS",
+        "target": "Review 18",
+        "parent_start": 726,
+        "child_start": 753
+      },
+      {
+        "source": "Topic 13",
+        "relationship": "CONTAINS",
+        "target": "Review 13",
+        "parent_start": 526,
+        "child_start": 553
+      },
+      {
+        "source": "Topic 17",
+        "relationship": "CONTAINS",
+        "target": "Review 17",
+        "parent_start": 686,
+        "child_start": 713
+      },
+      {
+        "source": "Topic 1",
+        "relationship": "CONTAINS",
+        "target": "Review 1",
+        "parent_start": 64,
+        "child_start": 90
+      },
+      {
+        "source": "Topic 2",
+        "relationship": "CONTAINS",
+        "target": "Review 2",
+        "parent_start": 102,
+        "child_start": 128
+      },
+      {
+        "source": "Topic 12",
+        "relationship": "CONTAINS",
+        "target": "Review 12",
+        "parent_start": 486,
+        "child_start": 513
+      },
+      {
+        "source": "Topic 4",
+        "relationship": "CONTAINS",
+        "target": "Review 4",
+        "parent_start": 178,
+        "child_start": 204
+      },
+      {
+        "source": "Topic 14",
+        "relationship": "CONTAINS",
+        "target": "Review 14",
+        "parent_start": 566,
+        "child_start": 593
+      },
+      {
+        "source": "Topic 16",
+        "relationship": "CONTAINS",
+        "target": "Review 16",
+        "parent_start": 646,
+        "child_start": 673
+      },
+      {
+        "source": "Topic 8",
+        "relationship": "CONTAINS",
+        "target": "Review 8",
+        "parent_start": 330,
+        "child_start": 356
+      },
+      {
+        "source": "Topic 10",
+        "relationship": "CONTAINS",
+        "target": "Review 10",
+        "parent_start": 406,
+        "child_start": 433
+      },
+      {
+        "source": "Topic 6",
+        "relationship": "CONTAINS",
+        "target": "Review 6",
+        "parent_start": 254,
+        "child_start": 280
+      }
+    ]
+  },
+  {
+    "document_id": "ca1ef274-0be4-4101-91c6-cf97ed60e5e6",
+    "fingerprint": "0cb024f2dd533b873b4b8c39388c7e706bdcb348ea3a69076d636434c21b7edb",
+    "nodes": 42,
+    "edges": 40,
+    "relationships": [
+      {
+        "source": "Topic 1",
+        "relationship": "CONTAINS",
+        "target": "Review 1",
+        "parent_start": 64,
+        "child_start": 90
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 1",
+        "parent_start": 2,
+        "child_start": 64
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 9",
+        "parent_start": 2,
+        "child_start": 368
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 18",
+        "parent_start": 2,
+        "child_start": 726
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 16",
+        "parent_start": 2,
+        "child_start": 646
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 7",
+        "parent_start": 2,
+        "child_start": 292
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 14",
+        "parent_start": 2,
+        "child_start": 566
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 12",
+        "parent_start": 2,
+        "child_start": 486
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 17",
+        "parent_start": 2,
+        "child_start": 686
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 15",
+        "parent_start": 2,
+        "child_start": 606
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 0",
+        "parent_start": 2,
+        "child_start": 26
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 10",
+        "parent_start": 2,
+        "child_start": 406
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 3",
+        "parent_start": 2,
+        "child_start": 140
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 8",
+        "parent_start": 2,
+        "child_start": 330
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 13",
+        "parent_start": 2,
+        "child_start": 526
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 2",
+        "parent_start": 2,
+        "child_start": 102
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 5",
+        "parent_start": 2,
+        "child_start": 216
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 6",
+        "parent_start": 2,
+        "child_start": 254
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 11",
+        "parent_start": 2,
+        "child_start": 446
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 4",
+        "parent_start": 2,
+        "child_start": 178
+      },
+      {
+        "source": "Synthetic Handbook 2",
+        "relationship": "CONTAINS",
+        "target": "Topic 19",
+        "parent_start": 2,
+        "child_start": 766
+      },
+      {
+        "source": "Topic 9",
+        "relationship": "CONTAINS",
+        "target": "Review 9",
+        "parent_start": 368,
+        "child_start": 394
+      },
+      {
+        "source": "Topic 18",
+        "relationship": "CONTAINS",
+        "target": "Review 18",
+        "parent_start": 726,
+        "child_start": 753
+      },
+      {
+        "source": "Topic 16",
+        "relationship": "CONTAINS",
+        "target": "Review 16",
+        "parent_start": 646,
+        "child_start": 673
+      },
+      {
+        "source": "Topic 7",
+        "relationship": "CONTAINS",
+        "target": "Review 7",
+        "parent_start": 292,
+        "child_start": 318
+      },
+      {
+        "source": "Topic 14",
+        "relationship": "CONTAINS",
+        "target": "Review 14",
+        "parent_start": 566,
+        "child_start": 593
+      },
+      {
+        "source": "Topic 12",
+        "relationship": "CONTAINS",
+        "target": "Review 12",
+        "parent_start": 486,
+        "child_start": 513
+      },
+      {
+        "source": "Topic 17",
+        "relationship": "CONTAINS",
+        "target": "Review 17",
+        "parent_start": 686,
+        "child_start": 713
+      },
+      {
+        "source": "Topic 15",
+        "relationship": "CONTAINS",
+        "target": "Review 15",
+        "parent_start": 606,
+        "child_start": 633
+      },
+      {
+        "source": "Topic 0",
+        "relationship": "CONTAINS",
+        "target": "Review 0",
+        "parent_start": 26,
+        "child_start": 52
+      },
+      {
+        "source": "Topic 10",
+        "relationship": "CONTAINS",
+        "target": "Review 10",
+        "parent_start": 406,
+        "child_start": 433
+      },
+      {
+        "source": "Topic 3",
+        "relationship": "CONTAINS",
+        "target": "Review 3",
+        "parent_start": 140,
+        "child_start": 166
+      },
+      {
+        "source": "Topic 8",
+        "relationship": "CONTAINS",
+        "target": "Review 8",
+        "parent_start": 330,
+        "child_start": 356
+      },
+      {
+        "source": "Topic 13",
+        "relationship": "CONTAINS",
+        "target": "Review 13",
+        "parent_start": 526,
+        "child_start": 553
+      },
+      {
+        "source": "Topic 2",
+        "relationship": "CONTAINS",
+        "target": "Review 2",
+        "parent_start": 102,
+        "child_start": 128
+      },
+      {
+        "source": "Topic 5",
+        "relationship": "CONTAINS",
+        "target": "Review 5",
+        "parent_start": 216,
+        "child_start": 242
+      },
+      {
+        "source": "Topic 6",
+        "relationship": "CONTAINS",
+        "target": "Review 6",
+        "parent_start": 254,
+        "child_start": 280
+      },
+      {
+        "source": "Topic 11",
+        "relationship": "CONTAINS",
+        "target": "Review 11",
+        "parent_start": 446,
+        "child_start": 473
+      },
+      {
+        "source": "Topic 4",
+        "relationship": "CONTAINS",
+        "target": "Review 4",
+        "parent_start": 178,
+        "child_start": 204
+      },
+      {
+        "source": "Topic 19",
+        "relationship": "CONTAINS",
+        "target": "Review 19",
+        "parent_start": 766,
+        "child_start": 793
+      }
+    ]
+  },
+  {
+    "document_id": "48ac8f35-2913-44ae-b9f2-a048afb17555",
+    "fingerprint": "12437021c7d550b5be93f4841e6971222fb9c0bac2580162de634d89df093a83",
+    "nodes": 42,
+    "edges": 40,
+    "relationships": [
+      {
+        "source": "Topic 9",
+        "relationship": "CONTAINS",
+        "target": "Review 9",
+        "parent_start": 368,
+        "child_start": 394
+      },
+      {
+        "source": "Topic 12",
+        "relationship": "CONTAINS",
+        "target": "Review 12",
+        "parent_start": 486,
+        "child_start": 513
+      },
+      {
+        "source": "Topic 0",
+        "relationship": "CONTAINS",
+        "target": "Review 0",
+        "parent_start": 26,
+        "child_start": 52
+      },
+      {
+        "source": "Topic 15",
+        "relationship": "CONTAINS",
+        "target": "Review 15",
+        "parent_start": 606,
+        "child_start": 633
+      },
+      {
+        "source": "Topic 16",
+        "relationship": "CONTAINS",
+        "target": "Review 16",
+        "parent_start": 646,
+        "child_start": 673
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 9",
+        "parent_start": 2,
+        "child_start": 368
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 12",
+        "parent_start": 2,
+        "child_start": 486
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 0",
+        "parent_start": 2,
+        "child_start": 26
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 15",
+        "parent_start": 2,
+        "child_start": 606
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 16",
+        "parent_start": 2,
+        "child_start": 646
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 17",
+        "parent_start": 2,
+        "child_start": 686
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 2",
+        "parent_start": 2,
+        "child_start": 102
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 1",
+        "parent_start": 2,
+        "child_start": 64
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 4",
+        "parent_start": 2,
+        "child_start": 178
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 6",
+        "parent_start": 2,
+        "child_start": 254
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 19",
+        "parent_start": 2,
+        "child_start": 766
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 3",
+        "parent_start": 2,
+        "child_start": 140
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 14",
+        "parent_start": 2,
+        "child_start": 566
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 8",
+        "parent_start": 2,
+        "child_start": 330
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 10",
+        "parent_start": 2,
+        "child_start": 406
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 7",
+        "parent_start": 2,
+        "child_start": 292
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 11",
+        "parent_start": 2,
+        "child_start": 446
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 13",
+        "parent_start": 2,
+        "child_start": 526
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 18",
+        "parent_start": 2,
+        "child_start": 726
+      },
+      {
+        "source": "Synthetic Handbook 3",
+        "relationship": "CONTAINS",
+        "target": "Topic 5",
+        "parent_start": 2,
+        "child_start": 216
+      },
+      {
+        "source": "Topic 17",
+        "relationship": "CONTAINS",
+        "target": "Review 17",
+        "parent_start": 686,
+        "child_start": 713
+      },
+      {
+        "source": "Topic 2",
+        "relationship": "CONTAINS",
+        "target": "Review 2",
+        "parent_start": 102,
+        "child_start": 128
+      },
+      {
+        "source": "Topic 1",
+        "relationship": "CONTAINS",
+        "target": "Review 1",
+        "parent_start": 64,
+        "child_start": 90
+      },
+      {
+        "source": "Topic 4",
+        "relationship": "CONTAINS",
+        "target": "Review 4",
+        "parent_start": 178,
+        "child_start": 204
+      },
+      {
+        "source": "Topic 6",
+        "relationship": "CONTAINS",
+        "target": "Review 6",
+        "parent_start": 254,
+        "child_start": 280
+      },
+      {
+        "source": "Topic 19",
+        "relationship": "CONTAINS",
+        "target": "Review 19",
+        "parent_start": 766,
+        "child_start": 793
+      },
+      {
+        "source": "Topic 3",
+        "relationship": "CONTAINS",
+        "target": "Review 3",
+        "parent_start": 140,
+        "child_start": 166
+      },
+      {
+        "source": "Topic 14",
+        "relationship": "CONTAINS",
+        "target": "Review 14",
+        "parent_start": 566,
+        "child_start": 593
+      },
+      {
+        "source": "Topic 8",
+        "relationship": "CONTAINS",
+        "target": "Review 8",
+        "parent_start": 330,
+        "child_start": 356
+      },
+      {
+        "source": "Topic 10",
+        "relationship": "CONTAINS",
+        "target": "Review 10",
+        "parent_start": 406,
+        "child_start": 433
+      },
+      {
+        "source": "Topic 7",
+        "relationship": "CONTAINS",
+        "target": "Review 7",
+        "parent_start": 292,
+        "child_start": 318
+      },
+      {
+        "source": "Topic 11",
+        "relationship": "CONTAINS",
+        "target": "Review 11",
+        "parent_start": 446,
+        "child_start": 473
+      },
+      {
+        "source": "Topic 13",
+        "relationship": "CONTAINS",
+        "target": "Review 13",
+        "parent_start": 526,
+        "child_start": 553
+      },
+      {
+        "source": "Topic 18",
+        "relationship": "CONTAINS",
+        "target": "Review 18",
+        "parent_start": 726,
+        "child_start": 753
+      },
+      {
+        "source": "Topic 5",
+        "relationship": "CONTAINS",
+        "target": "Review 5",
+        "parent_start": 216,
+        "child_start": 242
+      }
+    ]
+  },
+  {
+    "document_id": "83cc4109-4519-4d82-b148-ab0ea7a1ccef",
+    "fingerprint": "8ef8e469077a67b1d75bdae758ba1053f6e543ac8ba49714bcb032fee58c4cb3",
+    "nodes": 42,
+    "edges": 40,
+    "relationships": [
+      {
+        "source": "Topic 6",
+        "relationship": "CONTAINS",
+        "target": "Review 6",
+        "parent_start": 254,
+        "child_start": 280
+      },
+      {
+        "source": "Topic 17",
+        "relationship": "CONTAINS",
+        "target": "Review 17",
+        "parent_start": 686,
+        "child_start": 713
+      },
+      {
+        "source": "Topic 16",
+        "relationship": "CONTAINS",
+        "target": "Review 16",
+        "parent_start": 646,
+        "child_start": 673
+      },
+      {
+        "source": "Topic 1",
+        "relationship": "CONTAINS",
+        "target": "Review 1",
+        "parent_start": 64,
+        "child_start": 90
+      },
+      {
+        "source": "Topic 3",
+        "relationship": "CONTAINS",
+        "target": "Review 3",
+        "parent_start": 140,
+        "child_start": 166
+      },
+      {
+        "source": "Topic 7",
+        "relationship": "CONTAINS",
+        "target": "Review 7",
+        "parent_start": 292,
+        "child_start": 318
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 6",
+        "parent_start": 2,
+        "child_start": 254
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 17",
+        "parent_start": 2,
+        "child_start": 686
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 16",
+        "parent_start": 2,
+        "child_start": 646
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 1",
+        "parent_start": 2,
+        "child_start": 64
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 3",
+        "parent_start": 2,
+        "child_start": 140
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 7",
+        "parent_start": 2,
+        "child_start": 292
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 8",
+        "parent_start": 2,
+        "child_start": 330
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 13",
+        "parent_start": 2,
+        "child_start": 526
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 11",
+        "parent_start": 2,
+        "child_start": 446
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 4",
+        "parent_start": 2,
+        "child_start": 178
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 19",
+        "parent_start": 2,
+        "child_start": 766
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 12",
+        "parent_start": 2,
+        "child_start": 486
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 5",
+        "parent_start": 2,
+        "child_start": 216
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 0",
+        "parent_start": 2,
+        "child_start": 26
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 2",
+        "parent_start": 2,
+        "child_start": 102
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 18",
+        "parent_start": 2,
+        "child_start": 726
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 15",
+        "parent_start": 2,
+        "child_start": 606
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 14",
+        "parent_start": 2,
+        "child_start": 566
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 9",
+        "parent_start": 2,
+        "child_start": 368
+      },
+      {
+        "source": "Synthetic Handbook 4",
+        "relationship": "CONTAINS",
+        "target": "Topic 10",
+        "parent_start": 2,
+        "child_start": 406
+      },
+      {
+        "source": "Topic 8",
+        "relationship": "CONTAINS",
+        "target": "Review 8",
+        "parent_start": 330,
+        "child_start": 356
+      },
+      {
+        "source": "Topic 13",
+        "relationship": "CONTAINS",
+        "target": "Review 13",
+        "parent_start": 526,
+        "child_start": 553
+      },
+      {
+        "source": "Topic 11",
+        "relationship": "CONTAINS",
+        "target": "Review 11",
+        "parent_start": 446,
+        "child_start": 473
+      },
+      {
+        "source": "Topic 4",
+        "relationship": "CONTAINS",
+        "target": "Review 4",
+        "parent_start": 178,
+        "child_start": 204
+      },
+      {
+        "source": "Topic 19",
+        "relationship": "CONTAINS",
+        "target": "Review 19",
+        "parent_start": 766,
+        "child_start": 793
+      },
+      {
+        "source": "Topic 12",
+        "relationship": "CONTAINS",
+        "target": "Review 12",
+        "parent_start": 486,
+        "child_start": 513
+      },
+      {
+        "source": "Topic 5",
+        "relationship": "CONTAINS",
+        "target": "Review 5",
+        "parent_start": 216,
+        "child_start": 242
+      },
+      {
+        "source": "Topic 0",
+        "relationship": "CONTAINS",
+        "target": "Review 0",
+        "parent_start": 26,
+        "child_start": 52
+      },
+      {
+        "source": "Topic 2",
+        "relationship": "CONTAINS",
+        "target": "Review 2",
+        "parent_start": 102,
+        "child_start": 128
+      },
+      {
+        "source": "Topic 18",
+        "relationship": "CONTAINS",
+        "target": "Review 18",
+        "parent_start": 726,
+        "child_start": 753
+      },
+      {
+        "source": "Topic 15",
+        "relationship": "CONTAINS",
+        "target": "Review 15",
+        "parent_start": 606,
+        "child_start": 633
+      },
+      {
+        "source": "Topic 14",
+        "relationship": "CONTAINS",
+        "target": "Review 14",
+        "parent_start": 566,
+        "child_start": 593
+      },
+      {
+        "source": "Topic 9",
+        "relationship": "CONTAINS",
+        "target": "Review 9",
+        "parent_start": 368,
+        "child_start": 394
+      },
+      {
+        "source": "Topic 10",
+        "relationship": "CONTAINS",
+        "target": "Review 10",
+        "parent_start": 406,
+        "child_start": 433
+      }
+    ]
+  },
+  {
+    "document_id": "7ac68c4d-b834-4bcb-a51d-5427f57e3494",
+    "fingerprint": "e839de695d95925c7755f44496de8c653f1513f4c63919e64a200dc1f2db9ae9",
+    "nodes": 42,
+    "edges": 40,
+    "relationships": [
+      {
+        "source": "Topic 8",
+        "relationship": "CONTAINS",
+        "target": "Review 8",
+        "parent_start": 330,
+        "child_start": 356
+      },
+      {
+        "source": "Topic 14",
+        "relationship": "CONTAINS",
+        "target": "Review 14",
+        "parent_start": 566,
+        "child_start": 593
+      },
+      {
+        "source": "Topic 9",
+        "relationship": "CONTAINS",
+        "target": "Review 9",
+        "parent_start": 368,
+        "child_start": 394
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 8",
+        "parent_start": 2,
+        "child_start": 330
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 14",
+        "parent_start": 2,
+        "child_start": 566
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 9",
+        "parent_start": 2,
+        "child_start": 368
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 10",
+        "parent_start": 2,
+        "child_start": 406
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 17",
+        "parent_start": 2,
+        "child_start": 686
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 13",
+        "parent_start": 2,
+        "child_start": 526
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 12",
+        "parent_start": 2,
+        "child_start": 486
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 18",
+        "parent_start": 2,
+        "child_start": 726
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 4",
+        "parent_start": 2,
+        "child_start": 178
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 19",
+        "parent_start": 2,
+        "child_start": 766
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 7",
+        "parent_start": 2,
+        "child_start": 292
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 1",
+        "parent_start": 2,
+        "child_start": 64
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 2",
+        "parent_start": 2,
+        "child_start": 102
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 0",
+        "parent_start": 2,
+        "child_start": 26
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 5",
+        "parent_start": 2,
+        "child_start": 216
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 16",
+        "parent_start": 2,
+        "child_start": 646
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 11",
+        "parent_start": 2,
+        "child_start": 446
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 3",
+        "parent_start": 2,
+        "child_start": 140
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 15",
+        "parent_start": 2,
+        "child_start": 606
+      },
+      {
+        "source": "Synthetic Handbook 5",
+        "relationship": "CONTAINS",
+        "target": "Topic 6",
+        "parent_start": 2,
+        "child_start": 254
+      },
+      {
+        "source": "Topic 10",
+        "relationship": "CONTAINS",
+        "target": "Review 10",
+        "parent_start": 406,
+        "child_start": 433
+      },
+      {
+        "source": "Topic 17",
+        "relationship": "CONTAINS",
+        "target": "Review 17",
+        "parent_start": 686,
+        "child_start": 713
+      },
+      {
+        "source": "Topic 13",
+        "relationship": "CONTAINS",
+        "target": "Review 13",
+        "parent_start": 526,
+        "child_start": 553
+      },
+      {
+        "source": "Topic 12",
+        "relationship": "CONTAINS",
+        "target": "Review 12",
+        "parent_start": 486,
+        "child_start": 513
+      },
+      {
+        "source": "Topic 18",
+        "relationship": "CONTAINS",
+        "target": "Review 18",
+        "parent_start": 726,
+        "child_start": 753
+      },
+      {
+        "source": "Topic 4",
+        "relationship": "CONTAINS",
+        "target": "Review 4",
+        "parent_start": 178,
+        "child_start": 204
+      },
+      {
+        "source": "Topic 19",
+        "relationship": "CONTAINS",
+        "target": "Review 19",
+        "parent_start": 766,
+        "child_start": 793
+      },
+      {
+        "source": "Topic 7",
+        "relationship": "CONTAINS",
+        "target": "Review 7",
+        "parent_start": 292,
+        "child_start": 318
+      },
+      {
+        "source": "Topic 1",
+        "relationship": "CONTAINS",
+        "target": "Review 1",
+        "parent_start": 64,
+        "child_start": 90
+      },
+      {
+        "source": "Topic 2",
+        "relationship": "CONTAINS",
+        "target": "Review 2",
+        "parent_start": 102,
+        "child_start": 128
+      },
+      {
+        "source": "Topic 0",
+        "relationship": "CONTAINS",
+        "target": "Review 0",
+        "parent_start": 26,
+        "child_start": 52
+      },
+      {
+        "source": "Topic 5",
+        "relationship": "CONTAINS",
+        "target": "Review 5",
+        "parent_start": 216,
+        "child_start": 242
+      },
+      {
+        "source": "Topic 16",
+        "relationship": "CONTAINS",
+        "target": "Review 16",
+        "parent_start": 646,
+        "child_start": 673
+      },
+      {
+        "source": "Topic 11",
+        "relationship": "CONTAINS",
+        "target": "Review 11",
+        "parent_start": 446,
+        "child_start": 473
+      },
+      {
+        "source": "Topic 3",
+        "relationship": "CONTAINS",
+        "target": "Review 3",
+        "parent_start": 140,
+        "child_start": 166
+      },
+      {
+        "source": "Topic 15",
+        "relationship": "CONTAINS",
+        "target": "Review 15",
+        "parent_start": 606,
+        "child_start": 633
+      },
+      {
+        "source": "Topic 6",
+        "relationship": "CONTAINS",
+        "target": "Review 6",
+        "parent_start": 254,
+        "child_start": 280
+      }
+    ]
+  },
+  {
+    "document_id": "4d1b0283-2728-42c9-8091-2695e57cc670",
+    "fingerprint": "93c500ac1720b12612ab0499461a7dc9430b4efb26a4a1d703d207c5ef6ae04b",
+    "nodes": 42,
+    "edges": 40,
+    "relationships": [
+      {
+        "source": "Topic 14",
+        "relationship": "CONTAINS",
+        "target": "Review 14",
+        "parent_start": 566,
+        "child_start": 593
+      },
+      {
+        "source": "Topic 12",
+        "relationship": "CONTAINS",
+        "target": "Review 12",
+        "parent_start": 486,
+        "child_start": 513
+      },
+      {
+        "source": "Topic 19",
+        "relationship": "CONTAINS",
+        "target": "Review 19",
+        "parent_start": 766,
+        "child_start": 793
+      },
+      {
+        "source": "Topic 4",
+        "relationship": "CONTAINS",
+        "target": "Review 4",
+        "parent_start": 178,
+        "child_start": 204
+      },
+      {
+        "source": "Topic 17",
+        "relationship": "CONTAINS",
+        "target": "Review 17",
+        "parent_start": 686,
+        "child_start": 713
+      },
+      {
+        "source": "Topic 8",
+        "relationship": "CONTAINS",
+        "target": "Review 8",
+        "parent_start": 330,
+        "child_start": 356
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 14",
+        "parent_start": 2,
+        "child_start": 566
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 12",
+        "parent_start": 2,
+        "child_start": 486
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 19",
+        "parent_start": 2,
+        "child_start": 766
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 4",
+        "parent_start": 2,
+        "child_start": 178
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 17",
+        "parent_start": 2,
+        "child_start": 686
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 8",
+        "parent_start": 2,
+        "child_start": 330
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 5",
+        "parent_start": 2,
+        "child_start": 216
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 15",
+        "parent_start": 2,
+        "child_start": 606
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 7",
+        "parent_start": 2,
+        "child_start": 292
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 0",
+        "parent_start": 2,
+        "child_start": 26
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 9",
+        "parent_start": 2,
+        "child_start": 368
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 13",
+        "parent_start": 2,
+        "child_start": 526
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 16",
+        "parent_start": 2,
+        "child_start": 646
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 2",
+        "parent_start": 2,
+        "child_start": 102
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 11",
+        "parent_start": 2,
+        "child_start": 446
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 6",
+        "parent_start": 2,
+        "child_start": 254
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 10",
+        "parent_start": 2,
+        "child_start": 406
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 1",
+        "parent_start": 2,
+        "child_start": 64
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 18",
+        "parent_start": 2,
+        "child_start": 726
+      },
+      {
+        "source": "Synthetic Handbook 6",
+        "relationship": "CONTAINS",
+        "target": "Topic 3",
+        "parent_start": 2,
+        "child_start": 140
+      },
+      {
+        "source": "Topic 5",
+        "relationship": "CONTAINS",
+        "target": "Review 5",
+        "parent_start": 216,
+        "child_start": 242
+      },
+      {
+        "source": "Topic 15",
+        "relationship": "CONTAINS",
+        "target": "Review 15",
+        "parent_start": 606,
+        "child_start": 633
+      },
+      {
+        "source": "Topic 7",
+        "relationship": "CONTAINS",
+        "target": "Review 7",
+        "parent_start": 292,
+        "child_start": 318
+      },
+      {
+        "source": "Topic 0",
+        "relationship": "CONTAINS",
+        "target": "Review 0",
+        "parent_start": 26,
+        "child_start": 52
+      },
+      {
+        "source": "Topic 9",
+        "relationship": "CONTAINS",
+        "target": "Review 9",
+        "parent_start": 368,
+        "child_start": 394
+      },
+      {
+        "source": "Topic 13",
+        "relationship": "CONTAINS",
+        "target": "Review 13",
+        "parent_start": 526,
+        "child_start": 553
+      },
+      {
+        "source": "Topic 16",
+        "relationship": "CONTAINS",
+        "target": "Review 16",
+        "parent_start": 646,
+        "child_start": 673
+      },
+      {
+        "source": "Topic 2",
+        "relationship": "CONTAINS",
+        "target": "Review 2",
+        "parent_start": 102,
+        "child_start": 128
+      },
+      {
+        "source": "Topic 11",
+        "relationship": "CONTAINS",
+        "target": "Review 11",
+        "parent_start": 446,
+        "child_start": 473
+      },
+      {
+        "source": "Topic 6",
+        "relationship": "CONTAINS",
+        "target": "Review 6",
+        "parent_start": 254,
+        "child_start": 280
+      },
+      {
+        "source": "Topic 10",
+        "relationship": "CONTAINS",
+        "target": "Review 10",
+        "parent_start": 406,
+        "child_start": 433
+      },
+      {
+        "source": "Topic 1",
+        "relationship": "CONTAINS",
+        "target": "Review 1",
+        "parent_start": 64,
+        "child_start": 90
+      },
+      {
+        "source": "Topic 18",
+        "relationship": "CONTAINS",
+        "target": "Review 18",
+        "parent_start": 726,
+        "child_start": 753
+      },
+      {
+        "source": "Topic 3",
+        "relationship": "CONTAINS",
+        "target": "Review 3",
+        "parent_start": 140,
+        "child_start": 166
+      }
+    ]
+  },
+  {
+    "document_id": "e5e7a026-e0b1-4b79-9c21-154818e4c630",
+    "fingerprint": "6e816c88734a61d1bd2b4be80411a0bce5c4f201ee1c555599b7709e378f5ee1",
+    "nodes": 42,
+    "edges": 40,
+    "relationships": [
+      {
+        "source": "Topic 8",
+        "relationship": "CONTAINS",
+        "target": "Review 8",
+        "parent_start": 330,
+        "child_start": 356
+      },
+      {
+        "source": "Topic 13",
+        "relationship": "CONTAINS",
+        "target": "Review 13",
+        "parent_start": 526,
+        "child_start": 553
+      },
+      {
+        "source": "Topic 0",
+        "relationship": "CONTAINS",
+        "target": "Review 0",
+        "parent_start": 26,
+        "child_start": 52
+      },
+      {
+        "source": "Topic 15",
+        "relationship": "CONTAINS",
+        "target": "Review 15",
+        "parent_start": 606,
+        "child_start": 633
+      },
+      {
+        "source": "Topic 16",
+        "relationship": "CONTAINS",
+        "target": "Review 16",
+        "parent_start": 646,
+        "child_start": 673
+      },
+      {
+        "source": "Topic 2",
+        "relationship": "CONTAINS",
+        "target": "Review 2",
+        "parent_start": 102,
+        "child_start": 128
+      },
+      {
+        "source": "Topic 9",
+        "relationship": "CONTAINS",
+        "target": "Review 9",
+        "parent_start": 368,
+        "child_start": 394
+      },
+      {
+        "source": "Topic 6",
+        "relationship": "CONTAINS",
+        "target": "Review 6",
+        "parent_start": 254,
+        "child_start": 280
+      },
+      {
+        "source": "Topic 12",
+        "relationship": "CONTAINS",
+        "target": "Review 12",
+        "parent_start": 486,
+        "child_start": 513
+      },
+      {
+        "source": "Topic 11",
+        "relationship": "CONTAINS",
+        "target": "Review 11",
+        "parent_start": 446,
+        "child_start": 473
+      },
+      {
+        "source": "Topic 14",
+        "relationship": "CONTAINS",
+        "target": "Review 14",
+        "parent_start": 566,
+        "child_start": 593
+      },
+      {
+        "source": "Topic 3",
+        "relationship": "CONTAINS",
+        "target": "Review 3",
+        "parent_start": 140,
+        "child_start": 166
+      },
+      {
+        "source": "Topic 18",
+        "relationship": "CONTAINS",
+        "target": "Review 18",
+        "parent_start": 726,
+        "child_start": 753
+      },
+      {
+        "source": "Topic 4",
+        "relationship": "CONTAINS",
+        "target": "Review 4",
+        "parent_start": 178,
+        "child_start": 204
+      },
+      {
+        "source": "Topic 10",
+        "relationship": "CONTAINS",
+        "target": "Review 10",
+        "parent_start": 406,
+        "child_start": 433
+      },
+      {
+        "source": "Topic 19",
+        "relationship": "CONTAINS",
+        "target": "Review 19",
+        "parent_start": 766,
+        "child_start": 793
+      },
+      {
+        "source": "Topic 7",
+        "relationship": "CONTAINS",
+        "target": "Review 7",
+        "parent_start": 292,
+        "child_start": 318
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 8",
+        "parent_start": 2,
+        "child_start": 330
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 13",
+        "parent_start": 2,
+        "child_start": 526
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 0",
+        "parent_start": 2,
+        "child_start": 26
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 15",
+        "parent_start": 2,
+        "child_start": 606
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 16",
+        "parent_start": 2,
+        "child_start": 646
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 2",
+        "parent_start": 2,
+        "child_start": 102
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 9",
+        "parent_start": 2,
+        "child_start": 368
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 6",
+        "parent_start": 2,
+        "child_start": 254
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 12",
+        "parent_start": 2,
+        "child_start": 486
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 11",
+        "parent_start": 2,
+        "child_start": 446
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 14",
+        "parent_start": 2,
+        "child_start": 566
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 3",
+        "parent_start": 2,
+        "child_start": 140
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 18",
+        "parent_start": 2,
+        "child_start": 726
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 4",
+        "parent_start": 2,
+        "child_start": 178
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 10",
+        "parent_start": 2,
+        "child_start": 406
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 19",
+        "parent_start": 2,
+        "child_start": 766
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 7",
+        "parent_start": 2,
+        "child_start": 292
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 1",
+        "parent_start": 2,
+        "child_start": 64
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 17",
+        "parent_start": 2,
+        "child_start": 686
+      },
+      {
+        "source": "Synthetic Handbook 7",
+        "relationship": "CONTAINS",
+        "target": "Topic 5",
+        "parent_start": 2,
+        "child_start": 216
+      },
+      {
+        "source": "Topic 1",
+        "relationship": "CONTAINS",
+        "target": "Review 1",
+        "parent_start": 64,
+        "child_start": 90
+      },
+      {
+        "source": "Topic 17",
+        "relationship": "CONTAINS",
+        "target": "Review 17",
+        "parent_start": 686,
+        "child_start": 713
+      },
+      {
+        "source": "Topic 5",
+        "relationship": "CONTAINS",
+        "target": "Review 5",
+        "parent_start": 216,
+        "child_start": 242
+      }
+    ]
+  },
+  {
+    "document_id": "4a7febaf-4f2c-4c00-9531-c6e6485ab5bb",
+    "fingerprint": "f6adaac1e693eabeae083e1a6b75a9d949856d40f7a769b51d668b56d1756ef1",
+    "nodes": 42,
+    "edges": 40,
+    "relationships": [
+      {
+        "source": "Topic 19",
+        "relationship": "CONTAINS",
+        "target": "Review 19",
+        "parent_start": 766,
+        "child_start": 793
+      },
+      {
+        "source": "Topic 13",
+        "relationship": "CONTAINS",
+        "target": "Review 13",
+        "parent_start": 526,
+        "child_start": 553
+      },
+      {
+        "source": "Topic 1",
+        "relationship": "CONTAINS",
+        "target": "Review 1",
+        "parent_start": 64,
+        "child_start": 90
+      },
+      {
+        "source": "Topic 2",
+        "relationship": "CONTAINS",
+        "target": "Review 2",
+        "parent_start": 102,
+        "child_start": 128
+      },
+      {
+        "source": "Topic 14",
+        "relationship": "CONTAINS",
+        "target": "Review 14",
+        "parent_start": 566,
+        "child_start": 593
+      },
+      {
+        "source": "Topic 15",
+        "relationship": "CONTAINS",
+        "target": "Review 15",
+        "parent_start": 606,
+        "child_start": 633
+      },
+      {
+        "source": "Topic 8",
+        "relationship": "CONTAINS",
+        "target": "Review 8",
+        "parent_start": 330,
+        "child_start": 356
+      },
+      {
+        "source": "Topic 17",
+        "relationship": "CONTAINS",
+        "target": "Review 17",
+        "parent_start": 686,
+        "child_start": 713
+      },
+      {
+        "source": "Topic 7",
+        "relationship": "CONTAINS",
+        "target": "Review 7",
+        "parent_start": 292,
+        "child_start": 318
+      },
+      {
+        "source": "Topic 9",
+        "relationship": "CONTAINS",
+        "target": "Review 9",
+        "parent_start": 368,
+        "child_start": 394
+      },
+      {
+        "source": "Topic 6",
+        "relationship": "CONTAINS",
+        "target": "Review 6",
+        "parent_start": 254,
+        "child_start": 280
+      },
+      {
+        "source": "Topic 18",
+        "relationship": "CONTAINS",
+        "target": "Review 18",
+        "parent_start": 726,
+        "child_start": 753
+      },
+      {
+        "source": "Topic 4",
+        "relationship": "CONTAINS",
+        "target": "Review 4",
+        "parent_start": 178,
+        "child_start": 204
+      },
+      {
+        "source": "Topic 11",
+        "relationship": "CONTAINS",
+        "target": "Review 11",
+        "parent_start": 446,
+        "child_start": 473
+      },
+      {
+        "source": "Topic 16",
+        "relationship": "CONTAINS",
+        "target": "Review 16",
+        "parent_start": 646,
+        "child_start": 673
+      },
+      {
+        "source": "Topic 3",
+        "relationship": "CONTAINS",
+        "target": "Review 3",
+        "parent_start": 140,
+        "child_start": 166
+      },
+      {
+        "source": "Topic 0",
+        "relationship": "CONTAINS",
+        "target": "Review 0",
+        "parent_start": 26,
+        "child_start": 52
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 19",
+        "parent_start": 2,
+        "child_start": 766
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 13",
+        "parent_start": 2,
+        "child_start": 526
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 1",
+        "parent_start": 2,
+        "child_start": 64
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 2",
+        "parent_start": 2,
+        "child_start": 102
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 14",
+        "parent_start": 2,
+        "child_start": 566
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 15",
+        "parent_start": 2,
+        "child_start": 606
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 8",
+        "parent_start": 2,
+        "child_start": 330
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 17",
+        "parent_start": 2,
+        "child_start": 686
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 7",
+        "parent_start": 2,
+        "child_start": 292
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 9",
+        "parent_start": 2,
+        "child_start": 368
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 6",
+        "parent_start": 2,
+        "child_start": 254
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 18",
+        "parent_start": 2,
+        "child_start": 726
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 4",
+        "parent_start": 2,
+        "child_start": 178
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 11",
+        "parent_start": 2,
+        "child_start": 446
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 16",
+        "parent_start": 2,
+        "child_start": 646
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 3",
+        "parent_start": 2,
+        "child_start": 140
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 0",
+        "parent_start": 2,
+        "child_start": 26
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 10",
+        "parent_start": 2,
+        "child_start": 406
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 12",
+        "parent_start": 2,
+        "child_start": 486
+      },
+      {
+        "source": "Synthetic Handbook 8",
+        "relationship": "CONTAINS",
+        "target": "Topic 5",
+        "parent_start": 2,
+        "child_start": 216
+      },
+      {
+        "source": "Topic 10",
+        "relationship": "CONTAINS",
+        "target": "Review 10",
+        "parent_start": 406,
+        "child_start": 433
+      },
+      {
+        "source": "Topic 12",
+        "relationship": "CONTAINS",
+        "target": "Review 12",
+        "parent_start": 486,
+        "child_start": 513
+      },
+      {
+        "source": "Topic 5",
+        "relationship": "CONTAINS",
+        "target": "Review 5",
+        "parent_start": 216,
+        "child_start": 242
+      }
+    ]
+  },
+  {
+    "document_id": "7372d6d6-b64a-4f74-ad1f-a6d5fe2c6edc",
+    "fingerprint": "38e1f72188877c6831a6a9ddc77255d66941d8298f79ac64926ad548dd07257a",
+    "nodes": 42,
+    "edges": 40,
+    "relationships": [
+      {
+        "source": "Topic 9",
+        "relationship": "CONTAINS",
+        "target": "Review 9",
+        "parent_start": 368,
+        "child_start": 394
+      },
+      {
+        "source": "Topic 3",
+        "relationship": "CONTAINS",
+        "target": "Review 3",
+        "parent_start": 140,
+        "child_start": 166
+      },
+      {
+        "source": "Topic 1",
+        "relationship": "CONTAINS",
+        "target": "Review 1",
+        "parent_start": 64,
+        "child_start": 90
+      },
+      {
+        "source": "Topic 15",
+        "relationship": "CONTAINS",
+        "target": "Review 15",
+        "parent_start": 606,
+        "child_start": 633
+      },
+      {
+        "source": "Topic 16",
+        "relationship": "CONTAINS",
+        "target": "Review 16",
+        "parent_start": 646,
+        "child_start": 673
+      },
+      {
+        "source": "Topic 17",
+        "relationship": "CONTAINS",
+        "target": "Review 17",
+        "parent_start": 686,
+        "child_start": 713
+      },
+      {
+        "source": "Topic 2",
+        "relationship": "CONTAINS",
+        "target": "Review 2",
+        "parent_start": 102,
+        "child_start": 128
+      },
+      {
+        "source": "Topic 5",
+        "relationship": "CONTAINS",
+        "target": "Review 5",
+        "parent_start": 216,
+        "child_start": 242
+      },
+      {
+        "source": "Topic 19",
+        "relationship": "CONTAINS",
+        "target": "Review 19",
+        "parent_start": 766,
+        "child_start": 793
+      },
+      {
+        "source": "Topic 18",
+        "relationship": "CONTAINS",
+        "target": "Review 18",
+        "parent_start": 726,
+        "child_start": 753
+      },
+      {
+        "source": "Topic 4",
+        "relationship": "CONTAINS",
+        "target": "Review 4",
+        "parent_start": 178,
+        "child_start": 204
+      },
+      {
+        "source": "Topic 14",
+        "relationship": "CONTAINS",
+        "target": "Review 14",
+        "parent_start": 566,
+        "child_start": 593
+      },
+      {
+        "source": "Topic 13",
+        "relationship": "CONTAINS",
+        "target": "Review 13",
+        "parent_start": 526,
+        "child_start": 553
+      },
+      {
+        "source": "Topic 10",
+        "relationship": "CONTAINS",
+        "target": "Review 10",
+        "parent_start": 406,
+        "child_start": 433
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 9",
+        "parent_start": 2,
+        "child_start": 368
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 3",
+        "parent_start": 2,
+        "child_start": 140
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 1",
+        "parent_start": 2,
+        "child_start": 64
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 15",
+        "parent_start": 2,
+        "child_start": 606
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 16",
+        "parent_start": 2,
+        "child_start": 646
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 17",
+        "parent_start": 2,
+        "child_start": 686
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 2",
+        "parent_start": 2,
+        "child_start": 102
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 5",
+        "parent_start": 2,
+        "child_start": 216
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 19",
+        "parent_start": 2,
+        "child_start": 766
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 18",
+        "parent_start": 2,
+        "child_start": 726
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 4",
+        "parent_start": 2,
+        "child_start": 178
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 14",
+        "parent_start": 2,
+        "child_start": 566
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 13",
+        "parent_start": 2,
+        "child_start": 526
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 10",
+        "parent_start": 2,
+        "child_start": 406
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 6",
+        "parent_start": 2,
+        "child_start": 254
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 11",
+        "parent_start": 2,
+        "child_start": 446
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 8",
+        "parent_start": 2,
+        "child_start": 330
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 7",
+        "parent_start": 2,
+        "child_start": 292
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 0",
+        "parent_start": 2,
+        "child_start": 26
+      },
+      {
+        "source": "Synthetic Handbook 9",
+        "relationship": "CONTAINS",
+        "target": "Topic 12",
+        "parent_start": 2,
+        "child_start": 486
+      },
+      {
+        "source": "Topic 6",
+        "relationship": "CONTAINS",
+        "target": "Review 6",
+        "parent_start": 254,
+        "child_start": 280
+      },
+      {
+        "source": "Topic 11",
+        "relationship": "CONTAINS",
+        "target": "Review 11",
+        "parent_start": 446,
+        "child_start": 473
+      },
+      {
+        "source": "Topic 8",
+        "relationship": "CONTAINS",
+        "target": "Review 8",
+        "parent_start": 330,
+        "child_start": 356
+      },
+      {
+        "source": "Topic 7",
+        "relationship": "CONTAINS",
+        "target": "Review 7",
+        "parent_start": 292,
+        "child_start": 318
+      },
+      {
+        "source": "Topic 0",
+        "relationship": "CONTAINS",
+        "target": "Review 0",
+        "parent_start": 26,
+        "child_start": 52
+      },
+      {
+        "source": "Topic 12",
+        "relationship": "CONTAINS",
+        "target": "Review 12",
+        "parent_start": 486,
+        "child_start": 513
+      }
+    ]
+  },
+  {
+    "document_id": "1332d3bc-1456-4602-ac2b-d13beae9d52b",
+    "fingerprint": "cff56e194bec8eccd30697ab83349fa6b21b5b0ff17c3efba378ffb439f5259e",
+    "nodes": 3,
+    "edges": 0,
+    "relationships": []
+  },
+  {
+    "document_id": "6c24a701-e557-4116-8e57-66b25dd11813",
+    "fingerprint": "12b9540f41fbac04e3a242005118ad0815c4a31607401b69a5e45ada51c38e73",
+    "nodes": 2,
+    "edges": 0,
+    "relationships": []
+  }
+]

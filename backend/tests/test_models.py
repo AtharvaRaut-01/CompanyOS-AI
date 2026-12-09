@@ -56,6 +56,10 @@ class UserRoleModelTests(unittest.TestCase):
                 "message_evidence_dependencies",
                 "roles",
                 "users",
+                "okf_graph_builds",
+                "okf_concepts",
+                "okf_concept_sources",
+                "okf_edges",
             },
         )
         user_columns = {column["name"] for column in inspector.get_columns("users")}

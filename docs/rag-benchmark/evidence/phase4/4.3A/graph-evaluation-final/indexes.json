@@ -1,0 +1,82 @@
+[
+  {
+    "tablename": "okf_concept_sources",
+    "indexname": "ix_okf_sources_chunk",
+    "indexdef": "CREATE INDEX ix_okf_sources_chunk ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_concept_sources USING btree (chunk_id)"
+  },
+  {
+    "tablename": "okf_concept_sources",
+    "indexname": "okf_concept_sources_pkey",
+    "indexdef": "CREATE UNIQUE INDEX okf_concept_sources_pkey ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_concept_sources USING btree (id)"
+  },
+  {
+    "tablename": "okf_concept_sources",
+    "indexname": "uq_okf_source_mention",
+    "indexdef": "CREATE UNIQUE INDEX uq_okf_source_mention ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_concept_sources USING btree (concept_id, chunk_id, span_start, span_end)"
+  },
+  {
+    "tablename": "okf_concept_sources",
+    "indexname": "uq_okf_source_scope",
+    "indexdef": "CREATE UNIQUE INDEX uq_okf_source_scope ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_concept_sources USING btree (id, concept_id, build_id, document_version_id)"
+  },
+  {
+    "tablename": "okf_concepts",
+    "indexname": "ix_okf_concepts_version",
+    "indexdef": "CREATE INDEX ix_okf_concepts_version ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_concepts USING btree (document_version_id)"
+  },
+  {
+    "tablename": "okf_concepts",
+    "indexname": "okf_concepts_pkey",
+    "indexdef": "CREATE UNIQUE INDEX okf_concepts_pkey ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_concepts USING btree (id)"
+  },
+  {
+    "tablename": "okf_concepts",
+    "indexname": "uq_okf_concept_key",
+    "indexdef": "CREATE UNIQUE INDEX uq_okf_concept_key ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_concepts USING btree (build_id, concept_key)"
+  },
+  {
+    "tablename": "okf_concepts",
+    "indexname": "uq_okf_concept_scope",
+    "indexdef": "CREATE UNIQUE INDEX uq_okf_concept_scope ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_concepts USING btree (id, build_id, document_version_id)"
+  },
+  {
+    "tablename": "okf_edges",
+    "indexname": "ix_okf_edges_incoming",
+    "indexdef": "CREATE INDEX ix_okf_edges_incoming ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_edges USING btree (build_id, target_id, relationship_type)"
+  },
+  {
+    "tablename": "okf_edges",
+    "indexname": "ix_okf_edges_outgoing",
+    "indexdef": "CREATE INDEX ix_okf_edges_outgoing ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_edges USING btree (build_id, source_id, relationship_type)"
+  },
+  {
+    "tablename": "okf_edges",
+    "indexname": "okf_edges_pkey",
+    "indexdef": "CREATE UNIQUE INDEX okf_edges_pkey ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_edges USING btree (id)"
+  },
+  {
+    "tablename": "okf_edges",
+    "indexname": "uq_okf_edge",
+    "indexdef": "CREATE UNIQUE INDEX uq_okf_edge ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_edges USING btree (build_id, source_id, target_id, relationship_type)"
+  },
+  {
+    "tablename": "okf_graph_builds",
+    "indexname": "okf_graph_builds_pkey",
+    "indexdef": "CREATE UNIQUE INDEX okf_graph_builds_pkey ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_graph_builds USING btree (id)"
+  },
+  {
+    "tablename": "okf_graph_builds",
+    "indexname": "uq_okf_build_fingerprint",
+    "indexdef": "CREATE UNIQUE INDEX uq_okf_build_fingerprint ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_graph_builds USING btree (document_version_id, fingerprint)"
+  },
+  {
+    "tablename": "okf_graph_builds",
+    "indexname": "uq_okf_build_scope",
+    "indexdef": "CREATE UNIQUE INDEX uq_okf_build_scope ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_graph_builds USING btree (id, document_version_id)"
+  },
+  {
+    "tablename": "okf_graph_builds",
+    "indexname": "uq_okf_published_version",
+    "indexdef": "CREATE UNIQUE INDEX uq_okf_published_version ON okf_graph_test_9a84cad54de34fe69b8784610ba8a16d.okf_graph_builds USING btree (document_version_id) WHERE ((status)::text = 'published'::text)"
+  }
+]

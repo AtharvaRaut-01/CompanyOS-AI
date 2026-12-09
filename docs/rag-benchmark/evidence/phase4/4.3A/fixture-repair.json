@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "root_cause": "checkfirst public-table fallback; schema-qualified creation now required",
+  "isolated_test_constraint_removed": true,
+  "original_database_fingerprint_restored": true
+}

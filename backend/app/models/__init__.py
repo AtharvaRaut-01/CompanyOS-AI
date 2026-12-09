@@ -10,6 +10,7 @@ from app.models.document import (
 )
 from app.models.role import Role
 from app.models.user import User
+from app.models.okf_graph import GraphBuild, GraphConcept, GraphSource, GraphEdge
 
 __all__ = [
     "AdminAuditLog",
