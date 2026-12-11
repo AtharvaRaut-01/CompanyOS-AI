@@ -134,5 +134,14 @@
     "docs/rag-benchmark/PHASE_4_3C_1_DEDICATED_EMBEDDINGS_v1.0.0.md": "8673093924371c351a869f402ef1caecbf1238fced46fad72467d6ba6493f179"
   },
   "raw_vector_publication": false,
-  "private_archive_required_for_exact_raw_replay": true
+  "private_archive_required_for_exact_raw_replay": true,
+  "git_checkpoint": {
+    "tested_implementation_commit": "1ad2629d192e0f49ce5361b6088ba699ac1e18cf",
+    "verification_public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/git-checkpoint-verification.json",
+    "verification_sha256": "96d3abc03cb82615961caecbbe0248dec69632396ae53c1a243d0718b1e9ff78",
+    "verification_native_original": "backend/evaluation/results/phase43c1-git-checkpoint-20261211-v1/verification.json",
+    "verification_native_sha256": "1999c8364f456efbf14d5062dc355f8611df67cb0680ee6dad5ae4ae101cfc33",
+    "checkpoint_document_sha256": "c175f0c6a56a8fae37bbbc2e26551012c5d70f84af21d0ceb4541f5d8437c8ed",
+    "post_verification_changes": "Documentation only; runtime/tests remain identical to the tested implementation commit."
+  }
 }
