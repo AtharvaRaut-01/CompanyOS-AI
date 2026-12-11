@@ -1,0 +1,4925 @@
+[
+  {
+    "method": "single",
+    "config": {
+      "depth": 10,
+      "minimum_similarity": 0.5,
+      "neighbours": 5,
+      "mutual": false,
+      "scope": "cross"
+    },
+    "run_id": "56f68918-0733-5d95-9ff5-ca58fd40974f",
+    "quality": {
+      "precision_at_k": 0.1375,
+      "precision_returned": 0.1375,
+      "recall_at_k": 0.7291666666666666,
+      "mrr": 0.725,
+      "correct": 11,
+      "returned": 80,
+      "false_positive_rate": 0.8625,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 50,
+      "isolated": 0,
+      "components": 1,
+      "density": 0.4166666666666667,
+      "maximum_degree": 10,
+      "degrees": {
+        "leave": 5,
+        "compensation": 5,
+        "performance": 5,
+        "architecture": 7,
+        "api": 5,
+        "incident": 6,
+        "expenses": 5,
+        "budgets": 6,
+        "access": 7,
+        "security-response": 7,
+        "classification": 6,
+        "facilities": 9,
+        "support": 5,
+        "organization": 10,
+        "quarterly": 6,
+        "restructuring": 6
+      },
+      "candidates_per_anchor": {
+        "leave": 5,
+        "compensation": 5,
+        "performance": 5,
+        "architecture": 5,
+        "api": 5,
+        "incident": 5,
+        "expenses": 5,
+        "budgets": 5,
+        "access": 5,
+        "security-response": 5,
+        "classification": 5,
+        "facilities": 5,
+        "support": 5,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 5
+      }
+    },
+    "neighbours": {
+      "restructuring": [
+        [
+          "organization",
+          0.8668190240859985
+        ],
+        [
+          "quarterly",
+          0.8348100682979878
+        ],
+        [
+          "security-response",
+          0.8343812823295593
+        ],
+        [
+          "classification",
+          0.8283219337463379
+        ],
+        [
+          "architecture",
+          0.8202664148966335
+        ]
+      ],
+      "security-response": [
+        [
+          "incident",
+          0.8661359548568726
+        ],
+        [
+          "access",
+          0.8624075651168823
+        ],
+        [
+          "classification",
+          0.8587722778320312
+        ],
+        [
+          "organization",
+          0.8475841879844666
+        ],
+        [
+          "restructuring",
+          0.8343812823295593
+        ]
+      ],
+      "classification": [
+        [
+          "access",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8587722778320312
+        ],
+        [
+          "facilities",
+          0.8322450518608093
+        ],
+        [
+          "restructuring",
+          0.8283219337463379
+        ],
+        [
+          "organization",
+          0.8282182216644287
+        ]
+      ],
+      "architecture": [
+        [
+          "api",
+          0.8579095602035584
+        ],
+        [
+          "incident",
+          0.8578078662042553
+        ],
+        [
+          "facilities",
+          0.8538443359043814
+        ],
+        [
+          "organization",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.8355688256703407
+        ]
+      ],
+      "incident": [
+        [
+          "security-response",
+          0.8661359548568726
+        ],
+        [
+          "architecture",
+          0.8578078662042553
+        ],
+        [
+          "organization",
+          0.8161981701850891
+        ],
+        [
+          "facilities",
+          0.8154525756835938
+        ],
+        [
+          "restructuring",
+          0.809349536895752
+        ]
+      ],
+      "access": [
+        [
+          "classification",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8624075651168823
+        ],
+        [
+          "facilities",
+          0.8523607850074768
+        ],
+        [
+          "compensation",
+          0.8404479026794434
+        ],
+        [
+          "leave",
+          0.8383301496505737
+        ]
+      ],
+      "facilities": [
+        [
+          "support",
+          0.8891725209108751
+        ],
+        [
+          "architecture",
+          0.8538443359043814
+        ],
+        [
+          "access",
+          0.8523607850074768
+        ],
+        [
+          "leave",
+          0.8393634557723999
+        ],
+        [
+          "organization",
+          0.8357832431793213
+        ]
+      ],
+      "api": [
+        [
+          "architecture",
+          0.8579095602035584
+        ],
+        [
+          "facilities",
+          0.818665157636098
+        ],
+        [
+          "security-response",
+          0.8122748248413324
+        ],
+        [
+          "organization",
+          0.8084191794145611
+        ],
+        [
+          "incident",
+          0.8041656730076284
+        ]
+      ],
+      "quarterly": [
+        [
+          "performance",
+          0.8691472851213556
+        ],
+        [
+          "budgets",
+          0.8421087170904125
+        ],
+        [
+          "organization",
+          0.838146736511395
+        ],
+        [
+          "expenses",
+          0.8355923197026458
+        ],
+        [
+          "architecture",
+          0.8355688256703407
+        ]
+      ],
+      "budgets": [
+        [
+          "expenses",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8619797825813293
+        ],
+        [
+          "quarterly",
+          0.8421087170904125
+        ],
+        [
+          "access",
+          0.8381305932998657
+        ],
+        [
+          "performance",
+          0.83060460273055
+        ]
+      ],
+      "leave": [
+        [
+          "facilities",
+          0.8393634557723999
+        ],
+        [
+          "access",
+          0.8383301496505737
+        ],
+        [
+          "expenses",
+          0.8303734660148621
+        ],
+        [
+          "performance",
+          0.829624344684146
+        ],
+        [
+          "budgets",
+          0.82930988073349
+        ]
+      ],
+      "performance": [
+        [
+          "quarterly",
+          0.8691472851213556
+        ],
+        [
+          "compensation",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.83060460273055
+        ],
+        [
+          "leave",
+          0.829624344684146
+        ],
+        [
+          "classification",
+          0.8249805465329034
+        ]
+      ],
+      "organization": [
+        [
+          "restructuring",
+          0.8668190240859985
+        ],
+        [
+          "support",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.8475841879844666
+        ],
+        [
+          "architecture",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.838146736511395
+        ]
+      ],
+      "expenses": [
+        [
+          "budgets",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8356360197067261
+        ],
+        [
+          "quarterly",
+          0.8355923197026458
+        ],
+        [
+          "leave",
+          0.8303734660148621
+        ],
+        [
+          "facilities",
+          0.8274646401405334
+        ]
+      ],
+      "support": [
+        [
+          "facilities",
+          0.8891725209108751
+        ],
+        [
+          "organization",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.828364814173127
+        ],
+        [
+          "access",
+          0.8250599153357723
+        ],
+        [
+          "architecture",
+          0.8233600398922006
+        ]
+      ],
+      "compensation": [
+        [
+          "performance",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.8619797825813293
+        ],
+        [
+          "access",
+          0.8404479026794434
+        ],
+        [
+          "expenses",
+          0.8356360197067261
+        ],
+        [
+          "organization",
+          0.83271324634552
+        ]
+      ]
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 606,
+    "construction_ms": [
+      526.234999999815,
+      527.6935000001686,
+      519.7862999998506
+    ],
+    "persistence_ms": 1758.8344000000689,
+    "discovery_ms": [
+      24.71350000041639,
+      27.498100000229897,
+      30.15980000009222
+    ]
+  },
+  {
+    "method": "single",
+    "config": {
+      "depth": 10,
+      "minimum_similarity": 0.8,
+      "neighbours": 5,
+      "mutual": false,
+      "scope": "cross"
+    },
+    "run_id": "c141505f-6be7-57f3-a678-936cecf53536",
+    "quality": {
+      "precision_at_k": 0.1375,
+      "precision_returned": 0.1375,
+      "recall_at_k": 0.7291666666666666,
+      "mrr": 0.725,
+      "correct": 11,
+      "returned": 80,
+      "false_positive_rate": 0.8625,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 50,
+      "isolated": 0,
+      "components": 1,
+      "density": 0.4166666666666667,
+      "maximum_degree": 10,
+      "degrees": {
+        "leave": 5,
+        "compensation": 5,
+        "performance": 5,
+        "architecture": 7,
+        "api": 5,
+        "incident": 6,
+        "expenses": 5,
+        "budgets": 6,
+        "access": 7,
+        "security-response": 7,
+        "classification": 6,
+        "facilities": 9,
+        "support": 5,
+        "organization": 10,
+        "quarterly": 6,
+        "restructuring": 6
+      },
+      "candidates_per_anchor": {
+        "leave": 5,
+        "compensation": 5,
+        "performance": 5,
+        "architecture": 5,
+        "api": 5,
+        "incident": 5,
+        "expenses": 5,
+        "budgets": 5,
+        "access": 5,
+        "security-response": 5,
+        "classification": 5,
+        "facilities": 5,
+        "support": 5,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 5
+      }
+    },
+    "neighbours": {
+      "restructuring": [
+        [
+          "organization",
+          0.8668190240859985
+        ],
+        [
+          "quarterly",
+          0.8348100682979878
+        ],
+        [
+          "security-response",
+          0.8343812823295593
+        ],
+        [
+          "classification",
+          0.8283219337463379
+        ],
+        [
+          "architecture",
+          0.8202664148966335
+        ]
+      ],
+      "security-response": [
+        [
+          "incident",
+          0.8661359548568726
+        ],
+        [
+          "access",
+          0.8624075651168823
+        ],
+        [
+          "classification",
+          0.8587722778320312
+        ],
+        [
+          "organization",
+          0.8475841879844666
+        ],
+        [
+          "restructuring",
+          0.8343812823295593
+        ]
+      ],
+      "classification": [
+        [
+          "access",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8587722778320312
+        ],
+        [
+          "facilities",
+          0.8322450518608093
+        ],
+        [
+          "restructuring",
+          0.8283219337463379
+        ],
+        [
+          "organization",
+          0.8282182216644287
+        ]
+      ],
+      "architecture": [
+        [
+          "api",
+          0.8579095602035584
+        ],
+        [
+          "incident",
+          0.8578078662042553
+        ],
+        [
+          "facilities",
+          0.8538443359043814
+        ],
+        [
+          "organization",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.8355688256703407
+        ]
+      ],
+      "incident": [
+        [
+          "security-response",
+          0.8661359548568726
+        ],
+        [
+          "architecture",
+          0.8578078662042553
+        ],
+        [
+          "organization",
+          0.8161981701850891
+        ],
+        [
+          "facilities",
+          0.8154525756835938
+        ],
+        [
+          "restructuring",
+          0.809349536895752
+        ]
+      ],
+      "access": [
+        [
+          "classification",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8624075651168823
+        ],
+        [
+          "facilities",
+          0.8523607850074768
+        ],
+        [
+          "compensation",
+          0.8404479026794434
+        ],
+        [
+          "leave",
+          0.8383301496505737
+        ]
+      ],
+      "facilities": [
+        [
+          "support",
+          0.8891725209108751
+        ],
+        [
+          "architecture",
+          0.8538443359043814
+        ],
+        [
+          "access",
+          0.8523607850074768
+        ],
+        [
+          "leave",
+          0.8393634557723999
+        ],
+        [
+          "organization",
+          0.8357832431793213
+        ]
+      ],
+      "api": [
+        [
+          "architecture",
+          0.8579095602035584
+        ],
+        [
+          "facilities",
+          0.818665157636098
+        ],
+        [
+          "security-response",
+          0.8122748248413324
+        ],
+        [
+          "organization",
+          0.8084191794145611
+        ],
+        [
+          "incident",
+          0.8041656730076284
+        ]
+      ],
+      "quarterly": [
+        [
+          "performance",
+          0.8691472851213556
+        ],
+        [
+          "budgets",
+          0.8421087170904125
+        ],
+        [
+          "organization",
+          0.838146736511395
+        ],
+        [
+          "expenses",
+          0.8355923197026458
+        ],
+        [
+          "architecture",
+          0.8355688256703407
+        ]
+      ],
+      "budgets": [
+        [
+          "expenses",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8619797825813293
+        ],
+        [
+          "quarterly",
+          0.8421087170904125
+        ],
+        [
+          "access",
+          0.8381305932998657
+        ],
+        [
+          "performance",
+          0.83060460273055
+        ]
+      ],
+      "leave": [
+        [
+          "facilities",
+          0.8393634557723999
+        ],
+        [
+          "access",
+          0.8383301496505737
+        ],
+        [
+          "expenses",
+          0.8303734660148621
+        ],
+        [
+          "performance",
+          0.829624344684146
+        ],
+        [
+          "budgets",
+          0.82930988073349
+        ]
+      ],
+      "performance": [
+        [
+          "quarterly",
+          0.8691472851213556
+        ],
+        [
+          "compensation",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.83060460273055
+        ],
+        [
+          "leave",
+          0.829624344684146
+        ],
+        [
+          "classification",
+          0.8249805465329034
+        ]
+      ],
+      "organization": [
+        [
+          "restructuring",
+          0.8668190240859985
+        ],
+        [
+          "support",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.8475841879844666
+        ],
+        [
+          "architecture",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.838146736511395
+        ]
+      ],
+      "expenses": [
+        [
+          "budgets",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8356360197067261
+        ],
+        [
+          "quarterly",
+          0.8355923197026458
+        ],
+        [
+          "leave",
+          0.8303734660148621
+        ],
+        [
+          "facilities",
+          0.8274646401405334
+        ]
+      ],
+      "support": [
+        [
+          "facilities",
+          0.8891725209108751
+        ],
+        [
+          "organization",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.828364814173127
+        ],
+        [
+          "access",
+          0.8250599153357723
+        ],
+        [
+          "architecture",
+          0.8233600398922006
+        ]
+      ],
+      "compensation": [
+        [
+          "performance",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.8619797825813293
+        ],
+        [
+          "access",
+          0.8404479026794434
+        ],
+        [
+          "expenses",
+          0.8356360197067261
+        ],
+        [
+          "organization",
+          0.83271324634552
+        ]
+      ]
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 606,
+    "construction_ms": [
+      526.234999999815,
+      527.6935000001686,
+      519.7862999998506
+    ],
+    "persistence_ms": 1676.0505000002013,
+    "discovery_ms": [
+      26.215700000193465,
+      26.99030000030689,
+      25.491299999885086
+    ]
+  },
+  {
+    "method": "single",
+    "config": {
+      "depth": 10,
+      "minimum_similarity": 0.95,
+      "neighbours": 5,
+      "mutual": false,
+      "scope": "cross"
+    },
+    "run_id": "ba8c7df2-926f-5539-85f2-8aada5d1e906",
+    "quality": {
+      "precision_at_k": 0.0,
+      "precision_returned": null,
+      "recall_at_k": 0.0,
+      "mrr": 0,
+      "correct": 0,
+      "returned": 0,
+      "false_positive_rate": null,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 0,
+      "isolated": 16,
+      "components": 16,
+      "density": 0.0,
+      "maximum_degree": 0,
+      "degrees": {
+        "leave": 0,
+        "compensation": 0,
+        "performance": 0,
+        "architecture": 0,
+        "api": 0,
+        "incident": 0,
+        "expenses": 0,
+        "budgets": 0,
+        "access": 0,
+        "security-response": 0,
+        "classification": 0,
+        "facilities": 0,
+        "support": 0,
+        "organization": 0,
+        "quarterly": 0,
+        "restructuring": 0
+      },
+      "candidates_per_anchor": {
+        "leave": 0,
+        "compensation": 0,
+        "performance": 0,
+        "architecture": 0,
+        "api": 0,
+        "incident": 0,
+        "expenses": 0,
+        "budgets": 0,
+        "access": 0,
+        "security-response": 0,
+        "classification": 0,
+        "facilities": 0,
+        "support": 0,
+        "organization": 0,
+        "quarterly": 0,
+        "restructuring": 0
+      }
+    },
+    "neighbours": {
+      "restructuring": [],
+      "security-response": [],
+      "classification": [],
+      "architecture": [],
+      "incident": [],
+      "access": [],
+      "facilities": [],
+      "api": [],
+      "quarterly": [],
+      "budgets": [],
+      "leave": [],
+      "performance": [],
+      "organization": [],
+      "expenses": [],
+      "support": [],
+      "compensation": []
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 0,
+    "construction_ms": [
+      526.234999999815,
+      527.6935000001686,
+      519.7862999998506
+    ],
+    "persistence_ms": 1609.1075999997884,
+    "discovery_ms": [
+      24.516599999969912,
+      30.075900000156253,
+      24.998000000323373
+    ]
+  },
+  {
+    "method": "single",
+    "config": {
+      "depth": 10,
+      "minimum_similarity": 0.8,
+      "neighbours": 5,
+      "mutual": true,
+      "scope": "cross"
+    },
+    "run_id": "67c7c9dd-0338-5cbe-bbc7-c016652acdd8",
+    "quality": {
+      "precision_at_k": 0.125,
+      "precision_returned": 0.16666666666666666,
+      "recall_at_k": 0.7083333333333334,
+      "mrr": 0.7083333333333334,
+      "correct": 10,
+      "returned": 60,
+      "false_positive_rate": 0.8333333333333334,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 30,
+      "isolated": 0,
+      "components": 1,
+      "density": 0.25,
+      "maximum_degree": 5,
+      "degrees": {
+        "leave": 4,
+        "compensation": 4,
+        "performance": 4,
+        "architecture": 5,
+        "api": 1,
+        "incident": 2,
+        "expenses": 4,
+        "budgets": 4,
+        "access": 5,
+        "security-response": 5,
+        "classification": 3,
+        "facilities": 4,
+        "support": 2,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 3
+      },
+      "candidates_per_anchor": {
+        "leave": 4,
+        "compensation": 4,
+        "performance": 4,
+        "architecture": 5,
+        "api": 1,
+        "incident": 2,
+        "expenses": 4,
+        "budgets": 4,
+        "access": 5,
+        "security-response": 5,
+        "classification": 3,
+        "facilities": 4,
+        "support": 2,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 3
+      }
+    },
+    "neighbours": {
+      "restructuring": [
+        [
+          "organization",
+          0.8668190240859985
+        ],
+        [
+          "security-response",
+          0.8343812823295593
+        ],
+        [
+          "classification",
+          0.8283219337463379
+        ]
+      ],
+      "security-response": [
+        [
+          "incident",
+          0.8661359548568726
+        ],
+        [
+          "access",
+          0.8624075651168823
+        ],
+        [
+          "classification",
+          0.8587722778320312
+        ],
+        [
+          "organization",
+          0.8475841879844666
+        ],
+        [
+          "restructuring",
+          0.8343812823295593
+        ]
+      ],
+      "classification": [
+        [
+          "access",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8587722778320312
+        ],
+        [
+          "restructuring",
+          0.8283219337463379
+        ]
+      ],
+      "architecture": [
+        [
+          "api",
+          0.8579095602035584
+        ],
+        [
+          "incident",
+          0.8578078662042553
+        ],
+        [
+          "facilities",
+          0.8538443359043814
+        ],
+        [
+          "organization",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.8355688256703407
+        ]
+      ],
+      "incident": [
+        [
+          "security-response",
+          0.8661359548568726
+        ],
+        [
+          "architecture",
+          0.8578078662042553
+        ]
+      ],
+      "access": [
+        [
+          "classification",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8624075651168823
+        ],
+        [
+          "facilities",
+          0.8523607850074768
+        ],
+        [
+          "compensation",
+          0.8404479026794434
+        ],
+        [
+          "leave",
+          0.8383301496505737
+        ]
+      ],
+      "facilities": [
+        [
+          "support",
+          0.8891725209108751
+        ],
+        [
+          "architecture",
+          0.8538443359043814
+        ],
+        [
+          "access",
+          0.8523607850074768
+        ],
+        [
+          "leave",
+          0.8393634557723999
+        ]
+      ],
+      "api": [
+        [
+          "architecture",
+          0.8579095602035584
+        ]
+      ],
+      "quarterly": [
+        [
+          "performance",
+          0.8691472851213556
+        ],
+        [
+          "budgets",
+          0.8421087170904125
+        ],
+        [
+          "organization",
+          0.838146736511395
+        ],
+        [
+          "expenses",
+          0.8355923197026458
+        ],
+        [
+          "architecture",
+          0.8355688256703407
+        ]
+      ],
+      "budgets": [
+        [
+          "expenses",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8619797825813293
+        ],
+        [
+          "quarterly",
+          0.8421087170904125
+        ],
+        [
+          "performance",
+          0.83060460273055
+        ]
+      ],
+      "leave": [
+        [
+          "facilities",
+          0.8393634557723999
+        ],
+        [
+          "access",
+          0.8383301496505737
+        ],
+        [
+          "expenses",
+          0.8303734660148621
+        ],
+        [
+          "performance",
+          0.829624344684146
+        ]
+      ],
+      "performance": [
+        [
+          "quarterly",
+          0.8691472851213556
+        ],
+        [
+          "compensation",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.83060460273055
+        ],
+        [
+          "leave",
+          0.829624344684146
+        ]
+      ],
+      "organization": [
+        [
+          "restructuring",
+          0.8668190240859985
+        ],
+        [
+          "support",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.8475841879844666
+        ],
+        [
+          "architecture",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.838146736511395
+        ]
+      ],
+      "expenses": [
+        [
+          "budgets",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8356360197067261
+        ],
+        [
+          "quarterly",
+          0.8355923197026458
+        ],
+        [
+          "leave",
+          0.8303734660148621
+        ]
+      ],
+      "support": [
+        [
+          "facilities",
+          0.8891725209108751
+        ],
+        [
+          "organization",
+          0.8616276044138556
+        ]
+      ],
+      "compensation": [
+        [
+          "performance",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.8619797825813293
+        ],
+        [
+          "access",
+          0.8404479026794434
+        ],
+        [
+          "expenses",
+          0.8356360197067261
+        ]
+      ]
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 234,
+    "construction_ms": [
+      526.234999999815,
+      527.6935000001686,
+      519.7862999998506
+    ],
+    "persistence_ms": 1680.7721000000129,
+    "discovery_ms": [
+      26.215699999738717,
+      25.779699999930017,
+      27.385700000195357
+    ]
+  },
+  {
+    "method": "single",
+    "config": {
+      "depth": 5,
+      "minimum_similarity": 0.8,
+      "neighbours": 3,
+      "mutual": false,
+      "scope": "cross"
+    },
+    "run_id": "ff418c8b-0f08-5f07-895f-38ab37886f68",
+    "quality": {
+      "precision_at_k": 0.16666666666666666,
+      "precision_returned": 0.16666666666666666,
+      "recall_at_k": 0.5833333333333334,
+      "mrr": 0.6666666666666666,
+      "correct": 8,
+      "returned": 48,
+      "false_positive_rate": 0.8333333333333334,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 32,
+      "isolated": 0,
+      "components": 1,
+      "density": 0.26666666666666666,
+      "maximum_degree": 7,
+      "degrees": {
+        "leave": 3,
+        "compensation": 4,
+        "performance": 3,
+        "architecture": 3,
+        "api": 3,
+        "incident": 3,
+        "expenses": 4,
+        "budgets": 4,
+        "access": 5,
+        "security-response": 7,
+        "classification": 3,
+        "facilities": 6,
+        "support": 3,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 3
+      },
+      "candidates_per_anchor": {
+        "leave": 3,
+        "compensation": 3,
+        "performance": 3,
+        "architecture": 3,
+        "api": 3,
+        "incident": 3,
+        "expenses": 3,
+        "budgets": 3,
+        "access": 3,
+        "security-response": 3,
+        "classification": 3,
+        "facilities": 3,
+        "support": 3,
+        "organization": 3,
+        "quarterly": 3,
+        "restructuring": 3
+      }
+    },
+    "neighbours": {
+      "restructuring": [
+        [
+          "organization",
+          0.8668190240859985
+        ],
+        [
+          "quarterly",
+          0.8348100682979878
+        ],
+        [
+          "security-response",
+          0.8343812823295593
+        ]
+      ],
+      "security-response": [
+        [
+          "incident",
+          0.8661359548568726
+        ],
+        [
+          "access",
+          0.8624075651168823
+        ],
+        [
+          "classification",
+          0.8587722778320312
+        ]
+      ],
+      "classification": [
+        [
+          "access",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8587722778320312
+        ],
+        [
+          "facilities",
+          0.8322450518608093
+        ]
+      ],
+      "architecture": [
+        [
+          "api",
+          0.8579095602035584
+        ],
+        [
+          "incident",
+          0.8578078662042553
+        ],
+        [
+          "facilities",
+          0.8538443359043814
+        ]
+      ],
+      "incident": [
+        [
+          "security-response",
+          0.8661359548568726
+        ],
+        [
+          "architecture",
+          0.8578078662042553
+        ],
+        [
+          "organization",
+          0.8161981701850891
+        ]
+      ],
+      "access": [
+        [
+          "classification",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8624075651168823
+        ],
+        [
+          "facilities",
+          0.8523607850074768
+        ]
+      ],
+      "facilities": [
+        [
+          "support",
+          0.8891725209108751
+        ],
+        [
+          "architecture",
+          0.8538443359043814
+        ],
+        [
+          "access",
+          0.8523607850074768
+        ]
+      ],
+      "api": [
+        [
+          "architecture",
+          0.8579095602035584
+        ],
+        [
+          "facilities",
+          0.818665157636098
+        ],
+        [
+          "security-response",
+          0.8122748248413324
+        ]
+      ],
+      "quarterly": [
+        [
+          "performance",
+          0.8691472851213556
+        ],
+        [
+          "budgets",
+          0.8421087170904125
+        ],
+        [
+          "organization",
+          0.838146736511395
+        ]
+      ],
+      "budgets": [
+        [
+          "expenses",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8619797825813293
+        ],
+        [
+          "quarterly",
+          0.8421087170904125
+        ]
+      ],
+      "leave": [
+        [
+          "facilities",
+          0.8393634557723999
+        ],
+        [
+          "access",
+          0.8383301496505737
+        ],
+        [
+          "expenses",
+          0.8303734660148621
+        ]
+      ],
+      "performance": [
+        [
+          "quarterly",
+          0.8691472851213556
+        ],
+        [
+          "compensation",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.83060460273055
+        ]
+      ],
+      "organization": [
+        [
+          "restructuring",
+          0.8668190240859985
+        ],
+        [
+          "support",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.8475841879844666
+        ]
+      ],
+      "expenses": [
+        [
+          "budgets",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8356360197067261
+        ],
+        [
+          "quarterly",
+          0.8355923197026458
+        ]
+      ],
+      "support": [
+        [
+          "facilities",
+          0.8891725209108751
+        ],
+        [
+          "organization",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.828364814173127
+        ]
+      ],
+      "compensation": [
+        [
+          "performance",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.8619797825813293
+        ],
+        [
+          "access",
+          0.8404479026794434
+        ]
+      ]
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 405,
+    "construction_ms": [
+      526.234999999815,
+      527.6935000001686,
+      519.7862999998506
+    ],
+    "persistence_ms": 1796.2925000001633,
+    "discovery_ms": [
+      24.47630000006029,
+      27.086799999779032,
+      32.700499999918975
+    ]
+  },
+  {
+    "method": "mean",
+    "config": {
+      "depth": 10,
+      "minimum_similarity": 0.5,
+      "neighbours": 5,
+      "mutual": false,
+      "scope": "cross"
+    },
+    "run_id": "17760b9b-60e4-5ae7-b88b-630e6d92fe30",
+    "quality": {
+      "precision_at_k": 0.1375,
+      "precision_returned": 0.1375,
+      "recall_at_k": 0.7291666666666666,
+      "mrr": 0.725,
+      "correct": 11,
+      "returned": 80,
+      "false_positive_rate": 0.8625,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 50,
+      "isolated": 0,
+      "components": 1,
+      "density": 0.4166666666666667,
+      "maximum_degree": 10,
+      "degrees": {
+        "leave": 5,
+        "compensation": 5,
+        "performance": 5,
+        "architecture": 7,
+        "api": 5,
+        "incident": 6,
+        "expenses": 5,
+        "budgets": 6,
+        "access": 7,
+        "security-response": 7,
+        "classification": 6,
+        "facilities": 9,
+        "support": 5,
+        "organization": 10,
+        "quarterly": 6,
+        "restructuring": 6
+      },
+      "candidates_per_anchor": {
+        "leave": 5,
+        "compensation": 5,
+        "performance": 5,
+        "architecture": 5,
+        "api": 5,
+        "incident": 5,
+        "expenses": 5,
+        "budgets": 5,
+        "access": 5,
+        "security-response": 5,
+        "classification": 5,
+        "facilities": 5,
+        "support": 5,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 5
+      }
+    },
+    "neighbours": {
+      "restructuring": [
+        [
+          "organization",
+          0.8668190240859985
+        ],
+        [
+          "quarterly",
+          0.8348100682979878
+        ],
+        [
+          "security-response",
+          0.8343812823295593
+        ],
+        [
+          "classification",
+          0.8283219337463379
+        ],
+        [
+          "architecture",
+          0.8202664148966335
+        ]
+      ],
+      "security-response": [
+        [
+          "incident",
+          0.8661359548568726
+        ],
+        [
+          "access",
+          0.8624075651168823
+        ],
+        [
+          "classification",
+          0.8587722778320312
+        ],
+        [
+          "organization",
+          0.8475841879844666
+        ],
+        [
+          "restructuring",
+          0.8343812823295593
+        ]
+      ],
+      "classification": [
+        [
+          "access",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8587722778320312
+        ],
+        [
+          "facilities",
+          0.8322450518608093
+        ],
+        [
+          "restructuring",
+          0.8283219337463379
+        ],
+        [
+          "organization",
+          0.8282182216644287
+        ]
+      ],
+      "architecture": [
+        [
+          "api",
+          0.8579095602035584
+        ],
+        [
+          "incident",
+          0.8578078662042553
+        ],
+        [
+          "facilities",
+          0.8538443359043814
+        ],
+        [
+          "organization",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.8355688256703407
+        ]
+      ],
+      "incident": [
+        [
+          "security-response",
+          0.8661359548568726
+        ],
+        [
+          "architecture",
+          0.8578078662042553
+        ],
+        [
+          "organization",
+          0.8161981701850891
+        ],
+        [
+          "facilities",
+          0.8154525756835938
+        ],
+        [
+          "restructuring",
+          0.809349536895752
+        ]
+      ],
+      "access": [
+        [
+          "classification",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8624075651168823
+        ],
+        [
+          "facilities",
+          0.8523607850074768
+        ],
+        [
+          "compensation",
+          0.8404479026794434
+        ],
+        [
+          "leave",
+          0.8383301496505737
+        ]
+      ],
+      "facilities": [
+        [
+          "support",
+          0.8891725209108751
+        ],
+        [
+          "architecture",
+          0.8538443359043814
+        ],
+        [
+          "access",
+          0.8523607850074768
+        ],
+        [
+          "leave",
+          0.8393634557723999
+        ],
+        [
+          "organization",
+          0.8357832431793213
+        ]
+      ],
+      "api": [
+        [
+          "architecture",
+          0.8579095602035584
+        ],
+        [
+          "facilities",
+          0.818665157636098
+        ],
+        [
+          "security-response",
+          0.8122748248413324
+        ],
+        [
+          "organization",
+          0.8084191794145611
+        ],
+        [
+          "incident",
+          0.8041656730076284
+        ]
+      ],
+      "quarterly": [
+        [
+          "performance",
+          0.8691472851213556
+        ],
+        [
+          "budgets",
+          0.8421087170904125
+        ],
+        [
+          "organization",
+          0.838146736511395
+        ],
+        [
+          "expenses",
+          0.8355923197026458
+        ],
+        [
+          "architecture",
+          0.8355688256703407
+        ]
+      ],
+      "budgets": [
+        [
+          "expenses",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8619797825813293
+        ],
+        [
+          "quarterly",
+          0.8421087170904125
+        ],
+        [
+          "access",
+          0.8381305932998657
+        ],
+        [
+          "performance",
+          0.83060460273055
+        ]
+      ],
+      "leave": [
+        [
+          "facilities",
+          0.8393634557723999
+        ],
+        [
+          "access",
+          0.8383301496505737
+        ],
+        [
+          "expenses",
+          0.8303734660148621
+        ],
+        [
+          "performance",
+          0.829624344684146
+        ],
+        [
+          "budgets",
+          0.82930988073349
+        ]
+      ],
+      "performance": [
+        [
+          "quarterly",
+          0.8691472851213556
+        ],
+        [
+          "compensation",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.83060460273055
+        ],
+        [
+          "leave",
+          0.829624344684146
+        ],
+        [
+          "classification",
+          0.8249805465329034
+        ]
+      ],
+      "organization": [
+        [
+          "restructuring",
+          0.8668190240859985
+        ],
+        [
+          "support",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.8475841879844666
+        ],
+        [
+          "architecture",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.838146736511395
+        ]
+      ],
+      "expenses": [
+        [
+          "budgets",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8356360197067261
+        ],
+        [
+          "quarterly",
+          0.8355923197026458
+        ],
+        [
+          "leave",
+          0.8303734660148621
+        ],
+        [
+          "facilities",
+          0.8274646401405334
+        ]
+      ],
+      "support": [
+        [
+          "facilities",
+          0.8891725209108751
+        ],
+        [
+          "organization",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.828364814173127
+        ],
+        [
+          "access",
+          0.8250599153357723
+        ],
+        [
+          "architecture",
+          0.8233600398922006
+        ]
+      ],
+      "compensation": [
+        [
+          "performance",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.8619797825813293
+        ],
+        [
+          "access",
+          0.8404479026794434
+        ],
+        [
+          "expenses",
+          0.8356360197067261
+        ],
+        [
+          "organization",
+          0.83271324634552
+        ]
+      ]
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 606,
+    "construction_ms": [
+      523.4510999998747,
+      524.9789999998029,
+      560.1630000001023
+    ],
+    "persistence_ms": 1727.184600000328,
+    "discovery_ms": [
+      25.13379999982135,
+      26.00480000000971,
+      25.15270000003511
+    ]
+  },
+  {
+    "method": "mean",
+    "config": {
+      "depth": 10,
+      "minimum_similarity": 0.8,
+      "neighbours": 5,
+      "mutual": false,
+      "scope": "cross"
+    },
+    "run_id": "a8e7d808-0ec9-5a3d-8672-3d79fb76f460",
+    "quality": {
+      "precision_at_k": 0.1375,
+      "precision_returned": 0.1375,
+      "recall_at_k": 0.7291666666666666,
+      "mrr": 0.725,
+      "correct": 11,
+      "returned": 80,
+      "false_positive_rate": 0.8625,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 50,
+      "isolated": 0,
+      "components": 1,
+      "density": 0.4166666666666667,
+      "maximum_degree": 10,
+      "degrees": {
+        "leave": 5,
+        "compensation": 5,
+        "performance": 5,
+        "architecture": 7,
+        "api": 5,
+        "incident": 6,
+        "expenses": 5,
+        "budgets": 6,
+        "access": 7,
+        "security-response": 7,
+        "classification": 6,
+        "facilities": 9,
+        "support": 5,
+        "organization": 10,
+        "quarterly": 6,
+        "restructuring": 6
+      },
+      "candidates_per_anchor": {
+        "leave": 5,
+        "compensation": 5,
+        "performance": 5,
+        "architecture": 5,
+        "api": 5,
+        "incident": 5,
+        "expenses": 5,
+        "budgets": 5,
+        "access": 5,
+        "security-response": 5,
+        "classification": 5,
+        "facilities": 5,
+        "support": 5,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 5
+      }
+    },
+    "neighbours": {
+      "restructuring": [
+        [
+          "organization",
+          0.8668190240859985
+        ],
+        [
+          "quarterly",
+          0.8348100682979878
+        ],
+        [
+          "security-response",
+          0.8343812823295593
+        ],
+        [
+          "classification",
+          0.8283219337463379
+        ],
+        [
+          "architecture",
+          0.8202664148966335
+        ]
+      ],
+      "security-response": [
+        [
+          "incident",
+          0.8661359548568726
+        ],
+        [
+          "access",
+          0.8624075651168823
+        ],
+        [
+          "classification",
+          0.8587722778320312
+        ],
+        [
+          "organization",
+          0.8475841879844666
+        ],
+        [
+          "restructuring",
+          0.8343812823295593
+        ]
+      ],
+      "classification": [
+        [
+          "access",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8587722778320312
+        ],
+        [
+          "facilities",
+          0.8322450518608093
+        ],
+        [
+          "restructuring",
+          0.8283219337463379
+        ],
+        [
+          "organization",
+          0.8282182216644287
+        ]
+      ],
+      "architecture": [
+        [
+          "api",
+          0.8579095602035584
+        ],
+        [
+          "incident",
+          0.8578078662042553
+        ],
+        [
+          "facilities",
+          0.8538443359043814
+        ],
+        [
+          "organization",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.8355688256703407
+        ]
+      ],
+      "incident": [
+        [
+          "security-response",
+          0.8661359548568726
+        ],
+        [
+          "architecture",
+          0.8578078662042553
+        ],
+        [
+          "organization",
+          0.8161981701850891
+        ],
+        [
+          "facilities",
+          0.8154525756835938
+        ],
+        [
+          "restructuring",
+          0.809349536895752
+        ]
+      ],
+      "access": [
+        [
+          "classification",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8624075651168823
+        ],
+        [
+          "facilities",
+          0.8523607850074768
+        ],
+        [
+          "compensation",
+          0.8404479026794434
+        ],
+        [
+          "leave",
+          0.8383301496505737
+        ]
+      ],
+      "facilities": [
+        [
+          "support",
+          0.8891725209108751
+        ],
+        [
+          "architecture",
+          0.8538443359043814
+        ],
+        [
+          "access",
+          0.8523607850074768
+        ],
+        [
+          "leave",
+          0.8393634557723999
+        ],
+        [
+          "organization",
+          0.8357832431793213
+        ]
+      ],
+      "api": [
+        [
+          "architecture",
+          0.8579095602035584
+        ],
+        [
+          "facilities",
+          0.818665157636098
+        ],
+        [
+          "security-response",
+          0.8122748248413324
+        ],
+        [
+          "organization",
+          0.8084191794145611
+        ],
+        [
+          "incident",
+          0.8041656730076284
+        ]
+      ],
+      "quarterly": [
+        [
+          "performance",
+          0.8691472851213556
+        ],
+        [
+          "budgets",
+          0.8421087170904125
+        ],
+        [
+          "organization",
+          0.838146736511395
+        ],
+        [
+          "expenses",
+          0.8355923197026458
+        ],
+        [
+          "architecture",
+          0.8355688256703407
+        ]
+      ],
+      "budgets": [
+        [
+          "expenses",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8619797825813293
+        ],
+        [
+          "quarterly",
+          0.8421087170904125
+        ],
+        [
+          "access",
+          0.8381305932998657
+        ],
+        [
+          "performance",
+          0.83060460273055
+        ]
+      ],
+      "leave": [
+        [
+          "facilities",
+          0.8393634557723999
+        ],
+        [
+          "access",
+          0.8383301496505737
+        ],
+        [
+          "expenses",
+          0.8303734660148621
+        ],
+        [
+          "performance",
+          0.829624344684146
+        ],
+        [
+          "budgets",
+          0.82930988073349
+        ]
+      ],
+      "performance": [
+        [
+          "quarterly",
+          0.8691472851213556
+        ],
+        [
+          "compensation",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.83060460273055
+        ],
+        [
+          "leave",
+          0.829624344684146
+        ],
+        [
+          "classification",
+          0.8249805465329034
+        ]
+      ],
+      "organization": [
+        [
+          "restructuring",
+          0.8668190240859985
+        ],
+        [
+          "support",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.8475841879844666
+        ],
+        [
+          "architecture",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.838146736511395
+        ]
+      ],
+      "expenses": [
+        [
+          "budgets",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8356360197067261
+        ],
+        [
+          "quarterly",
+          0.8355923197026458
+        ],
+        [
+          "leave",
+          0.8303734660148621
+        ],
+        [
+          "facilities",
+          0.8274646401405334
+        ]
+      ],
+      "support": [
+        [
+          "facilities",
+          0.8891725209108751
+        ],
+        [
+          "organization",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.828364814173127
+        ],
+        [
+          "access",
+          0.8250599153357723
+        ],
+        [
+          "architecture",
+          0.8233600398922006
+        ]
+      ],
+      "compensation": [
+        [
+          "performance",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.8619797825813293
+        ],
+        [
+          "access",
+          0.8404479026794434
+        ],
+        [
+          "expenses",
+          0.8356360197067261
+        ],
+        [
+          "organization",
+          0.83271324634552
+        ]
+      ]
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 606,
+    "construction_ms": [
+      523.4510999998747,
+      524.9789999998029,
+      560.1630000001023
+    ],
+    "persistence_ms": 1728.2046999998784,
+    "discovery_ms": [
+      25.51080000012007,
+      25.22369999996954,
+      26.14579999999478
+    ]
+  },
+  {
+    "method": "mean",
+    "config": {
+      "depth": 10,
+      "minimum_similarity": 0.95,
+      "neighbours": 5,
+      "mutual": false,
+      "scope": "cross"
+    },
+    "run_id": "09c01a77-1265-5f74-bbf0-24a7836d5ed0",
+    "quality": {
+      "precision_at_k": 0.0,
+      "precision_returned": null,
+      "recall_at_k": 0.0,
+      "mrr": 0,
+      "correct": 0,
+      "returned": 0,
+      "false_positive_rate": null,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 0,
+      "isolated": 16,
+      "components": 16,
+      "density": 0.0,
+      "maximum_degree": 0,
+      "degrees": {
+        "leave": 0,
+        "compensation": 0,
+        "performance": 0,
+        "architecture": 0,
+        "api": 0,
+        "incident": 0,
+        "expenses": 0,
+        "budgets": 0,
+        "access": 0,
+        "security-response": 0,
+        "classification": 0,
+        "facilities": 0,
+        "support": 0,
+        "organization": 0,
+        "quarterly": 0,
+        "restructuring": 0
+      },
+      "candidates_per_anchor": {
+        "leave": 0,
+        "compensation": 0,
+        "performance": 0,
+        "architecture": 0,
+        "api": 0,
+        "incident": 0,
+        "expenses": 0,
+        "budgets": 0,
+        "access": 0,
+        "security-response": 0,
+        "classification": 0,
+        "facilities": 0,
+        "support": 0,
+        "organization": 0,
+        "quarterly": 0,
+        "restructuring": 0
+      }
+    },
+    "neighbours": {
+      "restructuring": [],
+      "security-response": [],
+      "classification": [],
+      "architecture": [],
+      "incident": [],
+      "access": [],
+      "facilities": [],
+      "api": [],
+      "quarterly": [],
+      "budgets": [],
+      "leave": [],
+      "performance": [],
+      "organization": [],
+      "expenses": [],
+      "support": [],
+      "compensation": []
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 0,
+    "construction_ms": [
+      523.4510999998747,
+      524.9789999998029,
+      560.1630000001023
+    ],
+    "persistence_ms": 1663.198800000373,
+    "discovery_ms": [
+      25.455499999679887,
+      25.08850000003804,
+      26.32370000037554
+    ]
+  },
+  {
+    "method": "mean",
+    "config": {
+      "depth": 10,
+      "minimum_similarity": 0.8,
+      "neighbours": 5,
+      "mutual": true,
+      "scope": "cross"
+    },
+    "run_id": "923a814e-ad39-5757-b114-2a70a48f7887",
+    "quality": {
+      "precision_at_k": 0.125,
+      "precision_returned": 0.16666666666666666,
+      "recall_at_k": 0.7083333333333334,
+      "mrr": 0.7083333333333334,
+      "correct": 10,
+      "returned": 60,
+      "false_positive_rate": 0.8333333333333334,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 30,
+      "isolated": 0,
+      "components": 1,
+      "density": 0.25,
+      "maximum_degree": 5,
+      "degrees": {
+        "leave": 4,
+        "compensation": 4,
+        "performance": 4,
+        "architecture": 5,
+        "api": 1,
+        "incident": 2,
+        "expenses": 4,
+        "budgets": 4,
+        "access": 5,
+        "security-response": 5,
+        "classification": 3,
+        "facilities": 4,
+        "support": 2,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 3
+      },
+      "candidates_per_anchor": {
+        "leave": 4,
+        "compensation": 4,
+        "performance": 4,
+        "architecture": 5,
+        "api": 1,
+        "incident": 2,
+        "expenses": 4,
+        "budgets": 4,
+        "access": 5,
+        "security-response": 5,
+        "classification": 3,
+        "facilities": 4,
+        "support": 2,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 3
+      }
+    },
+    "neighbours": {
+      "restructuring": [
+        [
+          "organization",
+          0.8668190240859985
+        ],
+        [
+          "security-response",
+          0.8343812823295593
+        ],
+        [
+          "classification",
+          0.8283219337463379
+        ]
+      ],
+      "security-response": [
+        [
+          "incident",
+          0.8661359548568726
+        ],
+        [
+          "access",
+          0.8624075651168823
+        ],
+        [
+          "classification",
+          0.8587722778320312
+        ],
+        [
+          "organization",
+          0.8475841879844666
+        ],
+        [
+          "restructuring",
+          0.8343812823295593
+        ]
+      ],
+      "classification": [
+        [
+          "access",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8587722778320312
+        ],
+        [
+          "restructuring",
+          0.8283219337463379
+        ]
+      ],
+      "architecture": [
+        [
+          "api",
+          0.8579095602035584
+        ],
+        [
+          "incident",
+          0.8578078662042553
+        ],
+        [
+          "facilities",
+          0.8538443359043814
+        ],
+        [
+          "organization",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.8355688256703407
+        ]
+      ],
+      "incident": [
+        [
+          "security-response",
+          0.8661359548568726
+        ],
+        [
+          "architecture",
+          0.8578078662042553
+        ]
+      ],
+      "access": [
+        [
+          "classification",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8624075651168823
+        ],
+        [
+          "facilities",
+          0.8523607850074768
+        ],
+        [
+          "compensation",
+          0.8404479026794434
+        ],
+        [
+          "leave",
+          0.8383301496505737
+        ]
+      ],
+      "facilities": [
+        [
+          "support",
+          0.8891725209108751
+        ],
+        [
+          "architecture",
+          0.8538443359043814
+        ],
+        [
+          "access",
+          0.8523607850074768
+        ],
+        [
+          "leave",
+          0.8393634557723999
+        ]
+      ],
+      "api": [
+        [
+          "architecture",
+          0.8579095602035584
+        ]
+      ],
+      "quarterly": [
+        [
+          "performance",
+          0.8691472851213556
+        ],
+        [
+          "budgets",
+          0.8421087170904125
+        ],
+        [
+          "organization",
+          0.838146736511395
+        ],
+        [
+          "expenses",
+          0.8355923197026458
+        ],
+        [
+          "architecture",
+          0.8355688256703407
+        ]
+      ],
+      "budgets": [
+        [
+          "expenses",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8619797825813293
+        ],
+        [
+          "quarterly",
+          0.8421087170904125
+        ],
+        [
+          "performance",
+          0.83060460273055
+        ]
+      ],
+      "leave": [
+        [
+          "facilities",
+          0.8393634557723999
+        ],
+        [
+          "access",
+          0.8383301496505737
+        ],
+        [
+          "expenses",
+          0.8303734660148621
+        ],
+        [
+          "performance",
+          0.829624344684146
+        ]
+      ],
+      "performance": [
+        [
+          "quarterly",
+          0.8691472851213556
+        ],
+        [
+          "compensation",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.83060460273055
+        ],
+        [
+          "leave",
+          0.829624344684146
+        ]
+      ],
+      "organization": [
+        [
+          "restructuring",
+          0.8668190240859985
+        ],
+        [
+          "support",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.8475841879844666
+        ],
+        [
+          "architecture",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.838146736511395
+        ]
+      ],
+      "expenses": [
+        [
+          "budgets",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8356360197067261
+        ],
+        [
+          "quarterly",
+          0.8355923197026458
+        ],
+        [
+          "leave",
+          0.8303734660148621
+        ]
+      ],
+      "support": [
+        [
+          "facilities",
+          0.8891725209108751
+        ],
+        [
+          "organization",
+          0.8616276044138556
+        ]
+      ],
+      "compensation": [
+        [
+          "performance",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.8619797825813293
+        ],
+        [
+          "access",
+          0.8404479026794434
+        ],
+        [
+          "expenses",
+          0.8356360197067261
+        ]
+      ]
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 234,
+    "construction_ms": [
+      523.4510999998747,
+      524.9789999998029,
+      560.1630000001023
+    ],
+    "persistence_ms": 1724.5256000001064,
+    "discovery_ms": [
+      26.752000000215048,
+      25.534700000207522,
+      24.326100000052975
+    ]
+  },
+  {
+    "method": "mean",
+    "config": {
+      "depth": 5,
+      "minimum_similarity": 0.8,
+      "neighbours": 3,
+      "mutual": false,
+      "scope": "cross"
+    },
+    "run_id": "2ffe7010-552c-5353-9ba0-632c7ef6c734",
+    "quality": {
+      "precision_at_k": 0.16666666666666666,
+      "precision_returned": 0.16666666666666666,
+      "recall_at_k": 0.5833333333333334,
+      "mrr": 0.6666666666666666,
+      "correct": 8,
+      "returned": 48,
+      "false_positive_rate": 0.8333333333333334,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 32,
+      "isolated": 0,
+      "components": 1,
+      "density": 0.26666666666666666,
+      "maximum_degree": 7,
+      "degrees": {
+        "leave": 3,
+        "compensation": 4,
+        "performance": 3,
+        "architecture": 3,
+        "api": 3,
+        "incident": 3,
+        "expenses": 4,
+        "budgets": 4,
+        "access": 5,
+        "security-response": 7,
+        "classification": 3,
+        "facilities": 6,
+        "support": 3,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 3
+      },
+      "candidates_per_anchor": {
+        "leave": 3,
+        "compensation": 3,
+        "performance": 3,
+        "architecture": 3,
+        "api": 3,
+        "incident": 3,
+        "expenses": 3,
+        "budgets": 3,
+        "access": 3,
+        "security-response": 3,
+        "classification": 3,
+        "facilities": 3,
+        "support": 3,
+        "organization": 3,
+        "quarterly": 3,
+        "restructuring": 3
+      }
+    },
+    "neighbours": {
+      "restructuring": [
+        [
+          "organization",
+          0.8668190240859985
+        ],
+        [
+          "quarterly",
+          0.8348100682979878
+        ],
+        [
+          "security-response",
+          0.8343812823295593
+        ]
+      ],
+      "security-response": [
+        [
+          "incident",
+          0.8661359548568726
+        ],
+        [
+          "access",
+          0.8624075651168823
+        ],
+        [
+          "classification",
+          0.8587722778320312
+        ]
+      ],
+      "classification": [
+        [
+          "access",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8587722778320312
+        ],
+        [
+          "facilities",
+          0.8322450518608093
+        ]
+      ],
+      "architecture": [
+        [
+          "api",
+          0.8579095602035584
+        ],
+        [
+          "incident",
+          0.8578078662042553
+        ],
+        [
+          "facilities",
+          0.8538443359043814
+        ]
+      ],
+      "incident": [
+        [
+          "security-response",
+          0.8661359548568726
+        ],
+        [
+          "architecture",
+          0.8578078662042553
+        ],
+        [
+          "organization",
+          0.8161981701850891
+        ]
+      ],
+      "access": [
+        [
+          "classification",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8624075651168823
+        ],
+        [
+          "facilities",
+          0.8523607850074768
+        ]
+      ],
+      "facilities": [
+        [
+          "support",
+          0.8891725209108751
+        ],
+        [
+          "architecture",
+          0.8538443359043814
+        ],
+        [
+          "access",
+          0.8523607850074768
+        ]
+      ],
+      "api": [
+        [
+          "architecture",
+          0.8579095602035584
+        ],
+        [
+          "facilities",
+          0.818665157636098
+        ],
+        [
+          "security-response",
+          0.8122748248413324
+        ]
+      ],
+      "quarterly": [
+        [
+          "performance",
+          0.8691472851213556
+        ],
+        [
+          "budgets",
+          0.8421087170904125
+        ],
+        [
+          "organization",
+          0.838146736511395
+        ]
+      ],
+      "budgets": [
+        [
+          "expenses",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8619797825813293
+        ],
+        [
+          "quarterly",
+          0.8421087170904125
+        ]
+      ],
+      "leave": [
+        [
+          "facilities",
+          0.8393634557723999
+        ],
+        [
+          "access",
+          0.8383301496505737
+        ],
+        [
+          "expenses",
+          0.8303734660148621
+        ]
+      ],
+      "performance": [
+        [
+          "quarterly",
+          0.8691472851213556
+        ],
+        [
+          "compensation",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.83060460273055
+        ]
+      ],
+      "organization": [
+        [
+          "restructuring",
+          0.8668190240859985
+        ],
+        [
+          "support",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.8475841879844666
+        ]
+      ],
+      "expenses": [
+        [
+          "budgets",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8356360197067261
+        ],
+        [
+          "quarterly",
+          0.8355923197026458
+        ]
+      ],
+      "support": [
+        [
+          "facilities",
+          0.8891725209108751
+        ],
+        [
+          "organization",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.828364814173127
+        ]
+      ],
+      "compensation": [
+        [
+          "performance",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.8619797825813293
+        ],
+        [
+          "access",
+          0.8404479026794434
+        ]
+      ]
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 405,
+    "construction_ms": [
+      523.4510999998747,
+      524.9789999998029,
+      560.1630000001023
+    ],
+    "persistence_ms": 1713.5294999998223,
+    "discovery_ms": [
+      28.845699999692442,
+      34.804800000074465,
+      32.653900000241265
+    ]
+  },
+  {
+    "method": "coverage",
+    "config": {
+      "depth": 10,
+      "minimum_similarity": 0.5,
+      "neighbours": 5,
+      "mutual": false,
+      "scope": "cross"
+    },
+    "run_id": "b508f850-ada4-5d8a-addc-c585c1354fbc",
+    "quality": {
+      "precision_at_k": 0.1375,
+      "precision_returned": 0.1375,
+      "recall_at_k": 0.7291666666666666,
+      "mrr": 0.725,
+      "correct": 11,
+      "returned": 80,
+      "false_positive_rate": 0.8625,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 50,
+      "isolated": 0,
+      "components": 1,
+      "density": 0.4166666666666667,
+      "maximum_degree": 10,
+      "degrees": {
+        "leave": 5,
+        "compensation": 5,
+        "performance": 5,
+        "architecture": 7,
+        "api": 5,
+        "incident": 6,
+        "expenses": 5,
+        "budgets": 6,
+        "access": 7,
+        "security-response": 7,
+        "classification": 6,
+        "facilities": 9,
+        "support": 5,
+        "organization": 10,
+        "quarterly": 6,
+        "restructuring": 6
+      },
+      "candidates_per_anchor": {
+        "leave": 5,
+        "compensation": 5,
+        "performance": 5,
+        "architecture": 5,
+        "api": 5,
+        "incident": 5,
+        "expenses": 5,
+        "budgets": 5,
+        "access": 5,
+        "security-response": 5,
+        "classification": 5,
+        "facilities": 5,
+        "support": 5,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 5
+      }
+    },
+    "neighbours": {
+      "restructuring": [
+        [
+          "organization",
+          0.8668190240859985
+        ],
+        [
+          "quarterly",
+          0.8348100682979878
+        ],
+        [
+          "security-response",
+          0.8343812823295593
+        ],
+        [
+          "classification",
+          0.8283219337463379
+        ],
+        [
+          "architecture",
+          0.8202664148966335
+        ]
+      ],
+      "security-response": [
+        [
+          "incident",
+          0.8661359548568726
+        ],
+        [
+          "access",
+          0.8624075651168823
+        ],
+        [
+          "classification",
+          0.8587722778320312
+        ],
+        [
+          "organization",
+          0.8475841879844666
+        ],
+        [
+          "restructuring",
+          0.8343812823295593
+        ]
+      ],
+      "classification": [
+        [
+          "access",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8587722778320312
+        ],
+        [
+          "facilities",
+          0.8322450518608093
+        ],
+        [
+          "restructuring",
+          0.8283219337463379
+        ],
+        [
+          "organization",
+          0.8282182216644287
+        ]
+      ],
+      "architecture": [
+        [
+          "api",
+          0.8579095602035584
+        ],
+        [
+          "incident",
+          0.8578078662042553
+        ],
+        [
+          "facilities",
+          0.8538443359043814
+        ],
+        [
+          "organization",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.8355688256703407
+        ]
+      ],
+      "incident": [
+        [
+          "security-response",
+          0.8661359548568726
+        ],
+        [
+          "architecture",
+          0.8578078662042553
+        ],
+        [
+          "organization",
+          0.8161981701850891
+        ],
+        [
+          "facilities",
+          0.8154525756835938
+        ],
+        [
+          "restructuring",
+          0.809349536895752
+        ]
+      ],
+      "access": [
+        [
+          "classification",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8624075651168823
+        ],
+        [
+          "facilities",
+          0.8523607850074768
+        ],
+        [
+          "compensation",
+          0.8404479026794434
+        ],
+        [
+          "leave",
+          0.8383301496505737
+        ]
+      ],
+      "facilities": [
+        [
+          "support",
+          0.8891725209108751
+        ],
+        [
+          "architecture",
+          0.8538443359043814
+        ],
+        [
+          "access",
+          0.8523607850074768
+        ],
+        [
+          "leave",
+          0.8393634557723999
+        ],
+        [
+          "organization",
+          0.8357832431793213
+        ]
+      ],
+      "api": [
+        [
+          "architecture",
+          0.8579095602035584
+        ],
+        [
+          "facilities",
+          0.818665157636098
+        ],
+        [
+          "security-response",
+          0.8122748248413324
+        ],
+        [
+          "organization",
+          0.8084191794145611
+        ],
+        [
+          "incident",
+          0.8041656730076284
+        ]
+      ],
+      "quarterly": [
+        [
+          "performance",
+          0.8691472851213556
+        ],
+        [
+          "budgets",
+          0.8421087170904125
+        ],
+        [
+          "organization",
+          0.838146736511395
+        ],
+        [
+          "expenses",
+          0.8355923197026458
+        ],
+        [
+          "architecture",
+          0.8355688256703407
+        ]
+      ],
+      "budgets": [
+        [
+          "expenses",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8619797825813293
+        ],
+        [
+          "quarterly",
+          0.8421087170904125
+        ],
+        [
+          "access",
+          0.8381305932998657
+        ],
+        [
+          "performance",
+          0.83060460273055
+        ]
+      ],
+      "leave": [
+        [
+          "facilities",
+          0.8393634557723999
+        ],
+        [
+          "access",
+          0.8383301496505737
+        ],
+        [
+          "expenses",
+          0.8303734660148621
+        ],
+        [
+          "performance",
+          0.829624344684146
+        ],
+        [
+          "budgets",
+          0.82930988073349
+        ]
+      ],
+      "performance": [
+        [
+          "quarterly",
+          0.8691472851213556
+        ],
+        [
+          "compensation",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.83060460273055
+        ],
+        [
+          "leave",
+          0.829624344684146
+        ],
+        [
+          "classification",
+          0.8249805465329034
+        ]
+      ],
+      "organization": [
+        [
+          "restructuring",
+          0.8668190240859985
+        ],
+        [
+          "support",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.8475841879844666
+        ],
+        [
+          "architecture",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.838146736511395
+        ]
+      ],
+      "expenses": [
+        [
+          "budgets",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8356360197067261
+        ],
+        [
+          "quarterly",
+          0.8355923197026458
+        ],
+        [
+          "leave",
+          0.8303734660148621
+        ],
+        [
+          "facilities",
+          0.8274646401405334
+        ]
+      ],
+      "support": [
+        [
+          "facilities",
+          0.8891725209108751
+        ],
+        [
+          "organization",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.828364814173127
+        ],
+        [
+          "access",
+          0.8250599153357723
+        ],
+        [
+          "architecture",
+          0.8233600398922006
+        ]
+      ],
+      "compensation": [
+        [
+          "performance",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.8619797825813293
+        ],
+        [
+          "access",
+          0.8404479026794434
+        ],
+        [
+          "expenses",
+          0.8356360197067261
+        ],
+        [
+          "organization",
+          0.83271324634552
+        ]
+      ]
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 606,
+    "construction_ms": [
+      534.6789999998691,
+      534.037200000057,
+      522.0460999998977
+    ],
+    "persistence_ms": 1760.1119999999355,
+    "discovery_ms": [
+      25.25149999974019,
+      24.715500000183965,
+      26.453699999819946
+    ]
+  },
+  {
+    "method": "coverage",
+    "config": {
+      "depth": 10,
+      "minimum_similarity": 0.8,
+      "neighbours": 5,
+      "mutual": false,
+      "scope": "cross"
+    },
+    "run_id": "45bc2224-0a3c-5b6b-9d7d-ddbf5982d351",
+    "quality": {
+      "precision_at_k": 0.1375,
+      "precision_returned": 0.1375,
+      "recall_at_k": 0.7291666666666666,
+      "mrr": 0.725,
+      "correct": 11,
+      "returned": 80,
+      "false_positive_rate": 0.8625,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 50,
+      "isolated": 0,
+      "components": 1,
+      "density": 0.4166666666666667,
+      "maximum_degree": 10,
+      "degrees": {
+        "leave": 5,
+        "compensation": 5,
+        "performance": 5,
+        "architecture": 7,
+        "api": 5,
+        "incident": 6,
+        "expenses": 5,
+        "budgets": 6,
+        "access": 7,
+        "security-response": 7,
+        "classification": 6,
+        "facilities": 9,
+        "support": 5,
+        "organization": 10,
+        "quarterly": 6,
+        "restructuring": 6
+      },
+      "candidates_per_anchor": {
+        "leave": 5,
+        "compensation": 5,
+        "performance": 5,
+        "architecture": 5,
+        "api": 5,
+        "incident": 5,
+        "expenses": 5,
+        "budgets": 5,
+        "access": 5,
+        "security-response": 5,
+        "classification": 5,
+        "facilities": 5,
+        "support": 5,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 5
+      }
+    },
+    "neighbours": {
+      "restructuring": [
+        [
+          "organization",
+          0.8668190240859985
+        ],
+        [
+          "quarterly",
+          0.8348100682979878
+        ],
+        [
+          "security-response",
+          0.8343812823295593
+        ],
+        [
+          "classification",
+          0.8283219337463379
+        ],
+        [
+          "architecture",
+          0.8202664148966335
+        ]
+      ],
+      "security-response": [
+        [
+          "incident",
+          0.8661359548568726
+        ],
+        [
+          "access",
+          0.8624075651168823
+        ],
+        [
+          "classification",
+          0.8587722778320312
+        ],
+        [
+          "organization",
+          0.8475841879844666
+        ],
+        [
+          "restructuring",
+          0.8343812823295593
+        ]
+      ],
+      "classification": [
+        [
+          "access",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8587722778320312
+        ],
+        [
+          "facilities",
+          0.8322450518608093
+        ],
+        [
+          "restructuring",
+          0.8283219337463379
+        ],
+        [
+          "organization",
+          0.8282182216644287
+        ]
+      ],
+      "architecture": [
+        [
+          "api",
+          0.8579095602035584
+        ],
+        [
+          "incident",
+          0.8578078662042553
+        ],
+        [
+          "facilities",
+          0.8538443359043814
+        ],
+        [
+          "organization",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.8355688256703407
+        ]
+      ],
+      "incident": [
+        [
+          "security-response",
+          0.8661359548568726
+        ],
+        [
+          "architecture",
+          0.8578078662042553
+        ],
+        [
+          "organization",
+          0.8161981701850891
+        ],
+        [
+          "facilities",
+          0.8154525756835938
+        ],
+        [
+          "restructuring",
+          0.809349536895752
+        ]
+      ],
+      "access": [
+        [
+          "classification",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8624075651168823
+        ],
+        [
+          "facilities",
+          0.8523607850074768
+        ],
+        [
+          "compensation",
+          0.8404479026794434
+        ],
+        [
+          "leave",
+          0.8383301496505737
+        ]
+      ],
+      "facilities": [
+        [
+          "support",
+          0.8891725209108751
+        ],
+        [
+          "architecture",
+          0.8538443359043814
+        ],
+        [
+          "access",
+          0.8523607850074768
+        ],
+        [
+          "leave",
+          0.8393634557723999
+        ],
+        [
+          "organization",
+          0.8357832431793213
+        ]
+      ],
+      "api": [
+        [
+          "architecture",
+          0.8579095602035584
+        ],
+        [
+          "facilities",
+          0.818665157636098
+        ],
+        [
+          "security-response",
+          0.8122748248413324
+        ],
+        [
+          "organization",
+          0.8084191794145611
+        ],
+        [
+          "incident",
+          0.8041656730076284
+        ]
+      ],
+      "quarterly": [
+        [
+          "performance",
+          0.8691472851213556
+        ],
+        [
+          "budgets",
+          0.8421087170904125
+        ],
+        [
+          "organization",
+          0.838146736511395
+        ],
+        [
+          "expenses",
+          0.8355923197026458
+        ],
+        [
+          "architecture",
+          0.8355688256703407
+        ]
+      ],
+      "budgets": [
+        [
+          "expenses",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8619797825813293
+        ],
+        [
+          "quarterly",
+          0.8421087170904125
+        ],
+        [
+          "access",
+          0.8381305932998657
+        ],
+        [
+          "performance",
+          0.83060460273055
+        ]
+      ],
+      "leave": [
+        [
+          "facilities",
+          0.8393634557723999
+        ],
+        [
+          "access",
+          0.8383301496505737
+        ],
+        [
+          "expenses",
+          0.8303734660148621
+        ],
+        [
+          "performance",
+          0.829624344684146
+        ],
+        [
+          "budgets",
+          0.82930988073349
+        ]
+      ],
+      "performance": [
+        [
+          "quarterly",
+          0.8691472851213556
+        ],
+        [
+          "compensation",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.83060460273055
+        ],
+        [
+          "leave",
+          0.829624344684146
+        ],
+        [
+          "classification",
+          0.8249805465329034
+        ]
+      ],
+      "organization": [
+        [
+          "restructuring",
+          0.8668190240859985
+        ],
+        [
+          "support",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.8475841879844666
+        ],
+        [
+          "architecture",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.838146736511395
+        ]
+      ],
+      "expenses": [
+        [
+          "budgets",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8356360197067261
+        ],
+        [
+          "quarterly",
+          0.8355923197026458
+        ],
+        [
+          "leave",
+          0.8303734660148621
+        ],
+        [
+          "facilities",
+          0.8274646401405334
+        ]
+      ],
+      "support": [
+        [
+          "facilities",
+          0.8891725209108751
+        ],
+        [
+          "organization",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.828364814173127
+        ],
+        [
+          "access",
+          0.8250599153357723
+        ],
+        [
+          "architecture",
+          0.8233600398922006
+        ]
+      ],
+      "compensation": [
+        [
+          "performance",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.8619797825813293
+        ],
+        [
+          "access",
+          0.8404479026794434
+        ],
+        [
+          "expenses",
+          0.8356360197067261
+        ],
+        [
+          "organization",
+          0.83271324634552
+        ]
+      ]
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 606,
+    "construction_ms": [
+      534.6789999998691,
+      534.037200000057,
+      522.0460999998977
+    ],
+    "persistence_ms": 1741.7802999998457,
+    "discovery_ms": [
+      27.49149999999645,
+      27.67680000033579,
+      27.829000000110682
+    ]
+  },
+  {
+    "method": "coverage",
+    "config": {
+      "depth": 10,
+      "minimum_similarity": 0.95,
+      "neighbours": 5,
+      "mutual": false,
+      "scope": "cross"
+    },
+    "run_id": "ba1014a7-f6d6-5214-b573-824ba1d8f23e",
+    "quality": {
+      "precision_at_k": 0.0,
+      "precision_returned": null,
+      "recall_at_k": 0.0,
+      "mrr": 0,
+      "correct": 0,
+      "returned": 0,
+      "false_positive_rate": null,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 0,
+      "isolated": 16,
+      "components": 16,
+      "density": 0.0,
+      "maximum_degree": 0,
+      "degrees": {
+        "leave": 0,
+        "compensation": 0,
+        "performance": 0,
+        "architecture": 0,
+        "api": 0,
+        "incident": 0,
+        "expenses": 0,
+        "budgets": 0,
+        "access": 0,
+        "security-response": 0,
+        "classification": 0,
+        "facilities": 0,
+        "support": 0,
+        "organization": 0,
+        "quarterly": 0,
+        "restructuring": 0
+      },
+      "candidates_per_anchor": {
+        "leave": 0,
+        "compensation": 0,
+        "performance": 0,
+        "architecture": 0,
+        "api": 0,
+        "incident": 0,
+        "expenses": 0,
+        "budgets": 0,
+        "access": 0,
+        "security-response": 0,
+        "classification": 0,
+        "facilities": 0,
+        "support": 0,
+        "organization": 0,
+        "quarterly": 0,
+        "restructuring": 0
+      }
+    },
+    "neighbours": {
+      "restructuring": [],
+      "security-response": [],
+      "classification": [],
+      "architecture": [],
+      "incident": [],
+      "access": [],
+      "facilities": [],
+      "api": [],
+      "quarterly": [],
+      "budgets": [],
+      "leave": [],
+      "performance": [],
+      "organization": [],
+      "expenses": [],
+      "support": [],
+      "compensation": []
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 0,
+    "construction_ms": [
+      534.6789999998691,
+      534.037200000057,
+      522.0460999998977
+    ],
+    "persistence_ms": 1709.5091999999568,
+    "discovery_ms": [
+      29.413299999760056,
+      26.875400000335503,
+      25.697799999761628
+    ]
+  },
+  {
+    "method": "coverage",
+    "config": {
+      "depth": 10,
+      "minimum_similarity": 0.8,
+      "neighbours": 5,
+      "mutual": true,
+      "scope": "cross"
+    },
+    "run_id": "1b34e967-a794-5927-ae08-40010601ba48",
+    "quality": {
+      "precision_at_k": 0.125,
+      "precision_returned": 0.16666666666666666,
+      "recall_at_k": 0.7083333333333334,
+      "mrr": 0.7083333333333334,
+      "correct": 10,
+      "returned": 60,
+      "false_positive_rate": 0.8333333333333334,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 30,
+      "isolated": 0,
+      "components": 1,
+      "density": 0.25,
+      "maximum_degree": 5,
+      "degrees": {
+        "leave": 4,
+        "compensation": 4,
+        "performance": 4,
+        "architecture": 5,
+        "api": 1,
+        "incident": 2,
+        "expenses": 4,
+        "budgets": 4,
+        "access": 5,
+        "security-response": 5,
+        "classification": 3,
+        "facilities": 4,
+        "support": 2,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 3
+      },
+      "candidates_per_anchor": {
+        "leave": 4,
+        "compensation": 4,
+        "performance": 4,
+        "architecture": 5,
+        "api": 1,
+        "incident": 2,
+        "expenses": 4,
+        "budgets": 4,
+        "access": 5,
+        "security-response": 5,
+        "classification": 3,
+        "facilities": 4,
+        "support": 2,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 3
+      }
+    },
+    "neighbours": {
+      "restructuring": [
+        [
+          "organization",
+          0.8668190240859985
+        ],
+        [
+          "security-response",
+          0.8343812823295593
+        ],
+        [
+          "classification",
+          0.8283219337463379
+        ]
+      ],
+      "security-response": [
+        [
+          "incident",
+          0.8661359548568726
+        ],
+        [
+          "access",
+          0.8624075651168823
+        ],
+        [
+          "classification",
+          0.8587722778320312
+        ],
+        [
+          "organization",
+          0.8475841879844666
+        ],
+        [
+          "restructuring",
+          0.8343812823295593
+        ]
+      ],
+      "classification": [
+        [
+          "access",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8587722778320312
+        ],
+        [
+          "restructuring",
+          0.8283219337463379
+        ]
+      ],
+      "architecture": [
+        [
+          "api",
+          0.8579095602035584
+        ],
+        [
+          "incident",
+          0.8578078662042553
+        ],
+        [
+          "facilities",
+          0.8538443359043814
+        ],
+        [
+          "organization",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.8355688256703407
+        ]
+      ],
+      "incident": [
+        [
+          "security-response",
+          0.8661359548568726
+        ],
+        [
+          "architecture",
+          0.8578078662042553
+        ]
+      ],
+      "access": [
+        [
+          "classification",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8624075651168823
+        ],
+        [
+          "facilities",
+          0.8523607850074768
+        ],
+        [
+          "compensation",
+          0.8404479026794434
+        ],
+        [
+          "leave",
+          0.8383301496505737
+        ]
+      ],
+      "facilities": [
+        [
+          "support",
+          0.8891725209108751
+        ],
+        [
+          "architecture",
+          0.8538443359043814
+        ],
+        [
+          "access",
+          0.8523607850074768
+        ],
+        [
+          "leave",
+          0.8393634557723999
+        ]
+      ],
+      "api": [
+        [
+          "architecture",
+          0.8579095602035584
+        ]
+      ],
+      "quarterly": [
+        [
+          "performance",
+          0.8691472851213556
+        ],
+        [
+          "budgets",
+          0.8421087170904125
+        ],
+        [
+          "organization",
+          0.838146736511395
+        ],
+        [
+          "expenses",
+          0.8355923197026458
+        ],
+        [
+          "architecture",
+          0.8355688256703407
+        ]
+      ],
+      "budgets": [
+        [
+          "expenses",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8619797825813293
+        ],
+        [
+          "quarterly",
+          0.8421087170904125
+        ],
+        [
+          "performance",
+          0.83060460273055
+        ]
+      ],
+      "leave": [
+        [
+          "facilities",
+          0.8393634557723999
+        ],
+        [
+          "access",
+          0.8383301496505737
+        ],
+        [
+          "expenses",
+          0.8303734660148621
+        ],
+        [
+          "performance",
+          0.829624344684146
+        ]
+      ],
+      "performance": [
+        [
+          "quarterly",
+          0.8691472851213556
+        ],
+        [
+          "compensation",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.83060460273055
+        ],
+        [
+          "leave",
+          0.829624344684146
+        ]
+      ],
+      "organization": [
+        [
+          "restructuring",
+          0.8668190240859985
+        ],
+        [
+          "support",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.8475841879844666
+        ],
+        [
+          "architecture",
+          0.8461394814336006
+        ],
+        [
+          "quarterly",
+          0.838146736511395
+        ]
+      ],
+      "expenses": [
+        [
+          "budgets",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8356360197067261
+        ],
+        [
+          "quarterly",
+          0.8355923197026458
+        ],
+        [
+          "leave",
+          0.8303734660148621
+        ]
+      ],
+      "support": [
+        [
+          "facilities",
+          0.8891725209108751
+        ],
+        [
+          "organization",
+          0.8616276044138556
+        ]
+      ],
+      "compensation": [
+        [
+          "performance",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.8619797825813293
+        ],
+        [
+          "access",
+          0.8404479026794434
+        ],
+        [
+          "expenses",
+          0.8356360197067261
+        ]
+      ]
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 234,
+    "construction_ms": [
+      534.6789999998691,
+      534.037200000057,
+      522.0460999998977
+    ],
+    "persistence_ms": 1744.7237999999743,
+    "discovery_ms": [
+      30.261999999765976,
+      28.277599999910308,
+      32.687800000076095
+    ]
+  },
+  {
+    "method": "coverage",
+    "config": {
+      "depth": 5,
+      "minimum_similarity": 0.8,
+      "neighbours": 3,
+      "mutual": false,
+      "scope": "cross"
+    },
+    "run_id": "44349501-64a6-5b4f-9b19-8d9391a8b26f",
+    "quality": {
+      "precision_at_k": 0.16666666666666666,
+      "precision_returned": 0.16666666666666666,
+      "recall_at_k": 0.5833333333333334,
+      "mrr": 0.6666666666666666,
+      "correct": 8,
+      "returned": 48,
+      "false_positive_rate": 0.8333333333333334,
+      "precision_anchors": 16,
+      "recall_anchors": 12,
+      "known_relevant_directed": 18
+    },
+    "topology": {
+      "pairs": 32,
+      "isolated": 0,
+      "components": 1,
+      "density": 0.26666666666666666,
+      "maximum_degree": 7,
+      "degrees": {
+        "leave": 3,
+        "compensation": 4,
+        "performance": 3,
+        "architecture": 3,
+        "api": 3,
+        "incident": 3,
+        "expenses": 4,
+        "budgets": 4,
+        "access": 5,
+        "security-response": 7,
+        "classification": 3,
+        "facilities": 6,
+        "support": 3,
+        "organization": 5,
+        "quarterly": 5,
+        "restructuring": 3
+      },
+      "candidates_per_anchor": {
+        "leave": 3,
+        "compensation": 3,
+        "performance": 3,
+        "architecture": 3,
+        "api": 3,
+        "incident": 3,
+        "expenses": 3,
+        "budgets": 3,
+        "access": 3,
+        "security-response": 3,
+        "classification": 3,
+        "facilities": 3,
+        "support": 3,
+        "organization": 3,
+        "quarterly": 3,
+        "restructuring": 3
+      }
+    },
+    "neighbours": {
+      "restructuring": [
+        [
+          "organization",
+          0.8668190240859985
+        ],
+        [
+          "quarterly",
+          0.8348100682979878
+        ],
+        [
+          "security-response",
+          0.8343812823295593
+        ]
+      ],
+      "security-response": [
+        [
+          "incident",
+          0.8661359548568726
+        ],
+        [
+          "access",
+          0.8624075651168823
+        ],
+        [
+          "classification",
+          0.8587722778320312
+        ]
+      ],
+      "classification": [
+        [
+          "access",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8587722778320312
+        ],
+        [
+          "facilities",
+          0.8322450518608093
+        ]
+      ],
+      "architecture": [
+        [
+          "api",
+          0.8579095602035584
+        ],
+        [
+          "incident",
+          0.8578078662042553
+        ],
+        [
+          "facilities",
+          0.8538443359043814
+        ]
+      ],
+      "incident": [
+        [
+          "security-response",
+          0.8661359548568726
+        ],
+        [
+          "architecture",
+          0.8578078662042553
+        ],
+        [
+          "organization",
+          0.8161981701850891
+        ]
+      ],
+      "access": [
+        [
+          "classification",
+          0.9022512435913086
+        ],
+        [
+          "security-response",
+          0.8624075651168823
+        ],
+        [
+          "facilities",
+          0.8523607850074768
+        ]
+      ],
+      "facilities": [
+        [
+          "support",
+          0.8891725209108751
+        ],
+        [
+          "architecture",
+          0.8538443359043814
+        ],
+        [
+          "access",
+          0.8523607850074768
+        ]
+      ],
+      "api": [
+        [
+          "architecture",
+          0.8579095602035584
+        ],
+        [
+          "facilities",
+          0.818665157636098
+        ],
+        [
+          "security-response",
+          0.8122748248413324
+        ]
+      ],
+      "quarterly": [
+        [
+          "performance",
+          0.8691472851213556
+        ],
+        [
+          "budgets",
+          0.8421087170904125
+        ],
+        [
+          "organization",
+          0.838146736511395
+        ]
+      ],
+      "budgets": [
+        [
+          "expenses",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8619797825813293
+        ],
+        [
+          "quarterly",
+          0.8421087170904125
+        ]
+      ],
+      "leave": [
+        [
+          "facilities",
+          0.8393634557723999
+        ],
+        [
+          "access",
+          0.8383301496505737
+        ],
+        [
+          "expenses",
+          0.8303734660148621
+        ]
+      ],
+      "performance": [
+        [
+          "quarterly",
+          0.8691472851213556
+        ],
+        [
+          "compensation",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.83060460273055
+        ]
+      ],
+      "organization": [
+        [
+          "restructuring",
+          0.8668190240859985
+        ],
+        [
+          "support",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.8475841879844666
+        ]
+      ],
+      "expenses": [
+        [
+          "budgets",
+          0.8678014278411865
+        ],
+        [
+          "compensation",
+          0.8356360197067261
+        ],
+        [
+          "quarterly",
+          0.8355923197026458
+        ]
+      ],
+      "support": [
+        [
+          "facilities",
+          0.8891725209108751
+        ],
+        [
+          "organization",
+          0.8616276044138556
+        ],
+        [
+          "security-response",
+          0.828364814173127
+        ]
+      ],
+      "compensation": [
+        [
+          "performance",
+          0.8636249222531883
+        ],
+        [
+          "budgets",
+          0.8619797825813293
+        ],
+        [
+          "access",
+          0.8404479026794434
+        ]
+      ]
+    },
+    "vector_coverage": {
+      "all_concepts": 168,
+      "valid": 168,
+      "unavailable": []
+    },
+    "full_admin_pairs": 405,
+    "construction_ms": [
+      534.6789999998691,
+      534.037200000057,
+      522.0460999998977
+    ],
+    "persistence_ms": 1744.7464000001673,
+    "discovery_ms": [
+      25.637799999913113,
+      26.243199999953504,
+      26.04139999994004
+    ]
+  }
+]

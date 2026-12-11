@@ -1,0 +1,32 @@
+{
+  "checked_on": "2026-12-11",
+  "configured_model": "gemini-embedding-2",
+  "official_model_listing": "stable gemini-embedding-2",
+  "private_endpoint_available": null,
+  "private_quota": null,
+  "live_probes": 0,
+  "dimensions": 768,
+  "task_type": null,
+  "input_format": "title: {concept title} | text: {verified source context/passages}",
+  "batch_policy": "Single text per embed_content call; list inputs aggregate on this model. No asynchronous Batch API job.",
+  "max_input_tokens": 8192,
+  "normalization": "Provider normalizes reduced-dimensional outputs; validate float32 finite/nonzero and normalize again for graph cosine.",
+  "text_price_usd_per_million_tokens": 0.2,
+  "auto_truncate": null,
+  "sdk_version": "2.34.0",
+  "sdk_attempts": 1,
+  "timeout_ms": 30000,
+  "model_alias_revision": "Mutable alias; no identical-underlying-revision claim across the historical source snapshot and future dedicated cohort.",
+  "historical_query_format": "Frozen baseline query formatting is unchanged; this concept-to-concept experiment uses document-format inputs for both representations.",
+  "sources": [
+    "https://ai.google.dev/gemini-api/docs/embeddings",
+    "https://ai.google.dev/gemini-api/docs/pricing#gemini-embedding-2"
+  ],
+  "vertexai": false,
+  "api_version": "v1beta",
+  "explicit_platform_pin": true,
+  "auto_truncate_support": "Not supported by installed SDK in Developer API mode; parameter omitted.",
+  "local_max_input_utf8_bytes": 4096,
+  "largest_current_input_utf8_bytes": 1277,
+  "sdk_real_serialization_verified_with_mock_http": true
+}

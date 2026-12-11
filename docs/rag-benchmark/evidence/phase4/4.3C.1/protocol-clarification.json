@@ -1,0 +1,11 @@
+{
+  "status": "AUTHORITATIVE_PROTOCOL_CLARIFICATION",
+  "actual_representation": "dedicated",
+  "actual_search_configurations": 5,
+  "comparison_to_pooled_variants": 15,
+  "gold_unchanged": true,
+  "population": "Same168 concepts/16 preselected primary representatives/12 positive-bearing anchors/18 directed positives.",
+  "legacy_labels": "Reused evaluator header and final stdout retain old pooled method/proposal labels. These are not the operative configuration. variants.json method/config, controlled-comparison.json and this receipt are authoritative.",
+  "provider_requests_in_evaluator": 0,
+  "generation_requests": 168
+}

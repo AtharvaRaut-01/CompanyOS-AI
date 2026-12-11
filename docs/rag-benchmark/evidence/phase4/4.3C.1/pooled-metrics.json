@@ -1,0 +1,161 @@
+{
+  "status": "PASS",
+  "source_documents": 16,
+  "cache_source_inputs": 32,
+  "primary_concepts": 16,
+  "all_concepts": 168,
+  "baseline": {
+    "CONTAINS": {
+      "quality": {
+        "precision_at_k": 0.0,
+        "precision_returned": null,
+        "recall_at_k": 0.0,
+        "mrr": 0,
+        "correct": 0,
+        "returned": 0,
+        "false_positive_rate": null,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "topology": {
+        "pairs": 0,
+        "isolated": 16,
+        "components": 16,
+        "density": 0.0,
+        "maximum_degree": 0,
+        "degrees": {
+          "leave": 0,
+          "compensation": 0,
+          "performance": 0,
+          "architecture": 0,
+          "api": 0,
+          "incident": 0,
+          "expenses": 0,
+          "budgets": 0,
+          "access": 0,
+          "security-response": 0,
+          "classification": 0,
+          "facilities": 0,
+          "support": 0,
+          "organization": 0,
+          "quarterly": 0,
+          "restructuring": 0
+        },
+        "candidates_per_anchor": {
+          "leave": 0,
+          "compensation": 0,
+          "performance": 0,
+          "architecture": 0,
+          "api": 0,
+          "incident": 0,
+          "expenses": 0,
+          "budgets": 0,
+          "access": 0,
+          "security-response": 0,
+          "classification": 0,
+          "facilities": 0,
+          "support": 0,
+          "organization": 0,
+          "quarterly": 0,
+          "restructuring": 0
+        }
+      }
+    },
+    "REFERENCES": {
+      "quality": {
+        "precision_at_k": 0.0,
+        "precision_returned": null,
+        "recall_at_k": 0.0,
+        "mrr": 0,
+        "correct": 0,
+        "returned": 0,
+        "false_positive_rate": null,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "topology": {
+        "pairs": 0,
+        "isolated": 16,
+        "components": 16,
+        "density": 0.0,
+        "maximum_degree": 0,
+        "degrees": {
+          "leave": 0,
+          "compensation": 0,
+          "performance": 0,
+          "architecture": 0,
+          "api": 0,
+          "incident": 0,
+          "expenses": 0,
+          "budgets": 0,
+          "access": 0,
+          "security-response": 0,
+          "classification": 0,
+          "facilities": 0,
+          "support": 0,
+          "organization": 0,
+          "quarterly": 0,
+          "restructuring": 0
+        },
+        "candidates_per_anchor": {
+          "leave": 0,
+          "compensation": 0,
+          "performance": 0,
+          "architecture": 0,
+          "api": 0,
+          "incident": 0,
+          "expenses": 0,
+          "budgets": 0,
+          "access": 0,
+          "security-response": 0,
+          "classification": 0,
+          "facilities": 0,
+          "support": 0,
+          "organization": 0,
+          "quarterly": 0,
+          "restructuring": 0
+        }
+      }
+    }
+  },
+  "pooled_primary_vectors_identical": true,
+  "unauthorized_inspections": 0,
+  "inspection_attempts": 48,
+  "authorized_result_counts": {
+    "admin": 80,
+    "employee": 50,
+    "hr": 65
+  },
+  "total_semantic_relation_bytes": {
+    "okf_semantic_runs": 98304,
+    "okf_semantic_vectors": 13352960,
+    "okf_semantic_dependencies": 999424,
+    "okf_semantic_candidates": 1892352
+  },
+  "guards": {
+    "external_connection_attempts": 0,
+    "unauthorized_database_attempts": 0
+  },
+  "new_provider_requests": 0,
+  "new_provider_tokens": 0,
+  "new_provider_cost_usd": 0,
+  "dedicated_experiment": "Pending explicit authorization; not run; chunk vectors are not dedicated concept vectors.",
+  "score_summary": {
+    "related": {
+      "count": 18,
+      "minimum": 0.7951638935555192,
+      "maximum": 0.9022512435913086,
+      "mean": 0.8398341554460802,
+      "median": 0.829624344684146
+    },
+    "negative": {
+      "count": 222,
+      "minimum": 0.7690916519815728,
+      "maximum": 0.8891725209108751,
+      "mean": 0.8183919469271156,
+      "median": 0.8182498460486489
+    }
+  }
+}

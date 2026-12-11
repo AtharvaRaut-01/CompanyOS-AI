@@ -12,6 +12,14 @@ from app.services.okf_concepts import ConceptError
 from app.services.okf_references import digest
 from app.services.okf_semantic import EmbeddingSpec,CandidateConfig,pool_concept,vector_hash,ALGORITHM_VERSION,MAX_VECTORS
 
+def _embedding_spec(value,method):
+    try:
+        if method=='dedicated':
+            from app.services.okf_dedicated import DedicatedSpec
+            return DedicatedSpec(**value)
+        return EmbeddingSpec(**value)
+    except (TypeError,ValueError):raise ConceptError('invalid_semantic_embedding_configuration') from None
+
 def _materialize(session,catalog,receipts,spec,method,user):
     valid={};unavailable=[]
     for source in sorted(catalog,key=lambda s:s.document_id):
@@ -26,7 +34,10 @@ def _materialize(session,catalog,receipts,spec,method,user):
             unavailable.extend(dict(concept_key=c.concept_id,reason=str(error)) for c in concepts);continue
         for concept in concepts:
             try:
-                pooled=pool_concept(source,concept,receipts,spec=spec,method=method)
+                if method=='dedicated':
+                    from app.services.okf_dedicated import dedicated_vector
+                    pooled=dedicated_vector(source,concept,receipts,spec=spec)
+                else:pooled=pool_concept(source,concept,receipts,spec=spec,method=method)
                 for dependency in pooled.dependencies:
                     chunk=chunks[dependency['chunk_id']]
                     if chunk.embedding is None or vector_hash(list(chunk.embedding))!=dependency['vector_hash']:
@@ -53,8 +64,8 @@ def discover_pgvector(session,rows,config):
 def publish_semantic(session,catalog,receipts,*,spec,method,config,user):
     """Publish vectors and canonical pairs atomically; global pairs are admin diagnostics only."""
     # Reconstruct typed configs: caller cannot bypass dataclass validation with a modified object.
-    spec=EmbeddingSpec(**asdict(spec));config=CandidateConfig(**asdict(config))
-    if method not in ('single','mean','coverage'):raise ConceptError('unknown_concept_pooling_method')
+    spec=_embedding_spec(asdict(spec),method);config=CandidateConfig(**asdict(config))
+    if method not in ('single','mean','coverage','dedicated'):raise ConceptError('unknown_concept_pooling_method')
     with session.begin_nested():
         user=_user(session,user)
         if user.role.name.casefold()!='admin':raise ConceptError('semantic_publication_requires_admin')
@@ -105,7 +116,7 @@ def _inspect_semantic(session,run_id,source,catalog,receipts,*,user,concept_key)
     user=_user(session,user)
     run=session.get(SemanticRun,run_id,populate_existing=True)
     if run is None or run.status!='published':return []
-    spec=EmbeddingSpec(**run.embedding_config);config=CandidateConfig(**run.search_config)
+    spec=_embedding_spec(run.embedding_config,run.method);config=CandidateConfig(**run.search_config)
     ids=[uuid.UUID(s.document_id) for s in catalog]
     permitted=set(session.scalars(select(Document.id).join(DocumentVersion,DocumentVersion.document_id==Document.id)
         .join(DocumentChunk,DocumentChunk.document_version_id==DocumentVersion.id).where(Document.id.in_(ids),*_retrieval_conditions(user,spec.model)).distinct()))

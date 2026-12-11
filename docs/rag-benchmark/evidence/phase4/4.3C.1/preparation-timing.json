@@ -1,0 +1,12 @@
+{
+  "concepts": 168,
+  "warmup": 1,
+  "measured_passes": 3,
+  "milliseconds": [
+    312.14289999979883,
+    310.50709999999526,
+    302.8489999996964
+  ],
+  "mean_ms": 308.4996666664968,
+  "methodology": "Pure source-grounded preparation, three warm passes on one host while regression is running; not provider latency."
+}

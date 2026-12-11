@@ -1,0 +1,124 @@
+{
+  "status": "PASS_COMPLETED_PHASE_4_3C_1",
+  "version": "1.0.0",
+  "head": "9942981d8e8be8f0e4566b114916a8b2eb2c9a06",
+  "tests": {
+    "passed": 889,
+    "subtests_passed": 86,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "excluded": 0,
+    "exit_code": 0,
+    "elapsed_seconds": 339.59123459999955,
+    "original_test_ids_preserved": 815,
+    "new_test_ids": 74,
+    "guards": {
+      "external_connection_attempts": 0,
+      "unauthorized_database_attempts": 0,
+      "actual_heldout_execution_attempts": 0,
+      "actual_heldout_scoring_attempts": 0
+    },
+    "heldout_access": {
+      "manifest_reads_inside_existing_tests": 30,
+      "outside_test_read_attempts": 0,
+      "actual_heldout_execution_attempts": 0,
+      "actual_heldout_scoring_attempts": 0,
+      "launcher_deserializes_heldout_records": false,
+      "original_envelope_sha256": "e5dcf3e31213de6d462c3ac3ad00d92f398615f4a12b9c7a401783eb32cd8424",
+      "approved_scope": "Existing regression tests only; read-only schema/deserialization/integrity. No actual test split execution or scoring."
+    }
+  },
+  "compilation": {
+    "backend_files": 170,
+    "phase_helpers": 8,
+    "exit_code": 0
+  },
+  "generation": {
+    "status": "PASS_FINALIZED_DEDICATED_SNAPSHOT",
+    "concepts": 168,
+    "unique_inputs": 168,
+    "validated_vectors": 168,
+    "dimensions": 768,
+    "model": "gemini-embedding-2",
+    "model_epoch": "phase43c1-concept-v2-20261211-v1",
+    "provider_revision_known": false,
+    "vector_checksums_valid": true,
+    "prepared_hashes_and_source_identities_valid": true,
+    "sqlite_integrity": "ok",
+    "cache_sha256": "9af6aac39ac2f83d710050455874d3aaccffca9b29df75398c977c4f568ed058",
+    "cache_bytes": 2973696,
+    "generation_result_sha256": "7e6e098b186505e7f18249613d2ee2c65bca915f3cf1c28c5a0030553b630540",
+    "http_attempts": 168,
+    "successes": 168,
+    "failures": 0,
+    "retries": 0,
+    "remaining_attempt_budget": 17,
+    "first_request_established_endpoint": true,
+    "separate_probe_requests": 0,
+    "quota_errors": 0,
+    "minimum_dispatch_gap_seconds": 1.001757400000315,
+    "observed_local_peak_RPM": 60,
+    "peak_UTF8_plus32_pacing_units_per_minute": 25749,
+    "pacing_units_are_not_actual_token_counts": true,
+    "input_token_usage": null,
+    "actual_billing_available": false,
+    "expected_cost_free_tier_usd": 0,
+    "paid_rate_estimate_usd": 0.00305635,
+    "billing_or_account_changes": false,
+    "generation_elapsed_seconds": 180.28245179999976,
+    "http_latency_ms": {
+      "mean": 710.3722351190527,
+      "p50": 590.2086500000223,
+      "p95": 1406.039374999955,
+      "definition": "HTTP transport duration excluding preparation, cache writes and pacing waits; linear interpolated percentiles."
+    }
+  },
+  "decision": "Option C: semantic candidates remain experimental/disabled by default; verified CONTAINS/REFERENCES first for future traversal. Keep pooled as experimental control, do not adopt dedicated as a demonstrated quality improvement.",
+  "pooled_variants": 15,
+  "dedicated_variants": 5,
+  "matched_comparison_records": 90,
+  "protected": {
+    "files": 1636,
+    "unchanged": 1635,
+    "authorized_existing_source_changes": [
+      "backend/app/services/okf_semantic_store.py"
+    ],
+    "unexpected_changes": []
+  },
+  "security": {
+    "files": 27,
+    "bytes": 448880,
+    "secret_findings": 0,
+    "private_environment_values_compared": true,
+    "heldout_content_added": false
+  },
+  "cleanup": {
+    "database_unchanged": true,
+    "logical_fingerprint": "236c5e1deef070a848375bbb4a548c3869c357fd6fa402deffffd4b8195878d7",
+    "temporary_schemas": 0,
+    "disposable_containers": 0,
+    "original_container_state_restored": true,
+    "application_database_access": false
+  },
+  "actual_billing_available": false,
+  "expected_free_tier_cost_usd": 0,
+  "no_billing_project_or_key_changes": true,
+  "extra_provider_calls_after_generation": 0,
+  "git": {
+    "modified_tracked": 1,
+    "visible_untracked": 134,
+    "staged": 0,
+    "tracked_deletions": 0,
+    "head_and_tag_unchanged": true,
+    "committed": false,
+    "pushed": false,
+    "visible_untracked_before_final_seal": 132,
+    "final_seal_files_added": 2
+  },
+  "report_sha256": "8673093924371c351a869f402ef1caecbf1238fced46fad72467d6ba6493f179",
+  "checkpoint_md_sha256": "b3bf8d016335860192c5f8754eb0aa37512c27246e0ee3a74f89e0ea9ddaba52",
+  "verification_sha256": "0bfad3816dd5a5f11d377dbfe205558d2f05f42f148be9dfb6e7b46262a48e82",
+  "phase44_started": false,
+  "remaining_required_work": []
+}

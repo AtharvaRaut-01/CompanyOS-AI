@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "configurations": 15,
+  "exact_run_id_quality_and_topology_match": true,
+  "rank_order_match": true,
+  "similarity_tolerance": 1e-06,
+  "original_evaluator_sha256": "1d4733dbc0db7489aa985a9652521aed6da142421cadf3e38f40d7c0c60ce68f",
+  "transformed_evaluator_sha256": "39715e95b6212fce50b4512c2c8d06934841f3bc6d40533a75196beae5595f11",
+  "changes": "Only output directory and legacy proposal filenames; production/pooling/ranking functions unchanged.",
+  "legacy_plans": "Historical optional formatter reproduction only. Never use legacy-* files as the current API approval plan.",
+  "provider_calls": 0,
+  "heldout_record_reads": 0
+}

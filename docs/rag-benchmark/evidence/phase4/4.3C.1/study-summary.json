@@ -1,0 +1,1302 @@
+{
+  "decision": "Option C: semantic candidates remain experimental/disabled by default; verified CONTAINS/REFERENCES first for future traversal. Keep pooled as experimental control, do not adopt dedicated as a demonstrated quality improvement.",
+  "judged_anchors": 16,
+  "positive_anchors": 12,
+  "known_directed_relevant_pairs": 18,
+  "rank_changes": [
+    {
+      "source": "leave",
+      "target": "performance",
+      "pooled_rank": 4,
+      "dedicated_rank": 1
+    },
+    {
+      "source": "leave",
+      "target": "support",
+      "pooled_rank": null,
+      "dedicated_rank": null
+    },
+    {
+      "source": "performance",
+      "target": "leave",
+      "pooled_rank": 4,
+      "dedicated_rank": 1
+    },
+    {
+      "source": "architecture",
+      "target": "api",
+      "pooled_rank": 1,
+      "dedicated_rank": 2
+    },
+    {
+      "source": "architecture",
+      "target": "support",
+      "pooled_rank": null,
+      "dedicated_rank": null
+    },
+    {
+      "source": "api",
+      "target": "architecture",
+      "pooled_rank": 1,
+      "dedicated_rank": 1
+    },
+    {
+      "source": "incident",
+      "target": "security-response",
+      "pooled_rank": 1,
+      "dedicated_rank": 2
+    },
+    {
+      "source": "incident",
+      "target": "support",
+      "pooled_rank": null,
+      "dedicated_rank": null
+    },
+    {
+      "source": "security-response",
+      "target": "incident",
+      "pooled_rank": 1,
+      "dedicated_rank": 4
+    },
+    {
+      "source": "access",
+      "target": "classification",
+      "pooled_rank": 1,
+      "dedicated_rank": 1
+    },
+    {
+      "source": "classification",
+      "target": "access",
+      "pooled_rank": 1,
+      "dedicated_rank": 1
+    },
+    {
+      "source": "expenses",
+      "target": "support",
+      "pooled_rank": null,
+      "dedicated_rank": null
+    },
+    {
+      "source": "organization",
+      "target": "restructuring",
+      "pooled_rank": 1,
+      "dedicated_rank": 1
+    },
+    {
+      "source": "restructuring",
+      "target": "organization",
+      "pooled_rank": 1,
+      "dedicated_rank": 1
+    },
+    {
+      "source": "support",
+      "target": "architecture",
+      "pooled_rank": 5,
+      "dedicated_rank": null
+    },
+    {
+      "source": "support",
+      "target": "expenses",
+      "pooled_rank": null,
+      "dedicated_rank": null
+    },
+    {
+      "source": "support",
+      "target": "incident",
+      "pooled_rank": null,
+      "dedicated_rank": null
+    },
+    {
+      "source": "support",
+      "target": "leave",
+      "pooled_rank": null,
+      "dedicated_rank": null
+    }
+  ],
+  "representative_pair_scores": {
+    "access / classification": {
+      "pooled": 0.9022512435913086,
+      "dedicated": 0.8946369353153164,
+      "authored_positive": true
+    },
+    "organization / restructuring": {
+      "pooled": 0.8668190240859985,
+      "dedicated": 0.8398540115443476,
+      "authored_positive": true
+    },
+    "performance / quarterly": {
+      "pooled": 0.8691472851213556,
+      "dedicated": 0.7715856066818801,
+      "authored_positive": false
+    },
+    "facilities / support": {
+      "pooled": 0.8891725209108751,
+      "dedicated": 0.8457564803507057,
+      "authored_positive": false
+    },
+    "expenses / budgets": {
+      "pooled": 0.8678014278411865,
+      "dedicated": 0.8081110005444885,
+      "authored_positive": false
+    }
+  },
+  "matched_mean_rows": [
+    {
+      "pool_method": "mean",
+      "configuration": {
+        "depth": 10,
+        "minimum_similarity": 0.5,
+        "neighbours": 5,
+        "mutual": false,
+        "scope": "cross"
+      },
+      "mode": "matched_K",
+      "pair_budget": null,
+      "k": 5,
+      "pooled": {
+        "k": 5,
+        "precision_at_k": 0.1375,
+        "recall_at_k": 0.7291666666666666,
+        "mrr": 0.725,
+        "precision_returned": 0.1375,
+        "micro_recall": 0.6111111111111112,
+        "micro_f1": 0.22448979591836735,
+        "correct": 11,
+        "returned": 80,
+        "false_positive_rate": 0.8625,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "dedicated": {
+        "k": 5,
+        "precision_at_k": 0.125,
+        "recall_at_k": 0.7083333333333334,
+        "mrr": 0.6875,
+        "precision_returned": 0.125,
+        "micro_recall": 0.5555555555555556,
+        "micro_f1": 0.20408163265306123,
+        "correct": 10,
+        "returned": 80,
+        "false_positive_rate": 0.875,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "differences": {
+        "precision_at_k": {
+          "absolute": -0.012500000000000011,
+          "relative": -0.09090909090909098
+        },
+        "recall_at_k": {
+          "absolute": -0.02083333333333326,
+          "relative": -0.02857142857142847
+        },
+        "mrr": {
+          "absolute": -0.03749999999999998,
+          "relative": -0.051724137931034454
+        },
+        "precision_returned": {
+          "absolute": -0.012500000000000011,
+          "relative": -0.09090909090909098
+        },
+        "micro_recall": {
+          "absolute": -0.05555555555555558,
+          "relative": -0.09090909090909094
+        },
+        "micro_f1": {
+          "absolute": -0.020408163265306117,
+          "relative": -0.09090909090909088
+        }
+      }
+    },
+    {
+      "pool_method": "mean",
+      "configuration": {
+        "depth": 10,
+        "minimum_similarity": 0.5,
+        "neighbours": 5,
+        "mutual": false,
+        "scope": "cross"
+      },
+      "mode": "matched_canonical_pair_budget",
+      "pair_budget": 49,
+      "k": 5,
+      "pooled": {
+        "k": 5,
+        "precision_at_k": 0.1375,
+        "recall_at_k": 0.7291666666666666,
+        "mrr": 0.725,
+        "precision_returned": 0.13924050632911392,
+        "micro_recall": 0.6111111111111112,
+        "micro_f1": 0.2268041237113402,
+        "correct": 11,
+        "returned": 79,
+        "false_positive_rate": 0.8607594936708861,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "dedicated": {
+        "k": 5,
+        "precision_at_k": 0.125,
+        "recall_at_k": 0.7083333333333334,
+        "mrr": 0.6875,
+        "precision_returned": 0.125,
+        "micro_recall": 0.5555555555555556,
+        "micro_f1": 0.20408163265306123,
+        "correct": 10,
+        "returned": 80,
+        "false_positive_rate": 0.875,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "differences": {
+        "precision_at_k": {
+          "absolute": -0.012500000000000011,
+          "relative": -0.09090909090909098
+        },
+        "recall_at_k": {
+          "absolute": -0.02083333333333326,
+          "relative": -0.02857142857142847
+        },
+        "mrr": {
+          "absolute": -0.03749999999999998,
+          "relative": -0.051724137931034454
+        },
+        "precision_returned": {
+          "absolute": -0.014240506329113917,
+          "relative": -0.10227272727272722
+        },
+        "micro_recall": {
+          "absolute": -0.05555555555555558,
+          "relative": -0.09090909090909094
+        },
+        "micro_f1": {
+          "absolute": -0.022722491058278976,
+          "relative": -0.1001855287569573
+        }
+      }
+    },
+    {
+      "pool_method": "mean",
+      "configuration": {
+        "depth": 10,
+        "minimum_similarity": 0.8,
+        "neighbours": 5,
+        "mutual": false,
+        "scope": "cross"
+      },
+      "mode": "matched_K",
+      "pair_budget": null,
+      "k": 5,
+      "pooled": {
+        "k": 5,
+        "precision_at_k": 0.1375,
+        "recall_at_k": 0.7291666666666666,
+        "mrr": 0.725,
+        "precision_returned": 0.1375,
+        "micro_recall": 0.6111111111111112,
+        "micro_f1": 0.22448979591836735,
+        "correct": 11,
+        "returned": 80,
+        "false_positive_rate": 0.8625,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "dedicated": {
+        "k": 5,
+        "precision_at_k": 0.1,
+        "recall_at_k": 0.5833333333333334,
+        "mrr": 0.625,
+        "precision_returned": 0.25,
+        "micro_recall": 0.4444444444444444,
+        "micro_f1": 0.32,
+        "correct": 8,
+        "returned": 32,
+        "false_positive_rate": 0.75,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "differences": {
+        "precision_at_k": {
+          "absolute": -0.037500000000000006,
+          "relative": -0.27272727272727276
+        },
+        "recall_at_k": {
+          "absolute": -0.14583333333333326,
+          "relative": -0.1999999999999999
+        },
+        "mrr": {
+          "absolute": -0.09999999999999998,
+          "relative": -0.1379310344827586
+        },
+        "precision_returned": {
+          "absolute": 0.11249999999999999,
+          "relative": 0.818181818181818
+        },
+        "micro_recall": {
+          "absolute": -0.16666666666666674,
+          "relative": -0.2727272727272728
+        },
+        "micro_f1": {
+          "absolute": 0.09551020408163266,
+          "relative": 0.4254545454545455
+        }
+      }
+    },
+    {
+      "pool_method": "mean",
+      "configuration": {
+        "depth": 10,
+        "minimum_similarity": 0.8,
+        "neighbours": 5,
+        "mutual": false,
+        "scope": "cross"
+      },
+      "mode": "matched_canonical_pair_budget",
+      "pair_budget": 16,
+      "k": 5,
+      "pooled": {
+        "k": 5,
+        "precision_at_k": 0.1,
+        "recall_at_k": 0.5833333333333334,
+        "mrr": 0.6666666666666666,
+        "precision_returned": 0.25,
+        "micro_recall": 0.4444444444444444,
+        "micro_f1": 0.32,
+        "correct": 8,
+        "returned": 32,
+        "false_positive_rate": 0.75,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "dedicated": {
+        "k": 5,
+        "precision_at_k": 0.1,
+        "recall_at_k": 0.5833333333333334,
+        "mrr": 0.625,
+        "precision_returned": 0.25,
+        "micro_recall": 0.4444444444444444,
+        "micro_f1": 0.32,
+        "correct": 8,
+        "returned": 32,
+        "false_positive_rate": 0.75,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "differences": {
+        "precision_at_k": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "recall_at_k": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "mrr": {
+          "absolute": -0.04166666666666663,
+          "relative": -0.062499999999999944
+        },
+        "precision_returned": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "micro_recall": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "micro_f1": {
+          "absolute": 0.0,
+          "relative": 0.0
+        }
+      }
+    },
+    {
+      "pool_method": "mean",
+      "configuration": {
+        "depth": 10,
+        "minimum_similarity": 0.95,
+        "neighbours": 5,
+        "mutual": false,
+        "scope": "cross"
+      },
+      "mode": "matched_K",
+      "pair_budget": null,
+      "k": 5,
+      "pooled": {
+        "k": 5,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0,
+        "precision_returned": null,
+        "micro_recall": 0.0,
+        "micro_f1": 0.0,
+        "correct": 0,
+        "returned": 0,
+        "false_positive_rate": null,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "dedicated": {
+        "k": 5,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0,
+        "precision_returned": null,
+        "micro_recall": 0.0,
+        "micro_f1": 0.0,
+        "correct": 0,
+        "returned": 0,
+        "false_positive_rate": null,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "differences": {
+        "precision_at_k": {
+          "absolute": 0.0,
+          "relative": null
+        },
+        "recall_at_k": {
+          "absolute": 0.0,
+          "relative": null
+        },
+        "mrr": {
+          "absolute": 0,
+          "relative": null
+        },
+        "precision_returned": {
+          "absolute": null,
+          "relative": null
+        },
+        "micro_recall": {
+          "absolute": 0.0,
+          "relative": null
+        },
+        "micro_f1": {
+          "absolute": 0.0,
+          "relative": null
+        }
+      }
+    },
+    {
+      "pool_method": "mean",
+      "configuration": {
+        "depth": 10,
+        "minimum_similarity": 0.95,
+        "neighbours": 5,
+        "mutual": false,
+        "scope": "cross"
+      },
+      "mode": "matched_canonical_pair_budget",
+      "pair_budget": 0,
+      "k": 5,
+      "pooled": {
+        "k": 5,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0,
+        "precision_returned": null,
+        "micro_recall": 0.0,
+        "micro_f1": 0.0,
+        "correct": 0,
+        "returned": 0,
+        "false_positive_rate": null,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "dedicated": {
+        "k": 5,
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr": 0,
+        "precision_returned": null,
+        "micro_recall": 0.0,
+        "micro_f1": 0.0,
+        "correct": 0,
+        "returned": 0,
+        "false_positive_rate": null,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "differences": {
+        "precision_at_k": {
+          "absolute": 0.0,
+          "relative": null
+        },
+        "recall_at_k": {
+          "absolute": 0.0,
+          "relative": null
+        },
+        "mrr": {
+          "absolute": 0,
+          "relative": null
+        },
+        "precision_returned": {
+          "absolute": null,
+          "relative": null
+        },
+        "micro_recall": {
+          "absolute": 0.0,
+          "relative": null
+        },
+        "micro_f1": {
+          "absolute": 0.0,
+          "relative": null
+        }
+      }
+    },
+    {
+      "pool_method": "mean",
+      "configuration": {
+        "depth": 10,
+        "minimum_similarity": 0.8,
+        "neighbours": 5,
+        "mutual": true,
+        "scope": "cross"
+      },
+      "mode": "matched_K",
+      "pair_budget": null,
+      "k": 5,
+      "pooled": {
+        "k": 5,
+        "precision_at_k": 0.125,
+        "recall_at_k": 0.7083333333333334,
+        "mrr": 0.7083333333333334,
+        "precision_returned": 0.16666666666666666,
+        "micro_recall": 0.5555555555555556,
+        "micro_f1": 0.2564102564102564,
+        "correct": 10,
+        "returned": 60,
+        "false_positive_rate": 0.8333333333333334,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "dedicated": {
+        "k": 5,
+        "precision_at_k": 0.1,
+        "recall_at_k": 0.5833333333333334,
+        "mrr": 0.625,
+        "precision_returned": 0.25,
+        "micro_recall": 0.4444444444444444,
+        "micro_f1": 0.32,
+        "correct": 8,
+        "returned": 32,
+        "false_positive_rate": 0.75,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "differences": {
+        "precision_at_k": {
+          "absolute": -0.024999999999999994,
+          "relative": -0.19999999999999996
+        },
+        "recall_at_k": {
+          "absolute": -0.125,
+          "relative": -0.1764705882352941
+        },
+        "mrr": {
+          "absolute": -0.08333333333333337,
+          "relative": -0.11764705882352945
+        },
+        "precision_returned": {
+          "absolute": 0.08333333333333334,
+          "relative": 0.5000000000000001
+        },
+        "micro_recall": {
+          "absolute": -0.11111111111111116,
+          "relative": -0.20000000000000007
+        },
+        "micro_f1": {
+          "absolute": 0.06358974358974362,
+          "relative": 0.24800000000000014
+        }
+      }
+    },
+    {
+      "pool_method": "mean",
+      "configuration": {
+        "depth": 10,
+        "minimum_similarity": 0.8,
+        "neighbours": 5,
+        "mutual": true,
+        "scope": "cross"
+      },
+      "mode": "matched_canonical_pair_budget",
+      "pair_budget": 16,
+      "k": 5,
+      "pooled": {
+        "k": 5,
+        "precision_at_k": 0.1,
+        "recall_at_k": 0.5833333333333334,
+        "mrr": 0.6666666666666666,
+        "precision_returned": 0.25,
+        "micro_recall": 0.4444444444444444,
+        "micro_f1": 0.32,
+        "correct": 8,
+        "returned": 32,
+        "false_positive_rate": 0.75,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "dedicated": {
+        "k": 5,
+        "precision_at_k": 0.1,
+        "recall_at_k": 0.5833333333333334,
+        "mrr": 0.625,
+        "precision_returned": 0.25,
+        "micro_recall": 0.4444444444444444,
+        "micro_f1": 0.32,
+        "correct": 8,
+        "returned": 32,
+        "false_positive_rate": 0.75,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "differences": {
+        "precision_at_k": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "recall_at_k": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "mrr": {
+          "absolute": -0.04166666666666663,
+          "relative": -0.062499999999999944
+        },
+        "precision_returned": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "micro_recall": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "micro_f1": {
+          "absolute": 0.0,
+          "relative": 0.0
+        }
+      }
+    },
+    {
+      "pool_method": "mean",
+      "configuration": {
+        "depth": 5,
+        "minimum_similarity": 0.8,
+        "neighbours": 3,
+        "mutual": false,
+        "scope": "cross"
+      },
+      "mode": "matched_K",
+      "pair_budget": null,
+      "k": 3,
+      "pooled": {
+        "k": 3,
+        "precision_at_k": 0.16666666666666666,
+        "recall_at_k": 0.5833333333333334,
+        "mrr": 0.6666666666666666,
+        "precision_returned": 0.16666666666666666,
+        "micro_recall": 0.4444444444444444,
+        "micro_f1": 0.24242424242424243,
+        "correct": 8,
+        "returned": 48,
+        "false_positive_rate": 0.8333333333333334,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "dedicated": {
+        "k": 3,
+        "precision_at_k": 0.16666666666666666,
+        "recall_at_k": 0.5833333333333334,
+        "mrr": 0.625,
+        "precision_returned": 0.25806451612903225,
+        "micro_recall": 0.4444444444444444,
+        "micro_f1": 0.32653061224489793,
+        "correct": 8,
+        "returned": 31,
+        "false_positive_rate": 0.7419354838709677,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "differences": {
+        "precision_at_k": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "recall_at_k": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "mrr": {
+          "absolute": -0.04166666666666663,
+          "relative": -0.062499999999999944
+        },
+        "precision_returned": {
+          "absolute": 0.0913978494623656,
+          "relative": 0.5483870967741936
+        },
+        "micro_recall": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "micro_f1": {
+          "absolute": 0.0841063698206555,
+          "relative": 0.3469387755102039
+        }
+      }
+    },
+    {
+      "pool_method": "mean",
+      "configuration": {
+        "depth": 5,
+        "minimum_similarity": 0.8,
+        "neighbours": 3,
+        "mutual": false,
+        "scope": "cross"
+      },
+      "mode": "matched_canonical_pair_budget",
+      "pair_budget": 16,
+      "k": 3,
+      "pooled": {
+        "k": 3,
+        "precision_at_k": 0.16666666666666666,
+        "recall_at_k": 0.5833333333333334,
+        "mrr": 0.6666666666666666,
+        "precision_returned": 0.25806451612903225,
+        "micro_recall": 0.4444444444444444,
+        "micro_f1": 0.32653061224489793,
+        "correct": 8,
+        "returned": 31,
+        "false_positive_rate": 0.7419354838709677,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "dedicated": {
+        "k": 3,
+        "precision_at_k": 0.16666666666666666,
+        "recall_at_k": 0.5833333333333334,
+        "mrr": 0.625,
+        "precision_returned": 0.25806451612903225,
+        "micro_recall": 0.4444444444444444,
+        "micro_f1": 0.32653061224489793,
+        "correct": 8,
+        "returned": 31,
+        "false_positive_rate": 0.7419354838709677,
+        "precision_anchors": 16,
+        "recall_anchors": 12,
+        "known_relevant_directed": 18
+      },
+      "differences": {
+        "precision_at_k": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "recall_at_k": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "mrr": {
+          "absolute": -0.04166666666666663,
+          "relative": -0.062499999999999944
+        },
+        "precision_returned": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "micro_recall": {
+          "absolute": 0.0,
+          "relative": 0.0
+        },
+        "micro_f1": {
+          "absolute": 0.0,
+          "relative": 0.0
+        }
+      }
+    }
+  ],
+  "dedicated_construction_ms": [
+    646.6146000002482,
+    650.8946000003561,
+    668.1787999996232
+  ],
+  "dedicated_publication_min_ms": 1762.1822999999495,
+  "dedicated_publication_max_ms": 1929.8250000001644,
+  "dedicated_discovery_min_ms": 22.077599999647646,
+  "dedicated_discovery_max_ms": 28.873200000816723,
+  "all_dedicated_primary_FP": [
+    {
+      "source": "restructuring",
+      "target": "quarterly",
+      "rank": 2,
+      "score": 0.804301512625952
+    },
+    {
+      "source": "restructuring",
+      "target": "classification",
+      "rank": 3,
+      "score": 0.7895700460928665
+    },
+    {
+      "source": "restructuring",
+      "target": "security-response",
+      "rank": 4,
+      "score": 0.7879180438567388
+    },
+    {
+      "source": "restructuring",
+      "target": "access",
+      "rank": 5,
+      "score": 0.7856335639953613
+    },
+    {
+      "source": "security-response",
+      "target": "classification",
+      "rank": 1,
+      "score": 0.8184595324445328
+    },
+    {
+      "source": "security-response",
+      "target": "access",
+      "rank": 2,
+      "score": 0.8105848544487458
+    },
+    {
+      "source": "security-response",
+      "target": "organization",
+      "rank": 3,
+      "score": 0.8081507911502371
+    },
+    {
+      "source": "security-response",
+      "target": "restructuring",
+      "rank": 5,
+      "score": 0.7879180438567388
+    },
+    {
+      "source": "classification",
+      "target": "security-response",
+      "rank": 2,
+      "score": 0.8184595324445328
+    },
+    {
+      "source": "classification",
+      "target": "restructuring",
+      "rank": 3,
+      "score": 0.7895700460928665
+    },
+    {
+      "source": "classification",
+      "target": "compensation",
+      "rank": 4,
+      "score": 0.7840519080131123
+    },
+    {
+      "source": "classification",
+      "target": "leave",
+      "rank": 5,
+      "score": 0.7802815568279305
+    },
+    {
+      "source": "architecture",
+      "target": "incident",
+      "rank": 1,
+      "score": 0.8537712010008828
+    },
+    {
+      "source": "architecture",
+      "target": "quarterly",
+      "rank": 3,
+      "score": 0.781310866592309
+    },
+    {
+      "source": "architecture",
+      "target": "facilities",
+      "rank": 4,
+      "score": 0.7802387010908914
+    },
+    {
+      "source": "architecture",
+      "target": "organization",
+      "rank": 5,
+      "score": 0.7801197898316522
+    },
+    {
+      "source": "incident",
+      "target": "architecture",
+      "rank": 1,
+      "score": 0.8537712010008828
+    },
+    {
+      "source": "incident",
+      "target": "api",
+      "rank": 3,
+      "score": 0.7960885641627662
+    },
+    {
+      "source": "incident",
+      "target": "organization",
+      "rank": 4,
+      "score": 0.7754000425338801
+    },
+    {
+      "source": "incident",
+      "target": "quarterly",
+      "rank": 5,
+      "score": 0.7747783623305506
+    },
+    {
+      "source": "access",
+      "target": "security-response",
+      "rank": 2,
+      "score": 0.8105848544487458
+    },
+    {
+      "source": "access",
+      "target": "compensation",
+      "rank": 3,
+      "score": 0.7927526831626892
+    },
+    {
+      "source": "access",
+      "target": "organization",
+      "rank": 4,
+      "score": 0.7909562712337823
+    },
+    {
+      "source": "access",
+      "target": "restructuring",
+      "rank": 5,
+      "score": 0.7856335639953613
+    },
+    {
+      "source": "facilities",
+      "target": "support",
+      "rank": 1,
+      "score": 0.8457564803507057
+    },
+    {
+      "source": "facilities",
+      "target": "architecture",
+      "rank": 2,
+      "score": 0.7802387010908914
+    },
+    {
+      "source": "facilities",
+      "target": "quarterly",
+      "rank": 3,
+      "score": 0.7798303598115042
+    },
+    {
+      "source": "facilities",
+      "target": "organization",
+      "rank": 4,
+      "score": 0.7787161137204035
+    },
+    {
+      "source": "facilities",
+      "target": "access",
+      "rank": 5,
+      "score": 0.7772765292360481
+    },
+    {
+      "source": "api",
+      "target": "incident",
+      "rank": 2,
+      "score": 0.7960885641627662
+    },
+    {
+      "source": "api",
+      "target": "security-response",
+      "rank": 3,
+      "score": 0.77364285149319
+    },
+    {
+      "source": "api",
+      "target": "organization",
+      "rank": 4,
+      "score": 0.7700261014684392
+    },
+    {
+      "source": "api",
+      "target": "quarterly",
+      "rank": 5,
+      "score": 0.7666447252015555
+    },
+    {
+      "source": "quarterly",
+      "target": "organization",
+      "rank": 1,
+      "score": 0.8133818153554833
+    },
+    {
+      "source": "quarterly",
+      "target": "budgets",
+      "rank": 2,
+      "score": 0.8116611017776864
+    },
+    {
+      "source": "quarterly",
+      "target": "restructuring",
+      "rank": 3,
+      "score": 0.804301512625952
+    },
+    {
+      "source": "quarterly",
+      "target": "architecture",
+      "rank": 4,
+      "score": 0.781310866592309
+    },
+    {
+      "source": "quarterly",
+      "target": "expenses",
+      "rank": 5,
+      "score": 0.780101273071919
+    },
+    {
+      "source": "budgets",
+      "target": "quarterly",
+      "rank": 1,
+      "score": 0.8116611017776864
+    },
+    {
+      "source": "budgets",
+      "target": "expenses",
+      "rank": 2,
+      "score": 0.8081110005444885
+    },
+    {
+      "source": "budgets",
+      "target": "compensation",
+      "rank": 3,
+      "score": 0.7987392186742792
+    },
+    {
+      "source": "budgets",
+      "target": "leave",
+      "rank": 4,
+      "score": 0.7885308500686544
+    },
+    {
+      "source": "budgets",
+      "target": "performance",
+      "rank": 5,
+      "score": 0.7789221173846121
+    },
+    {
+      "source": "leave",
+      "target": "compensation",
+      "rank": 2,
+      "score": 0.8199570775032043
+    },
+    {
+      "source": "leave",
+      "target": "budgets",
+      "rank": 3,
+      "score": 0.7885308500686544
+    },
+    {
+      "source": "leave",
+      "target": "access",
+      "rank": 4,
+      "score": 0.7855356931686401
+    },
+    {
+      "source": "leave",
+      "target": "classification",
+      "rank": 5,
+      "score": 0.7802815568279305
+    },
+    {
+      "source": "performance",
+      "target": "compensation",
+      "rank": 2,
+      "score": 0.8282534582463841
+    },
+    {
+      "source": "performance",
+      "target": "access",
+      "rank": 3,
+      "score": 0.7835901508575602
+    },
+    {
+      "source": "performance",
+      "target": "budgets",
+      "rank": 4,
+      "score": 0.7789221173846121
+    },
+    {
+      "source": "performance",
+      "target": "classification",
+      "rank": 5,
+      "score": 0.7749541670138637
+    },
+    {
+      "source": "organization",
+      "target": "support",
+      "rank": 2,
+      "score": 0.8202248322829718
+    },
+    {
+      "source": "organization",
+      "target": "quarterly",
+      "rank": 3,
+      "score": 0.8133818153554833
+    },
+    {
+      "source": "organization",
+      "target": "security-response",
+      "rank": 4,
+      "score": 0.8081507911502371
+    },
+    {
+      "source": "organization",
+      "target": "access",
+      "rank": 5,
+      "score": 0.7909562712337823
+    },
+    {
+      "source": "expenses",
+      "target": "budgets",
+      "rank": 1,
+      "score": 0.8081110005444885
+    },
+    {
+      "source": "expenses",
+      "target": "quarterly",
+      "rank": 2,
+      "score": 0.780101273071919
+    },
+    {
+      "source": "expenses",
+      "target": "compensation",
+      "rank": 3,
+      "score": 0.7648374070178693
+    },
+    {
+      "source": "expenses",
+      "target": "access",
+      "rank": 4,
+      "score": 0.7606331336686952
+    },
+    {
+      "source": "expenses",
+      "target": "leave",
+      "rank": 5,
+      "score": 0.7583567726122374
+    },
+    {
+      "source": "support",
+      "target": "facilities",
+      "rank": 1,
+      "score": 0.8457564803507057
+    },
+    {
+      "source": "support",
+      "target": "organization",
+      "rank": 2,
+      "score": 0.8202248322829718
+    },
+    {
+      "source": "support",
+      "target": "budgets",
+      "rank": 3,
+      "score": 0.755171500300512
+    },
+    {
+      "source": "support",
+      "target": "classification",
+      "rank": 4,
+      "score": 0.7551629093192287
+    },
+    {
+      "source": "support",
+      "target": "compensation",
+      "rank": 5,
+      "score": 0.7537122368812561
+    },
+    {
+      "source": "compensation",
+      "target": "performance",
+      "rank": 1,
+      "score": 0.8282534582463841
+    },
+    {
+      "source": "compensation",
+      "target": "leave",
+      "rank": 2,
+      "score": 0.8199570775032043
+    },
+    {
+      "source": "compensation",
+      "target": "budgets",
+      "rank": 3,
+      "score": 0.7987392186742792
+    },
+    {
+      "source": "compensation",
+      "target": "access",
+      "rank": 4,
+      "score": 0.7927526831626892
+    },
+    {
+      "source": "compensation",
+      "target": "classification",
+      "rank": 5,
+      "score": 0.7840519080131123
+    }
+  ],
+  "all_dedicated_primary_FN": [
+    {
+      "source": "leave",
+      "target": "support"
+    },
+    {
+      "source": "architecture",
+      "target": "support"
+    },
+    {
+      "source": "incident",
+      "target": "support"
+    },
+    {
+      "source": "expenses",
+      "target": "support"
+    },
+    {
+      "source": "support",
+      "target": "architecture"
+    },
+    {
+      "source": "support",
+      "target": "expenses"
+    },
+    {
+      "source": "support",
+      "target": "incident"
+    },
+    {
+      "source": "support",
+      "target": "leave"
+    }
+  ],
+  "causal_or_significance_claim": false,
+  "independent_gold_review": false
+}

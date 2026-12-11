@@ -1,0 +1,138 @@
+{
+  "version": "1.0.0",
+  "phase": "4.3C.1",
+  "original_seal_sha256": "5b1d8e2847548adb017b956b9315cd50b5a304db1e6f0735e5fe138e310515d3",
+  "original_receipt_sha256": "785f105778238a00a72d73852ae1a2d1962ff1c530fd341695843dcf52ed918f",
+  "exports": [
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/FINAL_CHECKPOINT.json",
+      "original_sha256": "785f105778238a00a72d73852ae1a2d1962ff1c530fd341695843dcf52ed918f",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/experiment-receipt.json",
+      "public_sha256": "fab3c46e7435ce629a18c879b0071cd59c25cd0d4a1165d858b246eb069d303c",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/generation-validation.json",
+      "original_sha256": "5a99e04dbbbe29865e5be0df5d4fa2fdaf1663e1994630a05105ad5cf8a5805b",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/generation-summary.json",
+      "public_sha256": "5a99e04dbbbe29865e5be0df5d4fa2fdaf1663e1994630a05105ad5cf8a5805b",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/controlled-comparison.json",
+      "original_sha256": "09858a90e52fbae594e25e7f3ac71da2063ac8283c5408a32af74ecb80d97833",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/controlled-comparison.json",
+      "public_sha256": "09858a90e52fbae594e25e7f3ac71da2063ac8283c5408a32af74ecb80d97833",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/study-summary.json",
+      "original_sha256": "5dbbc59d8cfaa8668d5294c2dca54ef19595bcc1b3251174eef9e69a7a766320",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/study-summary.json",
+      "public_sha256": "5dbbc59d8cfaa8668d5294c2dca54ef19595bcc1b3251174eef9e69a7a766320",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/pooled-analysis.json",
+      "original_sha256": "c176e9778b6ed9b7435646dac78e2562d9ecb72cb0db93f9432737571be66056",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/pooled-analysis.json",
+      "public_sha256": "c176e9778b6ed9b7435646dac78e2562d9ecb72cb0db93f9432737571be66056",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/candidate-quality-expanded.json",
+      "original_sha256": "02b874ec5c5083e84ae7f5b311f6980238a584062da65424f5b72f8c94c64f19",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/candidate-quality-expanded.json",
+      "public_sha256": "02b874ec5c5083e84ae7f5b311f6980238a584062da65424f5b72f8c94c64f19",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/preparation-timing.json",
+      "original_sha256": "d79ba9134aad5971fb45e06de70ff747ca2078c764caf4977d57799eaa018986",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/preparation-timing.json",
+      "public_sha256": "d79ba9134aad5971fb45e06de70ff747ca2078c764caf4977d57799eaa018986",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/reproduction-verification.json",
+      "original_sha256": "0bbfe7044423ba18a47e2f4aa3cd94d064475bc957e8716c323ebfb17bc8e2a7",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/reproduction-verification.json",
+      "public_sha256": "0bbfe7044423ba18a47e2f4aa3cd94d064475bc957e8716c323ebfb17bc8e2a7",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/dedicated-spec.json",
+      "original_sha256": "b8b1924c7e1046e42f713eec896ff8c2564d659e5220a6d7a5c3397965e3bc57",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/dedicated-spec.json",
+      "public_sha256": "b8b1924c7e1046e42f713eec896ff8c2564d659e5220a6d7a5c3397965e3bc57",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/pooled-replay/metrics.json",
+      "original_sha256": "e61a02d91df5911cdf3d0d4f57b078c2f41833e8d94ead707f12dba991927b53",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/pooled-metrics.json",
+      "public_sha256": "e61a02d91df5911cdf3d0d4f57b078c2f41833e8d94ead707f12dba991927b53",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/dedicated-evaluation/metrics.json",
+      "original_sha256": "6555490e6714128e38d3fc83408f76650a07bba0d8c5fdec0793eabcef1a5d64",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/dedicated-metrics.json",
+      "public_sha256": "6555490e6714128e38d3fc83408f76650a07bba0d8c5fdec0793eabcef1a5d64",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/pooled-replay/variants.json",
+      "original_sha256": "80eea9288f6f690ee1945be4e5748eb49023b6b3dc606069960e8835c68ff49b",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/pooled-variants.json",
+      "public_sha256": "80eea9288f6f690ee1945be4e5748eb49023b6b3dc606069960e8835c68ff49b",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/dedicated-evaluation/variants.json",
+      "original_sha256": "6b882cf4fc44927415ba3a9a9ca7ad30a992681c1042d78b8387af319847d422",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/dedicated-variants.json",
+      "public_sha256": "6b882cf4fc44927415ba3a9a9ca7ad30a992681c1042d78b8387af319847d422",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/dedicated-evaluation/protocol-clarification.json",
+      "original_sha256": "20c8ac9fc7bea44acd1868dd550337ba6ac19a1efe29b43dd81a3c5837000e2f",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/protocol-clarification.json",
+      "public_sha256": "20c8ac9fc7bea44acd1868dd550337ba6ac19a1efe29b43dd81a3c5837000e2f",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/provider-compatibility-final-v2.json",
+      "original_sha256": "bb4299c7b85370bdaf93bea05909ff86bfff212564567b500db867e2e3b8021d",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/provider-compatibility.json",
+      "public_sha256": "bb4299c7b85370bdaf93bea05909ff86bfff212564567b500db867e2e3b8021d",
+      "transformation": "JSON serialization only; no substantive field changes."
+    },
+    {
+      "original": "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/request-plan-final-v2.json",
+      "original_sha256": "0e88de06e28455e764591042e2761962430d963e08270c7e7966356674f3932f",
+      "public_copy": "docs/rag-benchmark/evidence/phase4/4.3C.1/approved-plan-summary.json",
+      "public_sha256": "2ea6b51187b9723391e980be1e33fe8d9d7e57919b79f89b0480c4ff5be3b5bc",
+      "transformation": "Omit per-input identity lists and obsolete pending-approval marker; add historical-only authorization notice."
+    }
+  ],
+  "code_and_document_sha256": {
+    "backend/app/services/okf_dedicated.py": "f3a4783277f1026d6132636bea4634587f67df253646b3bf75d3004c97da1517",
+    "backend/app/services/okf_dedicated_cache.py": "2548f9875e4a7486e8bff0df63ba6d6f23704c4db77035293ed4e22d1a3db6f8",
+    "backend/app/services/okf_semantic_store.py": "80e8ae071ca682b1c71538b3a3296e521a8bbb93c8951437bfbf0dc725cb4bc8",
+    "backend/evaluation/concept_embedding_analysis.py": "9eccf243432a4e220da60c5edbdcd923b27af275de5020547f7dba309f74ec06",
+    "backend/evaluation/dedicated_quota_policy.py": "ea1b35cdcd502dc121c5fdf505b772ab6e38d57943c6199f828c22962cb17a5f",
+    "backend/evaluation/run_dedicated_concepts.py": "4e18bb4cff413a3e656d8bbdfdce0e30d0ad4ec32286c68ad554fde2c3673357",
+    "backend/tests/test_okf_dedicated.py": "c8850cafd10849013203e9c0ffebfbdaba9440b0b95d408ea369b71c927a26c1",
+    "backend/tests/test_okf_dedicated_postgres.py": "29836cfa4d645b25cb21638d4ab51143e99a7c82bd1eb5cdcd337def0652ceb6",
+    "backend/tests/test_okf_dedicated_quota.py": "5d83a59f4f3665f684f778eb97e3b9797c137de53235a4ba2d4183b97ab344b2",
+    "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/compare_dedicated.py": "7b7a8186923f05d03cc4c2d50a22e2f3c23c9dc48f8b207a3c825a6104c75d75",
+    "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/reproduce_pooled.py": "1607d26b678d5c39da9e7cee3a1a653cb9fc62af7610417a6f1ce2777495b549",
+    "backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/validate_generated.py": "4b8b83e72d395922c190003dab7148390154a6182b675ba9e8559adbd785142a",
+    "docs/rag-benchmark/PHASE_4_3C_1_CHECKPOINT.md": "b3bf8d016335860192c5f8754eb0aa37512c27246e0ee3a74f89e0ea9ddaba52",
+    "docs/rag-benchmark/PHASE_4_3C_1_DEDICATED_EMBEDDINGS_v1.0.0.md": "8673093924371c351a869f402ef1caecbf1238fced46fad72467d6ba6493f179"
+  },
+  "raw_vector_publication": false,
+  "private_archive_required_for_exact_raw_replay": true
+}

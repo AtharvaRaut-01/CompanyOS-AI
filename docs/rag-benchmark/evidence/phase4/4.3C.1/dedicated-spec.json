@@ -1,0 +1,19 @@
+{
+  "provider": "gemini",
+  "model": "gemini-embedding-2",
+  "revision": "phase43c1-concept-v2-20261211-v1",
+  "dimensions": 768,
+  "input_format": "title-prefix-v1",
+  "stage": "document",
+  "task_type": null,
+  "representation_version": "2.0.0",
+  "source_config": {
+    "provider": "gemini",
+    "model": "gemini-embedding-2",
+    "revision": "26872b13055b612fa2fb3dd2de132ca4c23b5c6615d5814a9ca465faf0ce3448",
+    "dimensions": 768,
+    "input_format": "title-prefix-v1",
+    "stage": "document",
+    "task_type": null
+  }
+}

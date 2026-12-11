@@ -1,0 +1,59 @@
+{
+  "total_concepts": 168,
+  "supporting_chunk_embeddings": 32,
+  "selected_support_chunks": 32,
+  "unique_pooled_vectors": 32,
+  "redundant_exact_vectors": 136,
+  "concepts_in_exact_duplicate_groups": 168,
+  "exact_duplicate_pairs": 528,
+  "near_duplicate_nonexact_pairs": 0,
+  "near_duplicate_cosine_tolerance": 1e-06,
+  "exact_definition": "Equal float32-compatible normalized vector tuples; redundant count is group_size minus one, pair count is separate.",
+  "concepts_sharing_selected_chunk": 168,
+  "concepts_per_selected_chunk": {
+    "count": 32,
+    "minimum": 2,
+    "maximum": 12,
+    "mean": 5.25,
+    "median": 5.5,
+    "p05": 2,
+    "p95": 10
+  },
+  "all_pairwise_similarity": {
+    "count": 14028,
+    "minimum": 0.721854395523059,
+    "maximum": 1.0,
+    "mean": 0.8151144346910999,
+    "median": 0.8089339865654042,
+    "p05": 0.7532583421755407,
+    "p95": 0.9013707543521288
+  },
+  "primary_pair_distribution": {
+    "positive": {
+      "count": 9,
+      "minimum": 0.7951638927035632,
+      "maximum": 0.9022511394661532,
+      "mean": 0.839834102139731,
+      "median": 0.8296243392754818,
+      "p05": 0.7951638927035632,
+      "p95": 0.8668190091718666
+    },
+    "negative": {
+      "count": 111,
+      "minimum": 0.7690915816363638,
+      "maximum": 0.8891724822728252,
+      "mean": 0.8183919291716021,
+      "median": 0.8182497435654891,
+      "p05": 0.7796609760742634,
+      "p95": 0.8616274673896868
+    }
+  },
+  "primary_similarity_histogram_overlap": 0.5735735735735735,
+  "histogram_definition": "Sum minimum normalized positive/negative histogram mass, 200 fixed .01-wide bins over [-1,1].",
+  "positive_negative_ranking_separation": 0.6696696696696697,
+  "separation_definition": "P(positive cosine > negative cosine) + .5*P(exact tie), descriptive AUC, not significance.",
+  "primary_pairs_with_shared_chunk": 0,
+  "primary_positive_pairs_with_shared_chunk": 0,
+  "primary_representatives": 16,
+  "independent_gold_review": false
+}

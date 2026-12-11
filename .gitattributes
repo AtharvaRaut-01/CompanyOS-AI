@@ -799,3 +799,21 @@
 # Preserve exact frozen Phase 4 baseline report bytes.
 /docs/rag-benchmark/PHASE_4_1_1_SEMANTIC_BASELINE_v1.0.0.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /docs/rag-benchmark/PHASE_4_1_BASELINE_v1.0.0.md -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# Preserve verified Phase 4.3C.1 implementation and reviewed evidence bytes.
+/backend/app/services/okf_dedicated.py -text
+/backend/app/services/okf_dedicated_cache.py -text
+/backend/app/services/okf_semantic_store.py -text
+/backend/evaluation/concept_embedding_analysis.py -text
+/backend/evaluation/dedicated_quota_policy.py -text
+/backend/evaluation/run_dedicated_concepts.py -text
+/backend/tests/test_okf_dedicated.py -text
+/backend/tests/test_okf_dedicated_postgres.py -text
+/backend/tests/test_okf_dedicated_quota.py -text
+/backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/compare_dedicated.py -text
+/backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/reproduce_pooled.py -text
+/backend/evaluation/results/phase43c1-dedicated-embeddings-20261211-v1/validate_generated.py -text
+/docs/rag-benchmark/PHASE_4_3C_1_CHECKPOINT.md -text
+/docs/rag-benchmark/PHASE_4_3C_1_DEDICATED_EMBEDDINGS_v1.0.0.md -text
+/docs/rag-benchmark/PHASE_4_3C_1_GIT_CHECKPOINT.md -text
+/docs/rag-benchmark/evidence/phase4/4.3C.1/** -text
