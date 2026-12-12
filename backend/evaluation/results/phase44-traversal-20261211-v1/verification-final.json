@@ -1,0 +1,59 @@
+{
+  "status": "PASS_FINAL_VERIFICATION",
+  "tests": {
+    "passed": 944,
+    "subtests": 86,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "excluded": 0,
+    "elapsed_seconds": 371.06803579999905,
+    "exit_code": 0,
+    "prior_tests_preserved": 889,
+    "new_tests": 55,
+    "guards": {
+      "external_connection_attempts": 0,
+      "unauthorized_database_attempts": 0,
+      "actual_heldout_execution_attempts": 0,
+      "actual_heldout_scoring_attempts": 0
+    }
+  },
+  "heldout_validation": {
+    "manifest_reads_inside_existing_tests": 30,
+    "outside_test_read_attempts": 0,
+    "actual_heldout_execution_attempts": 0,
+    "actual_heldout_scoring_attempts": 0,
+    "launcher_deserializes_heldout_records": false,
+    "original_envelope_sha256": "e5dcf3e31213de6d462c3ac3ad00d92f398615f4a12b9c7a401783eb32cd8424",
+    "approved_scope": "Existing regression tests only; read-only schema/deserialization/integrity. No actual test split execution or scoring."
+  },
+  "compilation": {
+    "files": 174,
+    "exit_code": 0
+  },
+  "protected_hashes": 1770,
+  "protected_changes": [],
+  "source_sha256": {
+    "backend/app/services/okf_traversal.py": "4da22d2b23cc2543ebae39a19814bae160752af215d3edf209db1398a988448a",
+    "backend/tests/test_okf_traversal.py": "02f8bc13514b038bb7f7a824dd7354663192b9fa056f20260a2ae07f0526b766",
+    "backend/tests/test_okf_traversal_postgres.py": "48556e49978e3f327cda041992e6b1d956e92b90697840c01b77da26257fec14",
+    "backend/tests/test_okf_traversal_evaluation.py": "b24245f28612140cc0d9c491601893703b68d36d0cb5b6cd5e25b5417a3c732b",
+    "backend/tests/fixtures/okf_traversal_v1.json": "d6709107260a9c6454b3b73e3d568d37af9b1af76508c38fe5c5d06739fac0d7"
+  },
+  "runtime_and_tests_unchanged_since_final_suite_launch": true,
+  "final_endpoint_tie_security_regression_verified": true,
+  "cleanup": {
+    "database_original_state_preserved": true,
+    "logical_fingerprint": "236c5e1deef070a848375bbb4a548c3869c357fd6fa402deffffd4b8195878d7",
+    "temporary_schemas": 0,
+    "disposable_containers": 0,
+    "original_container_state_restored": true,
+    "application_database_access": false
+  },
+  "provider_calls": 0,
+  "cost_usd": 0,
+  "production_changes": false,
+  "phase45_started": false,
+  "prior_verification_sha256": "f28cb331b80b58cb11225d9efc1ade8237b2f95a3cc379f6433f940607e51880",
+  "full_log_sha256": "997183691411eb17593f11e18291820fd10468f2950406b6e136f71239489c1c"
+}

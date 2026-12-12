@@ -1,0 +1,458 @@
+{
+  "status": "PASS_EXACT_TRAVERSAL_SQL_PLANS",
+  "documents": 3,
+  "query_shapes": 7,
+  "plans": [
+    {
+      "sql": "SELECT okf_graph_builds.id, okf_graph_builds.document_version_id, okf_graph_builds.fingerprint, okf_graph_builds.source_hash, okf_graph_builds.visibility, okf_graph_builds.extractor_version, okf_graph_builds.builder_version, okf_graph_builds.status, okf_graph_builds.expected_nodes, okf_graph_builds.expected_edges, okf_graph_builds.failure_code, okf_graph_builds.created_at \nFROM okf_graph_builds \nWHERE okf_graph_builds.document_version_id IN (%(document_version_id_1_1)s::UUID, %(document_version_id_1_2)s::UUID, %(document_version_id_1_3)s::UUID) AND okf_graph_builds.status = %(status_1)s::VARCHAR ORDER BY okf_graph_builds.id \n LIMIT %(param_1)s::INTEGER FOR SHARE",
+      "plan": [
+        {
+          "Plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 8.17,
+            "Total Cost": 8.19,
+            "Plan Rows": 1,
+            "Plan Width": 716,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "LockRows",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 8.17,
+                "Total Cost": 8.19,
+                "Plan Rows": 1,
+                "Plan Width": 716,
+                "Disabled": false,
+                "Plans": [
+                  {
+                    "Node Type": "Sort",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Startup Cost": 8.17,
+                    "Total Cost": 8.18,
+                    "Plan Rows": 1,
+                    "Plan Width": 716,
+                    "Disabled": false,
+                    "Sort Key": [
+                      "id"
+                    ],
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Scan Direction": "Forward",
+                        "Index Name": "uq_okf_published_version",
+                        "Relation Name": "okf_graph_builds",
+                        "Alias": "okf_graph_builds",
+                        "Startup Cost": 0.14,
+                        "Total Cost": 8.16,
+                        "Plan Rows": 1,
+                        "Plan Width": 716,
+                        "Disabled": false,
+                        "Index Cond": "(document_version_id = ANY ('{00000000-0000-0000-0000-00000000283d,00000000-0000-0000-0000-00000000283e,00000000-0000-0000-0000-00000000283f}'::uuid[]))",
+                        "Filter": "((status)::text = 'published'::text)"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sql": "SELECT okf_concepts.id, okf_concepts.build_id, okf_concepts.document_version_id, okf_concepts.concept_key, okf_concepts.title, okf_concepts.concept_type \nFROM okf_concepts \nWHERE okf_concepts.build_id IN (%(build_id_1_1)s::UUID, %(build_id_1_2)s::UUID, %(build_id_1_3)s::UUID) ORDER BY okf_concepts.id \n LIMIT %(param_1)s::INTEGER",
+      "plan": [
+        {
+          "Plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 11.3,
+            "Total Cost": 11.31,
+            "Plan Rows": 3,
+            "Plan Width": 342,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 11.3,
+                "Total Cost": 11.31,
+                "Plan Rows": 3,
+                "Plan Width": 342,
+                "Disabled": false,
+                "Sort Key": [
+                  "id"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Bitmap Heap Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "okf_concepts",
+                    "Alias": "okf_concepts",
+                    "Startup Cost": 4.17,
+                    "Total Cost": 11.28,
+                    "Plan Rows": 3,
+                    "Plan Width": 342,
+                    "Disabled": false,
+                    "Recheck Cond": "(build_id = ANY ('{1f3a2d98-c6ca-57fd-b310-8bde5976e4a4,38d943c7-bad4-5b4c-a696-9a388f127049,701b1882-cb30-59e7-967d-3241ef41fde9}'::uuid[]))",
+                    "Plans": [
+                      {
+                        "Node Type": "Bitmap Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Index Name": "uq_okf_concept_key",
+                        "Startup Cost": 0.0,
+                        "Total Cost": 4.17,
+                        "Plan Rows": 3,
+                        "Plan Width": 0,
+                        "Disabled": false,
+                        "Index Cond": "(build_id = ANY ('{1f3a2d98-c6ca-57fd-b310-8bde5976e4a4,38d943c7-bad4-5b4c-a696-9a388f127049,701b1882-cb30-59e7-967d-3241ef41fde9}'::uuid[]))"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sql": "SELECT okf_concept_sources.id, okf_concept_sources.concept_id, okf_concept_sources.build_id, okf_concept_sources.document_version_id, okf_concept_sources.chunk_id, okf_concept_sources.span_start, okf_concept_sources.span_end, okf_concept_sources.quote_hash, okf_concept_sources.location \nFROM okf_concept_sources \nWHERE okf_concept_sources.build_id IN (%(build_id_1_1)s::UUID, %(build_id_1_2)s::UUID, %(build_id_1_3)s::UUID) ORDER BY okf_concept_sources.id \n LIMIT %(param_1)s::INTEGER",
+      "plan": [
+        {
+          "Plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13.75,
+            "Total Cost": 13.76,
+            "Plan Rows": 4,
+            "Plan Width": 266,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 13.75,
+                "Total Cost": 13.76,
+                "Plan Rows": 4,
+                "Plan Width": 266,
+                "Disabled": false,
+                "Sort Key": [
+                  "id"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Seq Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Relation Name": "okf_concept_sources",
+                    "Alias": "okf_concept_sources",
+                    "Startup Cost": 0.0,
+                    "Total Cost": 13.71,
+                    "Plan Rows": 4,
+                    "Plan Width": 266,
+                    "Disabled": false,
+                    "Filter": "(build_id = ANY ('{1f3a2d98-c6ca-57fd-b310-8bde5976e4a4,38d943c7-bad4-5b4c-a696-9a388f127049,701b1882-cb30-59e7-967d-3241ef41fde9}'::uuid[]))"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sql": "SELECT okf_edges.id, okf_edges.build_id, okf_edges.document_version_id, okf_edges.source_id, okf_edges.target_id, okf_edges.relationship_type, okf_edges.method, okf_edges.status, okf_edges.builder_version, okf_edges.source_evidence_id, okf_edges.target_evidence_id, okf_edges.evidence \nFROM okf_edges \nWHERE okf_edges.source_id IN (%(source_id_1_1)s::UUID, %(source_id_1_2)s::UUID, %(source_id_1_3)s::UUID, %(source_id_1_4)s::UUID, %(source_id_1_5)s::UUID, %(source_id_1_6)s::UUID) AND okf_edges.target_id IN (%(target_id_1_1)s::UUID, %(target_id_1_2)s::UUID, %(target_id_1_3)s::UUID, %(target_id_1_4)s::UUID, %(target_id_1_5)s::UUID, %(target_id_1_6)s::UUID) AND okf_edges.source_id IN (%(source_id_2_1)s::UUID) AND okf_edges.status = %(status_1)s::VARCHAR AND okf_edges.method = %(method_1)s::VARCHAR AND okf_edges.relationship_type = %(relationship_type_1)s::VARCHAR ORDER BY okf_edges.source_id, okf_edges.target_id, okf_edges.id \n LIMIT %(param_1)s::INTEGER",
+      "plan": [
+        {
+          "Plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13.98,
+            "Total Cost": 13.99,
+            "Plan Rows": 1,
+            "Plan Width": 424,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 13.98,
+                "Total Cost": 13.99,
+                "Plan Rows": 1,
+                "Plan Width": 424,
+                "Disabled": false,
+                "Sort Key": [
+                  "target_id",
+                  "id"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "ix_okf_edges_incoming",
+                    "Relation Name": "okf_edges",
+                    "Alias": "okf_edges",
+                    "Startup Cost": 0.14,
+                    "Total Cost": 13.97,
+                    "Plan Rows": 1,
+                    "Plan Width": 424,
+                    "Disabled": false,
+                    "Index Cond": "((target_id = ANY ('{65308c25-dba4-53ab-94fc-9d0de4f345fe,c8acbc79-425d-5e69-a484-a521f447a1f0,230fe4b8-33b4-5822-9a23-f86e44ef92c0,3fc89223-b378-5ad3-929d-52aa1426bf64,d6e3c5b8-bf0b-539f-9af0-ad04c58ef420,606ec088-05bd-50d5-996f-7a3a75dd521a}'::uuid[])) AND ((relationship_type)::text = 'CONTAINS'::text))",
+                    "Filter": "((source_id = '230fe4b8-33b4-5822-9a23-f86e44ef92c0'::uuid) AND ((status)::text = 'accepted'::text) AND ((method)::text = 'structural'::text) AND (source_id = ANY ('{65308c25-dba4-53ab-94fc-9d0de4f345fe,c8acbc79-425d-5e69-a484-a521f447a1f0,230fe4b8-33b4-5822-9a23-f86e44ef92c0,3fc89223-b378-5ad3-929d-52aa1426bf64,d6e3c5b8-bf0b-539f-9af0-ad04c58ef420,606ec088-05bd-50d5-996f-7a3a75dd521a}'::uuid[])))"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sql": "SELECT okf_references.id, okf_references.batch_id, okf_references.source_build_id, okf_references.target_build_id, okf_references.source_version_id, okf_references.target_version_id, okf_references.source_id, okf_references.target_id, okf_references.source_evidence_id, okf_references.target_evidence_id, okf_references.reference_chunk_id, okf_references.span_start, okf_references.span_end, okf_references.quote_hash, okf_references.resolution_method, okf_references.relationship_type, okf_references.evidence \nFROM okf_references JOIN okf_reference_batches ON okf_reference_batches.id = okf_references.batch_id \nWHERE okf_references.source_id IN (%(source_id_1_1)s::UUID, %(source_id_1_2)s::UUID, %(source_id_1_3)s::UUID, %(source_id_1_4)s::UUID, %(source_id_1_5)s::UUID, %(source_id_1_6)s::UUID) AND okf_references.target_id IN (%(target_id_1_1)s::UUID, %(target_id_1_2)s::UUID, %(target_id_1_3)s::UUID, %(target_id_1_4)s::UUID, %(target_id_1_5)s::UUID, %(target_id_1_6)s::UUID) AND okf_references.source_id IN (%(source_id_2_1)s::UUID) AND okf_reference_batches.status = %(status_1)s::VARCHAR ORDER BY okf_references.source_id, okf_references.target_id, okf_references.id \n LIMIT %(param_1)s::INTEGER",
+      "plan": [
+        {
+          "Plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 16.35,
+            "Total Cost": 16.36,
+            "Plan Rows": 1,
+            "Plan Width": 518,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 16.35,
+                "Total Cost": 16.36,
+                "Plan Rows": 1,
+                "Plan Width": 518,
+                "Disabled": false,
+                "Sort Key": [
+                  "okf_references.target_id",
+                  "okf_references.id"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.29,
+                    "Total Cost": 16.34,
+                    "Plan Rows": 1,
+                    "Plan Width": 518,
+                    "Disabled": false,
+                    "Inner Unique": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Scan Direction": "Forward",
+                        "Index Name": "uq_okf_reference_published",
+                        "Relation Name": "okf_reference_batches",
+                        "Alias": "okf_reference_batches",
+                        "Startup Cost": 0.14,
+                        "Total Cost": 8.16,
+                        "Plan Rows": 1,
+                        "Plan Width": 16,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Scan Direction": "Forward",
+                        "Index Name": "uq_okf_reference_pair",
+                        "Relation Name": "okf_references",
+                        "Alias": "okf_references",
+                        "Startup Cost": 0.14,
+                        "Total Cost": 8.17,
+                        "Plan Rows": 1,
+                        "Plan Width": 518,
+                        "Disabled": false,
+                        "Index Cond": "((batch_id = okf_reference_batches.id) AND (source_id = ANY ('{65308c25-dba4-53ab-94fc-9d0de4f345fe,c8acbc79-425d-5e69-a484-a521f447a1f0,230fe4b8-33b4-5822-9a23-f86e44ef92c0,3fc89223-b378-5ad3-929d-52aa1426bf64,d6e3c5b8-bf0b-539f-9af0-ad04c58ef420,606ec088-05bd-50d5-996f-7a3a75dd521a}'::uuid[])) AND (source_id = '230fe4b8-33b4-5822-9a23-f86e44ef92c0'::uuid) AND (target_id = ANY ('{65308c25-dba4-53ab-94fc-9d0de4f345fe,c8acbc79-425d-5e69-a484-a521f447a1f0,230fe4b8-33b4-5822-9a23-f86e44ef92c0,3fc89223-b378-5ad3-929d-52aa1426bf64,d6e3c5b8-bf0b-539f-9af0-ad04c58ef420,606ec088-05bd-50d5-996f-7a3a75dd521a}'::uuid[])))"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sql": "SELECT okf_edges.id, okf_edges.build_id, okf_edges.document_version_id, okf_edges.source_id, okf_edges.target_id, okf_edges.relationship_type, okf_edges.method, okf_edges.status, okf_edges.builder_version, okf_edges.source_evidence_id, okf_edges.target_evidence_id, okf_edges.evidence \nFROM okf_edges \nWHERE okf_edges.source_id IN (%(source_id_1_1)s::UUID, %(source_id_1_2)s::UUID, %(source_id_1_3)s::UUID, %(source_id_1_4)s::UUID, %(source_id_1_5)s::UUID, %(source_id_1_6)s::UUID) AND okf_edges.target_id IN (%(target_id_1_1)s::UUID, %(target_id_1_2)s::UUID, %(target_id_1_3)s::UUID, %(target_id_1_4)s::UUID, %(target_id_1_5)s::UUID, %(target_id_1_6)s::UUID) AND okf_edges.source_id IN (%(source_id_2_1)s::UUID, %(source_id_2_2)s::UUID, %(source_id_2_3)s::UUID) AND okf_edges.status = %(status_1)s::VARCHAR AND okf_edges.method = %(method_1)s::VARCHAR AND okf_edges.relationship_type = %(relationship_type_1)s::VARCHAR ORDER BY okf_edges.source_id, okf_edges.target_id, okf_edges.id \n LIMIT %(param_1)s::INTEGER",
+      "plan": [
+        {
+          "Plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 13.98,
+            "Total Cost": 13.99,
+            "Plan Rows": 1,
+            "Plan Width": 424,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 13.98,
+                "Total Cost": 13.99,
+                "Plan Rows": 1,
+                "Plan Width": 424,
+                "Disabled": false,
+                "Sort Key": [
+                  "source_id",
+                  "target_id",
+                  "id"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Index Scan",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Scan Direction": "Forward",
+                    "Index Name": "ix_okf_edges_incoming",
+                    "Relation Name": "okf_edges",
+                    "Alias": "okf_edges",
+                    "Startup Cost": 0.14,
+                    "Total Cost": 13.97,
+                    "Plan Rows": 1,
+                    "Plan Width": 424,
+                    "Disabled": false,
+                    "Index Cond": "((target_id = ANY ('{65308c25-dba4-53ab-94fc-9d0de4f345fe,c8acbc79-425d-5e69-a484-a521f447a1f0,230fe4b8-33b4-5822-9a23-f86e44ef92c0,3fc89223-b378-5ad3-929d-52aa1426bf64,d6e3c5b8-bf0b-539f-9af0-ad04c58ef420,606ec088-05bd-50d5-996f-7a3a75dd521a}'::uuid[])) AND ((relationship_type)::text = 'CONTAINS'::text))",
+                    "Filter": "(((status)::text = 'accepted'::text) AND ((method)::text = 'structural'::text) AND (source_id = ANY ('{d6e3c5b8-bf0b-539f-9af0-ad04c58ef420,3fc89223-b378-5ad3-929d-52aa1426bf64,c8acbc79-425d-5e69-a484-a521f447a1f0}'::uuid[])) AND (source_id = ANY ('{65308c25-dba4-53ab-94fc-9d0de4f345fe,c8acbc79-425d-5e69-a484-a521f447a1f0,230fe4b8-33b4-5822-9a23-f86e44ef92c0,3fc89223-b378-5ad3-929d-52aa1426bf64,d6e3c5b8-bf0b-539f-9af0-ad04c58ef420,606ec088-05bd-50d5-996f-7a3a75dd521a}'::uuid[])))"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "sql": "SELECT okf_references.id, okf_references.batch_id, okf_references.source_build_id, okf_references.target_build_id, okf_references.source_version_id, okf_references.target_version_id, okf_references.source_id, okf_references.target_id, okf_references.source_evidence_id, okf_references.target_evidence_id, okf_references.reference_chunk_id, okf_references.span_start, okf_references.span_end, okf_references.quote_hash, okf_references.resolution_method, okf_references.relationship_type, okf_references.evidence \nFROM okf_references JOIN okf_reference_batches ON okf_reference_batches.id = okf_references.batch_id \nWHERE okf_references.source_id IN (%(source_id_1_1)s::UUID, %(source_id_1_2)s::UUID, %(source_id_1_3)s::UUID, %(source_id_1_4)s::UUID, %(source_id_1_5)s::UUID, %(source_id_1_6)s::UUID) AND okf_references.target_id IN (%(target_id_1_1)s::UUID, %(target_id_1_2)s::UUID, %(target_id_1_3)s::UUID, %(target_id_1_4)s::UUID, %(target_id_1_5)s::UUID, %(target_id_1_6)s::UUID) AND okf_references.source_id IN (%(source_id_2_1)s::UUID, %(source_id_2_2)s::UUID, %(source_id_2_3)s::UUID) AND okf_reference_batches.status = %(status_1)s::VARCHAR ORDER BY okf_references.source_id, okf_references.target_id, okf_references.id \n LIMIT %(param_1)s::INTEGER",
+      "plan": [
+        {
+          "Plan": {
+            "Node Type": "Limit",
+            "Parallel Aware": false,
+            "Async Capable": false,
+            "Startup Cost": 16.35,
+            "Total Cost": 16.36,
+            "Plan Rows": 1,
+            "Plan Width": 518,
+            "Disabled": false,
+            "Plans": [
+              {
+                "Node Type": "Sort",
+                "Parent Relationship": "Outer",
+                "Parallel Aware": false,
+                "Async Capable": false,
+                "Startup Cost": 16.35,
+                "Total Cost": 16.36,
+                "Plan Rows": 1,
+                "Plan Width": 518,
+                "Disabled": false,
+                "Sort Key": [
+                  "okf_references.source_id",
+                  "okf_references.target_id",
+                  "okf_references.id"
+                ],
+                "Plans": [
+                  {
+                    "Node Type": "Nested Loop",
+                    "Parent Relationship": "Outer",
+                    "Parallel Aware": false,
+                    "Async Capable": false,
+                    "Join Type": "Inner",
+                    "Startup Cost": 0.29,
+                    "Total Cost": 16.34,
+                    "Plan Rows": 1,
+                    "Plan Width": 518,
+                    "Disabled": false,
+                    "Inner Unique": false,
+                    "Plans": [
+                      {
+                        "Node Type": "Index Scan",
+                        "Parent Relationship": "Outer",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Scan Direction": "Forward",
+                        "Index Name": "uq_okf_reference_published",
+                        "Relation Name": "okf_reference_batches",
+                        "Alias": "okf_reference_batches",
+                        "Startup Cost": 0.14,
+                        "Total Cost": 8.16,
+                        "Plan Rows": 1,
+                        "Plan Width": 16,
+                        "Disabled": false
+                      },
+                      {
+                        "Node Type": "Index Scan",
+                        "Parent Relationship": "Inner",
+                        "Parallel Aware": false,
+                        "Async Capable": false,
+                        "Scan Direction": "Forward",
+                        "Index Name": "uq_okf_reference_pair",
+                        "Relation Name": "okf_references",
+                        "Alias": "okf_references",
+                        "Startup Cost": 0.14,
+                        "Total Cost": 8.17,
+                        "Plan Rows": 1,
+                        "Plan Width": 518,
+                        "Disabled": false,
+                        "Index Cond": "((batch_id = okf_reference_batches.id) AND (source_id = ANY ('{65308c25-dba4-53ab-94fc-9d0de4f345fe,c8acbc79-425d-5e69-a484-a521f447a1f0,230fe4b8-33b4-5822-9a23-f86e44ef92c0,3fc89223-b378-5ad3-929d-52aa1426bf64,d6e3c5b8-bf0b-539f-9af0-ad04c58ef420,606ec088-05bd-50d5-996f-7a3a75dd521a}'::uuid[])) AND (source_id = ANY ('{d6e3c5b8-bf0b-539f-9af0-ad04c58ef420,3fc89223-b378-5ad3-929d-52aa1426bf64,c8acbc79-425d-5e69-a484-a521f447a1f0}'::uuid[])) AND (target_id = ANY ('{65308c25-dba4-53ab-94fc-9d0de4f345fe,c8acbc79-425d-5e69-a484-a521f447a1f0,230fe4b8-33b4-5822-9a23-f86e44ef92c0,3fc89223-b378-5ad3-929d-52aa1426bf64,d6e3c5b8-bf0b-539f-9af0-ad04c58ef420,606ec088-05bd-50d5-996f-7a3a75dd521a}'::uuid[])))"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "note": "Actual batched validation and frontier SQL captured from final service. No ANALYZE or provider, no source passages/credential parameters serialized."
+}

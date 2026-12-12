@@ -1,0 +1,1601 @@
+{
+  "status": "PASS_SYNTHETIC_DEVELOPMENT_TRAVERSAL",
+  "gold": {
+    "version": "1.0.0",
+    "scope": "Synthetic development only; hand-authored and pending independent human review.",
+    "question": "Find the Alpha rule and the Beta and Gamma policy evidence referred to by Alpha.",
+    "seed": "# Alpha Guide\n",
+    "relevant_passages": [
+      "# Alpha Guide\n",
+      "## First Rule\n",
+      "# Beta Policy\n",
+      "# Gamma Guide\n"
+    ],
+    "known_source_titles": [
+      "Alpha Guide",
+      "Beta Policy",
+      "Gamma Guide"
+    ],
+    "cases": {
+      "contains_1": {
+        "contains": "outgoing",
+        "references": "none",
+        "depth": 1,
+        "expected_additional": [
+          "## First Rule\n",
+          "## Second Rule\n"
+        ]
+      },
+      "contains_2": {
+        "contains": "outgoing",
+        "references": "none",
+        "depth": 2,
+        "expected_additional": [
+          "## First Rule\n",
+          "## Second Rule\n"
+        ]
+      },
+      "references_1": {
+        "contains": "none",
+        "references": "outgoing",
+        "depth": 1,
+        "expected_additional": [
+          "# Beta Policy\n"
+        ]
+      },
+      "references_2": {
+        "contains": "none",
+        "references": "outgoing",
+        "depth": 2,
+        "expected_additional": [
+          "# Beta Policy\n",
+          "# Gamma Guide\n"
+        ]
+      },
+      "combined_1": {
+        "contains": "outgoing",
+        "references": "outgoing",
+        "depth": 1,
+        "expected_additional": [
+          "## First Rule\n",
+          "## Second Rule\n",
+          "# Beta Policy\n"
+        ]
+      },
+      "combined_2": {
+        "contains": "outgoing",
+        "references": "outgoing",
+        "depth": 2,
+        "expected_additional": [
+          "## First Rule\n",
+          "## Second Rule\n",
+          "# Beta Policy\n",
+          "## Beta Detail\n",
+          "# Gamma Guide\n"
+        ]
+      }
+    },
+    "limitations": "One small authored evidence-discovery task, no claim of general retrieval or answer improvement. Expected paths are direct literal policy references and section hierarchy; not score-derived. Unjudged production or held-out evidence is excluded."
+  },
+  "source_documents": 3,
+  "source_chunks": 12,
+  "warmups_per_configuration": 1,
+  "repetitions": 10,
+  "cases": [
+    {
+      "name": "contains_1",
+      "configuration": {
+        "enabled": true,
+        "max_seeds": 5,
+        "depth": 1,
+        "neighbours": 10,
+        "max_nodes": 30,
+        "max_edges": 300,
+        "max_queries": 120,
+        "max_chunks": 20,
+        "max_provenance": 2000,
+        "max_frontier": 30,
+        "max_documents": 64,
+        "max_concepts": 512,
+        "timeout_ms": 1000,
+        "contains": "outgoing",
+        "references": "none",
+        "semantic": false
+      },
+      "additional_relevant_chunks": 1,
+      "additional_irrelevant_chunks": 1,
+      "expanded_precision": 0.5,
+      "expanded_recall": 0.3333333333333333,
+      "known_chunk_coverage_before": 0.25,
+      "known_chunk_coverage_after": 0.5,
+      "known_source_coverage_before": 0.3333333333333333,
+      "known_source_coverage_after": 0.3333333333333333,
+      "complete_known_source_coverage": false,
+      "evidence_discovery_rate": 1,
+      "duplicate_evidence": 0,
+      "unauthorized": 0,
+      "unverifiable": 0,
+      "seed_mapping_coverage": 1,
+      "observed_passages": [
+        "## Second Rule\n",
+        "## First Rule\n"
+      ],
+      "timing_ms": {
+        "wall_ms": {
+          "mean": 22.461350000230595,
+          "p50": 22.046650001357193,
+          "p95": 26.076125000327007
+        },
+        "seed_mapping_ms": {
+          "mean": 14.800700000705547,
+          "p50": 13.870150000002468,
+          "p95": 17.950190000738072
+        },
+        "traversal_ms": {
+          "mean": 1.5874100005021319,
+          "p50": 1.6911500024434645,
+          "p95": 1.8463199996404
+        },
+        "evidence_resolution_ms": {
+          "mean": 4.210910000256263,
+          "p50": 4.038150000269525,
+          "p95": 5.034290000185137
+        }
+      },
+      "measurements": [
+        {
+          "seed_mapping_ms": 14.875799999572337,
+          "traversal_ms": 1.669700002821628,
+          "evidence_resolution_ms": 4.042299999127863,
+          "queries": 14,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2
+          ],
+          "returned_chunks": 2,
+          "total_ms": 20.59890000236919,
+          "wall_ms": 22.227100002055522
+        },
+        {
+          "seed_mapping_ms": 13.905299998441478,
+          "traversal_ms": 1.825200000894256,
+          "evidence_resolution_ms": 5.270900001050904,
+          "queries": 14,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2
+          ],
+          "returned_chunks": 2,
+          "total_ms": 21.009000000049127,
+          "wall_ms": 23.014800000964897
+        },
+        {
+          "seed_mapping_ms": 16.673200003424427,
+          "traversal_ms": 1.712600002065301,
+          "evidence_resolution_ms": 4.745099999126978,
+          "queries": 14,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2
+          ],
+          "returned_chunks": 2,
+          "total_ms": 23.137800002587028,
+          "wall_ms": 24.858700002369005
+        },
+        {
+          "seed_mapping_ms": 15.198100001725834,
+          "traversal_ms": 1.7727000013110228,
+          "evidence_resolution_ms": 4.432800000358839,
+          "queries": 14,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2
+          ],
+          "returned_chunks": 2,
+          "total_ms": 21.411599998828024,
+          "wall_ms": 23.30439999786904
+        },
+        {
+          "seed_mapping_ms": 18.994999998540152,
+          "traversal_ms": 1.863599998614518,
+          "evidence_resolution_ms": 4.0340000014111865,
+          "queries": 14,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2
+          ],
+          "returned_chunks": 2,
+          "total_ms": 24.899700001697056,
+          "wall_ms": 27.072199998656288
+        },
+        {
+          "seed_mapping_ms": 13.565299999754643,
+          "traversal_ms": 1.7861999986052979,
+          "evidence_resolution_ms": 4.737700000987388,
+          "queries": 14,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2
+          ],
+          "returned_chunks": 2,
+          "total_ms": 20.097399999940535,
+          "wall_ms": 21.866200000658864
+        },
+        {
+          "seed_mapping_ms": 13.70160000078613,
+          "traversal_ms": 1.2724000007438008,
+          "evidence_resolution_ms": 3.5896000008506235,
+          "queries": 14,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2
+          ],
+          "returned_chunks": 2,
+          "total_ms": 18.56920000136597,
+          "wall_ms": 20.62339999974938
+        },
+        {
+          "seed_mapping_ms": 13.679000003321562,
+          "traversal_ms": 1.355399999738438,
+          "evidence_resolution_ms": 3.5929000005126,
+          "queries": 14,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2
+          ],
+          "returned_chunks": 2,
+          "total_ms": 18.634200001542922,
+          "wall_ms": 20.30219999869587
+        },
+        {
+          "seed_mapping_ms": 13.578699999925448,
+          "traversal_ms": 1.407299998390954,
+          "evidence_resolution_ms": 3.9287999970838428,
+          "queries": 14,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2
+          ],
+          "returned_chunks": 2,
+          "total_ms": 18.921599999885075,
+          "wall_ms": 20.655899999837857
+        },
+        {
+          "seed_mapping_ms": 13.835000001563458,
+          "traversal_ms": 1.2090000018361025,
+          "evidence_resolution_ms": 3.735000002052402,
+          "queries": 14,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2
+          ],
+          "returned_chunks": 2,
+          "total_ms": 18.785200001730118,
+          "wall_ms": 20.68860000144923
+        }
+      ],
+      "fallback_frequency": 0,
+      "budget_exhaustion_frequency": 0
+    },
+    {
+      "name": "contains_2",
+      "configuration": {
+        "enabled": true,
+        "max_seeds": 5,
+        "depth": 2,
+        "neighbours": 10,
+        "max_nodes": 30,
+        "max_edges": 300,
+        "max_queries": 120,
+        "max_chunks": 20,
+        "max_provenance": 2000,
+        "max_frontier": 30,
+        "max_documents": 64,
+        "max_concepts": 512,
+        "timeout_ms": 1000,
+        "contains": "outgoing",
+        "references": "none",
+        "semantic": false
+      },
+      "additional_relevant_chunks": 1,
+      "additional_irrelevant_chunks": 1,
+      "expanded_precision": 0.5,
+      "expanded_recall": 0.3333333333333333,
+      "known_chunk_coverage_before": 0.25,
+      "known_chunk_coverage_after": 0.5,
+      "known_source_coverage_before": 0.3333333333333333,
+      "known_source_coverage_after": 0.3333333333333333,
+      "complete_known_source_coverage": false,
+      "evidence_discovery_rate": 1,
+      "duplicate_evidence": 0,
+      "unauthorized": 0,
+      "unverifiable": 0,
+      "seed_mapping_coverage": 1,
+      "observed_passages": [
+        "## Second Rule\n",
+        "## First Rule\n"
+      ],
+      "timing_ms": {
+        "wall_ms": {
+          "mean": 21.293620000142255,
+          "p50": 20.97105000211741,
+          "p95": 22.759179998683976
+        },
+        "seed_mapping_ms": {
+          "mean": 13.115430000107153,
+          "p50": 12.978599999769358,
+          "p95": 14.190099998268122
+        },
+        "traversal_ms": {
+          "mean": 2.6797599999554222,
+          "p50": 2.5815499993768753,
+          "p95": 3.11087499903806
+        },
+        "evidence_resolution_ms": {
+          "mean": 3.837099998781923,
+          "p50": 3.8384999988920754,
+          "p95": 4.2185249978501815
+        }
+      },
+      "measurements": [
+        {
+          "seed_mapping_ms": 12.913099999423139,
+          "traversal_ms": 2.5210000021615997,
+          "evidence_resolution_ms": 3.6632999981520697,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2,
+            0
+          ],
+          "returned_chunks": 2,
+          "total_ms": 19.103300001006573,
+          "wall_ms": 21.12210000268533
+        },
+        {
+          "seed_mapping_ms": 12.788399999408284,
+          "traversal_ms": 2.6213999990432058,
+          "evidence_resolution_ms": 3.7488000016310252,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2,
+            0
+          ],
+          "returned_chunks": 2,
+          "total_ms": 19.1649000007601,
+          "wall_ms": 20.748599999933504
+        },
+        {
+          "seed_mapping_ms": 13.087300001643598,
+          "traversal_ms": 2.864199999748962,
+          "evidence_resolution_ms": 3.862899997329805,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2,
+            0
+          ],
+          "returned_chunks": 2,
+          "total_ms": 19.820800000161398,
+          "wall_ms": 21.503799998754403
+        },
+        {
+          "seed_mapping_ms": 13.335399999050424,
+          "traversal_ms": 2.5028999989444856,
+          "evidence_resolution_ms": 3.3342000024276786,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2,
+            0
+          ],
+          "returned_chunks": 2,
+          "total_ms": 19.178599999577273,
+          "wall_ms": 20.784399999683956
+        },
+        {
+          "seed_mapping_ms": 12.982699998246972,
+          "traversal_ms": 3.1515999980911147,
+          "evidence_resolution_ms": 4.191299998637987,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2,
+            0
+          ],
+          "returned_chunks": 2,
+          "total_ms": 20.33309999751509,
+          "wall_ms": 22.02019999822369
+        },
+        {
+          "seed_mapping_ms": 12.974500001291744,
+          "traversal_ms": 2.4525000007997733,
+          "evidence_resolution_ms": 3.839599998173071,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2,
+            0
+          ],
+          "returned_chunks": 2,
+          "total_ms": 19.27330000034999,
+          "wall_ms": 20.820000001549488
+        },
+        {
+          "seed_mapping_ms": 12.170200003311038,
+          "traversal_ms": 2.432799999951385,
+          "evidence_resolution_ms": 3.8839999979245476,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2,
+            0
+          ],
+          "returned_chunks": 2,
+          "total_ms": 18.49420000144164,
+          "wall_ms": 20.18590000079712
+        },
+        {
+          "seed_mapping_ms": 13.281300001835916,
+          "traversal_ms": 2.541699999710545,
+          "evidence_resolution_ms": 4.240799997205613,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2,
+            0
+          ],
+          "returned_chunks": 2,
+          "total_ms": 20.071099999768194,
+          "wall_ms": 21.65210000021034
+        },
+        {
+          "seed_mapping_ms": 12.731999999232357,
+          "traversal_ms": 2.6484000009077135,
+          "evidence_resolution_ms": 3.7686999967263546,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2,
+            0
+          ],
+          "returned_chunks": 2,
+          "total_ms": 19.15549999830546,
+          "wall_ms": 20.73530000052415
+        },
+        {
+          "seed_mapping_ms": 14.889399997628061,
+          "traversal_ms": 3.061100000195438,
+          "evidence_resolution_ms": 3.8373999996110797,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            2,
+            0
+          ],
+          "returned_chunks": 2,
+          "total_ms": 21.79509999768925,
+          "wall_ms": 23.363799999060575
+        }
+      ],
+      "fallback_frequency": 0,
+      "budget_exhaustion_frequency": 0
+    },
+    {
+      "name": "references_1",
+      "configuration": {
+        "enabled": true,
+        "max_seeds": 5,
+        "depth": 1,
+        "neighbours": 10,
+        "max_nodes": 30,
+        "max_edges": 300,
+        "max_queries": 120,
+        "max_chunks": 20,
+        "max_provenance": 2000,
+        "max_frontier": 30,
+        "max_documents": 64,
+        "max_concepts": 512,
+        "timeout_ms": 1000,
+        "contains": "none",
+        "references": "outgoing",
+        "semantic": false
+      },
+      "additional_relevant_chunks": 1,
+      "additional_irrelevant_chunks": 0,
+      "expanded_precision": 1.0,
+      "expanded_recall": 0.3333333333333333,
+      "known_chunk_coverage_before": 0.25,
+      "known_chunk_coverage_after": 0.5,
+      "known_source_coverage_before": 0.3333333333333333,
+      "known_source_coverage_after": 0.6666666666666666,
+      "complete_known_source_coverage": false,
+      "evidence_discovery_rate": 1,
+      "duplicate_evidence": 0,
+      "unauthorized": 0,
+      "unverifiable": 0,
+      "seed_mapping_coverage": 1,
+      "observed_passages": [
+        "# Beta Policy\n"
+      ],
+      "timing_ms": {
+        "wall_ms": {
+          "mean": 22.231849999297992,
+          "p50": 22.28350000041246,
+          "p95": 24.41055999952368
+        },
+        "seed_mapping_ms": {
+          "mean": 14.20905999984825,
+          "p50": 14.22324999839475,
+          "p95": 15.781955000966262
+        },
+        "traversal_ms": {
+          "mean": 2.1757000005891314,
+          "p50": 2.203949999966426,
+          "p95": 2.640600001541315
+        },
+        "evidence_resolution_ms": {
+          "mean": 4.09321999977692,
+          "p50": 4.0840499987098156,
+          "p95": 4.388679999647138
+        }
+      },
+      "measurements": [
+        {
+          "seed_mapping_ms": 13.983799999550683,
+          "traversal_ms": 2.3836000000301283,
+          "evidence_resolution_ms": 4.2930999989039265,
+          "queries": 14,
+          "examined_edges": 1,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 1,
+          "frontier_sizes": [
+            1,
+            1
+          ],
+          "returned_chunks": 1,
+          "total_ms": 20.66729999933159,
+          "wall_ms": 22.317900002235547
+        },
+        {
+          "seed_mapping_ms": 14.606000000640051,
+          "traversal_ms": 2.248400000098627,
+          "evidence_resolution_ms": 4.132800000661518,
+          "queries": 14,
+          "examined_edges": 1,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 1,
+          "frontier_sizes": [
+            1,
+            1
+          ],
+          "returned_chunks": 1,
+          "total_ms": 20.9939000014856,
+          "wall_ms": 22.587299998122035
+        },
+        {
+          "seed_mapping_ms": 14.520799999445444,
+          "traversal_ms": 2.464600001985673,
+          "evidence_resolution_ms": 4.035299996758113,
+          "queries": 14,
+          "examined_edges": 1,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 1,
+          "frontier_sizes": [
+            1,
+            1
+          ],
+          "returned_chunks": 1,
+          "total_ms": 21.027099999628263,
+          "wall_ms": 22.766499998397194
+        },
+        {
+          "seed_mapping_ms": 14.300999999250052,
+          "traversal_ms": 1.9640999998955522,
+          "evidence_resolution_ms": 4.318499999499181,
+          "queries": 14,
+          "examined_edges": 1,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 1,
+          "frontier_sizes": [
+            1,
+            1
+          ],
+          "returned_chunks": 1,
+          "total_ms": 20.591099997545825,
+          "wall_ms": 22.46979999836185
+        },
+        {
+          "seed_mapping_ms": 13.88310000038473,
+          "traversal_ms": 2.7846000011777505,
+          "evidence_resolution_ms": 3.826700001809513,
+          "queries": 14,
+          "examined_edges": 1,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 1,
+          "frontier_sizes": [
+            1,
+            1
+          ],
+          "returned_chunks": 1,
+          "total_ms": 20.50039999812725,
+          "wall_ms": 22.079499998653773
+        },
+        {
+          "seed_mapping_ms": 14.145499997539446,
+          "traversal_ms": 1.720000000204891,
+          "evidence_resolution_ms": 3.91220000165049,
+          "queries": 14,
+          "examined_edges": 1,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 1,
+          "frontier_sizes": [
+            1,
+            1
+          ],
+          "returned_chunks": 1,
+          "total_ms": 19.78400000007241,
+          "wall_ms": 21.47790000162786
+        },
+        {
+          "seed_mapping_ms": 12.928500000271015,
+          "traversal_ms": 1.7413999994460028,
+          "evidence_resolution_ms": 3.7362000002758577,
+          "queries": 14,
+          "examined_edges": 1,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 1,
+          "frontier_sizes": [
+            1,
+            1
+          ],
+          "returned_chunks": 1,
+          "total_ms": 18.41269999931683,
+          "wall_ms": 19.93459999721381
+        },
+        {
+          "seed_mapping_ms": 12.597799999639392,
+          "traversal_ms": 2.1594999998342246,
+          "evidence_resolution_ms": 4.2608000003383495,
+          "queries": 14,
+          "examined_edges": 1,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 1,
+          "frontier_sizes": [
+            1,
+            1
+          ],
+          "returned_chunks": 1,
+          "total_ms": 19.024900000658818,
+          "wall_ms": 20.680199999333126
+        },
+        {
+          "seed_mapping_ms": 14.380000000528526,
+          "traversal_ms": 1.99110000176006,
+          "evidence_resolution_ms": 3.97049999810406,
+          "queries": 14,
+          "examined_edges": 1,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 1,
+          "frontier_sizes": [
+            1,
+            1
+          ],
+          "returned_chunks": 1,
+          "total_ms": 20.348100002593128,
+          "wall_ms": 22.249099998589372
+        },
+        {
+          "seed_mapping_ms": 16.744100001233164,
+          "traversal_ms": 2.2997000014584046,
+          "evidence_resolution_ms": 4.446099999768194,
+          "queries": 14,
+          "examined_edges": 1,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 1,
+          "frontier_sizes": [
+            1,
+            1
+          ],
+          "returned_chunks": 1,
+          "total_ms": 23.497300000599353,
+          "wall_ms": 25.75570000044536
+        }
+      ],
+      "fallback_frequency": 0,
+      "budget_exhaustion_frequency": 0
+    },
+    {
+      "name": "references_2",
+      "configuration": {
+        "enabled": true,
+        "max_seeds": 5,
+        "depth": 2,
+        "neighbours": 10,
+        "max_nodes": 30,
+        "max_edges": 300,
+        "max_queries": 120,
+        "max_chunks": 20,
+        "max_provenance": 2000,
+        "max_frontier": 30,
+        "max_documents": 64,
+        "max_concepts": 512,
+        "timeout_ms": 1000,
+        "contains": "none",
+        "references": "outgoing",
+        "semantic": false
+      },
+      "additional_relevant_chunks": 2,
+      "additional_irrelevant_chunks": 0,
+      "expanded_precision": 1.0,
+      "expanded_recall": 0.6666666666666666,
+      "known_chunk_coverage_before": 0.25,
+      "known_chunk_coverage_after": 0.75,
+      "known_source_coverage_before": 0.3333333333333333,
+      "known_source_coverage_after": 1.0,
+      "complete_known_source_coverage": true,
+      "evidence_discovery_rate": 1,
+      "duplicate_evidence": 0,
+      "unauthorized": 0,
+      "unverifiable": 0,
+      "seed_mapping_coverage": 1,
+      "observed_passages": [
+        "# Beta Policy\n",
+        "# Gamma Guide\n"
+      ],
+      "timing_ms": {
+        "wall_ms": {
+          "mean": 26.050730000133626,
+          "p50": 25.94610000051034,
+          "p95": 29.46269999993092
+        },
+        "seed_mapping_ms": {
+          "mean": 14.976760001081857,
+          "p50": 14.599700001781457,
+          "p95": 16.905665001286252
+        },
+        "traversal_ms": {
+          "mean": 3.8293500005238457,
+          "p50": 3.668799998195027,
+          "p95": 4.953444999955535
+        },
+        "evidence_resolution_ms": {
+          "mean": 5.34525999937614,
+          "p50": 4.979749999620253,
+          "p95": 7.186059998093697
+        }
+      },
+      "measurements": [
+        {
+          "seed_mapping_ms": 17.157800000859424,
+          "traversal_ms": 4.086000000825152,
+          "evidence_resolution_ms": 5.286100000375882,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            1,
+            1
+          ],
+          "returned_chunks": 2,
+          "total_ms": 26.537300000200048,
+          "wall_ms": 28.594799998245435
+        },
+        {
+          "seed_mapping_ms": 16.59750000180793,
+          "traversal_ms": 4.198600003292086,
+          "evidence_resolution_ms": 5.450900000141701,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            1,
+            1
+          ],
+          "returned_chunks": 2,
+          "total_ms": 26.254600001266226,
+          "wall_ms": 28.403000000253087
+        },
+        {
+          "seed_mapping_ms": 14.751800001249649,
+          "traversal_ms": 4.625699999451172,
+          "evidence_resolution_ms": 7.215399997221539,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            1,
+            1
+          ],
+          "returned_chunks": 2,
+          "total_ms": 26.600500001222827,
+          "wall_ms": 28.401499999745283
+        },
+        {
+          "seed_mapping_ms": 13.412800002697622,
+          "traversal_ms": 3.576399998564739,
+          "evidence_resolution_ms": 7.150199999159668,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            1,
+            1
+          ],
+          "returned_chunks": 2,
+          "total_ms": 24.146800002199598,
+          "wall_ms": 26.419699999678414
+        },
+        {
+          "seed_mapping_ms": 15.742200001113815,
+          "traversal_ms": 5.221600000368198,
+          "evidence_resolution_ms": 7.060200001433259,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            1,
+            1
+          ],
+          "returned_chunks": 2,
+          "total_ms": 28.03249999851687,
+          "wall_ms": 30.17280000130995
+        },
+        {
+          "seed_mapping_ms": 16.381400000682333,
+          "traversal_ms": 3.305900001578266,
+          "evidence_resolution_ms": 4.101899998204317,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            1,
+            1
+          ],
+          "returned_chunks": 2,
+          "total_ms": 23.79579999978887,
+          "wall_ms": 25.47250000134227
+        },
+        {
+          "seed_mapping_ms": 14.390300002560252,
+          "traversal_ms": 3.176599999278551,
+          "evidence_resolution_ms": 4.2606999995769,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            1,
+            1
+          ],
+          "returned_chunks": 2,
+          "total_ms": 21.834099999978207,
+          "wall_ms": 23.55399999942165
+        },
+        {
+          "seed_mapping_ms": 14.447600002313266,
+          "traversal_ms": 3.7611999978253152,
+          "evidence_resolution_ms": 4.535399999440415,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            1,
+            1
+          ],
+          "returned_chunks": 2,
+          "total_ms": 22.753900000680005,
+          "wall_ms": 24.493500000971835
+        },
+        {
+          "seed_mapping_ms": 14.133099997707177,
+          "traversal_ms": 3.0695000023115426,
+          "evidence_resolution_ms": 4.673399998864625,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            1,
+            1
+          ],
+          "returned_chunks": 2,
+          "total_ms": 21.882400000322377,
+          "wall_ms": 23.670800001127645
+        },
+        {
+          "seed_mapping_ms": 12.7530999998271,
+          "traversal_ms": 3.272000001743436,
+          "evidence_resolution_ms": 3.7183999993430916,
+          "queries": 15,
+          "examined_edges": 2,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 2,
+          "frontier_sizes": [
+            1,
+            1,
+            1
+          ],
+          "returned_chunks": 2,
+          "total_ms": 19.749399998545414,
+          "wall_ms": 21.324699999240693
+        }
+      ],
+      "fallback_frequency": 0,
+      "budget_exhaustion_frequency": 0
+    },
+    {
+      "name": "combined_1",
+      "configuration": {
+        "enabled": true,
+        "max_seeds": 5,
+        "depth": 1,
+        "neighbours": 10,
+        "max_nodes": 30,
+        "max_edges": 300,
+        "max_queries": 120,
+        "max_chunks": 20,
+        "max_provenance": 2000,
+        "max_frontier": 30,
+        "max_documents": 64,
+        "max_concepts": 512,
+        "timeout_ms": 1000,
+        "contains": "outgoing",
+        "references": "outgoing",
+        "semantic": false
+      },
+      "additional_relevant_chunks": 2,
+      "additional_irrelevant_chunks": 1,
+      "expanded_precision": 0.6666666666666666,
+      "expanded_recall": 0.6666666666666666,
+      "known_chunk_coverage_before": 0.25,
+      "known_chunk_coverage_after": 0.75,
+      "known_source_coverage_before": 0.3333333333333333,
+      "known_source_coverage_after": 0.6666666666666666,
+      "complete_known_source_coverage": false,
+      "evidence_discovery_rate": 1,
+      "duplicate_evidence": 0,
+      "unauthorized": 0,
+      "unverifiable": 0,
+      "seed_mapping_coverage": 1,
+      "observed_passages": [
+        "## Second Rule\n",
+        "## First Rule\n",
+        "# Beta Policy\n"
+      ],
+      "timing_ms": {
+        "wall_ms": {
+          "mean": 21.59103000012692,
+          "p50": 21.38060000106634,
+          "p95": 22.655600000871345
+        },
+        "seed_mapping_ms": {
+          "mean": 12.898169999971287,
+          "p50": 12.631200001123943,
+          "p95": 14.050894998945296
+        },
+        "traversal_ms": {
+          "mean": 3.1624199993530056,
+          "p50": 3.098199998930795,
+          "p95": 3.5908649990233243
+        },
+        "evidence_resolution_ms": {
+          "mean": 3.846910000356729,
+          "p50": 3.8088500004960224,
+          "p95": 4.294265000680752
+        }
+      },
+      "measurements": [
+        {
+          "seed_mapping_ms": 12.490700002672384,
+          "traversal_ms": 2.9914999977336265,
+          "evidence_resolution_ms": 3.8965000021562446,
+          "queries": 15,
+          "examined_edges": 3,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 3,
+          "frontier_sizes": [
+            1,
+            3
+          ],
+          "returned_chunks": 3,
+          "total_ms": 19.385300001886208,
+          "wall_ms": 21.357400000852067
+        },
+        {
+          "seed_mapping_ms": 14.06209999913699,
+          "traversal_ms": 2.8032000009261537,
+          "evidence_resolution_ms": 3.991700003098231,
+          "queries": 15,
+          "examined_edges": 3,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 3,
+          "frontier_sizes": [
+            1,
+            3
+          ],
+          "returned_chunks": 3,
+          "total_ms": 20.86319999943953,
+          "wall_ms": 22.418000000470784
+        },
+        {
+          "seed_mapping_ms": 12.568199999805074,
+          "traversal_ms": 2.8548000009323005,
+          "evidence_resolution_ms": 3.775000001041917,
+          "queries": 15,
+          "examined_edges": 3,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 3,
+          "frontier_sizes": [
+            1,
+            3
+          ],
+          "returned_chunks": 3,
+          "total_ms": 19.204999996873084,
+          "wall_ms": 20.770399998582434
+        },
+        {
+          "seed_mapping_ms": 12.603300001501339,
+          "traversal_ms": 3.540099998645019,
+          "evidence_resolution_ms": 4.489700000704033,
+          "queries": 15,
+          "examined_edges": 3,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 3,
+          "frontier_sizes": [
+            1,
+            3
+          ],
+          "returned_chunks": 3,
+          "total_ms": 20.64020000034361,
+          "wall_ms": 22.344500001054257
+        },
+        {
+          "seed_mapping_ms": 13.037799999437993,
+          "traversal_ms": 3.251299996918533,
+          "evidence_resolution_ms": 3.606099999160506,
+          "queries": 15,
+          "examined_edges": 3,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 3,
+          "frontier_sizes": [
+            1,
+            3
+          ],
+          "returned_chunks": 3,
+          "total_ms": 19.901300001947675,
+          "wall_ms": 21.584699999948498
+        },
+        {
+          "seed_mapping_ms": 12.439599999197526,
+          "traversal_ms": 3.1793999987712596,
+          "evidence_resolution_ms": 3.4592000010889024,
+          "queries": 15,
+          "examined_edges": 3,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 3,
+          "frontier_sizes": [
+            1,
+            3
+          ],
+          "returned_chunks": 3,
+          "total_ms": 19.083799998043105,
+          "wall_ms": 20.7881999995152
+        },
+        {
+          "seed_mapping_ms": 12.659100000746548,
+          "traversal_ms": 3.3748999994713813,
+          "evidence_resolution_ms": 3.5871999971277546,
+          "queries": 15,
+          "examined_edges": 3,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 3,
+          "frontier_sizes": [
+            1,
+            3
+          ],
+          "returned_chunks": 3,
+          "total_ms": 19.6271999993769,
+          "wall_ms": 21.36860000246088
+        },
+        {
+          "seed_mapping_ms": 14.037199998711003,
+          "traversal_ms": 3.0169999990903307,
+          "evidence_resolution_ms": 4.055400000652298,
+          "queries": 15,
+          "examined_edges": 3,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 3,
+          "frontier_sizes": [
+            1,
+            3
+          ],
+          "returned_chunks": 3,
+          "total_ms": 21.116299998539034,
+          "wall_ms": 22.850000001199078
+        },
+        {
+          "seed_mapping_ms": 12.333899998338893,
+          "traversal_ms": 3.632399999332847,
+          "evidence_resolution_ms": 3.765599998587277,
+          "queries": 15,
+          "examined_edges": 3,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 3,
+          "frontier_sizes": [
+            1,
+            3
+          ],
+          "returned_chunks": 3,
+          "total_ms": 19.738599999982398,
+          "wall_ms": 21.392599999671802
+        },
+        {
+          "seed_mapping_ms": 12.749800000165123,
+          "traversal_ms": 2.9796000017086044,
+          "evidence_resolution_ms": 3.8426999999501277,
+          "queries": 15,
+          "examined_edges": 3,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 3,
+          "frontier_sizes": [
+            1,
+            3
+          ],
+          "returned_chunks": 3,
+          "total_ms": 19.57840000250144,
+          "wall_ms": 21.035899997514207
+        }
+      ],
+      "fallback_frequency": 0,
+      "budget_exhaustion_frequency": 0
+    },
+    {
+      "name": "combined_2",
+      "configuration": {
+        "enabled": true,
+        "max_seeds": 5,
+        "depth": 2,
+        "neighbours": 10,
+        "max_nodes": 30,
+        "max_edges": 300,
+        "max_queries": 120,
+        "max_chunks": 20,
+        "max_provenance": 2000,
+        "max_frontier": 30,
+        "max_documents": 64,
+        "max_concepts": 512,
+        "timeout_ms": 1000,
+        "contains": "outgoing",
+        "references": "outgoing",
+        "semantic": false
+      },
+      "additional_relevant_chunks": 3,
+      "additional_irrelevant_chunks": 2,
+      "expanded_precision": 0.6,
+      "expanded_recall": 1.0,
+      "known_chunk_coverage_before": 0.25,
+      "known_chunk_coverage_after": 1.0,
+      "known_source_coverage_before": 0.3333333333333333,
+      "known_source_coverage_after": 1.0,
+      "complete_known_source_coverage": true,
+      "evidence_discovery_rate": 1,
+      "duplicate_evidence": 0,
+      "unauthorized": 0,
+      "unverifiable": 0,
+      "seed_mapping_coverage": 1,
+      "observed_passages": [
+        "## Second Rule\n",
+        "## First Rule\n",
+        "# Beta Policy\n",
+        "## Beta Detail\n",
+        "# Gamma Guide\n"
+      ],
+      "timing_ms": {
+        "wall_ms": {
+          "mean": 25.441800000771764,
+          "p50": 25.035500000740285,
+          "p95": 27.204080001138205
+        },
+        "seed_mapping_ms": {
+          "mean": 13.153389999570209,
+          "p50": 12.774499999068212,
+          "p95": 14.53170500062697
+        },
+        "traversal_ms": {
+          "mean": 6.378439999753027,
+          "p50": 6.301299999904586,
+          "p95": 6.788929998219828
+        },
+        "evidence_resolution_ms": {
+          "mean": 4.257400001006317,
+          "p50": 4.322850001699408,
+          "p95": 4.486634999739181
+        }
+      },
+      "measurements": [
+        {
+          "seed_mapping_ms": 13.322200000402518,
+          "traversal_ms": 6.297500000073342,
+          "evidence_resolution_ms": 4.484599998249905,
+          "queries": 17,
+          "examined_edges": 5,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 5,
+          "frontier_sizes": [
+            1,
+            3,
+            2
+          ],
+          "returned_chunks": 5,
+          "total_ms": 24.11239999855752,
+          "wall_ms": 25.71200000238605
+        },
+        {
+          "seed_mapping_ms": 12.422899999364745,
+          "traversal_ms": 6.572999998752493,
+          "evidence_resolution_ms": 4.324000001361128,
+          "queries": 17,
+          "examined_edges": 5,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 5,
+          "frontier_sizes": [
+            1,
+            3,
+            2
+          ],
+          "returned_chunks": 5,
+          "total_ms": 23.326999998971587,
+          "wall_ms": 25.08250000028056
+        },
+        {
+          "seed_mapping_ms": 12.801799999579089,
+          "traversal_ms": 6.267600001592655,
+          "evidence_resolution_ms": 3.8777000008849427,
+          "queries": 17,
+          "examined_edges": 5,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 5,
+          "frontier_sizes": [
+            1,
+            3,
+            2
+          ],
+          "returned_chunks": 5,
+          "total_ms": 22.95359999698121,
+          "wall_ms": 24.575300001743017
+        },
+        {
+          "seed_mapping_ms": 13.485699997545453,
+          "traversal_ms": 6.154999999125721,
+          "evidence_resolution_ms": 3.889700001309393,
+          "queries": 17,
+          "examined_edges": 5,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 5,
+          "frontier_sizes": [
+            1,
+            3,
+            2
+          ],
+          "returned_chunks": 5,
+          "total_ms": 23.53649999713525,
+          "wall_ms": 25.12609999757842
+        },
+        {
+          "seed_mapping_ms": 15.187400000286289,
+          "traversal_ms": 6.965599997784011,
+          "evidence_resolution_ms": 4.488300000957679,
+          "queries": 17,
+          "examined_edges": 5,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 5,
+          "frontier_sizes": [
+            1,
+            3,
+            2
+          ],
+          "returned_chunks": 5,
+          "total_ms": 26.64789999835193,
+          "wall_ms": 28.1795000009879
+        },
+        {
+          "seed_mapping_ms": 12.461199999961536,
+          "traversal_ms": 6.390900001861155,
+          "evidence_resolution_ms": 4.283700000087265,
+          "queries": 17,
+          "examined_edges": 5,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 5,
+          "frontier_sizes": [
+            1,
+            3,
+            2
+          ],
+          "returned_chunks": 5,
+          "total_ms": 23.143999998865183,
+          "wall_ms": 24.953300002380274
+        },
+        {
+          "seed_mapping_ms": 12.68260000142618,
+          "traversal_ms": 6.30509999973583,
+          "evidence_resolution_ms": 4.448900002898881,
+          "queries": 17,
+          "examined_edges": 5,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 5,
+          "frontier_sizes": [
+            1,
+            3,
+            2
+          ],
+          "returned_chunks": 5,
+          "total_ms": 23.443500002031215,
+          "wall_ms": 24.98850000120001
+        },
+        {
+          "seed_mapping_ms": 13.73030000104336,
+          "traversal_ms": 6.343199998809723,
+          "evidence_resolution_ms": 4.360099999757949,
+          "queries": 17,
+          "examined_edges": 5,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 5,
+          "frontier_sizes": [
+            1,
+            3,
+            2
+          ],
+          "returned_chunks": 5,
+          "total_ms": 24.440299999696435,
+          "wall_ms": 26.01190000132192
+        },
+        {
+          "seed_mapping_ms": 12.747199998557335,
+          "traversal_ms": 6.1940999985381495,
+          "evidence_resolution_ms": 4.321700002037687,
+          "queries": 17,
+          "examined_edges": 5,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 5,
+          "frontier_sizes": [
+            1,
+            3,
+            2
+          ],
+          "returned_chunks": 5,
+          "total_ms": 23.268799999641487,
+          "wall_ms": 24.963399999251124
+        },
+        {
+          "seed_mapping_ms": 12.69259999753558,
+          "traversal_ms": 6.292400001257192,
+          "evidence_resolution_ms": 4.095300002518343,
+          "queries": 17,
+          "examined_edges": 5,
+          "seeds": 1,
+          "mapped_seed_chunks": 1,
+          "expanded_concepts": 5,
+          "frontier_sizes": [
+            1,
+            3,
+            2
+          ],
+          "returned_chunks": 5,
+          "total_ms": 23.088300000381423,
+          "wall_ms": 24.825500000588363
+        }
+      ],
+      "fallback_frequency": 0,
+      "budget_exhaustion_frequency": 0
+    }
+  ],
+  "query_plans": {
+    "chunk_provenance": [
+      {
+        "Plan": {
+          "Node Type": "Index Scan",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "ix_okf_sources_chunk",
+          "Relation Name": "okf_concept_sources",
+          "Alias": "okf_concept_sources",
+          "Startup Cost": 0.15,
+          "Total Cost": 8.17,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Disabled": false,
+          "Index Cond": "(chunk_id = '82dbe787-bc32-5b29-ac27-d5996a843b14'::uuid)"
+        }
+      }
+    ],
+    "outgoing_references": [
+      {
+        "Plan": {
+          "Node Type": "Index Scan",
+          "Parallel Aware": false,
+          "Async Capable": false,
+          "Scan Direction": "Forward",
+          "Index Name": "ix_okf_references_out",
+          "Relation Name": "okf_references",
+          "Alias": "okf_references",
+          "Startup Cost": 8.3,
+          "Total Cost": 16.32,
+          "Plan Rows": 1,
+          "Plan Width": 16,
+          "Disabled": false,
+          "Index Cond": "(source_build_id = (InitPlan 1).col1)",
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "InitPlan",
+              "Subplan Name": "InitPlan 1",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Scan Direction": "Forward",
+              "Index Name": "uq_okf_published_version",
+              "Relation Name": "okf_graph_builds",
+              "Alias": "okf_graph_builds",
+              "Startup Cost": 0.14,
+              "Total Cost": 8.16,
+              "Plan Rows": 1,
+              "Plan Width": 16,
+              "Disabled": false,
+              "Index Cond": "(document_version_id = '00000000-0000-0000-0000-00000000283d'::uuid)"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "cpu_count": 16,
+    "postgres": "18.7 (Debian 18.7-1.pgdg13+2)"
+  },
+  "generated_answers": 0,
+  "embedding_requests": 0,
+  "final_ranked_recall_at_5": null,
+  "frozen_RAG_seed_comparison": "Not executed by this small fixture; no final ranked retrieval claim.",
+  "protocol": "Fixed authored paths and passage gold; identical seed and catalog for all variants, one warmup and ten measured serial calls. Timings include SQL/validation and no provider. Operational metadata internal only."
+}
