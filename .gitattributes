@@ -817,3 +817,21 @@
 /docs/rag-benchmark/PHASE_4_3C_1_DEDICATED_EMBEDDINGS_v1.0.0.md -text
 /docs/rag-benchmark/PHASE_4_3C_1_GIT_CHECKPOINT.md -text
 /docs/rag-benchmark/evidence/phase4/4.3C.1/** -text
+
+# Preserve verified Phase 4.4 traversal and reviewed evidence bytes.
+/backend/app/services/okf_traversal.py -text
+/backend/tests/test_okf_traversal.py -text
+/backend/tests/test_okf_traversal_postgres.py -text
+/backend/tests/test_okf_traversal_evaluation.py -text
+/backend/tests/fixtures/okf_traversal_v1.json -text
+/docs/rag-benchmark/PHASE_4_4_CHECKPOINT.md -text
+/docs/rag-benchmark/PHASE_4_4_IMPLEMENTATION_v1.0.0.md -text
+/backend/evaluation/results/phase44-traversal-20261211-v1/evaluate_frozen_development.py -text
+/backend/evaluation/results/phase44-traversal-20261211-v1/synthetic-evaluation-final.json -text
+/backend/evaluation/results/phase44-traversal-20261211-v1/frozen-development-evaluation.json -text
+/backend/evaluation/results/phase44-traversal-20261211-v1/verification-final.json -text
+/backend/evaluation/results/phase44-traversal-20261211-v1/capture_actual_plans.py -text
+/backend/evaluation/results/phase44-traversal-20261211-v1/actual-query-plans.json -text
+/backend/evaluation/results/phase44-traversal-20261211-v1/seed-mapping-independent-check.json -text
+/docs/rag-benchmark/PHASE_4_4_GIT_CHECKPOINT.md -text
+/docs/rag-benchmark/evidence/phase4/4.4/** -text

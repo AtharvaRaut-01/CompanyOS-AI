@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "scope": "Synthetic development only; hand-authored and pending independent human review.",
+  "question": "Find the Alpha rule and the Beta and Gamma policy evidence referred to by Alpha.",
+  "seed": "# Alpha Guide\n",
+  "relevant_passages": ["# Alpha Guide\n", "## First Rule\n", "# Beta Policy\n", "# Gamma Guide\n"],
+  "known_source_titles": ["Alpha Guide", "Beta Policy", "Gamma Guide"],
+  "cases": {
+    "contains_1": {"contains": "outgoing", "references": "none", "depth": 1, "expected_additional": ["## First Rule\n", "## Second Rule\n"]},
+    "contains_2": {"contains": "outgoing", "references": "none", "depth": 2, "expected_additional": ["## First Rule\n", "## Second Rule\n"]},
+    "references_1": {"contains": "none", "references": "outgoing", "depth": 1, "expected_additional": ["# Beta Policy\n"]},
+    "references_2": {"contains": "none", "references": "outgoing", "depth": 2, "expected_additional": ["# Beta Policy\n", "# Gamma Guide\n"]},
+    "combined_1": {"contains": "outgoing", "references": "outgoing", "depth": 1, "expected_additional": ["## First Rule\n", "## Second Rule\n", "# Beta Policy\n"]},
+    "combined_2": {"contains": "outgoing", "references": "outgoing", "depth": 2, "expected_additional": ["## First Rule\n", "## Second Rule\n", "# Beta Policy\n", "## Beta Detail\n", "# Gamma Guide\n"]}
+  },
+  "limitations": "One small authored evidence-discovery task, no claim of general retrieval or answer improvement. Expected paths are direct literal policy references and section hierarchy; not score-derived. Unjudged production or held-out evidence is excluded."
+}
