@@ -835,3 +835,24 @@
 /backend/evaluation/results/phase44-traversal-20261211-v1/seed-mapping-independent-check.json -text
 /docs/rag-benchmark/PHASE_4_4_GIT_CHECKPOINT.md -text
 /docs/rag-benchmark/evidence/phase4/4.4/** -text
+
+# Preserve sealed Phase 4.5 implementation and reviewed evidence bytes.
+/backend/app/services/hybrid_okf_experiment.py -text
+/backend/app/services/okf_experimental_answer.py -text
+/backend/app/services/okf_experimental_catalog.py -text
+/backend/app/services/okf_rank_fusion.py -text
+/backend/tests/test_okf_hybrid_context.py -text
+/backend/tests/test_okf_hybrid_context_postgres.py -text
+/backend/tests/test_okf_hybrid_experiment.py -text
+/backend/tests/test_okf_hybrid_experiment_postgres.py -text
+/backend/tests/test_okf_hybrid_security_postgres.py -text
+/docs/rag-benchmark/PHASE_4_5_IMPLEMENTATION_v1.0.0.md -text
+/docs/rag-benchmark/PHASE_4_5_CHECKPOINT.md -text
+/backend/evaluation/results/phase45-hybrid-okf-20261213-v1/.gitignore -text
+/backend/evaluation/results/phase45-hybrid-okf-20261213-v1/evaluate_synthetic.py -text
+/backend/evaluation/results/phase45-hybrid-okf-20261213-v1/evaluate_frozen.py -text
+/backend/evaluation/results/phase45-hybrid-okf-20261213-v1/experiment-config.json -text
+/backend/evaluation/results/phase45-hybrid-okf-20261213-v1/synthetic-final.json -text
+/backend/evaluation/results/phase45-hybrid-okf-20261213-v1/frozen-final.json -text
+/backend/evaluation/results/phase45-hybrid-okf-20261213-v1/verification.json -text
+/docs/rag-benchmark/PHASE_4_5_GIT_CHECKPOINT.md -text
