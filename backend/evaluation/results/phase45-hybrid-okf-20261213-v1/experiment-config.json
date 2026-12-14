@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "scope": "Development-only integration fixture. Authored relevance requires independent review.",
+  "frozen": "First saved Hybrid OR repetition, all 60 development queries and original IDs. Independent fresh Hybrid OR and empty graph identity.",
+  "fixture": "backend/tests/fixtures/okf_traversal_v1.json",
+  "synthetic_query": "Use the full question in the fixture. One fixed offline vector and the fixed synthetic cosine order in setup_corpus.",
+  "primary": "Hybrid OR top five as one list plus verified graph as a second list. k=60. REFERENCES outgoing, depth one, graph weight 0.5.",
+  "ablations": [
+    "vector",
+    "hybrid_or",
+    "references_1",
+    "references_2",
+    "contains_1",
+    "contains_2",
+    "combined_1",
+    "combined_2",
+    "combined_2_equal"
+  ],
+  "top_k": 5,
+  "seed_passages": 5,
+  "warmups": 1,
+  "repetitions": 5,
+  "context_escaped_json_characters": 16000,
+  "gold": "The four original judged passages and three source titles in okf_traversal_v1.json. Other fixture chunks irrelevant. Deliberate overlap and revocation belong to separate security fixtures.",
+  "synthetic_expected": "All supplied and cited passages must be original, current and role-readable. Exact control for empty expansion. A denied path contributes zero rank. Case metrics do not have to improve."
+}

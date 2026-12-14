@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "scope": "development only",
+  "saved_run_sha256": "fbe5e04fea668afda5bb263b8158b04a92817d9648c41e52c891a852764e38eb",
+  "documents": 30,
+  "chunks": 60,
+  "query_count": 60,
+  "verified_inputs": 120,
+  "writes": 0,
+  "contains": 0,
+  "references": 0,
+  "exact_matches": 60,
+  "additional_chunks": 0,
+  "unexpected_fallbacks": 0,
+  "provider_calls": 0,
+  "preserved_passages": 300,
+  "supplied_passages": 181,
+  "latency": {
+    "control_ms": {
+      "p50": 50.312199993641116,
+      "p95": 67.10899999598041,
+      "maximum": 69.483900006162
+    },
+    "experimental_ms": {
+      "p50": 160.43830000853632,
+      "p95": 246.0535999853164,
+      "maximum": 295.8875000185799
+    },
+    "paired_delta_ms": {
+      "p50": 111.35940000531264,
+      "p95": 202.55150002776645,
+      "maximum": 229.0503000258468
+    }
+  }
+}
